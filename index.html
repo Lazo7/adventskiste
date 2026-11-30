@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unsere Adventskiste</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B1C36">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Adventskiste">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -40,6 +48,10 @@ select option{color:#000}
 #card p{margin:0 0 12px;font-size:16px}
 #card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #card{max-height:72vh;overflow-y:auto}
+.pinbox{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pinbox input{font:700 18px Montserrat,sans-serif;width:7.5em;min-height:48px;border-radius:999px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;text-align:center;letter-spacing:.3em}
+.pinbox input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pinbox .small{flex-basis:100%;min-height:1.2em;color:#FFB3BC}
 #cList{text-align:left;margin:0 0 12px;padding-left:1.2em;font-size:15px}
 #cList li{margin:3px 0}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:700 17px Montserrat,sans-serif;border-radius:999px;min-height:48px;padding:0 26px;color:#fff}
@@ -66,7 +78,13 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
     <div class="today" id="todayText"></div>
     <button class="go" id="goBtn">Kiste scannen</button>
     <a class="btn ghost" id="sPdf" target="_blank" rel="noopener">Bauanleitung für heute</a>
-    <label class="small">Anderen Tag ansehen
+    <button class="linkish" id="pinBtn">Anderen Tag ansehen</button>
+    <form class="pinbox" id="pinBox" style="display:none">
+      <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="PIN eingeben" autocomplete="off">
+      <button class="ghost" id="pinOk" type="submit">OK</button>
+      <div class="small" id="pinMsg" role="status"></div>
+    </form>
+    <label class="small" id="dayLabel" style="display:none">Tag wählen
       <select id="daySel" aria-label="Tag auswählen"></select>
     </label>
     <div class="small" id="camNote"></div>
@@ -126,6 +144,15 @@ function chosenDay(){return sel.value==='auto'?autoDay:+sel.value}
 function setPdf(a,d){ if(HAS_PDF&&d){a.href=pdfFor(d);a.style.display='';} else a.style.display='none'; }
 function renderToday(){const d=chosenDay();$('todayText').textContent=d?`Tag ${d}: Heute ist Beutel ${bagFor(d)} dran.`:pre; setPdf($('sPdf'),d);}
 sel.onchange=renderToday; renderToday();
+// ---------- PIN für "Anderen Tag ansehen" ----------
+const PIN_HASH='d8c0d1609e5bc3fd60ac6c5cb84d8319acebd0feb9b5788fe84928178b0d249f';
+async function pinOk(v){ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('adventskiste:'+v)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===PIN_HASH; }catch(e){ return false; } }
+function unlock(){ $('pinBox').style.display='none'; $('pinBtn').style.display='none'; $('dayLabel').style.display=''; }
+try{ if(sessionStorage.getItem('ak-unlocked')==='1') unlock(); }catch(e){}
+$('pinBtn').onclick=()=>{ $('pinBtn').style.display='none'; $('pinBox').style.display='flex'; $('pinIn').value=''; $('pinMsg').textContent=''; $('pinIn').focus(); };
+$('pinBox').addEventListener('submit',async ev=>{ ev.preventDefault();
+  if(await pinOk($('pinIn').value.trim())){ try{sessionStorage.setItem('ak-unlocked','1')}catch(e){} unlock(); }
+  else { $('pinMsg').textContent='Falsche PIN'; $('pinIn').value=''; $('pinIn').focus(); } });
 
 // ---------- Musik (Web Audio, gemeinfreie Melodien) ----------
 const JINGLE="E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2";
@@ -262,6 +289,7 @@ cv.addEventListener('click',()=>{ if(mode==='box'&&!celebrating) celebrate(); })
 $('againBtn').onclick=()=>{ if(ac) ac.resume(); celebrating=false; $('card').classList.remove('show'); setTimeout(celebrate,250); };
 $('backBtn').onclick=()=>{ stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent='Kamera auf den Aufkleber der Kiste halten'; };
 // Direkt aus dem QR-Code geöffnet: Hinweis anzeigen
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(location.hash==='#adventskiste') $('camNote').textContent='Tippe auf „Kiste scannen“ – dann leuchtet eure Kiste.';
 }
 </script>

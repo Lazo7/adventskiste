@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2342"/><stop offset="1" stop-color="#1C3F6B"/></linearGradient>
+ <radialGradient id="gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#F6C343" stop-opacity=".35"/><stop offset="1" stop-color="#F6C343" stop-opacity="0"/></radialGradient>
+ <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EDF3"/></linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="70" cy="80" r="3" fill="#fff" opacity=".7"/><circle cx="440" cy="70" r="2.5" fill="#fff" opacity=".6"/><circle cx="455" cy="430" r="3" fill="#fff" opacity=".5"/><circle cx="60" cy="440" r="2" fill="#fff" opacity=".6"/><circle cx="410" cy="150" r="2" fill="#fff" opacity=".5"/><circle cx="100" cy="300" r="2" fill="#fff" opacity=".5"/>
+<ellipse cx="256" cy="270" rx="210" ry="200" fill="url(#gl)"/>
+<rect x="126" y="140" width="260" height="250" rx="34" fill="#000" opacity=".25" transform="translate(0,10)"/>
+<rect x="126" y="140" width="260" height="250" rx="34" fill="url(#page)"/>
+<path d="M126 174 a34 34 0 0 1 34 -34 h192 a34 34 0 0 1 34 34 v34 h-260z" fill="#D7263D"/>
+<rect x="126" y="200" width="260" height="8" fill="#B81E31"/>
+<rect x="176" y="118" width="18" height="50" rx="9" fill="#F6C343"/><rect x="318" y="118" width="18" height="50" rx="9" fill="#F6C343"/>
+<g transform="translate(256 302) scale(.86) translate(-256 -302)">
+<g>
+ <path d="M280.0 253.0 C 266.0 239.0, 268.0 223.0, 278.0 221.0 Q 302.0 231.0 326.0 221.0 C 336.0 223.0, 338.0 239.0, 324.0 253.0 Z" fill="#167A3B"/>
+ <path d="M282.0 253.0 C 240.0 275.0, 238.0 353.0, 256.0 365.0 Q 302.0 379.0 348.0 365.0 C 366.0 353.0, 364.0 275.0, 322.0 253.0 Z" fill="#1F8A46"/>
+ <path d="M332.0 273.0 C 352.0 293.0, 354.0 333.0, 344.0 357.0" stroke="#5BC07F" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>
+ <rect x="278.0" y="248.0" width="48" height="12" rx="6" fill="#B81E31"/>
+ <ellipse cx="285.0" cy="245.0" rx="17" ry="10" transform="rotate(-25 285.0 245.0)" fill="#D7263D"/>
+ <ellipse cx="319.0" cy="245.0" rx="17" ry="10" transform="rotate(25 319.0 245.0)" fill="#D7263D"/>
+ <path d="M298.0 255.0 L 288.0 279.0 L 296.0 275.0 Z" fill="#B81E31"/>
+ <path d="M306.0 255.0 L 316.0 279.0 L 308.0 275.0 Z" fill="#B81E31"/>
+ <circle cx="302.0" cy="251.0" r="7" fill="#B81E31"/>
+</g>
+<g transform="translate(408.0 -6) scale(-1 1)">
+ <polygon points="228.0,279.0 258.0,267.0 258.0,369.0 228.0,381.0" fill="#A8192B"/>
+ <polygon points="150.0,271.0 228.0,279.0 228.0,381.0 150.0,373.0" fill="#D7263D"/>
+ <polygon points="150.0,271.0 228.0,279.0 228.0,299.4 150.0,291.4" fill="#C21F35"/>
+ <polygon points="228.0,279.0 258.0,267.0 258.0,287.4 228.0,299.4" fill="#931426"/>
+ <polygon points="150.0,271.0 228.0,279.0 258.0,267.0 180.0,259.0" fill="#E5354B"/>
+ <polygon points="181.2,274.2 193.7,275.5 193.7,377.5 181.2,376.2" fill="#F6C343"/>
+ <polygon points="239.4,274.4 246.6,271.6 246.6,373.6 239.4,376.4" fill="#D9A22A"/>
+ <polygon points="181.2,274.2 193.7,275.5 223.7,263.5 211.2,262.2" fill="#FFD866"/>
+ <polygon points="239.4,274.4 246.6,271.6 168.6,263.6 161.4,266.4" fill="#FFD866"/>
+ <ellipse cx="187.0" cy="259.0" rx="19" ry="10" transform="rotate(-28 187.0 259.0)" fill="#F6C343" stroke="#E0A91F" stroke-width="2"/>
+ <ellipse cx="221.0" cy="259.0" rx="19" ry="10" transform="rotate(22 221.0 259.0)" fill="#F6C343" stroke="#E0A91F" stroke-width="2"/>
+ <circle cx="204.0" cy="264.0" r="7" fill="#E0A91F"/>
+</g><polygon points="260.0,242.0 276.5,287.3 324.7,289.0 286.6,318.7 300.0,365.0 260.0,338.0 220.0,365.0 233.4,318.7 195.3,289.0 243.5,287.3" fill="#0E2342" opacity=".18"/><polygon points="256.0,237.0 272.5,282.3 320.7,284.0 282.6,313.7 296.0,360.0 256.0,333.0 216.0,360.0 229.4,313.7 191.3,284.0 239.5,282.3" fill="#F6C343" stroke="#E0A91F" stroke-width="4" stroke-linejoin="round"/><polygon points="256.0,271.0 264.2,293.7 288.3,294.5 269.3,309.3 276.0,332.5 256.0,319.0 236.0,332.5 242.7,309.3 223.7,294.5 247.8,293.7" fill="#FFE9A6" opacity=".55"/></g>
+</svg>
