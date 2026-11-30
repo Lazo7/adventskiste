@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsere Adventskiste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, festlich, kindgerecht – ein Moment pro Abend
+   IDEA: eine magische Geschenkkiste, die beim Scannen aufleuchtet
+   PICTURE: die Kiste selbst (Kamera) oder eine gezeichnete Kiste, mit Lichterkette, Funken, Schnee
+   COLOUR and TYPE: Nachtblau, Weihnachtsrot, Gold; Archivo Black + Montserrat
+   LAYOUT: Vollbild-Bühne, Infokarte unten, ein großer Knopf */
+:root{color-scheme:dark;--night:#0B1C36;--night2:#1C3F6B;--red:#D7263D;--gold:#F6C343;--ink:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#0B1C36,#1C3F6B);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:14px}
+h1{font:400 clamp(34px,9vw,52px)/1.05 "Archivo Black",sans-serif;margin:0;text-wrap:balance}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:.12em;font-size:14px}
+.names{font-weight:700;font-size:19px}
+.today{max-width:30em;opacity:.9}
+button,select{font:700 17px Montserrat,sans-serif;border-radius:999px;min-height:48px;padding:0 26px;border:0;cursor:pointer}
+button.go{background:var(--red);color:#fff;font-size:20px;min-height:60px;padding:0 38px;box-shadow:0 0 0 3px #fff,0 0 40px #F6C34388}
+button.go:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button.ghost{background:#ffffff22;color:#fff}
+select{background:#ffffff18;color:#fff;border:1px solid #ffffff44;font-size:16px}
+select option{color:#000}
+.small{font-size:13px;opacity:.75;max-width:28em}
+#hud{display:none}
+#hint{position:absolute;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#0B1C36cc;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+#card{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(92vw,460px);background:#0B1C36ee;border:1.5px solid var(--gold);border-radius:22px;padding:18px 20px 16px;text-align:center;transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
+#card.show{transform:translate(-50%,0)}
+#card .day{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:13px}
+#card .bag{font:400 30px/1.1 "Archivo Black",sans-serif;margin:4px 0 6px}
+#card p{margin:0 0 12px;font-size:16px}
+#card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#card{max-height:72vh;overflow-y:auto}
+#cList{text-align:left;margin:0 0 12px;padding-left:1.2em;font-size:15px}
+#cList li{margin:3px 0}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:700 17px Montserrat,sans-serif;border-radius:999px;min-height:48px;padding:0 26px;color:#fff}
+a.btn.gold{background:var(--gold);color:#0B1C36}
+a.btn.ghost{background:#ffffff22}
+a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;font-size:14px;min-height:44px}
+#labelView{overflow:auto;justify-content:flex-start;padding-top:28px}
+#labelBox svg{width:min(80vw,340px);height:auto;display:block;border-radius:18px}
+@media print{body{background:#fff}#fx,#start,#hud,#labelView .row,#labelView .small{display:none!important}#labelView{position:static;padding:0}#labelBox svg{width:9cm;height:12cm;border-radius:0}}
+@media (prefers-reduced-motion:reduce){#card{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="cam" playsinline muted></video>
+  <canvas id="fx"></canvas>
+
+  <div class="screen" id="start">
+    <div class="kicker">UNSER LEGO</div>
+    <h1>Adventskiste</h1>
+    <div class="names">für Karla, Andrea &amp; Lazo</div>
+    <div class="today" id="todayText"></div>
+    <button class="go" id="goBtn">Kiste scannen</button>
+    <a class="btn ghost" id="sPdf" target="_blank" rel="noopener">Bauanleitung für heute</a>
+    <label class="small">Anderen Tag ansehen
+      <select id="daySel" aria-label="Tag auswählen"></select>
+    </label>
+    <div class="small" id="camNote"></div>
+    <button class="linkish" id="labelBtn">QR-Aufkleber drucken</button>
+  </div>
+
+  <div class="screen" id="labelView" style="display:none">
+    <div id="labelBox"></div>
+    <div class="row">
+      <button class="go" id="printBtn">Drucken</button>
+      <button class="ghost" id="labelBack">Zurück</button>
+    </div>
+    <div class="small">Auf 100 % drucken – der Aufkleber ist dann 9 × 12 cm groß.</div>
+  </div>
+
+  <div id="hud">
+    <div id="hint">Kamera auf den Aufkleber der Kiste halten</div>
+    <div id="card" role="status">
+      <div class="day" id="cDay"></div>
+      <div class="bag" id="cBag"></div>
+      <p id="cText"></p>
+      <ul id="cList"></ul>
+      <div class="row">
+        <a class="btn gold" id="cPdf" target="_blank" rel="noopener">Bauanleitung</a>
+        <button class="ghost" id="againBtn">Nochmal</button>
+        <button class="ghost" id="backBtn">Zurück</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const MOMENTS=["Die Großfamilie packt für Weihnachten in Paris.","Streit beim Abendessen – Kevin muss zur Strafe auf den Dachboden.","Stromausfall! Alle verschlafen und hetzen zum Flughafen.","Kevin wacht auf – das Haus ist leer.","Kevin feiert seine Freiheit.","Nikolaus! Die Banditen kundschaften das Viertel aus – heute baut ihr ihren Van.","Die vorgetäuschte Weihnachtsparty.","Kevins erstes Abendessen ganz allein.","Kevin bereitet sich vor.","Das Haus im Weihnachtsschmuck.","Kevin erkundet das Haus.","Die schwingenden Farbeimer.","Kevin hüpft aufs Elternbett.","Der berühmte Rasierwasser-Schrei.","Kevin stöbert in Buzz' Zimmer.","Kate merkt im Flugzeug, dass Kevin fehlt.","Kevin zeichnet seinen Schlachtplan.","Kate kämpft sich nach Hause durch.","Kevin traut sich in den Keller.","Der unheimliche Heizkessel.","Der Gangsterfilm gegen den Pizzaboten.","Heiligabend naht: Die Banditen tappen in die Fallen.","Der Nachbar Marley eilt zu Hilfe.","Heiligabend! Kevins Flucht über die Seilrutsche – und die Familie kommt heim."];
+const HINTS=["Was bauen wir hier eigentlich? Ratet mal – heute legt ihr das Fundament.","Tipp 1: Es ist ein Haus – aber ein ganz bestimmtes.","Tipp 2: Dieses Haus kommt in einem Weihnachtsfilm vor.","Tipp 3: In dem Film bleibt jemand ganz allein zurück … Morgen ist Filmabend!"];
+const HAS_PDF=true, PDF_DIR='anleitungen/', LIB_DIR='lib/';
+const bagFor=d=>d<=5?d+1:d===6?1:d;
+const pad=n=>String(n).padStart(2,'0');
+const pdfFor=d=>`${PDF_DIR}Tag_${pad(d)}_Beutel_${bagFor(d)}.pdf`;
+function textFor(d){
+  if(d<=4) return {p:HINTS[d-1]};
+  if(d===5) return {p:'Filmabend! Jetzt ist es raus: Ihr baut das Haus aus „Kevin – Allein zu Haus“. Darum ging es bisher:',list:MOMENTS.slice(0,5)};
+  return {p:MOMENTS[d-1]};
+}
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Tag bestimmen ----------
+const now=new Date(), m=now.getMonth(), dd=now.getDate();
+let autoDay=null, pre="";
+if(m===11&&dd<=24) autoDay=dd;
+else if(m===11) pre="Frohe Weihnachten! Der Kalender ist geschafft.";
+else { const first=new Date(now.getFullYear(),11,1); const n=Math.ceil((first-now)/864e5); pre=n<=1?"Morgen geht's los!":"Noch "+n+" Tage bis zum ersten Türchen."; }
+const sel=$('daySel');
+sel.innerHTML='<option value="auto">Heute</option>'+Array.from({length:24},(_,i)=>`<option value="${i+1}">Tag ${i+1}</option>`).join('');
+function chosenDay(){return sel.value==='auto'?autoDay:+sel.value}
+function setPdf(a,d){ if(HAS_PDF&&d){a.href=pdfFor(d);a.style.display='';} else a.style.display='none'; }
+function renderToday(){const d=chosenDay();$('todayText').textContent=d?`Tag ${d}: Heute ist Beutel ${bagFor(d)} dran.`:pre; setPdf($('sPdf'),d);}
+sel.onchange=renderToday; renderToday();
+
+// ---------- Musik (Web Audio, gemeinfreie Melodien) ----------
+const JINGLE="E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2";
+const SILENT="G5:1.5 A5:.5 G5:1 E5:3 G5:1.5 A5:.5 G5:1 E5:3 D6:2 D6:1 B5:3 C6:2 C6:1 G5:3 A5:2 A5:1 C6:1.5 B5:.5 A5:1 G5:1.5 A5:.5 G5:1 E5:3";
+let ac=null, master=null, playing=null;
+function initAudio(){ if(ac) return; const C=window.AudioContext||window.webkitAudioContext; if(!C) return; ac=new C(); master=ac.createGain(); master.gain.value=.45; const comp=ac.createDynamicsCompressor(); master.connect(comp); comp.connect(ac.destination); }
+function midi(n){const r=/([A-G])(#?)(\d)/.exec(n); return (+r[3]+1)*12+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[r[1]]+(r[2]?1:0);}
+function bell(t,f,len,vol){ [[1,1],[2,.28],[3.01,.09]].forEach(([mult,g])=>{const o=ac.createOscillator(),e=ac.createGain();o.type='sine';o.frequency.value=f*mult;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol*g,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+len+.9);o.connect(e);e.connect(master);o.start(t);o.stop(t+len+1);}); }
+function shaker(t){ const b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3); const s=ac.createBufferSource(),hp=ac.createBiquadFilter(),g=ac.createGain(); hp.type='highpass';hp.frequency.value=6500;g.gain.value=.22; s.buffer=b;s.connect(hp);hp.connect(g);g.connect(master);s.start(t); }
+function playMelody(day){
+  if(!ac) return; ac.resume();
+  const silent=day===24, seq=(silent?SILENT:JINGLE).split(' '), beat=silent?.42:.3;
+  let t=ac.currentTime+.08;
+  seq.forEach(tok=>{const [n,l]=tok.split(':'),len=+l*beat,f=440*2**((midi(n)-69)/12); bell(t,f,len,.5); if(!silent) for(let k=0;k<+l;k+=1) shaker(t+k*beat); t+=len;});
+  return t-ac.currentTime;
+}
+
+// ---------- Effekte ----------
+const cv=$('fx'), cx=cv.getContext('2d'); let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',resize); resize();
+const snow=Array.from({length:reduce?40:110},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,s:.2+Math.random()*.6,w:Math.random()*6}));
+let sparks=[], target=null, lastSeen=0, celebrating=false, celebrateT=0, mode='idle', special=false;
+const COLORS=['#F6C343','#FFFFFF','#D7263D','#7FD1FF','#5BC07F'];
+function burst(x,y,n){ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*(special?7:5);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:1,c:COLORS[i%COLORS.length],r:1.5+Math.random()*3.5,star:Math.random()<.4});} }
+function star(x,y,r){cx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;cx.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a));}cx.fill();}
+function chaseLights(q,t){ // Lichterkette rund um das Viereck
+  const pts=[...q,q[0]]; let per=0; const segs=[]; for(let i=0;i<4;i++){const L=Math.hypot(pts[i+1].x-pts[i].x,pts[i+1].y-pts[i].y);segs.push(L);per+=L;}
+  const n=Math.max(16,Math.round(per/26));
+  for(let k=0;k<n;k++){let d=(k/n)*per,i=0;while(d>segs[i]){d-=segs[i];i++;} const f=d/segs[i],x=pts[i].x+(pts[i+1].x-pts[i].x)*f,y=pts[i].y+(pts[i+1].y-pts[i].y)*f;
+    const on=((k+Math.floor(t*6))%3)===0; cx.fillStyle=['#D7263D','#F6C343','#5BC07F','#7FD1FF'][k%4]; cx.globalAlpha=on?1:.35; cx.shadowColor=cx.fillStyle; cx.shadowBlur=on?18:4; cx.beginPath();cx.arc(x,y,on?5.5:4,0,7);cx.fill(); }
+  cx.globalAlpha=1;cx.shadowBlur=0;
+}
+function expand(q,k){const c=center(q);return q.map(p=>({x:c.x+(p.x-c.x)*k,y:c.y+(p.y-c.y)*k}));}
+function center(q){return {x:q.reduce((s,p)=>s+p.x,0)/4,y:q.reduce((s,p)=>s+p.y,0)/4};}
+function drawGlow(q,t,alpha){
+  const pulse=.6+.4*Math.sin(t*4); cx.save(); cx.globalAlpha=alpha;
+  cx.strokeStyle='#F6C343'; cx.lineWidth=6; cx.shadowColor='#F6C343'; cx.shadowBlur=30+20*pulse;
+  cx.beginPath(); q.forEach((p,i)=>i?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y)); cx.closePath(); cx.stroke(); cx.restore();
+  if(alpha>.5) chaseLights(q,t);
+}
+function drawBox(t){ // gezeichnete Kiste (ohne Kamera)
+  const s=Math.min(W,H)*.42, x=W/2-s/2, y=H*.5-s*.35, open=Math.min(1,(t-celebrateT)/0.8)*(celebrating?1:0);
+  if(celebrating){const g=cx.createRadialGradient(W/2,y,10,W/2,y,s*1.4);g.addColorStop(0,'#F6C34399');g.addColorStop(1,'#F6C34300');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    cx.save();cx.globalAlpha=.25;cx.fillStyle='#FFE9A6';for(let k=0;k<7;k++){const a=-Math.PI/2+(k-3)*.22+Math.sin(t+k)*.03;cx.beginPath();cx.moveTo(W/2,y);cx.lineTo(W/2+Math.cos(a-.05)*H,y+Math.sin(a-.05)*H);cx.lineTo(W/2+Math.cos(a+.05)*H,y+Math.sin(a+.05)*H);cx.fill();}cx.restore();}
+  cx.fillStyle='#00000040';cx.beginPath();cx.ellipse(W/2,y+s*.95,s*.62,s*.1,0,0,7);cx.fill();
+  cx.fillStyle='#B81E31';cx.fillRect(x,y,s,s*.9);cx.fillStyle='#D7263D';cx.fillRect(x,y,s*.5,s*.9);
+  cx.fillStyle='#F6C343';cx.fillRect(W/2-s*.07,y,s*.14,s*.9);
+  cx.save();cx.translate(x,y);cx.rotate(-open*.5);cx.translate(0,-open*s*.25);
+  cx.fillStyle='#E5354B';cx.fillRect(-s*.05,-s*.2,s*1.1,s*.22);cx.fillStyle='#F6C343';cx.fillRect(s*.43,-s*.2,s*.14,s*.22);
+  cx.beginPath();cx.ellipse(s*.38,-s*.27,s*.13,s*.07,-.5,0,7);cx.ellipse(s*.62,-s*.27,s*.13,s*.07,.5,0,7);cx.fill();cx.restore();
+  return [{x:x-8,y:y-8},{x:x+s+8,y:y-8},{x:x+s+8,y:y+s*.9+8},{x:x-8,y:y+s*.9+8}];
+}
+function loop(ts){
+  const t=ts/1000; cx.clearRect(0,0,W,H);
+  if(mode==='box'){ const q=drawBox(t); if(celebrating){ drawGlow(q,t,1); if(Math.random()<(reduce?.1:.5)) burst(W/2,q[0].y,4);} }
+  if(mode==='cam' && target){ const age=(performance.now()-lastSeen)/1000, a=Math.max(0,1-Math.max(0,age-.4)/1.2);
+    if(a>0){ const q=expand(target,2.3); drawGlow(q,t,a); if(celebrating&&Math.random()<(reduce?.1:.45)){const c=center(q);burst(c.x,c.y,3);} } }
+  // Schnee
+  { cx.fillStyle='#fff'; snow.forEach(f=>{f.y+=f.s/H*(reduce?1:2.2);f.x+=Math.sin(t+f.w)*.0004;if(f.y>1)f.y=-.02;cx.globalAlpha=.75;cx.beginPath();cx.arc(f.x*W,f.y*H,f.r,0,7);cx.fill();}); cx.globalAlpha=1; }
+  // Funken
+  sparks=sparks.filter(p=>p.life>0); sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.vx*=.99;p.life-=.012;cx.globalAlpha=Math.max(0,p.life);cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=10;if(p.star)star(p.x,p.y,p.r*1.8);else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();}});
+  cx.globalAlpha=1;cx.shadowBlur=0;
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// ---------- Ablauf ----------
+function showCard(){
+  const d=chosenDay(); special=d===6||d===24;
+  $('cDay').textContent=d?(d===6?'TAG 6 · NIKOLAUS':d===24?'TAG 24 · HEILIGABEND':'TAG '+d):'ADVENTSKISTE';
+  $('cBag').textContent=d?'Heute: Beutel '+bagFor(d):'Schon bereit!';
+  const tx=d?textFor(d):{p:pre}; $('cText').textContent=tx.p;
+  const ul=$('cList'); ul.innerHTML=''; (tx.list||[]).forEach(s=>{const li=document.createElement('li');li.textContent=s;ul.appendChild(li);});
+  setPdf($('cPdf'),d);
+  $('card').classList.add('show');
+}
+function celebrate(){
+  celebrating=true; celebrateT=performance.now()/1000; $('hint').style.display='none';
+  const d=chosenDay()||1; playMelody(d); showCard();
+  const c=mode==='cam'&&target?center(expand(target,2.3)):{x:W/2,y:H*.4};
+  burst(c.x,c.y,special?220:120); if(special) setTimeout(()=>burst(c.x,c.y,160),900);
+}
+let stream=null, scanTimer=null;
+const off=document.createElement('canvas'), octx=off.getContext('2d',{willReadFrequently:true});
+function loadScript(srcs){return new Promise((res,rej)=>{const next=i=>{if(i>=srcs.length)return rej();const s=document.createElement('script');s.src=srcs[i];s.onload=res;s.onerror=()=>{s.remove();next(i+1)};document.head.appendChild(s);};next(0);});}
+function loadJsQR(){return window.jsQR?Promise.resolve():loadScript([LIB_DIR+'jsQR.js','https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js']);}
+// ---------- QR-Aufkleber (zeigt auf genau diese Seite) ----------
+async function showLabel(){
+  await loadScript([LIB_DIR+'qrcode.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js']);
+  const url=location.origin+location.pathname+'#adventskiste';
+  const q=qrcode(0,'H'); q.addData(url); q.make(); const n=q.getModuleCount();
+  const W=360,H=480,qs=210,qx=(W-qs)/2,qy=150,c=qs/n; let r='';
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++) if(q.isDark(y,x)) r+=`<rect x="${(qx+x*c).toFixed(2)}" y="${(qy+y*c).toFixed(2)}" width="${(c+.05).toFixed(2)}" height="${(c+.05).toFixed(2)}"/>`;
+  let st='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?4:9;st+=`${(W/2+rr*Math.cos(a)).toFixed(1)},${(qy+qs/2+rr*Math.sin(a)).toFixed(1)} `;}
+  $('labelBox').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2342"/><stop offset="1" stop-color="#1C3F6B"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#lg)"/><rect x="10" y="10" width="${W-20}" height="${H-20}" rx="16" fill="none" stroke="#F6C343" stroke-opacity=".6" stroke-width="1.5"/>
+  <text x="${W/2}" y="52" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14" letter-spacing="4" fill="#F6C343">UNSERE</text>
+  <text x="${W/2}" y="96" text-anchor="middle" font-family="Archivo Black" font-size="40" fill="#fff">Adventskiste</text>
+  <text x="${W/2}" y="126" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="16" fill="#fff">für Karla, Andrea &amp; Lazo</text>
+  <rect x="${qx-14}" y="${qy-14}" width="${qs+28}" height="${qs+28}" rx="14" fill="#fff"/><g fill="#0E2342">${r}</g>
+  <circle cx="${W/2}" cy="${qy+qs/2}" r="19" fill="#fff"/><circle cx="${W/2}" cy="${qy+qs/2}" r="15" fill="#D7263D"/><polygon points="${st}" fill="#F6C343"/>
+  <text x="${W/2}" y="${qy+qs+56}" text-anchor="middle" font-family="Archivo Black" font-size="26" fill="#F6C343">Hier scannen</text>
+  <text x="${W/2}" y="${qy+qs+80}" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="13" fill="#fff" opacity=".85">… und die Kiste leuchtet</text></svg>`;
+  $('start').style.display='none'; $('labelView').style.display='flex';
+}
+$('labelBtn').style.display=HAS_PDF?'':'none';
+$('labelBtn').onclick=()=>showLabel().catch(()=>{$('camNote').textContent='Aufkleber konnte nicht erzeugt werden.';});
+$('labelBack').onclick=()=>{$('labelView').style.display='none';$('start').style.display='flex';};
+$('printBtn').onclick=()=>{try{window.print()}catch(e){}};
+async function startCam(){
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}},audio:false});
+  const v=$('cam'); v.srcObject=stream; v.style.display='block'; await v.play();
+  await loadJsQR(); mode='cam';
+  scanTimer=setInterval(()=>{
+    if(!v.videoWidth) return; const sw=480, sh=Math.round(sw*v.videoHeight/v.videoWidth);
+    off.width=sw;off.height=sh;octx.drawImage(v,0,0,sw,sh);
+    const code=window.jsQR(octx.getImageData(0,0,sw,sh).data,sw,sh,{inversionAttempts:'dontInvert'});
+    if(code&&/adventskiste/i.test(code.data)){
+      const sc=Math.max(W/v.videoWidth,H/v.videoHeight), k=v.videoWidth/sw, ox=(W-v.videoWidth*sc)/2, oy=(H-v.videoHeight*sc)/2;
+      const L=code.location, map=p=>({x:ox+p.x*k*sc,y:oy+p.y*k*sc});
+      target=[map(L.topLeftCorner),map(L.topRightCorner),map(L.bottomRightCorner),map(L.bottomLeftCorner)]; lastSeen=performance.now();
+      if(!celebrating) celebrate();
+    }
+  },140);
+}
+function stopAll(){ clearInterval(scanTimer); if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').style.display='none'; mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); }
+$('goBtn').onclick=async()=>{
+  initAudio(); if(ac){ ac.resume(); const o=ac.createOscillator(),g=ac.createGain(); g.gain.value=0; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+.05);} $('start').style.display='none'; $('hud').style.display='block'; $('hint').style.display='block';
+  try{ if(!navigator.mediaDevices?.getUserMedia) throw 0; await startCam(); }
+  catch(e){ stopAll(); mode='box'; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
+};
+cv.addEventListener('click',()=>{ if(mode==='box'&&!celebrating) celebrate(); });
+$('againBtn').onclick=()=>{ if(ac) ac.resume(); celebrating=false; $('card').classList.remove('show'); setTimeout(celebrate,250); };
+$('backBtn').onclick=()=>{ stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent='Kamera auf den Aufkleber der Kiste halten'; };
+// Direkt aus dem QR-Code geöffnet: Hinweis anzeigen
+if(location.hash==='#adventskiste') $('camNote').textContent='Tippe auf „Kiste scannen“ – dann leuchtet eure Kiste.';
+}
+</script>
+</body>
+</html>
