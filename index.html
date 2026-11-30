@@ -25,7 +25,8 @@
 html,body{height:100%}
 body{margin:0;background:linear-gradient(#0B1C36,#1C3F6B);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow:hidden}
 #stage{position:fixed;inset:0}
-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+video{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;opacity:0;pointer-events:none}
+video.on{opacity:1}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:14px}
 h1{font:400 clamp(34px,9vw,52px)/1.05 "Archivo Black",sans-serif;margin:0;text-wrap:balance}
@@ -47,6 +48,18 @@ select option{color:#000}
 #card .bag{font:400 30px/1.1 "Archivo Black",sans-serif;margin:4px 0 6px}
 #card p{margin:0 0 12px;font-size:16px}
 #card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+#viewer{position:fixed;inset:0;z-index:50;background:#E6E8EC;display:none}
+#viewer.open{display:block}
+#vScroll{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:max(12px,env(safe-area-inset-top)) 8px 40px}
+#vScroll .pw{margin:0 auto 10px;background:#fff;box-shadow:0 2px 10px #0003;border-radius:4px;overflow:hidden}
+#vScroll canvas{position:static;inset:auto;display:block;width:100%;height:100%}
+#vLoad{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0B1C36;font-weight:700}
+#vBar{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:6px;align-items:center;background:#0B1C36e8;border-radius:999px;padding:5px 5px 5px 14px;transition:opacity .25s}
+#vBar.hide{opacity:0;pointer-events:none}
+#vBar span{color:#fff;font-weight:700;font-size:14px;min-width:3.2em}
+#vBar button{min-height:40px;min-width:40px;padding:0;border-radius:999px;background:#ffffff26;color:#fff;font-size:22px;line-height:1}
+#vBar #vClose{background:var(--red);font-size:26px}
 #card{max-height:72vh;overflow-y:auto}
 .pinbox{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
 .pinbox input{font:700 18px Montserrat,sans-serif;width:7.5em;min-height:48px;border-radius:999px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;text-align:center;letter-spacing:.3em}
@@ -77,7 +90,7 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
     <div class="names">für Karla, Andrea &amp; Lazo</div>
     <div class="today" id="todayText"></div>
     <button class="go" id="goBtn">Kiste scannen</button>
-    <a class="btn ghost" id="sPdf" target="_blank" rel="noopener">Bauanleitung für heute</a>
+    <a class="btn ghost" id="sPdf">Bauanleitung für heute</a>
     <button class="linkish" id="pinBtn">Anderen Tag ansehen</button>
     <form class="pinbox" id="pinBox" style="display:none">
       <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="PIN eingeben" autocomplete="off">
@@ -108,7 +121,7 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
       <p id="cText"></p>
       <ul id="cList"></ul>
       <div class="row">
-        <a class="btn gold" id="cPdf" target="_blank" rel="noopener">Bauanleitung</a>
+        <a class="btn gold" id="cPdf">Bauanleitung</a>
         <button class="ghost" id="againBtn">Nochmal</button>
         <button class="ghost" id="backBtn">Zurück</button>
       </div>
@@ -116,6 +129,16 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
   </div>
 </div>
 
+<div id="viewer" aria-modal="true" role="dialog" aria-label="Bauanleitung">
+  <div id="vScroll"></div>
+  <div id="vLoad">Anleitung wird geladen …</div>
+  <div id="vBar">
+    <span id="vPage"></span>
+    <button id="vMinus" aria-label="Verkleinern">−</button>
+    <button id="vPlus" aria-label="Vergrößern">+</button>
+    <button id="vClose" aria-label="Anleitung schließen">×</button>
+  </div>
+</div>
 <script>
 {
 const MOMENTS=["Die Großfamilie packt für Weihnachten in Paris.","Streit beim Abendessen – Kevin muss zur Strafe auf den Dachboden.","Stromausfall! Alle verschlafen und hetzen zum Flughafen.","Kevin wacht auf – das Haus ist leer.","Kevin feiert seine Freiheit.","Nikolaus! Die Banditen kundschaften das Viertel aus – heute baut ihr ihren Van.","Die vorgetäuschte Weihnachtsparty.","Kevins erstes Abendessen ganz allein.","Kevin bereitet sich vor.","Das Haus im Weihnachtsschmuck.","Kevin erkundet das Haus.","Die schwingenden Farbeimer.","Kevin hüpft aufs Elternbett.","Der berühmte Rasierwasser-Schrei.","Kevin stöbert in Buzz' Zimmer.","Kate merkt im Flugzeug, dass Kevin fehlt.","Kevin zeichnet seinen Schlachtplan.","Kate kämpft sich nach Hause durch.","Kevin traut sich in den Keller.","Der unheimliche Heizkessel.","Der Gangsterfilm gegen den Pizzaboten.","Heiligabend naht: Die Banditen tappen in die Fallen.","Der Nachbar Marley eilt zu Hilfe.","Heiligabend! Kevins Flucht über die Seilrutsche – und die Familie kommt heim."];
@@ -141,9 +164,57 @@ else { const first=new Date(now.getFullYear(),11,1); const n=Math.ceil((first-no
 const sel=$('daySel');
 sel.innerHTML='<option value="auto">Heute</option>'+Array.from({length:24},(_,i)=>`<option value="${i+1}">Tag ${i+1}</option>`).join('');
 function chosenDay(){return sel.value==='auto'?autoDay:+sel.value}
-function setPdf(a,d){ if(HAS_PDF&&d){a.href=pdfFor(d);a.style.display='';} else a.style.display='none'; }
+function setPdf(a,d){ if(HAS_PDF&&d){a.href=pdfFor(d);a.style.display='';a.onclick=e=>{e.preventDefault();openViewer(pdfFor(d));};} else a.style.display='none'; }
 function renderToday(){const d=chosenDay();$('todayText').textContent=d?`Tag ${d}: Heute ist Beutel ${bagFor(d)} dran.`:pre; setPdf($('sPdf'),d);}
 sel.onchange=renderToday; renderToday();
+
+// ---------- Bauanleitung im eigenen Betrachter (PDF.js) ----------
+let vDoc=null, vZoom=1, vRatio=.711, vObs=null, vBarT=0, vToken=0;
+const ZOOMS=[1,1.5,2,3];
+function showBar(){ const b=$('vBar'); b.classList.remove('hide'); clearTimeout(vBarT); vBarT=setTimeout(()=>b.classList.add('hide'),3500); }
+function toggleBar(){ const b=$('vBar'); if(b.classList.contains('hide')) showBar(); else { b.classList.add('hide'); clearTimeout(vBarT); } }
+function pageW(){ return Math.floor(($('vScroll').clientWidth-16)*vZoom); }
+function layoutPages(){ const w=pageW(); document.querySelectorAll('#vScroll .pw').forEach(p=>{ p.style.width=w+'px'; p.style.height=Math.round(w*vRatio)+'px'; p.dataset.done=''; }); }
+async function renderPage(p){
+  if(!vDoc||p.dataset.done==='1'||p.dataset.busy==='1') return; p.dataset.busy='1'; const tok=vToken;
+  try{ const page=await vDoc.getPage(+p.dataset.n); if(tok!==vToken) return;
+    const base=page.getViewport({scale:1}), dpr=Math.min(2,devicePixelRatio||1);
+    let sc=p.clientWidth*dpr/base.width; const maxPx=4e6; if(base.width*sc*base.height*sc>maxPx) sc=Math.sqrt(maxPx/(base.width*base.height));
+    const vp=page.getViewport({scale:sc}); let c=p.querySelector('canvas'); if(!c){c=document.createElement('canvas');p.appendChild(c);}
+    c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise; if(tok===vToken) p.dataset.done='1';
+  }catch(e){} finally{ p.dataset.busy=''; }
+}
+function freePage(p){ const c=p.querySelector('canvas'); if(c){ c.width=0; c.height=0; c.remove(); } p.dataset.done=''; }
+function updatePageNo(){ const sc=$('vScroll'), ps=[...sc.querySelectorAll('.pw')]; if(!ps.length) return; const mid=sc.scrollTop+60; let i=ps.findIndex(p=>p.offsetTop+p.offsetHeight>mid); if(i<0)i=ps.length-1; $('vPage').textContent=(i+1)+'/'+ps.length; }
+async function openViewer(url){
+  const V=$('viewer'), S=$('vScroll'); V.classList.add('open'); $('vLoad').style.display='flex'; S.innerHTML=''; vZoom=1; vToken++; showBar();
+  try{ history.pushState({akViewer:1},''); }catch(e){}
+  try{
+    if(!window.pdfjsLib){ await loadScript([LIB_DIR+'pdf.min.js']); pdfjsLib.GlobalWorkerOptions.workerSrc=LIB_DIR+'pdf.worker.min.js'; }
+    vDoc=await pdfjsLib.getDocument({url,disableRange:true,disableStream:true}).promise;
+    if(!V.classList.contains('open')){ vDoc.destroy(); vDoc=null; return; }
+    const first=await vDoc.getPage(1), b=first.getViewport({scale:1}); vRatio=b.height/b.width;
+    for(let n=1;n<=vDoc.numPages;n++){ const p=document.createElement('div'); p.className='pw'; p.dataset.n=n; S.appendChild(p); }
+    layoutPages(); $('vLoad').style.display='none'; updatePageNo();
+    vObs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) renderPage(e.target); else freePage(e.target); }),{root:S,rootMargin:'120% 0px'});
+    S.querySelectorAll('.pw').forEach(p=>vObs.observe(p));
+  }catch(e){ $('vLoad').textContent='Anleitung konnte nicht geladen werden.'; }
+}
+function doCloseViewer(){ const V=$('viewer'); if(!V.classList.contains('open')) return; V.classList.remove('open'); vToken++; if(vObs){vObs.disconnect();vObs=null;} $('vScroll').innerHTML=''; if(vDoc){ try{vDoc.destroy()}catch(e){} vDoc=null; } }
+function closeViewer(){ if(history.state&&history.state.akViewer){ history.back(); } else doCloseViewer(); }
+addEventListener('popstate',()=>doCloseViewer());
+$('vClose').onclick=e=>{ e.stopPropagation(); closeViewer(); };
+$('vScroll').addEventListener('click',toggleBar);
+$('vScroll').addEventListener('scroll',()=>updatePageNo(),{passive:true});
+function setZoom(dir){ const S=$('vScroll'); let i=ZOOMS.indexOf(vZoom)+dir; i=Math.max(0,Math.min(ZOOMS.length-1,i)); if(ZOOMS[i]===vZoom) return;
+  const fy=S.scrollTop/Math.max(1,S.scrollHeight), fx=(S.scrollLeft+S.clientWidth/2)/Math.max(1,S.scrollWidth);
+  vZoom=ZOOMS[i]; vToken++; S.querySelectorAll('.pw').forEach(freePage); layoutPages();
+  S.scrollTop=fy*S.scrollHeight; S.scrollLeft=fx*S.scrollWidth-S.clientWidth/2;
+  if(vObs){ S.querySelectorAll('.pw').forEach(p=>{vObs.unobserve(p);vObs.observe(p);}); } showBar(); }
+$('vPlus').onclick=e=>{ e.stopPropagation(); setZoom(1); };
+$('vMinus').onclick=e=>{ e.stopPropagation(); setZoom(-1); };
+addEventListener('resize',()=>{ if($('viewer').classList.contains('open')&&vDoc){ vToken++; $('vScroll').querySelectorAll('.pw').forEach(freePage); layoutPages(); if(vObs) $('vScroll').querySelectorAll('.pw').forEach(p=>{vObs.unobserve(p);vObs.observe(p);}); } });
 // ---------- PIN für "Anderen Tag ansehen" ----------
 const PIN_HASH='d8c0d1609e5bc3fd60ac6c5cb84d8319acebd0feb9b5788fe84928178b0d249f';
 async function pinOk(v){ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('adventskiste:'+v)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===PIN_HASH; }catch(e){ return false; } }
@@ -284,7 +355,7 @@ $('printBtn').onclick=()=>{try{window.print()}catch(e){}};
 async function startCam(){
   const live=stream&&stream.getVideoTracks().some(t=>t.readyState==='live');
   if(!live){ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}},audio:false}); }
-  const v=$('cam'); v.srcObject=stream; v.style.display='block'; await v.play();
+  const v=$('cam'); if(v.srcObject!==stream) v.srcObject=stream; v.classList.add('on'); if(v.paused) await v.play();
   await loadJsQR(); mode='cam';
   scanTimer=setInterval(()=>{
     if(!v.videoWidth) return; const sw=480, sh=Math.round(sw*v.videoHeight/v.videoWidth);
@@ -298,7 +369,7 @@ async function startCam(){
     }
   },140);
 }
-function stopAll(){ clearInterval(scanTimer); /* Kamera-Stream bleibt kurz offen, damit iOS nicht erneut fragt */ $('cam').pause?.(); clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } },120000); $('cam').style.display='none'; mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); }
+function stopAll(){ clearInterval(scanTimer); /* Kamera-Stream bleibt kurz offen, damit iOS nicht erneut fragt */ clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },120000); $('cam').classList.remove('on'); mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); }
 $('goBtn').onclick=async()=>{
   unlockAudio(); $('start').style.display='none'; $('hud').style.display='block'; $('hint').style.display='block';
   try{ if(!navigator.mediaDevices?.getUserMedia) throw 0; await startCam(); }
@@ -308,7 +379,7 @@ cv.addEventListener('click',()=>{ unlockAudio(); if(mode==='box'&&!celebrating) 
 $('againBtn').onclick=()=>{ unlockAudio(); celebrating=false; $('card').classList.remove('show'); celebrate(); };
 $('backBtn').onclick=()=>{ stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent='Kamera auf den Aufkleber der Kiste halten'; };
 // Direkt aus dem QR-Code geöffnet: Hinweis anzeigen
-document.addEventListener('visibilitychange',()=>{ if(document.hidden&&mode!=='cam'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&mode!=='cam'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } });
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(location.hash==='#adventskiste') $('camNote').textContent='Tippe auf „Kiste scannen“ – dann leuchtet eure Kiste.';
 }
