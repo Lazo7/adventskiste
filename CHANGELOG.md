@@ -4,6 +4,15 @@ Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt
 
 ## 2026-12-01
 
+### Version 2.1 – Nächsten Tag vorbereiten, bedruckte Steine, Musik
+- Neuer Menüpunkt **Nächsten Tag vorbereiten** auf der Startseite: zeigt Tag und Beutelnummer des nächsten Tages, wie viele Tüten mit dieser Nummer bereitgelegt werden müssen und ob der Stickerbogen gebraucht wird – mit Bild jedes Stickers aus der Anleitung.
+- **Tüten je Beutel** (Einstellungen): für jeden der 24 Beutel in Bau-Reihenfolge die Anzahl der Tüten, mit − und +. Vorbelegt: Beutel 2 und 3 je 2 Tüten, sonst 1.
+- **Bedruckte Steine statt Sticker** (Einstellungen): Wer die Sticker durch bedruckte Steine ersetzt, sieht statt „Sticker“ die passenden bedruckten Steine („ersetzt Sticker 25 – Michael-Jordan-Aufsteller“).
+- Tageskarte nach dem Scannen: Knopf „Sticker (n)“ bzw. „Steine (n)“ an Tagen, an denen Sticker angebracht werden.
+- Sticker-Zuordnung aus den 24 Anleitungen ermittelt (Tage 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24); Bilder unter `assets/sticker/`.
+- **Musik im Baufortschritt:** Diashow und Video spielen jetzt das Glocken-Motiv aus „Schtschedryk“ (Carol of the Bells, Leontowytsch 1916, gemeinfrei). In den Einstellungen lässt sich stattdessen eine eigene Musikdatei wählen; sie bleibt nur auf dem Gerät und wird auch ins Video übernommen. „Standardmusik“ stellt zurück. Beim Scannen bleibt Jingle Bells.
+- Offline-Cache auf v9.
+
 ### Version 2.0 – Baufortschritt
 - Neuer Menüpunkt **Baufortschritt** auf der Startseite: Nach dem Bauen macht man zwei Fotos (schräg von vorne, schräg von hinten); jedes Foto kann übernommen oder wiederholt werden.
 - **Geisterbild:** Das Foto vom Vortag liegt halbdurchsichtig über dem Kamerabild, damit jeden Tag aus derselben Perspektive fotografiert wird (abschaltbar).

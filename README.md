@@ -16,7 +16,8 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | Bauanleitung | Öffnet die PDF des Tages im eigenen Betrachter (PDF.js) mit Seitenzahl, Zoom (+/−) und Schließen-Kreuz. Bereits geöffnete Anleitungen sind offline verfügbar. |
 | Ohne Kamera | Zeigt den Schneemann-Deckel als Bild; Antippen startet Animation und Melodie. |
 | Melodie | „Jingle Bells“ an allen Tagen, „Stille Nacht“ an Heiligabend (gemeinfrei, im Browser erzeugt). |
-| Baufortschritt | Nach dem Bauen zwei Fotos (schräg vorne/hinten) mit Geisterbild vom Vortag; an Tag 24 zusätzlich 12 Fotos rundherum. Danach Diashow aller Tage mit Melodie, als Video speicherbar. |
+| Baufortschritt | Nach dem Bauen zwei Fotos (schräg vorne/hinten) mit Geisterbild vom Vortag; an Tag 24 zusätzlich 12 Fotos rundherum. Danach Diashow aller Tage mit „Carol of the Bells“ (Glocken-Motiv aus „Schtschedryk“, gemeinfrei) oder eigener Musik, als Video speicherbar. |
+| Nächsten Tag vorbereiten | Tag und Beutelnummer von morgen, Anzahl der Tüten mit dieser Nummer und die benötigten Sticker bzw. bedruckten Steine mit Bild. |
 | Version | Unten auf der Startseite; Tipp darauf zeigt „Was ist neu?“. |
 | Installierbar | Als App auf dem Home-Bildschirm (iOS: Teilen → „Zum Home-Bildschirm“, Android: „App installieren“). |
 
@@ -38,7 +39,16 @@ Zuordnung Tag → Beutel: Tag 1–5 = Beutel 2–6, Tag 6 = Beutel 1, ab Tag 7 =
 - **Tag wählen** – springt auf einen anderen Tag (nur mit PIN).
 - **Deckel einmessen** – siehe unten.
 - **Einmessung zurücksetzen** – löscht die gespeicherte Einmessung (zweimal tippen).
+- **Bedruckte Steine statt Sticker** – zeigt überall die bedruckten Steine, die die Sticker ersetzen.
+- **Tüten je Beutel** – Anzahl der Tüten pro Beutelnummer in Bau-Reihenfolge (− / +); vorbelegt Beutel 2 und 3 mit je 2.
+- **Eigene Musik wählen / Standardmusik** – Musik für Diashow und Video im Baufortschritt; die Datei bleibt nur auf dem Gerät.
 - **QR-Aufkleber** – erzeugt den Aufkleber als A4-PDF mit Schnittmarken in 9 × 12, 11,25 × 15 oder 14 × 18,75 cm und öffnet das Teilen-Menü. Auf 100 % drucken.
+
+### Nächsten Tag vorbereiten
+
+Zeigt für den nächsten Tag die Beutelnummer, wie viele Tüten bereitgelegt werden müssen und – an Sticker-Tagen – jeden Sticker mit Nummer und Bild aus der Anleitung (bzw. den bedruckten Stein, der ihn ersetzt). Nach dem Scannen gibt es an diesen Tagen auf der Tageskarte zusätzlich den Knopf „Sticker (n)“ / „Steine (n)“.
+
+Sticker-Tage: 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK` in `index.html`, Bilder in `assets/sticker/`).
 
 ### Baufortschritt
 
@@ -70,7 +80,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 - **Animation:** SVG mit SMIL-Animationen; Texturen aus einem entzerrten Foto des Deckels (`assets/`): `lid.webp` (ganzer Deckel), `body.webp` und `hat.webp` (freigestellter Schneemann), `patch.webp` (Hintergrund unter dem Schneemann). Die Helligkeit wird ans Kamerabild angepasst.
 - **Audio:** Melodien werden mit `OfflineAudioContext` in WAV gerendert und über ein `<audio>`-Element abgespielt (funktioniert auf iOS auch bei Lautlos-Schalter und aktiver Kamera).
 - **PDF:** Anleitungen mit [PDF.js](https://mozilla.github.io/pdf.js/) 3.11 (Legacy-Build); der Aufkleber wird im Browser gezeichnet und als PDF zusammengesetzt (Teilen über Web Share API).
-- **Baufortschritt:** Fotos als JPEG mit EXIF-Beschreibung in IndexedDB (`ak-fotos`); Diashow auf Canvas, Video per `MediaRecorder` (Canvas-Stream + Melodie); Sicherung als unkomprimiertes ZIP, Import liest ZIP (auch komprimiert) und Einzelbilder.
+- **Baufortschritt:** Fotos als JPEG mit EXIF-Beschreibung in IndexedDB (`ak-fotos`); Diashow auf Canvas, Video per `MediaRecorder` (Canvas-Stream + Melodie bzw. eigene Musik aus IndexedDB-Speicher `misc`); Sicherung als unkomprimiertes ZIP, Import liest ZIP (auch komprimiert) und Einzelbilder.
 - **Offline:** Service Worker `sw.js` (Seite immer zuerst aus dem Netz, Bibliotheken und Bilder aus dem Cache, geöffnete Anleitungen werden mitgespeichert). Bei Änderungen an Dateien im Cache die Versionsnummer `CACHE` erhöhen.
 
 ### Dateien

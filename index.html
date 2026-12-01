@@ -107,6 +107,23 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
 #pvMsg{font-weight:700;font-size:15px;min-height:1.2em}
 .pvPanel button{min-height:44px;font-size:15px;padding:0 16px}
 body.photo #fx{display:none}
+#prep{z-index:9;background:#0B1C36}
+#prep,#bags{justify-content:flex-start;padding-top:max(28px,env(safe-area-inset-top));gap:14px}
+#prep h2,#bags h2{font:400 28px/1.1 "Archivo Black",sans-serif;margin:0}
+.prepHead{width:min(92vw,460px);background:#F6C343;color:#0B1C36;border-radius:18px;padding:12px 16px;text-align:left;font-weight:700}
+.prepHead b{font:400 24px/1.15 "Archivo Black",sans-serif;display:block}
+.prepHead div{margin-top:4px}
+.stkGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stk{background:#fff;color:#0B1C36;border-radius:12px;padding:6px;text-align:center;font-size:13px;font-weight:700}
+.stk img{width:100%;height:110px;object-fit:contain;display:block}
+.stk span{display:block;line-height:1.25;margin-top:4px}
+.bagRow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff18}
+.bagRow .lbl{flex:1;font-weight:700}
+.bagRow .lbl small{display:block;font-weight:500;opacity:.7}
+.bagRow button{min-height:44px;min-width:44px;padding:0;font-size:22px;background:#ffffff22;color:#fff}
+.bagRow output{min-width:2ch;text-align:center;font:800 20px Montserrat,sans-serif}
+.switch{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;width:100%;justify-content:center;min-height:44px}
+.switch input{width:22px;height:22px;accent-color:#F6C343}
 #changelog{justify-content:flex-start;padding-top:max(28px,env(safe-area-inset-top));gap:16px}
 #changelog h2{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0}
 .clog{width:min(92vw,460px);flex:1;min-height:0;overflow-y:auto;text-align:left;background:#0B1C36aa;border:1px solid #F6C34355;border-radius:18px;padding:14px 18px}
@@ -177,6 +194,7 @@ button.wide{width:100%}
     <button class="go" id="goBtn">Kiste scannen</button>
     <a class="btn ghost" id="sPdf">Bauanleitung für heute</a>
     <button class="ghost" id="progBtn">Baufortschritt</button>
+    <button class="ghost" id="prepBtn">Nächsten Tag vorbereiten</button>
     <div class="small" id="camNote"></div>
     <div class="bottomlinks">
       <button class="linkish" id="setBtn">Einstellungen</button>
@@ -184,6 +202,18 @@ button.wide{width:100%}
     </div>
   </div>
 
+  <div class="screen" id="prep" style="display:none">
+    <h2 id="prepTitle">Nächsten Tag vorbereiten</h2>
+    <div class="prepHead" id="prepHead"></div>
+    <div class="clog" id="prepList"></div>
+    <button class="go" id="prepBack">Fertig</button>
+  </div>
+  <div class="screen" id="bags" style="display:none">
+    <h2>Tüten je Beutel</h2>
+    <div class="small">Wie viele Tüten gehören zu jeder Beutelnummer? In Bau-Reihenfolge.</div>
+    <div class="clog" id="bagList"></div>
+    <button class="go" id="bagsBack">Fertig</button>
+  </div>
   <div class="screen" id="changelog" style="display:none">
     <h2>Was ist neu?</h2>
     <div class="clog" id="clogList"></div>
@@ -213,6 +243,15 @@ button.wide{width:100%}
       </div>
       <div class="setitem" id="labelItem">
         <button class="ghost wide" id="labelBtn">QR-Aufkleber</button>
+      </div>
+      <div class="setitem">
+        <label class="switch"><input type="checkbox" id="printedChk"><span>Bedruckte Steine statt Sticker</span></label>
+        <button class="ghost wide" id="bagsBtn">Tüten je Beutel</button>
+      </div>
+      <div class="setitem" id="musItem">
+        <div class="row" style="width:100%"><button class="ghost" id="musBtn" style="flex:1">Eigene Musik wählen</button><button class="ghost" id="musReset" style="flex:1">Standardmusik</button></div>
+        <input type="file" id="musFile" accept="audio/*" hidden>
+        <div class="small" id="musStatus"></div>
       </div>
       <div class="setitem" id="phItem">
         <div class="row" style="width:100%"><button class="ghost" id="bkBtn" style="flex:1">Fotos sichern</button><button class="ghost" id="imBtn" style="flex:1">Fotos importieren</button></div>
@@ -291,6 +330,7 @@ button.wide{width:100%}
       <ul id="cList"></ul>
       <div class="row">
         <a class="btn gold" id="cPdf">Bauanleitung</a>
+        <button class="ghost" id="cStk" style="display:none"></button>
         <button class="ghost" id="againBtn">Nochmal</button>
         <button class="ghost" id="backBtn">Zurück</button>
       </div>
@@ -388,13 +428,14 @@ addEventListener('resize',()=>{ if($('viewer').classList.contains('open')&&vDoc)
 const PIN_HASH='9e1ec162f773c04318ed5c3cb6a22854e4e75e712cc391b9343c47809562bd77';
 async function pinOk(v){ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('adventskiste:'+v)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===PIN_HASH; }catch(e){ return false; } }
 let dayUnlocked=false; try{ dayUnlocked=sessionStorage.getItem('ak-day-unlocked')==='1'; }catch(e){}
-function showScreen(id){ ['start','settings','labelView','changelog'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
+function showScreen(id){ ['start','settings','labelView','changelog','prep','bags'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
 function calStatusText(){ $('calStatus').textContent=lidQ?'Deckel ist eingemessen.':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetItem').style.display=(HAS_PDF&&lidQ)?'':'none'; }
 function openSettings(){ $('pinBox').style.display='none'; $('dayLabel').style.display='none'; $('dayBtn').style.display='';
-  ['calItem','labelItem','phItem'].forEach(k=>$(k).style.display=HAS_PDF?'':'none'); phStatusText(); bkFile=null; $('bkBtn').textContent='Fotos sichern'; resetArm=false; $('resetBtn').textContent='Einmessung zurücksetzen'; calStatusText(); showScreen('settings'); }
+  ['calItem','labelItem','phItem','musItem'].forEach(k=>$(k).style.display=HAS_PDF?'':'none'); $('printedChk').checked=printed(); phStatusText(); bkFile=null; $('bkBtn').textContent='Fotos sichern'; resetArm=false; $('resetBtn').textContent='Einmessung zurücksetzen'; calStatusText(); showScreen('settings'); }
 $('setBtn').onclick=openSettings;
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['2.1','01.12.2026',['Neu: „Nächsten Tag vorbereiten“ – Beutelnummer, Anzahl Tüten und benötigte Sticker mit Bild','Einstellungen: Tüten je Beutel eintragen (mit + und −)','Einstellungen: bedruckte Steine statt Sticker','Tageskarte zeigt, welche Sticker bzw. bedruckten Steine heute dran sind','Baufortschritt mit „Carol of the Bells“ oder eigener Musik']],
  ['2.0','01.12.2026',['Neu: Baufortschritt – jeden Tag zwei Fotos (schräg vorne und hinten) mit Geisterbild vom Vortag','An Tag 24 zusätzlich 12 Fotos rundherum','Baufortschritt als Diashow mit Melodie, als Video speichern und teilen','Fotos sichern (ZIP) und auf einem anderen Gerät importieren','Einstellungen ganz unten bei der Version']],
  ['1.5','01.12.2026',['Startseite: „UNSERE LEGO“','Versionshinweis mit Änderungsverlauf']],
  ['1.4.1','01.12.2026',['Aufkleber wird unter der Animation vollständig abgedeckt']],
@@ -423,6 +464,8 @@ $('resetBtn').onclick=()=>{ if(!resetArm){ resetArm=true; $('resetBtn').textCont
 
 // ---------- Musik (Web Audio, gemeinfreie Melodien) ----------
 const JINGLE="E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2";
+const CAROL_M="A#4:1 A4:.5 A#4:.5 G4:1 ";
+const CAROL=(CAROL_M.repeat(4)+"D5:1 C5:.5 D5:.5 A#4:1 ".repeat(4)+"A#5:1 A5:.5 A#5:.5 G5:1 ".repeat(4)+CAROL_M.repeat(2)+"G4:3").trim(); // Ostinato aus „Schtschedryk“ (Leontowytsch 1916), gemeinfrei
 const SILENT="G5:1.5 A5:.5 G5:1 E5:3 G5:1.5 A5:.5 G5:1 E5:3 D6:2 D6:1 B5:3 C6:2 C6:1 G5:3 A5:2 A5:1 C6:1.5 B5:.5 A5:1 G5:1.5 A5:.5 G5:1 E5:3";
 // Die Melodien werden einmal vorab in WAV-Dateien gerendert und über ein <audio>-Element abgespielt.
 // Grund: iOS schaltet Web Audio stumm (Lautlos-Schalter, Kamera aktiv) – ein <audio>-Element spielt zuverlässig.
@@ -432,9 +475,10 @@ const LEAD=.35, SR=44100;
 function wavBlob(ch){ const n=ch.length, buf=new ArrayBuffer(44+n*2), v=new DataView(buf); const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
   w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
   for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,ch[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7FFF,true);} return new Blob([buf],{type:'audio/wav'}); }
-async function renderMelody(silent){
+async function renderMelody(which){
   const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext; if(!OAC) return null;
-  const seq=(silent?SILENT:JINGLE).split(' '), beat=silent?.42:.3, dur=seq.reduce((s,t)=>s+(+t.split(':')[1])*beat,0);
+  const silent=which!=='jingle'; // Glöckchen-Rassel nur bei Jingle Bells
+  const seq=({jingle:JINGLE,silent:SILENT,carol:CAROL})[which].split(' '), beat=({jingle:.3,silent:.42,carol:.34})[which], dur=seq.reduce((s,t)=>s+(+t.split(':')[1])*beat,0);
   const oc=new OAC(1,Math.ceil(SR*(LEAD+dur+1.3)),SR), master=oc.createGain(); master.gain.value=.45;
   const comp=oc.createDynamicsCompressor(); master.connect(comp); comp.connect(oc.destination);
   const bell=(t,f,len,vol)=>[[1,1],[2,.28],[3.01,.09]].forEach(([m,g])=>{const o=oc.createOscillator(),e=oc.createGain();o.type='sine';o.frequency.value=f*m;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol*g,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+len+.9);o.connect(e);e.connect(master);o.start(t);o.stop(t+len+1);});
@@ -443,14 +487,14 @@ async function renderMelody(silent){
   const out=await oc.startRendering(); return URL.createObjectURL(wavBlob(out.getChannelData(0)));
 }
 const SILENCE_URL=URL.createObjectURL(wavBlob(new Float32Array(Math.round(SR*.25))));
-const tunes={}; const tunesReady=Promise.all([renderMelody(false).then(u=>tunes.jingle=u),renderMelody(true).then(u=>tunes.silent=u)]).catch(()=>{});
+const tunes={}; const tunesReady=Promise.all(['jingle','silent','carol'].map(k=>renderMelody(k).then(u=>tunes[k]=u))).catch(()=>{});
 const player=new Audio(); player.setAttribute('playsinline',''); player.preload='auto';
 let unlocked=false; window.__ak={tunes,player};
 function unlockAudio(){ // muss direkt im Tipp-Ereignis laufen
   if(unlocked||!player.paused) return; unlocked=true; player.src=SILENCE_URL; const p=player.play(); if(p) p.catch(()=>{unlocked=false;});
 }
-function playMelody(day){
-  const url=day===24?tunes.silent:tunes.jingle; if(!url) return;
+function playMelody(day){ playUrl(day===24?tunes.silent:tunes.jingle); }
+function playUrl(url){ if(!url) return;
   if(player.src!==url) player.src=url; try{player.currentTime=0;}catch(e){}
   const p=player.play(); if(p) p.catch(()=>{ $('hint').textContent='Tippe auf „Nochmal“ für die Melodie'; $('hint').style.display='block'; });
 }
@@ -573,7 +617,7 @@ function showCard(){
   $('cBag').textContent=d?'Heute: Beutel '+bagFor(d):'Schon bereit!';
   const tx=d?textFor(d):{p:pre}; $('cText').textContent=tx.p;
   const ul=$('cList'); ul.innerHTML=''; (tx.list||[]).forEach(s=>{const li=document.createElement('li');li.textContent=s;ul.appendChild(li);});
-  setPdf($('cPdf'),d);
+  setPdf($('cPdf'),d); updateCardStk(d);
   const c=$('card'); c.classList.remove('mini'); c.classList.add('show'); clearTimeout(cardT); cardT=setTimeout(()=>c.classList.add('mini'),5000);
 }
 let cardT=0;
@@ -784,7 +828,7 @@ $('backBtn').onclick=()=>{ stopAll(); $('hud').style.display='none'; $('start').
 // ---------- Baufortschritt: Fotos, Diashow, Video, Sicherung ----------
 const PH_DB='ak-fotos', PH_STORE='fotos', ROUND_N=12;
 let phDB=null;
-function phOpen(){ if(phDB) return Promise.resolve(phDB); return new Promise((res,rej)=>{ const r=indexedDB.open(PH_DB,1); r.onupgradeneeded=()=>r.result.createObjectStore(PH_STORE,{keyPath:'key'}); r.onsuccess=()=>{ phDB=r.result; res(phDB); }; r.onerror=()=>rej(r.error); }); }
+function phOpen(){ if(phDB) return Promise.resolve(phDB); return new Promise((res,rej)=>{ const r=indexedDB.open(PH_DB,2); r.onupgradeneeded=()=>{ const db=r.result; if(!db.objectStoreNames.contains(PH_STORE)) db.createObjectStore(PH_STORE,{keyPath:'key'}); if(!db.objectStoreNames.contains('misc')) db.createObjectStore('misc',{keyPath:'key'}); }; r.onsuccess=()=>{ phDB=r.result; res(phDB); }; r.onerror=()=>rej(r.error); }); }
 async function phAll(){ const db=await phOpen(); return new Promise((res,rej)=>{ const q=db.transaction(PH_STORE).objectStore(PH_STORE).getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
 async function phPut(rec){ const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); t.objectStore(PH_STORE).put(rec); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
 async function phDel(keys){ if(!keys.length) return; const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); keys.forEach(k=>t.objectStore(PH_STORE).delete(k)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
@@ -892,7 +936,7 @@ function renderAt(tl,t,c){ const ctx=c.getContext('2d'), W2=c.width, H2=c.height
     ctx.fillText(s.f.kind==='vorne'?'Von vorne':'Von hinten',W2/2,H2*.42); ctx.textAlign='left'; ctx.globalAlpha=1; } }
 function sizePv(){ const c=$('pvCv'), d=Math.min(2,devicePixelRatio||1); c.width=Math.round(innerWidth*d); c.height=Math.round(innerHeight*d); }
 function playShow(withMusic){ cancelAnimationFrame(pv.raf); const tl=timeline(); if(!pv.frames.length) return Promise.resolve();
-  pv.t0=performance.now(); pv.playing=true; if(withMusic&&tunes.jingle){ player.loop=true; playMelody(1); }
+  pv.t0=performance.now(); pv.playing=true; if(withMusic){ const u=showTrack(); if(u){ player.loop=true; playUrl(u); } }
   return new Promise(res=>{ const step=()=>{ const t=(performance.now()-pv.t0)/1000; renderAt(tl,Math.min(t,tl.total),$('pvCv'));
     if(t<tl.total&&pv.playing) pv.raf=requestAnimationFrame(step); else { pv.playing=false; if(withMusic){ player.loop=false; try{player.pause()}catch(e){} } res(); } }; step(); }); }
 async function openPlayer(msg){ showScreen(''); $('hud').style.display='none'; document.body.classList.add('photo'); $('player').style.display='block'; sizePv();
@@ -908,7 +952,7 @@ $('pvRetake').onclick=()=>{ const d=chosenDay(); if(!d) return; closePlayer(); s
 $('pvSave').onclick=async()=>{ if(!window.MediaRecorder||!pv.frames.length) return; const c=$('pvCv');
   const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm']; const mime=types.find(t=>{ try{ return MediaRecorder.isTypeSupported(t);}catch(e){ return false; } })||'';
   const tracks=[...c.captureStream(30).getVideoTracks()]; let ac=null;
-  try{ const AC=window.AudioContext||window.webkitAudioContext; ac=new AC(); await ac.resume(); const ab=await ac.decodeAudioData(await (await fetch(tunes.jingle)).arrayBuffer()); const src=ac.createBufferSource(); src.buffer=ab; src.loop=true; const dst=ac.createMediaStreamDestination(); src.connect(dst); src.start(); tracks.push(...dst.stream.getAudioTracks()); }catch(e){}
+  try{ const AC=window.AudioContext||window.webkitAudioContext; ac=new AC(); await ac.resume(); const ab=await ac.decodeAudioData(await (await fetch(showTrack())).arrayBuffer()); const src=ac.createBufferSource(); src.buffer=ab; src.loop=true; const dst=ac.createMediaStreamDestination(); src.connect(dst); src.start(); tracks.push(...dst.stream.getAudioTracks()); }catch(e){}
   const rec=new MediaRecorder(new MediaStream(tracks),mime?{mimeType:mime,videoBitsPerSecond:5e6}:undefined), chunks=[];
   rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); }; const stopped=new Promise(r=>rec.onstop=r);
   $('pvMsg').textContent='Video wird erstellt … bitte warten'; $('pvSave').disabled=true; rec.start(500); await playShow(false); rec.stop(); await stopped; try{ ac&&ac.close(); }catch(e){}
@@ -937,6 +981,70 @@ $('imFile').onchange=async()=>{ const fl=[...$('imFile').files]; $('imFile').val
     if(u8[0]===0x50&&u8[1]===0x4B){ for(const e of await readZip(u8)) if(/\.jpe?g$/i.test(e.name)) await take(e.name.split('/').pop(),e.data); }
     else if(u8[0]===0xFF&&u8[1]===0xD8) await take(f.name,u8,f.lastModified); else skip++; }
   await phStatusText(); $('phStatus').textContent=`${ok} Fotos importiert${skip?`, ${skip} nicht erkannt`:''}. `+$('phStatus').textContent; };
+// ---------- Sticker / bedruckte Steine je Bautag (aus den Anleitungen ermittelt) ----------
+// [Nummer, Beschreibung, Anzahl, Bild]
+const STK={
+ 5:[['7','Bild-Fliese 2×2',1,'7'],['25','Michael-Jordan-Aufsteller',1,'25']],
+ 6:[['1','Van-Wand „OH- PLUMBING“',1,'1'],['2','Van-Wand „KAY & HEATING“',1,'2'],['4','Van-Wand „OH- PLUMBING“',1,'4'],['5','Van-Wand „KAY & HEATING“',1,'5'],['3','Nummernschild „AEK37“',2,'3']],
+ 7:[['30','Schwarze Fliese 1×6',1,'30']],
+ 8:[['15','Uhr',1,'15'],['9','Runde Fliese (Kranz)',1,'9'],['28','Schallplatte',1,'28']],
+ 9:[['34','Empire State Building',1,'34']],
+ 10:[['33','Eiffelturm',1,'33']],
+ 11:[['17','Porträt',1,'17'],['23','Porträt Kevin (rund)',1,'23']],
+ 13:[['16','Digitalwecker',1,'16'],['18','Porträt',1,'18'],['22','Porträt Kate (rund)',1,'22'],['31','Spiegel (rund)',1,'31'],['11','Rote Fliese 1×2',1,'11'],['10','Türschild Buzz’ Zimmer',1,'10'],['8','Poster an der Tür',1,'8'],['24','Bild im Rahmen',1,'24']],
+ 14:[['14','„X-MAS SALE“-Fliese',1,'14']],
+ 16:[['20','Rote Fliese 1×2 (Gitter)',1,'20']],
+ 19:[['26','Schlachtplan',1,'26']],
+ 21:[['13','Graue Fliese 2×4',1,'13']],
+ 23:[['6','Pizzakarton „Little Nero’s“',1,'6a'],['6','Pizzakarton „Little Nero’s“ (Fahne)',1,'6b'],['27','Kühlschrank mit Magneten',1,'27'],['32','Geldbündel',2,'32'],['21','Fernsehbild',1,'21'],['29','Fliese 1×2 rot-weiß',1,'29']],
+ 24:[['12','Piratenflagge',1,'12']]};
+const stkCount=d=>(STK[d]||[]).reduce((s,x)=>s+x[2],0);
+const printed=()=>{ try{ return localStorage.getItem('ak-printed')==='1'; }catch(e){ return false; } };
+const stkWord=n=>printed()?(n===1?'bedruckter Stein':'bedruckte Steine'):(n===1?'Sticker':'Sticker');
+function bagCounts(){ let o={}; try{ o=JSON.parse(localStorage.getItem('ak-bags')||'{}'); }catch(e){} return Object.assign({2:2,3:2},o); }
+function setBagCount(b,n){ const o=bagCounts(); o[b]=Math.max(1,Math.min(9,n)); try{ localStorage.setItem('ak-bags',JSON.stringify(o)); }catch(e){} }
+const bagN=b=>bagCounts()[b]||1;
+function nextDay(){ const d=chosenDay(); if(!d) return (m===11&&dd>24)?null:1; return d<24?d+1:null; }
+function openPrep(d,isToday){ showScreen('prep'); const head=$('prepHead'), list=$('prepList'); list.innerHTML='';
+  $('prepTitle').textContent=isToday?`Heute: ${printed()?'Bedruckte Steine':'Sticker'}`:'Nächsten Tag vorbereiten';
+  if(!d){ head.innerHTML=''; const b=document.createElement('b'); b.textContent='Geschafft!'; head.appendChild(b); const t=document.createElement('div'); t.textContent='Alle 24 Tage sind gebaut – frohe Weihnachten!'; head.appendChild(t); list.style.display='none'; return; }
+  const bag=bagFor(d), n=bagN(bag), c=stkCount(d);
+  head.innerHTML=''; const b=document.createElement('b'); b.textContent=`Tag ${d} · Beutel ${bag}`; head.appendChild(b);
+  const l1=document.createElement('div'); l1.textContent=`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} bereitlegen`; head.appendChild(l1);
+  const l2=document.createElement('div'); l2.textContent=c?(printed()?`${c} ${stkWord(c)} bereitlegen`:`Stickerbogen bereitlegen – ${c} Sticker`):'Keine Sticker an diesem Tag'; head.appendChild(l2);
+  list.style.display=c?'':'none'; if(!c) return;
+  const g=document.createElement('div'); g.className='stkGrid';
+  STK[d].forEach(([nr,txt,cnt,img])=>{ const it=document.createElement('div'); it.className='stk'; const im=document.createElement('img'); im.src=`assets/sticker/s${img}.webp`; im.alt=txt; im.loading='lazy';
+    const sp=document.createElement('span'); sp.textContent=(printed()?`Ersetzt Sticker ${nr}`:`Sticker ${nr}`)+(cnt>1?` · ${cnt}×`:'')+' – '+txt; it.appendChild(im); it.appendChild(sp); g.appendChild(it); });
+  list.appendChild(g); list.scrollTop=0; }
+$('prepBtn').onclick=()=>openPrep(nextDay(),false);
+let prepFromCard=false;
+$('prepBack').onclick=()=>{ if(prepFromCard){ prepFromCard=false; $('prep').style.display='none'; } else showScreen('start'); };
+$('cStk').onclick=e=>{ e.stopPropagation(); const d=chosenDay(); if(!d) return; prepFromCard=true; openPrep(d,true); };
+function updateCardStk(d){ const c=d?stkCount(d):0, b=$('cStk'); b.style.display=c&&HAS_PDF?'':'none'; b.textContent=printed()?`Steine (${c})`:`Sticker (${c})`; }
+// Einstellungen: bedruckte Steine, Tüten je Beutel
+$('printedChk').checked=printed();
+$('printedChk').onchange=()=>{ try{ localStorage.setItem('ak-printed',$('printedChk').checked?'1':'0'); }catch(e){} };
+function renderBags(){ const box=$('bagList'); box.innerHTML='';
+  for(let d=1;d<=24;d++){ const bag=bagFor(d), row=document.createElement('div'); row.className='bagRow';
+    const lbl=document.createElement('div'); lbl.className='lbl'; lbl.textContent=`Beutel ${bag}`; const sm=document.createElement('small'); sm.textContent=`Tag ${d}`; lbl.appendChild(sm);
+    const minus=document.createElement('button'); minus.textContent='−'; minus.setAttribute('aria-label',`Beutel ${bag} weniger`);
+    const out=document.createElement('output'); out.textContent=bagN(bag);
+    const plus=document.createElement('button'); plus.textContent='+'; plus.setAttribute('aria-label',`Beutel ${bag} mehr`);
+    minus.onclick=()=>{ setBagCount(bag,bagN(bag)-1); out.textContent=bagN(bag); }; plus.onclick=()=>{ setBagCount(bag,bagN(bag)+1); out.textContent=bagN(bag); };
+    row.append(lbl,minus,out,plus); box.appendChild(row); } }
+$('bagsBtn').onclick=()=>{ renderBags(); showScreen('bags'); $('bagList').scrollTop=0; };
+$('bagsBack').onclick=()=>openSettings();
+// Musik im Baufortschritt: Carol of the Bells oder eigene Datei
+let ownMusicUrl=null;
+async function miscGet(k){ const db=await phOpen(); return new Promise((res,rej)=>{ const q=db.transaction('misc').objectStore('misc').get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); }); }
+async function miscPut(k,v){ const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction('misc','readwrite'); if(v==null) t.objectStore('misc').delete(k); else t.objectStore('misc').put({key:k,...v}); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+async function loadOwnMusic(){ try{ const r=await miscGet('music'); if(ownMusicUrl){ URL.revokeObjectURL(ownMusicUrl); ownMusicUrl=null; } if(r&&r.blob){ ownMusicUrl=URL.createObjectURL(r.blob); $('musStatus').textContent=`Baufortschritt-Musik: ${r.name||'eigene Datei'}`; } else $('musStatus').textContent='Baufortschritt-Musik: Carol of the Bells'; }catch(e){ $('musStatus').textContent='Baufortschritt-Musik: Carol of the Bells'; } }
+function showTrack(){ return ownMusicUrl||tunes.carol; }
+$('musBtn').onclick=()=>$('musFile').click();
+$('musFile').onchange=async()=>{ const f=$('musFile').files[0]; $('musFile').value=''; if(!f) return; await miscPut('music',{blob:f,name:f.name}); await loadOwnMusic(); };
+$('musReset').onclick=async()=>{ await miscPut('music',null); await loadOwnMusic(); };
+loadOwnMusic();
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&mode!=='cam'&&mode!=='photo'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } });
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(location.hash==='#adventskiste') $('camNote').textContent='Tippe auf „Kiste scannen“ – dann leuchtet eure Kiste.';
