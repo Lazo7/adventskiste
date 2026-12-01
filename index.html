@@ -1015,7 +1015,7 @@ function openPrep(d,isToday){ showScreen('prep'); const head=$('prepHead'), list
   list.style.display=c?'':'none'; if(!c) return;
   const g=document.createElement('div'); g.className='stkGrid';
   STK[d].forEach(([nr,txt,cnt,img])=>{ const it=document.createElement('div'); it.className='stk'; const im=document.createElement('img'); im.src=`assets/sticker/s${img}.webp`; im.alt=txt; im.loading='lazy';
-    const sp=document.createElement('span'); sp.textContent=(printed()?`Ersetzt Sticker ${nr}`:`Sticker ${nr}`)+(cnt>1?` · ${cnt}×`:'')+' – '+txt; it.appendChild(im); it.appendChild(sp); g.appendChild(it); });
+    const sp=document.createElement('span'); sp.textContent=(printed()?`Ersetzt Sticker ${nr}`:`Sticker ${nr}`)+(cnt>1?` · ${cnt}×`:'')+' – '+txt; if(HAS_PDF) it.appendChild(im); it.appendChild(sp); g.appendChild(it); });
   list.appendChild(g); list.scrollTop=0; }
 $('prepBtn').onclick=()=>openPrep(nextDay(),false);
 let prepFromCard=false;
