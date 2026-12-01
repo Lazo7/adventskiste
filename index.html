@@ -108,6 +108,30 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
 .pvPanel button{min-height:44px;font-size:15px;padding:0 16px}
 body.photo #fx{display:none}
 #prep{z-index:9;background:#0B1C36}
+#gallery{justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));gap:10px}
+#gallery h2{font:400 26px/1.1 "Archivo Black",sans-serif;margin:0}
+.gSeq{position:relative;width:min(92vw,460px);height:22vh;min-height:130px;padding:0;border-radius:18px;overflow:hidden;background:#ffffff14;box-shadow:0 0 0 1.5px var(--gold)}
+.gSeq img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72)}
+.gSeq img:not([src]){visibility:hidden}
+.gPlay{position:absolute;left:50%;top:44%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:#D6202Ce6;box-shadow:0 0 0 3px #fff}
+.gPlay::after{content:"";position:absolute;left:24px;top:18px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.gCap{position:absolute;left:0;right:0;bottom:10px;font-weight:800;color:#fff;text-shadow:0 1px 4px #000c}
+.gSide{background:none;color:var(--gold);font:400 22px/1.2 "Archivo Black",sans-serif;min-height:44px;padding:0 18px;text-decoration:underline dotted 2px;text-underline-offset:6px}
+.gSide::after{content:" ⇄";font-family:Montserrat,sans-serif;font-weight:800;text-decoration:none;display:inline-block;margin-left:6px}
+.gDayBox{position:relative;width:min(92vw,460px);flex:1;min-height:180px;display:flex;align-items:center}
+.gDay{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#ffffff10;touch-action:pan-y;cursor:pointer}
+.gDay img{width:100%;height:100%;object-fit:contain;display:block}
+.gDay img:not([src]){display:none}
+.gEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;font-weight:700;opacity:.8}
+.gArrow{position:relative;z-index:2;min-width:48px;min-height:48px;padding:0;border-radius:50%;background:#0B1C36cc;color:#fff;font:700 30px/1 Montserrat,sans-serif;box-shadow:0 0 0 1.5px #ffffff55;margin:0 6px}
+#gNext{margin-left:auto}
+.gArrow:disabled{opacity:.25}
+.gLbl{font-weight:800;min-height:1.3em}
+.gBtns button{flex:1}
+.gBtns button.go{font-size:17px;padding:0 12px;min-height:52px}
+#gBig{position:absolute;inset:0;z-index:8;background:#000}
+#gBig img{width:100%;height:100%;object-fit:contain}
+#gBigLbl{font-weight:800;margin-bottom:8px}
 #prep,#bags{justify-content:flex-start;padding-top:max(28px,env(safe-area-inset-top));gap:14px}
 #prep h2,#bags h2{font:400 28px/1.1 "Archivo Black",sans-serif;margin:0}
 .prepHead{width:min(92vw,460px);background:#F6C343;color:#0B1C36;border-radius:18px;padding:12px 16px;text-align:left;font-weight:700}
@@ -208,6 +232,18 @@ button.wide{width:100%}
     <div class="clog" id="prepList"></div>
     <button class="go" id="prepBack">Fertig</button>
   </div>
+  <div class="screen" id="gallery" style="display:none">
+    <h2>Baufortschritt</h2>
+    <button class="gSeq" id="gSeq" aria-label="Sequenz abspielen"><img id="gSeqImg" alt=""><span class="gPlay" aria-hidden="true"></span><span class="gCap" id="gSeqCap"></span></button>
+    <button class="gSide" id="gSide" aria-label="Ansicht wechseln"></button>
+    <div class="gDayBox">
+      <button class="gArrow" id="gPrev" aria-label="Vorheriger Tag">‹</button>
+      <div class="gDay" id="gDay"><img id="gDayImg" alt=""><div class="gEmpty" id="gEmpty"></div></div>
+      <button class="gArrow" id="gNext" aria-label="Nächster Tag">›</button>
+    </div>
+    <div class="gLbl" id="gLbl" role="status"></div>
+    <div class="row gBtns"><button class="ghost" id="gShoot"></button><button class="ghost" id="gBack">Zurück</button></div>
+  </div>
   <div class="screen" id="bags" style="display:none">
     <h2>Tüten je Beutel</h2>
     <div class="small">Wie viele Tüten gehören zu jeder Beutelnummer? In Bau-Reihenfolge.</div>
@@ -295,6 +331,10 @@ button.wide{width:100%}
       </div>
     </div>
   </div>
+  <div id="gBig" style="display:none">
+    <img id="gBigImg" alt="">
+    <div class="pvPanel"><div id="gBigLbl"></div><div class="row"><button class="ghost" id="gBigRetake">Neu fotografieren</button><button class="ghost" id="gBigClose">Schließen</button></div></div>
+  </div>
   <div id="player" style="display:none">
     <canvas id="pvCv"></canvas>
     <div class="pvPanel">
@@ -305,8 +345,7 @@ button.wide{width:100%}
         <button class="go" id="pvShare" style="display:none">Video teilen</button>
       </div>
       <div class="row">
-        <button class="ghost" id="pvRetake">Heute neu fotografieren</button>
-        <button class="ghost" id="pvBack">Zurück</button>
+        <button class="ghost" id="pvBack">Zurück zur Galerie</button>
       </div>
     </div>
   </div>
@@ -428,13 +467,14 @@ addEventListener('resize',()=>{ if($('viewer').classList.contains('open')&&vDoc)
 const PIN_HASH='9e1ec162f773c04318ed5c3cb6a22854e4e75e712cc391b9343c47809562bd77';
 async function pinOk(v){ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('adventskiste:'+v)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===PIN_HASH; }catch(e){ return false; } }
 let dayUnlocked=false; try{ dayUnlocked=sessionStorage.getItem('ak-day-unlocked')==='1'; }catch(e){}
-function showScreen(id){ ['start','settings','labelView','changelog','prep','bags'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
+function showScreen(id){ ['start','settings','labelView','changelog','prep','bags','gallery'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
 function calStatusText(){ $('calStatus').textContent=lidQ?'Deckel ist eingemessen.':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetItem').style.display=(HAS_PDF&&lidQ)?'':'none'; }
 function openSettings(){ $('pinBox').style.display='none'; $('dayLabel').style.display='none'; $('dayBtn').style.display='';
   ['calItem','labelItem','phItem','musItem'].forEach(k=>$(k).style.display=HAS_PDF?'':'none'); $('printedChk').checked=printed(); phStatusText(); bkFile=null; $('bkBtn').textContent='Fotos sichern'; resetArm=false; $('resetBtn').textContent='Einmessung zurücksetzen'; calStatusText(); showScreen('settings'); }
 $('setBtn').onclick=openSettings;
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['2.2','01.12.2026',['Baufortschritt öffnet jetzt eine Galerie','Oben die Sequenz zum Abspielen, darunter der Schalter vorne / hinten (an Tag 24 auch rundherum)','Unten einzelne Tage mit Pfeilen oder Wischen durchblättern, Tippen zeigt das Foto groß','„Heute fotografieren“ und „Neu fotografieren“ direkt in der Galerie']],
  ['2.1','01.12.2026',['Neu: „Nächsten Tag vorbereiten“ – Beutelnummer, Anzahl Tüten und benötigte Sticker mit Bild','Einstellungen: Tüten je Beutel eintragen (mit + und −)','Einstellungen: bedruckte Steine statt Sticker','Tageskarte zeigt, welche Sticker bzw. bedruckten Steine heute dran sind','Baufortschritt mit „Carol of the Bells“ oder eigener Musik']],
  ['2.0','01.12.2026',['Neu: Baufortschritt – jeden Tag zwei Fotos (schräg vorne und hinten) mit Geisterbild vom Vortag','An Tag 24 zusätzlich 12 Fotos rundherum','Baufortschritt als Diashow mit Melodie, als Video speichern und teilen','Fotos sichern (ZIP) und auf einem anderen Gerät importieren','Einstellungen ganz unten bei der Version']],
  ['1.5','01.12.2026',['Startseite: „UNSERE LEGO“','Versionshinweis mit Änderungsverlauf']],
@@ -896,7 +936,7 @@ async function grabFrame(){ const v=$('cam'), k=Math.min(1,1600/Math.max(v.video
 async function saveShot(blob,kind,nr){ const rec={key:phKey(shot.day,kind,nr),day:shot.day,kind,nr:nr||0,ts:Date.now()};
   const u8=new Uint8Array(await blob.arrayBuffer()); rec.blob=new Blob([withExif(u8,phDesc(rec),exifDate(rec.ts))],{type:'image/jpeg'});
   await phPut(rec); try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} }
-async function nextStep(){ shot.i++; shot.nr=0; if(shot.i>=shot.steps.length){ endShots(); openPlayer('Gespeichert! So wächst euer Modell:'); return; } shotScreen(); }
+async function nextStep(){ shot.i++; shot.nr=0; if(shot.i>=shot.steps.length){ endShots(); const st=shot.steps; openGallery({day:shot.day,side:st.includes('vorne')?'vorne':st[0],msg:`Gespeichert! Tag ${shot.day} ist im Baufortschritt.`}); return; } shotScreen(); }
 $('shutBtn').onclick=async()=>{ const kind=shot.steps[shot.i]; const blob=await grabFrame(); if(!blob) return;
   if(kind==='rund'){ if(!shot.roundCleared){ const all=await phAll(); await phDel(all.filter(r=>r.day===shot.day&&r.kind==='rund').map(r=>r.key)); shot.roundCleared=true; }
     await saveShot(blob,'rund',shot.nr+1); shot.nr++; flash(); if(shot.nr>=ROUND_N) nextStep(); else shotScreen(); return; }
@@ -908,16 +948,54 @@ $('shotRetake').onclick=()=>{ shot.blob=null; shotScreen(); };
 $('roundUndo').onclick=async()=>{ if(shot.nr>0){ await phDel([phKey(shot.day,'rund',shot.nr)]); shot.nr--; shotScreen(); } };
 $('roundDone').onclick=()=>nextStep();
 $('ghostBtn').onclick=()=>{ shot.ghostOn=!shot.ghostOn; setGhost(shot.steps[shot.i]); $('ghostBtn').textContent=shot.ghostOn?'Geisterbild aus':'Geisterbild an'; };
-$('shotCancel').onclick=()=>{ endShots(); showScreen('start'); };
-$('progBtn').onclick=async()=>{ unlockAudio(); const d=chosenDay(); let all=[]; try{ all=await phAll(); }catch(e){ $('camNote').textContent='Fotos können auf diesem Gerät nicht gespeichert werden.'; return; }
-  const has=k=>all.some(r=>r.key===k); if(!d){ if(all.length) openPlayer(''); else $('camNote').textContent='Der Baufortschritt startet am 1. Dezember.'; return; }
-  const steps=['vorne','hinten'].filter(k=>!has(phKey(d,k))); if(d===24&&!all.some(r=>r.day===24&&r.kind==='rund')) steps.push('rund');
-  if(steps.length) startShots(d,steps); else openPlayer(''); };
+$('shotCancel').onclick=()=>{ endShots(); openGallery({day:shot.day}); };
+// --- Galerie ---
+const gal={side:'vorne',idx:0,all:[],seqUrl:null,dayUrl:null,msg:''};
+const SIDE_TXT={vorne:'von vorne',hinten:'von hinten',rund:'rundherum'};
+const setUrl=(slot,img,blob)=>{ if(gal[slot]) URL.revokeObjectURL(gal[slot]); gal[slot]=blob?URL.createObjectURL(blob):null; if(gal[slot]) img.src=gal[slot]; else img.removeAttribute('src'); };
+function galSides(){ const k=['vorne','hinten']; if(gal.all.some(r=>r.kind==='rund')) k.push('rund'); return k; }
+function galList(){ return gal.all.filter(r=>r.kind===gal.side).sort((a,b)=>a.day-b.day||a.nr-b.nr); }
+function galMissing(d){ const has=k=>gal.all.some(r=>r.key===k); const s=['vorne','hinten'].filter(k=>!has(phKey(d,k))); if(d===24&&!gal.all.some(r=>r.day===24&&r.kind==='rund')) s.push('rund'); return s; }
+function galPick(day){ const list=galList(); if(!list.length) return 0; if(gal.side==='rund') return 0; let i=day?list.findIndex(r=>r.day===day):-1;
+  if(i<0&&day){ for(let k=0;k<list.length;k++) if(list[k].day<=day) i=k; } return i<0?list.length-1:i; }
+async function openGallery(opt={}){ $('player').style.display='none'; $('gBig').style.display='none'; document.body.classList.remove('photo'); showScreen('gallery');
+  try{ gal.all=await phAll(); }catch(e){ gal.all=[]; $('camNote').textContent='Fotos können auf diesem Gerät nicht gespeichert werden.'; }
+  if(opt.side) gal.side=opt.side; if(!galSides().includes(gal.side)) gal.side='vorne';
+  gal.idx=galPick(opt.day||chosenDay()); gal.msg=opt.msg||''; renderSeq(); renderDay(); renderShoot(); }
+function renderSeq(){ const list=galList(), days=new Set(list.map(r=>r.day)).size;
+  $('gSide').textContent=SIDE_TXT[gal.side]; setUrl('seqUrl',$('gSeqImg'),list.length?list[list.length-1].blob:null); $('gSeq').disabled=!list.length;
+  $('gSeqCap').textContent=!list.length?'Noch keine Sequenz':gal.side==='rund'?`Finale rundherum · ${list.length} Fotos`:`Sequenz ${SIDE_TXT[gal.side]} · ${days} ${days===1?'Tag':'Tage'}`; }
+function dayLabel(r,n){ return r.kind==='rund'?`Tag 24 · Finale · Foto ${r.nr} von ${n}`:`Tag ${r.day} · Beutel ${bagFor(r.day)} · ${SIDE_TXT[r.kind]}`; }
+function renderDay(){ const list=galList(), r=list[gal.idx];
+  setUrl('dayUrl',$('gDayImg'),r?r.blob:null);
+  $('gEmpty').textContent=r?'':chosenDay()?'Noch keine Fotos – los geht’s mit „Heute fotografieren“.':'Der Baufortschritt startet am 1. Dezember.';
+  $('gLbl').textContent=gal.msg||(r?dayLabel(r,list.length):''); gal.msg='';
+  $('gPrev').disabled=gal.idx<=0; $('gNext').disabled=gal.idx>=list.length-1; $('gPrev').style.visibility=$('gNext').style.visibility=list.length>1?'':'hidden'; }
+function renderShoot(){ const d=chosenDay(), b=$('gShoot'); if(!d){ b.style.display='none'; return; } b.style.display='';
+  const miss=galMissing(d); b.className=miss.length?'go':'ghost'; b.textContent=miss.length?'Heute fotografieren':'Heute neu fotografieren'; }
+function galStep(k){ const n=galList().length; const i=Math.max(0,Math.min(n-1,gal.idx+k)); if(i!==gal.idx){ gal.idx=i; renderDay(); } }
+$('gPrev').onclick=()=>galStep(-1); $('gNext').onclick=()=>galStep(1);
+$('gSide').onclick=()=>{ const sides=galSides(), cur=galList()[gal.idx]; gal.side=sides[(sides.indexOf(gal.side)+1)%sides.length];
+  gal.idx=galPick(cur?cur.day:chosenDay()); renderSeq(); renderDay(); };
+$('gSeq').onclick=()=>{ unlockAudio(); if(galList().length) openPlayer('',gal.side); };
+$('gShoot').onclick=()=>{ const d=chosenDay(); if(!d) return; const miss=galMissing(d); startShots(d,miss.length?miss:(d===24?['vorne','hinten','rund']:['vorne','hinten'])); };
+$('gBack').onclick=()=>{ setUrl('seqUrl',$('gSeqImg'),null); setUrl('dayUrl',$('gDayImg'),null); showScreen('start'); };
+(()=>{ const el=$('gDay'); let p=null;
+  el.addEventListener('pointerdown',e=>{ p={x:e.clientX,y:e.clientY}; });
+  el.addEventListener('pointerup',e=>{ if(!p) return; const dx=e.clientX-p.x, dy=e.clientY-p.y; p=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)) galStep(dx<0?1:-1); else if(Math.hypot(dx,dy)<12) openBig(); });
+  el.addEventListener('pointercancel',()=>{ p=null; }); })();
+function openBig(){ const list=galList(), r=list[gal.idx]; if(!r) return; $('gBigImg').src=gal.dayUrl; $('gBigLbl').textContent=dayLabel(r,list.length);
+  $('gBigRetake').textContent=r.kind==='rund'?'Finale neu fotografieren':'Neu fotografieren'; $('gBig').style.display='block'; }
+$('gBigClose').onclick=()=>{ $('gBig').style.display='none'; };
+$('gBigRetake').onclick=()=>{ const r=galList()[gal.idx]; if(!r) return; $('gBig').style.display='none'; startShots(r.day,[r.kind]); };
+$('progBtn').onclick=()=>{ unlockAudio(); openGallery(); };
 
 // --- Diashow ---
-let pv={frames:[],t0:0,raf:0,playing:false,rec:null,video:null};
-async function loadFrames(){ const all=await phAll(), out=[]; const by=k=>all.filter(r=>r.kind===k).sort((a,b)=>a.day-b.day||a.nr-b.nr);
-  for(const [k,label,hold] of [['vorne','von vorne',.8],['hinten','von hinten',.8],['rund','Finale',.28]]){ const list=by(k);
+let pv={frames:[],t0:0,raf:0,playing:false,rec:null,video:null,side:'vorne'};
+async function loadFrames(side){ const all=await phAll(), out=[]; const by=k=>all.filter(r=>r.kind===k).sort((a,b)=>a.day-b.day||a.nr-b.nr);
+  const plan=[['vorne','von vorne',.8],['hinten','von hinten',.8],['rund','Finale',.28]].filter(([k])=>!side||k===side||k==='rund');
+  for(const [k,label,hold] of plan){ const list=by(k);
     for(const r of list){ try{ const img=await createImageBitmap(r.blob); out.push({img,day:r.day,kind:k,label,hold,first:r===list[0]}); }catch(e){} } }
   return out; }
 function drawCover(ctx,img,W2,H2,a){ const s=Math.max(W2/img.width,H2/img.height), w=img.width*s, h=img.height*s; ctx.globalAlpha=a; ctx.drawImage(img,(W2-w)/2,(H2-h)/2,w,h); ctx.globalAlpha=1; }
@@ -939,16 +1017,14 @@ function playShow(withMusic){ cancelAnimationFrame(pv.raf); const tl=timeline();
   pv.t0=performance.now(); pv.playing=true; if(withMusic){ const u=showTrack(); if(u){ player.loop=true; playUrl(u); } }
   return new Promise(res=>{ const step=()=>{ const t=(performance.now()-pv.t0)/1000; renderAt(tl,Math.min(t,tl.total),$('pvCv'));
     if(t<tl.total&&pv.playing) pv.raf=requestAnimationFrame(step); else { pv.playing=false; if(withMusic){ player.loop=false; try{player.pause()}catch(e){} } res(); } }; step(); }); }
-async function openPlayer(msg){ showScreen(''); $('hud').style.display='none'; document.body.classList.add('photo'); $('player').style.display='block'; sizePv();
+async function openPlayer(msg,side){ pv.side=side||'vorne'; showScreen(''); $('hud').style.display='none'; document.body.classList.add('photo'); $('player').style.display='block'; sizePv();
   $('pvMsg').textContent='Lade Fotos …'; $('pvShare').style.display='none'; pv.video=null;
-  pv.frames=await loadFrames().catch(()=>[]); const d=chosenDay(), all=await phAll().catch(()=>[]);
-  $('pvRetake').style.display=(d&&all.some(r=>r.day===d))?'':'none'; $('pvSave').style.display=pv.frames.length&&window.MediaRecorder?'':'none';
-  const days=new Set(pv.frames.map(f=>f.day)).size; $('pvMsg').textContent=pv.frames.length?(msg||`Baufortschritt: ${days} ${days===1?'Tag':'Tage'}`):'Noch keine Fotos.';
+  pv.frames=await loadFrames(pv.side).catch(()=>[]); $('pvSave').style.display=pv.frames.length&&window.MediaRecorder?'':'none';
+  const days=new Set(pv.frames.filter(f=>f.kind!=='rund').map(f=>f.day)).size; $('pvMsg').textContent=pv.frames.length?(msg||(pv.side==='rund'?'Finale rundherum':`Sequenz ${SIDE_TXT[pv.side]}: ${days} ${days===1?'Tag':'Tage'}`)):'Noch keine Fotos.';
   await playShow(true); }
-function closePlayer(){ pv.playing=false; cancelAnimationFrame(pv.raf); player.loop=false; try{player.pause()}catch(e){} $('player').style.display='none'; document.body.classList.remove('photo'); showScreen('start'); }
+function closePlayer(){ pv.playing=false; cancelAnimationFrame(pv.raf); player.loop=false; try{player.pause()}catch(e){} $('player').style.display='none'; document.body.classList.remove('photo'); openGallery({side:pv.side}); }
 $('pvAgain').onclick=()=>{ unlockAudio(); playShow(true); };
 $('pvBack').onclick=closePlayer;
-$('pvRetake').onclick=()=>{ const d=chosenDay(); if(!d) return; closePlayer(); startShots(d,d===24?['vorne','hinten','rund']:['vorne','hinten']); };
 $('pvSave').onclick=async()=>{ if(!window.MediaRecorder||!pv.frames.length) return; const c=$('pvCv');
   const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm']; const mime=types.find(t=>{ try{ return MediaRecorder.isTypeSupported(t);}catch(e){ return false; } })||'';
   const tracks=[...c.captureStream(30).getVideoTracks()]; let ac=null;
@@ -956,7 +1032,7 @@ $('pvSave').onclick=async()=>{ if(!window.MediaRecorder||!pv.frames.length) retu
   const rec=new MediaRecorder(new MediaStream(tracks),mime?{mimeType:mime,videoBitsPerSecond:5e6}:undefined), chunks=[];
   rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); }; const stopped=new Promise(r=>rec.onstop=r);
   $('pvMsg').textContent='Video wird erstellt … bitte warten'; $('pvSave').disabled=true; rec.start(500); await playShow(false); rec.stop(); await stopped; try{ ac&&ac.close(); }catch(e){}
-  $('pvSave').disabled=false; const type=rec.mimeType||mime||'video/webm'; pv.video=new File([new Blob(chunks,{type})],'Adventskiste_Baufortschritt.'+(type.includes('mp4')?'mp4':'webm'),{type});
+  $('pvSave').disabled=false; const type=rec.mimeType||mime||'video/webm'; pv.video=new File([new Blob(chunks,{type})],`Adventskiste_Baufortschritt_${pv.side}.`+(type.includes('mp4')?'mp4':'webm'),{type});
   $('pvMsg').textContent='Video ist fertig.'; $('pvShare').style.display=''; };
 $('pvShare').onclick=()=>{ const f=pv.video; if(!f) return;
   if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:'Baufortschritt'}).catch(()=>{}); return; }

@@ -4,6 +4,15 @@ Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt
 
 ## 2026-12-01
 
+### Version 2.2 – Galerie im Baufortschritt
+- „Baufortschritt“ öffnet jetzt eine **Galerie** statt direkt Kamera oder Diashow.
+- **Oben:** Vorschaubild der Sequenz mit Play-Knopf; Tipp spielt sie im Vollbild (mit „Als Video speichern“).
+- **Mitte:** antippbares Wort **„von vorne / von hinten“** (an Tag 24 zusätzlich „rundherum“). Es schaltet die Sequenz und das Tagesbild um. Die Sequenzen von vorne und von hinten enden mit dem Finale rundherum.
+- **Unten:** einzelne Tage mit Pfeilen oder Wischen durchblättern (nur Tage mit Fotos), bei „rundherum“ die 12 Finale-Fotos. Ein Tipp zeigt das Foto groß mit „Neu fotografieren“.
+- **„Heute fotografieren“** in der Galerie, hervorgehoben solange die Fotos des Tages fehlen, sonst „Heute neu fotografieren“. Nach dem Fotografieren landet man in der Galerie beim neuen Tag.
+- Videodatei heißt jetzt nach der Ansicht, z. B. `Adventskiste_Baufortschritt_vorne.mp4`.
+- Offline-Cache auf v10.
+
 ### Version 2.1 – Nächsten Tag vorbereiten, bedruckte Steine, Musik
 - Neuer Menüpunkt **Nächsten Tag vorbereiten** auf der Startseite: zeigt Tag und Beutelnummer des nächsten Tages, wie viele Tüten mit dieser Nummer bereitgelegt werden müssen und ob der Stickerbogen gebraucht wird – mit Bild jedes Stickers aus der Anleitung.
 - **Tüten je Beutel** (Einstellungen): für jeden der 24 Beutel in Bau-Reihenfolge die Anzahl der Tüten, mit − und +. Vorbelegt: Beutel 2 und 3 je 2 Tüten, sonst 1.

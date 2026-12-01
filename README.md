@@ -16,7 +16,7 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | Bauanleitung | Öffnet die PDF des Tages im eigenen Betrachter (PDF.js) mit Seitenzahl, Zoom (+/−) und Schließen-Kreuz. Bereits geöffnete Anleitungen sind offline verfügbar. |
 | Ohne Kamera | Zeigt den Schneemann-Deckel als Bild; Antippen startet Animation und Melodie. |
 | Melodie | „Jingle Bells“ an allen Tagen, „Stille Nacht“ an Heiligabend (gemeinfrei, im Browser erzeugt). |
-| Baufortschritt | Nach dem Bauen zwei Fotos (schräg vorne/hinten) mit Geisterbild vom Vortag; an Tag 24 zusätzlich 12 Fotos rundherum. Danach Diashow aller Tage mit „Carol of the Bells“ (Glocken-Motiv aus „Schtschedryk“, gemeinfrei) oder eigener Musik, als Video speicherbar. |
+| Baufortschritt | Galerie: oben die Sequenz, darunter der Schalter vorne/hinten, unten die einzelnen Tage zum Durchblättern. Fotos: zwei pro Tag (schräg vorne/hinten) mit Geisterbild vom Vortag; an Tag 24 zusätzlich 12 Fotos rundherum. Diashow aller Tage mit „Carol of the Bells“ (Glocken-Motiv aus „Schtschedryk“, gemeinfrei) oder eigener Musik, als Video speicherbar. |
 | Nächsten Tag vorbereiten | Tag und Beutelnummer von morgen, Anzahl der Tüten mit dieser Nummer und die benötigten Sticker bzw. bedruckten Steine mit Bild. |
 | Version | Unten auf der Startseite; Tipp darauf zeigt „Was ist neu?“. |
 | Installierbar | Als App auf dem Home-Bildschirm (iOS: Teilen → „Zum Home-Bildschirm“, Android: „App installieren“). |
@@ -52,9 +52,10 @@ Sticker-Tage: 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK` i
 
 ### Baufortschritt
 
-- **Fotos:** Nach dem Bauen „Baufortschritt“ tippen → Foto schräg von vorne → Foto schräg von hinten (jeweils „Übernehmen“ oder „Wiederholen“). Das Geisterbild vom Vortag hilft, dieselbe Perspektive zu treffen.
+- **Galerie:** „Baufortschritt“ öffnet die Galerie. Oben die Sequenz (Tipp = Vollbild), in der Mitte das antippbare Wort „von vorne / von hinten / rundherum“, unten die Tage mit ‹ › oder Wischen; Tipp aufs Tagesbild zeigt es groß mit „Neu fotografieren“.
+- **Fotos:** Nach dem Bauen in der Galerie „Heute fotografieren“ tippen → Foto schräg von vorne → Foto schräg von hinten (jeweils „Übernehmen“ oder „Wiederholen“). Das Geisterbild vom Vortag hilft, dieselbe Perspektive zu treffen.
 - **Tag 24:** danach 12 Fotos rundherum – das Modell bleibt stehen, nach jedem Foto ein Stück weitergehen.
-- **Ansehen:** Sind die Fotos des Tages da, spielt „Baufortschritt“ die Diashow. Dort: „Als Video speichern“ → „Video teilen“, „Heute neu fotografieren“.
+- **Ansehen:** Sequenz oben antippen. Im Vollbild: „Nochmal“, „Als Video speichern“ → „Video teilen“, „Zurück zur Galerie“.
 - **Verpasster Tag:** In den Einstellungen per „Tag wählen“ auf den Tag springen und nachfotografieren.
 - **Sichern/Übertragen:** Einstellungen → „Fotos sichern“ (ZIP, z. B. „In Dateien sichern“) bzw. „Fotos importieren“ auf dem anderen Gerät. Dateinamen und EXIF-Beschreibung enthalten Tag, Beutel und Ansicht, damit die Reihenfolge immer rekonstruierbar ist.
 
