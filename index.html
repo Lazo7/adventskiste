@@ -88,6 +88,15 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
 .seg button{background:#ffffff18;color:#fff;font-size:14px;min-height:44px;padding:0 14px;border:1px solid #ffffff44}
 .seg button.on{background:var(--gold);color:#0B1C36;border-color:var(--gold)}
 #settings{gap:18px}
+.verlink{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);background:none;color:#fff;opacity:.55;font:600 12px Montserrat,sans-serif;min-height:44px;padding:0 16px;letter-spacing:.04em}
+#changelog{justify-content:flex-start;padding-top:max(28px,env(safe-area-inset-top));gap:16px}
+#changelog h2{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0}
+.clog{width:min(92vw,460px);flex:1;min-height:0;overflow-y:auto;text-align:left;background:#0B1C36aa;border:1px solid #F6C34355;border-radius:18px;padding:14px 18px}
+.clog h3{margin:14px 0 4px;font:800 15px Montserrat,sans-serif;color:var(--gold)}
+.clog h3:first-child{margin-top:0}
+.clog h3 span{color:#fff;opacity:.6;font-weight:600;margin-left:8px}
+.clog ul{margin:0;padding-left:1.1em;font-size:15px}
+.clog li{margin:3px 0}
 #settings h2{font:400 32px/1.1 "Archivo Black",sans-serif;margin:0}
 .setlist{display:flex;flex-direction:column;gap:14px;width:min(88vw,360px)}
 .setitem{display:flex;flex-direction:column;gap:8px;align-items:center}
@@ -143,7 +152,7 @@ button.wide{width:100%}
   <canvas id="fx"></canvas>
 
   <div class="screen" id="start">
-    <div class="kicker">UNSERE</div>
+    <div class="kicker">UNSERE LEGO</div>
     <h1>Adventskiste</h1>
     <div class="names">für Karla, Andrea &amp; Lazo</div>
     <div class="today" id="todayText"></div>
@@ -151,6 +160,13 @@ button.wide{width:100%}
     <a class="btn ghost" id="sPdf">Bauanleitung für heute</a>
     <div class="small" id="camNote"></div>
     <button class="linkish" id="setBtn">Einstellungen</button>
+    <button class="verlink" id="verBtn" aria-label="Änderungsverlauf anzeigen"></button>
+  </div>
+
+  <div class="screen" id="changelog" style="display:none">
+    <h2>Was ist neu?</h2>
+    <div class="clog" id="clogList"></div>
+    <button class="go" id="clogBack">Schließen</button>
   </div>
 
   <div class="screen" id="settings" style="display:none">
@@ -311,11 +327,27 @@ addEventListener('resize',()=>{ if($('viewer').classList.contains('open')&&vDoc)
 const PIN_HASH='9e1ec162f773c04318ed5c3cb6a22854e4e75e712cc391b9343c47809562bd77';
 async function pinOk(v){ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('adventskiste:'+v)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===PIN_HASH; }catch(e){ return false; } }
 let dayUnlocked=false; try{ dayUnlocked=sessionStorage.getItem('ak-day-unlocked')==='1'; }catch(e){}
-function showScreen(id){ ['start','settings','labelView'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
+function showScreen(id){ ['start','settings','labelView','changelog'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
 function calStatusText(){ $('calStatus').textContent=lidQ?'Deckel ist eingemessen.':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetItem').style.display=(HAS_PDF&&lidQ)?'':'none'; }
 function openSettings(){ $('pinBox').style.display='none'; $('dayLabel').style.display='none'; $('dayBtn').style.display='';
   ['calItem','labelItem'].forEach(k=>$(k).style.display=HAS_PDF?'':'none'); resetArm=false; $('resetBtn').textContent='Einmessung zurücksetzen'; calStatusText(); showScreen('settings'); }
 $('setBtn').onclick=openSettings;
+// ---------- Version & Änderungsverlauf ----------
+const VERSIONS=[
+ ['1.5','01.12.2026',['Startseite: „UNSERE LEGO“','Versionshinweis mit Änderungsverlauf']],
+ ['1.4.1','01.12.2026',['Aufkleber wird unter der Animation vollständig abgedeckt']],
+ ['1.4','01.12.2026',['Einstellungen statt „Anderen Tag ansehen“, neue PIN nur für „Tag wählen“','Deckel einmessen neu: Ecken antippen und verschieben, Eckkreise mit Ausschnitt, Lupe, „Fertig“','Genauere Erkennung über QR-Code und die Wangen des Schneemanns','Tageskarte klappt nach 5 Sekunden zusammen','QR-Aufkleber als PDF zum Teilen, mit Schnittmarken und drei Größen']],
+ ['1.3','01.12.2026',['Leuchtrahmen und Lichterkette folgen dem Deckel','Schneemann wackelt, grinst und blinzelt','Erste Version von „Deckel einmessen“']],
+ ['1.2','30.11.2026',['Bauanleitung öffnet in der App, mit Zoom und Schließen-Kreuz','Kamerabild bleibt beim erneuten Scannen im Vollbild']],
+ ['1.1.1','30.11.2026',['iPhone: Melodie spielt zuverlässig','Kamerafreigabe wird nicht ständig neu abgefragt']],
+ ['1.1','30.11.2026',['App-Icon, Installation auf dem Home-Bildschirm, Offline-Speicher','PIN-Sperre für den Tagessprung']],
+ ['1.0','30.11.2026',['Kiste scannen mit Melodie, Lichteffekten und Tageskarte','Rätsel-Tipps an Tag 1–4, Filmabend an Tag 5','24 Bauanleitungen mit Titelseite']]];
+$('verBtn').textContent='Version '+VERSIONS[0][0];
+$('verBtn').onclick=()=>{ const box=$('clogList'); box.innerHTML='';
+  VERSIONS.forEach(([v,d,items])=>{ const h=document.createElement('h3'); h.textContent='Version '+v; const sp=document.createElement('span'); sp.textContent=d; h.appendChild(sp); box.appendChild(h);
+    const ul=document.createElement('ul'); items.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ul.appendChild(li); }); box.appendChild(ul); });
+  box.scrollTop=0; showScreen('changelog'); };
+$('clogBack').onclick=()=>showScreen('start');
 $('setBack').onclick=()=>{ renderToday(); showScreen('start'); };
 $('dayBtn').onclick=()=>{ $('dayBtn').style.display='none';
   if(dayUnlocked){ $('dayLabel').style.display=''; return; }
