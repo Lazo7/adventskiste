@@ -1,5 +1,81 @@
 # Unsere Adventskiste
 
-LEGO-Adventskalender-App: Kiste scannen, Melodie und Effekte, Bauanleitung des Tages.
+Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel eines LEGO-Sets liegen in einer weihnachtlichen Kiste mit Schneemann-Deckel. Wer den QR-Aufkleber auf dem Deckel scannt, sieht den Schneemann wackeln und grinsen, eine Lichterkette leuchtet um den Deckel und eine Melodie spielt. Danach zeigt die App, welcher Beutel heute dran ist, und öffnet die passende Bauanleitung.
 
-Online: https://lazo7.github.io/adventskiste/
+**Online:** https://lazo7.github.io/adventskiste/
+
+---
+
+## Funktionen
+
+| Bereich | Was passiert |
+| --- | --- |
+| Kiste scannen | Kamera erkennt den QR-Aufkleber, legt Schneemann-Animation, Leuchtrahmen und Lichterkette perspektivisch auf den Deckel, spielt eine Melodie und zeigt die Tageskarte. |
+| Schneemann-Animation | Schneemann wackelt, Hut kippelt und hüpft, er grinst mit Zähnen, Wangen glühen, Augen blinzeln. Der Aufkleber wird dabei vollständig abgedeckt. |
+| Tageskarte | Tag, Beutelnummer und Text des Tages. Klappt nach 5 Sekunden zu einer schmalen Leiste zusammen, Tipp klappt sie wieder auf. |
+| Bauanleitung | Öffnet die PDF des Tages im eigenen Betrachter (PDF.js) mit Seitenzahl, Zoom (+/−) und Schließen-Kreuz. Bereits geöffnete Anleitungen sind offline verfügbar. |
+| Ohne Kamera | Zeigt den Schneemann-Deckel als Bild; Antippen startet Animation und Melodie. |
+| Melodie | „Jingle Bells“ an allen Tagen, „Stille Nacht“ an Heiligabend (gemeinfrei, im Browser erzeugt). |
+| Installierbar | Als App auf dem Home-Bildschirm (iOS: Teilen → „Zum Home-Bildschirm“, Android: „App installieren“). |
+
+### Tagesablauf
+
+- **Tag 1–4:** Rätsel-Tipps statt Filmszenen – das Set soll bis zum Filmabend geheim bleiben.
+- **Tag 5:** Filmabend – Auflösung und alle bisherigen Filmmomente gesammelt.
+- **Tag 6 (Nikolaus):** Beutel 1 – der Van der Banditen.
+- **Tag 7–24:** ein Filmmoment pro Tag; Tag 24 ist das Finale.
+
+Zuordnung Tag → Beutel: Tag 1–5 = Beutel 2–6, Tag 6 = Beutel 1, ab Tag 7 = gleiche Nummer.
+
+---
+
+## Bedienung
+
+### Einstellungen (Link auf der Startseite)
+
+- **Tag wählen** – springt auf einen anderen Tag (nur mit PIN).
+- **Deckel einmessen** – siehe unten.
+- **Einmessung zurücksetzen** – löscht die gespeicherte Einmessung (zweimal tippen).
+- **QR-Aufkleber** – erzeugt den Aufkleber als A4-PDF mit Schnittmarken in 9 × 12, 11,25 × 15 oder 14 × 18,75 cm und öffnet das Teilen-Menü. Auf 100 % drucken.
+
+### Deckel einmessen
+
+Einmal pro Gerät nötig (Speicherung im Browser), und erneut, wenn der Aufkleber verschoben wurde. Der Aufkleber muss flach auf dem Deckel kleben.
+
+1. Kamera so halten, dass Deckel und Aufkleber ganz im Bild sind; sobald der QR-Code grün umrandet ist: **Foto machen**.
+2. Die vier Ecken nacheinander grob antippen (1 oben links … 4 unten links, „oben“ = Hutseite).
+3. Die Eckkreise verschieben, bis jede Deckelecke genau im ausgeschnittenen Viertel sitzt – beim Ziehen erscheint eine Lupe.
+4. **Fertig** → Vorschau prüfen → **Speichern** (oder **Ecken korrigieren**).
+
+Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit die Animation später genauer sitzt.
+
+---
+
+## Technik
+
+- **Eine Datei:** `index.html` enthält Oberfläche, Styles und Logik; kein Build-Schritt.
+- **Erkennung:** [jsQR](https://github.com/cozmo/jsQR) im vollen Kamerabild bzw. in einem hochaufgelösten Ausschnitt um die letzte Fundstelle; auf Android zusätzlich die eingebaute `BarcodeDetector`-API zum schnellen Finden.
+- **Ausrichtung:** Aus den vier QR-Ecken und den zwei Wangenmitten (Farberkennung „rosa auf weiß“) wird per gewichteter, normalisierter Ausgleichsrechnung eine Homographie bestimmt. Sie bildet die eingemessenen Deckelecken auf den Bildschirm ab; die Animation wird per CSS `matrix3d` perspektivisch aufgelegt und adaptiv geglättet. Ist der QR-Code kurz nicht lesbar, folgt die App bis zu 2,5 s nur den Wangen.
+- **Einmessung:** Deckelecken und Wangen werden im Koordinatensystem des QR-Codes gespeichert (`localStorage`, Schlüssel `ak-lid-v2`).
+- **Animation:** SVG mit SMIL-Animationen; Texturen aus einem entzerrten Foto des Deckels (`assets/`): `lid.webp` (ganzer Deckel), `body.webp` und `hat.webp` (freigestellter Schneemann), `patch.webp` (Hintergrund unter dem Schneemann). Die Helligkeit wird ans Kamerabild angepasst.
+- **Audio:** Melodien werden mit `OfflineAudioContext` in WAV gerendert und über ein `<audio>`-Element abgespielt (funktioniert auf iOS auch bei Lautlos-Schalter und aktiver Kamera).
+- **PDF:** Anleitungen mit [PDF.js](https://mozilla.github.io/pdf.js/) 3.11 (Legacy-Build); der Aufkleber wird im Browser gezeichnet und als PDF zusammengesetzt (Teilen über Web Share API).
+- **Offline:** Service Worker `sw.js` (Seite immer zuerst aus dem Netz, Bibliotheken und Bilder aus dem Cache, geöffnete Anleitungen werden mitgespeichert). Bei Änderungen an Dateien im Cache die Versionsnummer `CACHE` erhöhen.
+
+### Dateien
+
+| Pfad | Inhalt |
+| --- | --- |
+| `index.html` | App |
+| `sw.js`, `manifest.webmanifest`, `icons/` | PWA (Offline-Cache, Installation, App-Icon) |
+| `assets/` | Texturen für die Schneemann-Animation |
+| `lib/` | jsQR, qrcode-generator, PDF.js |
+| `anleitungen/` | 24 Bauanleitungen als PDF (`Tag_XX_Beutel_Y.pdf`), jeweils mit Titelseite |
+
+### Hinweise
+
+- Die Seite ist öffentlich erreichbar (GitHub Pages).
+- Die PIN steht nicht im Klartext im Code, nur ein Hash.
+- Kamera nur über HTTPS bzw. als installierte App; iOS fragt in der Home-Bildschirm-App ggf. einmal pro Start nach der Kamera.
+
+Änderungsverlauf: siehe [CHANGELOG.md](CHANGELOG.md).
