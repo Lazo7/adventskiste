@@ -4,6 +4,16 @@ Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt
 
 ## 2026-12-01
 
+### Version 2.0 – Baufortschritt
+- Neuer Menüpunkt **Baufortschritt** auf der Startseite: Nach dem Bauen macht man zwei Fotos (schräg von vorne, schräg von hinten); jedes Foto kann übernommen oder wiederholt werden.
+- **Geisterbild:** Das Foto vom Vortag liegt halbdurchsichtig über dem Kamerabild, damit jeden Tag aus derselben Perspektive fotografiert wird (abschaltbar).
+- **Finale an Tag 24:** zusätzlich 12 Fotos rundherum, selbst ausgelöst, „Letztes wiederholen“ möglich.
+- Sind die Fotos des Tages vorhanden, spielt ein erneuter Tipp auf „Baufortschritt“ die Diashow: erst alle Tage von vorne, dann von hinten, dann das Finale (zweimal rundherum), mit Überblendung, Tagesbeschriftung und Melodie.
+- **Als Video speichern:** Die Diashow wird im Browser als Video aufgenommen (MP4 bzw. WebM, mit Musik) und über das Teilen-Menü weitergegeben.
+- **Fotos sichern / importieren** (Einstellungen): Sicherung als ZIP mit sprechenden Dateinamen (`Adventskiste_Tag01_Beutel02_1-vorne.jpg`, `…_2-hinten.jpg`, `Adventskiste_Tag24_Beutel24_3-rund-01.jpg`); zusätzlich steht in jedem Foto eine EXIF-Beschreibung (`Adventskiste;Tag=01;Beutel=02;Ansicht=vorne;Nr=00`) samt Aufnahmedatum. Import nimmt ZIP-Dateien oder einzelne Fotos und ordnet sie über EXIF oder Dateinamen wieder richtig ein – zum Übertragen auf ein anderes Gerät oder nach dem Löschen des Speichers.
+- Fotos liegen im Browser-Speicher (IndexedDB `ak-fotos`) des Geräts; die App bittet um dauerhaften Speicher.
+- „Einstellungen“ sitzt jetzt ganz unten über dem Versionshinweis.
+
 ### Version 1.5 – Startseite und Versionshinweis
 - Startseite: „UNSERE LEGO“ über dem Titel.
 - Versionshinweis ganz unten auf der Startseite; Tipp darauf öffnet „Was ist neu?“ mit allen Versionen.

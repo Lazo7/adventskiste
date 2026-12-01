@@ -88,7 +88,25 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
 .seg button{background:#ffffff18;color:#fff;font-size:14px;min-height:44px;padding:0 14px;border:1px solid #ffffff44}
 .seg button.on{background:var(--gold);color:#0B1C36;border-color:var(--gold)}
 #settings{gap:18px}
-.verlink{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);background:none;color:#fff;opacity:.55;font:600 12px Montserrat,sans-serif;min-height:44px;padding:0 16px;letter-spacing:.04em}
+.bottomlinks{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:0}
+.verlink{background:none;color:#fff;opacity:.55;font:600 12px Montserrat,sans-serif;min-height:36px;padding:0 16px;letter-spacing:.04em}
+#progBtn{min-width:16em}
+#ghost,#shotPrev{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;pointer-events:none}
+#ghost{opacity:.35}
+#shotUI{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
+#shotUI button{pointer-events:auto}
+.shotTop{margin:max(12px,env(safe-area-inset-top)) 12px 0;background:#0B1C36d9;border:1.5px solid var(--gold);border-radius:18px;padding:12px 16px;text-align:center}
+#shotTitle{font-weight:800;font-size:17px}
+#shotHint{font-size:14px;opacity:.85;margin-top:4px}
+.shotBottom{margin:0 12px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center}
+#shutBtn{width:78px;height:78px;min-height:78px;padding:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #0B1C36aa,0 0 0 8px #fff}
+#shutBtn:active{transform:scale(.94)}
+#player{position:absolute;inset:0;z-index:7;background:#0B1C36}
+#pvCv{position:absolute;inset:0;width:100%;height:100%}
+.pvPanel{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,480px);background:#0B1C36d9;border:1.5px solid var(--gold);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;text-align:center}
+#pvMsg{font-weight:700;font-size:15px;min-height:1.2em}
+.pvPanel button{min-height:44px;font-size:15px;padding:0 16px}
+body.photo #fx{display:none}
 #changelog{justify-content:flex-start;padding-top:max(28px,env(safe-area-inset-top));gap:16px}
 #changelog h2{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0}
 .clog{width:min(92vw,460px);flex:1;min-height:0;overflow-y:auto;text-align:left;background:#0B1C36aa;border:1px solid #F6C34355;border-radius:18px;padding:14px 18px}
@@ -158,9 +176,12 @@ button.wide{width:100%}
     <div class="today" id="todayText"></div>
     <button class="go" id="goBtn">Kiste scannen</button>
     <a class="btn ghost" id="sPdf">Bauanleitung für heute</a>
+    <button class="ghost" id="progBtn">Baufortschritt</button>
     <div class="small" id="camNote"></div>
-    <button class="linkish" id="setBtn">Einstellungen</button>
-    <button class="verlink" id="verBtn" aria-label="Änderungsverlauf anzeigen"></button>
+    <div class="bottomlinks">
+      <button class="linkish" id="setBtn">Einstellungen</button>
+      <button class="verlink" id="verBtn" aria-label="Änderungsverlauf anzeigen"></button>
+    </div>
   </div>
 
   <div class="screen" id="changelog" style="display:none">
@@ -193,6 +214,11 @@ button.wide{width:100%}
       <div class="setitem" id="labelItem">
         <button class="ghost wide" id="labelBtn">QR-Aufkleber</button>
       </div>
+      <div class="setitem" id="phItem">
+        <div class="row" style="width:100%"><button class="ghost" id="bkBtn" style="flex:1">Fotos sichern</button><button class="ghost" id="imBtn" style="flex:1">Fotos importieren</button></div>
+        <input type="file" id="imFile" accept=".zip,application/zip,image/jpeg,.jpg,.jpeg" multiple hidden>
+        <div class="small" id="phStatus"></div>
+      </div>
     </div>
     <button class="go" id="setBack">Fertig</button>
   </div>
@@ -210,6 +236,41 @@ button.wide{width:100%}
   </div>
 
 
+  <img id="ghost" alt="" hidden>
+  <img id="shotPrev" alt="" hidden>
+  <div id="shotUI" style="display:none">
+    <div class="shotTop"><div id="shotTitle"></div><div id="shotHint"></div></div>
+    <div class="shotBottom">
+      <div class="row" id="shotLive">
+        <button class="ghost" id="ghostBtn">Geisterbild an</button>
+        <button id="shutBtn" aria-label="Foto aufnehmen"></button>
+        <button class="ghost" id="shotCancel">Abbrechen</button>
+      </div>
+      <div class="row" id="roundRow" style="display:none">
+        <button class="ghost" id="roundUndo">Letztes wiederholen</button>
+        <button class="go" id="roundDone">Fertig</button>
+      </div>
+      <div class="row" id="shotReview" style="display:none">
+        <button class="go" id="shotKeep">Übernehmen</button>
+        <button class="ghost" id="shotRetake">Wiederholen</button>
+      </div>
+    </div>
+  </div>
+  <div id="player" style="display:none">
+    <canvas id="pvCv"></canvas>
+    <div class="pvPanel">
+      <div id="pvMsg" role="status"></div>
+      <div class="row">
+        <button class="ghost" id="pvAgain">Nochmal</button>
+        <button class="ghost" id="pvSave">Als Video speichern</button>
+        <button class="go" id="pvShare" style="display:none">Video teilen</button>
+      </div>
+      <div class="row">
+        <button class="ghost" id="pvRetake">Heute neu fotografieren</button>
+        <button class="ghost" id="pvBack">Zurück</button>
+      </div>
+    </div>
+  </div>
   <div id="calUI" style="display:none">
     <div id="calText"></div>
     <div class="row">
@@ -330,10 +391,11 @@ let dayUnlocked=false; try{ dayUnlocked=sessionStorage.getItem('ak-day-unlocked'
 function showScreen(id){ ['start','settings','labelView','changelog'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
 function calStatusText(){ $('calStatus').textContent=lidQ?'Deckel ist eingemessen.':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetItem').style.display=(HAS_PDF&&lidQ)?'':'none'; }
 function openSettings(){ $('pinBox').style.display='none'; $('dayLabel').style.display='none'; $('dayBtn').style.display='';
-  ['calItem','labelItem'].forEach(k=>$(k).style.display=HAS_PDF?'':'none'); resetArm=false; $('resetBtn').textContent='Einmessung zurücksetzen'; calStatusText(); showScreen('settings'); }
+  ['calItem','labelItem','phItem'].forEach(k=>$(k).style.display=HAS_PDF?'':'none'); phStatusText(); bkFile=null; $('bkBtn').textContent='Fotos sichern'; resetArm=false; $('resetBtn').textContent='Einmessung zurücksetzen'; calStatusText(); showScreen('settings'); }
 $('setBtn').onclick=openSettings;
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['2.0','01.12.2026',['Neu: Baufortschritt – jeden Tag zwei Fotos (schräg vorne und hinten) mit Geisterbild vom Vortag','An Tag 24 zusätzlich 12 Fotos rundherum','Baufortschritt als Diashow mit Melodie, als Video speichern und teilen','Fotos sichern (ZIP) und auf einem anderen Gerät importieren','Einstellungen ganz unten bei der Version']],
  ['1.5','01.12.2026',['Startseite: „UNSERE LEGO“','Versionshinweis mit Änderungsverlauf']],
  ['1.4.1','01.12.2026',['Aufkleber wird unter der Animation vollständig abgedeckt']],
  ['1.4','01.12.2026',['Einstellungen statt „Anderen Tag ansehen“, neue PIN nur für „Tag wählen“','Deckel einmessen neu: Ecken antippen und verschieben, Eckkreise mit Ausschnitt, Lupe, „Fertig“','Genauere Erkennung über QR-Code und die Wangen des Schneemanns','Tageskarte klappt nach 5 Sekunden zusammen','QR-Aufkleber als PDF zum Teilen, mit Schnittmarken und drei Größen']],
@@ -342,7 +404,7 @@ const VERSIONS=[
  ['1.1.1','30.11.2026',['iPhone: Melodie spielt zuverlässig','Kamerafreigabe wird nicht ständig neu abgefragt']],
  ['1.1','30.11.2026',['App-Icon, Installation auf dem Home-Bildschirm, Offline-Speicher','PIN-Sperre für den Tagessprung']],
  ['1.0','30.11.2026',['Kiste scannen mit Melodie, Lichteffekten und Tageskarte','Rätsel-Tipps an Tag 1–4, Filmabend an Tag 5','24 Bauanleitungen mit Titelseite']]];
-$('verBtn').textContent='Version '+VERSIONS[0][0];
+$('verBtn').textContent='Version '+VERSIONS[0][0]; if(!HAS_PDF) $('progBtn').style.display='none';
 $('verBtn').onclick=()=>{ const box=$('clogList'); box.innerHTML='';
   VERSIONS.forEach(([v,d,items])=>{ const h=document.createElement('h3'); h.textContent='Version '+v; const sp=document.createElement('span'); sp.textContent=d; h.appendChild(sp); box.appendChild(h);
     const ul=document.createElement('ul'); items.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ul.appendChild(li); }); box.appendChild(ul); });
@@ -719,7 +781,163 @@ $('calCancel').onclick=()=>{ setLabelCover(lidQ); stopAll(); openSettings(); };
 $('againBtn').onclick=()=>{ unlockAudio(); celebrating=false; $('card').classList.remove('show'); celebrate(); };
 $('backBtn').onclick=()=>{ stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent='Kamera auf den Aufkleber der Kiste halten'; };
 // Direkt aus dem QR-Code geöffnet: Hinweis anzeigen
-document.addEventListener('visibilitychange',()=>{ if(document.hidden&&mode!=='cam'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } });
+// ---------- Baufortschritt: Fotos, Diashow, Video, Sicherung ----------
+const PH_DB='ak-fotos', PH_STORE='fotos', ROUND_N=12;
+let phDB=null;
+function phOpen(){ if(phDB) return Promise.resolve(phDB); return new Promise((res,rej)=>{ const r=indexedDB.open(PH_DB,1); r.onupgradeneeded=()=>r.result.createObjectStore(PH_STORE,{keyPath:'key'}); r.onsuccess=()=>{ phDB=r.result; res(phDB); }; r.onerror=()=>rej(r.error); }); }
+async function phAll(){ const db=await phOpen(); return new Promise((res,rej)=>{ const q=db.transaction(PH_STORE).objectStore(PH_STORE).getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
+async function phPut(rec){ const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); t.objectStore(PH_STORE).put(rec); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+async function phDel(keys){ if(!keys.length) return; const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); keys.forEach(k=>t.objectStore(PH_STORE).delete(k)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+const phKey=(d,kind,nr)=>`tag-${pad(d)}-${kind}${kind==='rund'?'-'+pad(nr):''}`;
+const phName=r=>`Adventskiste_Tag${pad(r.day)}_Beutel${pad(bagFor(r.day))}_${r.kind==='vorne'?'1-vorne':r.kind==='hinten'?'2-hinten':'3-rund-'+pad(r.nr)}.jpg`;
+const phDesc=r=>`Adventskiste;Tag=${pad(r.day)};Beutel=${pad(bagFor(r.day))};Ansicht=${r.kind};Nr=${pad(r.nr||0)}`;
+function parseId(str){ if(!str) return null;
+  let m=/Tag=(\d{1,2});.*Ansicht=(vorne|hinten|rund);Nr=(\d{1,2})/.exec(str); if(m) return {day:+m[1],kind:m[2],nr:+m[3]};
+  m=/Tag(\d{2})_Beutel\d{2}_(?:\d-)?(vorne|hinten|rund)(?:-(\d{2}))?/i.exec(str); if(m) return {day:+m[1],kind:m[2].toLowerCase(),nr:m[3]?+m[3]:0};
+  return null; }
+// --- EXIF: Beschreibung + Datum ins JPEG schreiben bzw. lesen (damit die Reihenfolge auch ohne Dateinamen rekonstruierbar ist)
+function exifDate(ts){ const d=new Date(ts), z=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}:${z(d.getMonth()+1)}:${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; }
+function withExif(jpg,desc,date){ const asc=s=>{ const o=new Uint8Array(s.length+1); for(let i=0;i<s.length;i++) o[i]=s.charCodeAt(i)&127; return o; };
+  const d1=asc(desc), d2=asc(date), o1=38, o2=o1+d1.length, tl=o2+d2.length, t=new Uint8Array(tl), v=new DataView(t.buffer);
+  t.set([0x49,0x49,0x2A,0]); v.setUint32(4,8,true); v.setUint16(8,2,true);
+  const ent=(at,tag,n,off)=>{ v.setUint16(at,tag,true); v.setUint16(at+2,2,true); v.setUint32(at+4,n,true); v.setUint32(at+8,off,true); };
+  ent(10,0x010E,d1.length,o1); ent(22,0x0132,d2.length,o2); v.setUint32(34,0,true); t.set(d1,o1); t.set(d2,o2);
+  const segLen=2+6+tl, seg=new Uint8Array(2+segLen); seg.set([0xFF,0xE1,segLen>>8,segLen&255,0x45,0x78,0x69,0x66,0,0]); seg.set(t,10);
+  let p=2; if(jpg[2]===0xFF&&jpg[3]===0xE0) p=4+((jpg[4]<<8)|jpg[5]); // JFIF-Kopf ersetzen
+  const out=new Uint8Array(2+seg.length+jpg.length-p); out.set([0xFF,0xD8]); out.set(seg,2); out.set(jpg.subarray(p),2+seg.length); return out; }
+function readExifDesc(u8){ let p=2; while(p+4<u8.length&&u8[p]===0xFF){ const mk=u8[p+1], len=(u8[p+2]<<8)|u8[p+3];
+    if(mk===0xE1&&u8[p+4]===0x45&&u8[p+5]===0x78){ const t=p+10, le=u8[t]===0x49, v=new DataView(u8.buffer,u8.byteOffset+t); const g16=o=>v.getUint16(o,le), g32=o=>v.getUint32(o,le);
+      const ifd=g32(4), n=g16(ifd); for(let i=0;i<n;i++){ const e=ifd+2+i*12; if(g16(e)===0x010E){ const cnt=g32(e+4), off=cnt>4?g32(e+8):e+8; let s=''; for(let k=0;k<cnt-1;k++) s+=String.fromCharCode(u8[t+off+k]); return s; } } return null; }
+    if(mk===0xDA) break; p+=2+len; } return null; }
+// --- ZIP (ohne Kompression) für die Sicherung, Lesen auch mit Kompression
+const CRC=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+const crc32=u=>{ let c=0xFFFFFFFF; for(let i=0;i<u.length;i++) c=CRC[(c^u[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+function makeZip(files){ const parts=[], cd=[]; let off=0; const enc=new TextEncoder();
+  files.forEach(f=>{ const nm=enc.encode(f.name), d=new Date(f.ts||Date.now()), dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)), dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate()), crc=crc32(f.data);
+    const h=new Uint8Array(30+nm.length), v=new DataView(h.buffer); v.setUint32(0,0x04034b50,true); v.setUint16(4,20,true); v.setUint16(6,0x0800,true); v.setUint16(8,0,true); v.setUint16(10,dt,true); v.setUint16(12,dd,true); v.setUint32(14,crc,true); v.setUint32(18,f.data.length,true); v.setUint32(22,f.data.length,true); v.setUint16(26,nm.length,true); h.set(nm,30);
+    const c=new Uint8Array(46+nm.length), w=new DataView(c.buffer); w.setUint32(0,0x02014b50,true); w.setUint16(4,20,true); w.setUint16(6,20,true); w.setUint16(8,0x0800,true); w.setUint16(12,dt,true); w.setUint16(14,dd,true); w.setUint32(16,crc,true); w.setUint32(20,f.data.length,true); w.setUint32(24,f.data.length,true); w.setUint16(28,nm.length,true); w.setUint32(42,off,true); c.set(nm,46);
+    parts.push(h,f.data); cd.push(c); off+=h.length+f.data.length; });
+  const cdLen=cd.reduce((s,c)=>s+c.length,0), e=new Uint8Array(22), ev=new DataView(e.buffer); ev.setUint32(0,0x06054b50,true); ev.setUint16(8,files.length,true); ev.setUint16(10,files.length,true); ev.setUint32(12,cdLen,true); ev.setUint32(16,off,true);
+  return new Blob([...parts,...cd,e],{type:'application/zip'}); }
+async function readZip(u8){ const v=new DataView(u8.buffer,u8.byteOffset,u8.byteLength); let e=-1; for(let i=u8.length-22;i>=Math.max(0,u8.length-66000);i--){ if(v.getUint32(i,true)===0x06054b50){ e=i; break; } } if(e<0) return [];
+  const n=v.getUint16(e+10,true); let p=v.getUint32(e+16,true); const out=[], dec=new TextDecoder();
+  for(let i=0;i<n;i++){ if(v.getUint32(p,true)!==0x02014b50) break; const meth=v.getUint16(p+10,true), csz=v.getUint32(p+20,true), nl=v.getUint16(p+28,true), xl=v.getUint16(p+30,true), cl=v.getUint16(p+32,true), lo=v.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl)); p+=46+nl+xl+cl; const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true); let data=u8.subarray(ds,ds+csz);
+    if(meth===8){ try{ data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); }catch(err){ continue; } } else if(meth!==0) continue;
+    out.push({name,data}); } return out; }
+
+// --- Aufnahme ---
+let shot={day:0,steps:[],i:0,nr:0,blob:null,ghostOn:true,roundCleared:false};
+const KIND_TXT={vorne:'schräg von vorne',hinten:'schräg von hinten'};
+async function camOn(){ const live=stream&&stream.getVideoTracks().some(t=>t.readyState==='live');
+  if(!live){ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false}); }
+  const v=$('cam'); if(v.srcObject!==stream) v.srcObject=stream; v.classList.add('on'); if(v.paused) await v.play(); }
+async function setGhost(kind){ const g=$('ghost'); if(g.dataset.url){ URL.revokeObjectURL(g.dataset.url); g.dataset.url=''; } g.hidden=true; if(kind==='rund'){ $('ghostBtn').style.display='none'; return; }
+  const all=await phAll().catch(()=>[]), prev=all.filter(r=>r.kind===kind&&r.day<shot.day).sort((a,b)=>b.day-a.day)[0];
+  $('ghostBtn').style.display=prev?'':'none'; if(!prev||!shot.ghostOn) return; const u=URL.createObjectURL(prev.blob); g.dataset.url=u; g.src=u; g.hidden=false; }
+function shotScreen(){ const kind=shot.steps[shot.i], d=shot.day, total=shot.steps.filter(k=>k!=='rund').length;
+  $('shotReview').style.display='none'; $('shotLive').style.display='flex'; $('shotPrev').hidden=true;
+  if(kind==='rund'){ $('shotTitle').textContent=`Tag ${d} · Finale: rundherum, Foto ${shot.nr+1} von ${ROUND_N}`; $('shotHint').textContent='Das Modell bleibt stehen. Geht nach jedem Foto ein Stück weiter um das Modell herum – immer mit gleichem Abstand.';
+    $('roundRow').style.display='flex'; $('roundUndo').style.display=shot.nr>0?'':'none'; $('roundDone').style.display=shot.nr>=6?'':'none'; $('ghostBtn').style.display='none'; }
+  else { $('shotTitle').textContent=`Tag ${d} · Foto ${shot.i+1} von ${total}: ${KIND_TXT[kind]}`;
+    $('shotHint').textContent='Schön wird das Video, wenn ihr jeden Tag von derselben Stelle fotografiert – richtet das Bild am Geisterbild vom Vortag aus.'; $('roundRow').style.display='none'; }
+  setGhost(kind); $('ghostBtn').textContent=shot.ghostOn?'Geisterbild aus':'Geisterbild an'; }
+async function startShots(d,steps){ document.body.classList.add('photo'); showScreen(''); $('hud').style.display='none';
+  shot={day:d,steps,i:0,nr:0,blob:null,ghostOn:shot.ghostOn!==false,roundCleared:false};
+  $('shotUI').style.display='flex'; try{ await camOn(); mode='photo'; shotScreen(); }catch(e){ endShots(); $('camNote').textContent='Kamera nicht verfügbar – Fotos gehen nur mit Kamera.'; } }
+function endShots(){ $('shotUI').style.display='none'; $('ghost').hidden=true; $('shotPrev').hidden=true; document.body.classList.remove('photo');
+  $('cam').classList.remove('on'); if(mode==='photo') mode='idle'; }
+async function grabFrame(){ const v=$('cam'), k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight)), c=document.createElement('canvas'); c.width=Math.round(v.videoWidth*k); c.height=Math.round(v.videoHeight*k);
+  c.getContext('2d').drawImage(v,0,0,c.width,c.height); return await new Promise(r=>c.toBlob(r,'image/jpeg',.86)); }
+async function saveShot(blob,kind,nr){ const rec={key:phKey(shot.day,kind,nr),day:shot.day,kind,nr:nr||0,ts:Date.now()};
+  const u8=new Uint8Array(await blob.arrayBuffer()); rec.blob=new Blob([withExif(u8,phDesc(rec),exifDate(rec.ts))],{type:'image/jpeg'});
+  await phPut(rec); try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} }
+async function nextStep(){ shot.i++; shot.nr=0; if(shot.i>=shot.steps.length){ endShots(); openPlayer('Gespeichert! So wächst euer Modell:'); return; } shotScreen(); }
+$('shutBtn').onclick=async()=>{ const kind=shot.steps[shot.i]; const blob=await grabFrame(); if(!blob) return;
+  if(kind==='rund'){ if(!shot.roundCleared){ const all=await phAll(); await phDel(all.filter(r=>r.day===shot.day&&r.kind==='rund').map(r=>r.key)); shot.roundCleared=true; }
+    await saveShot(blob,'rund',shot.nr+1); shot.nr++; flash(); if(shot.nr>=ROUND_N) nextStep(); else shotScreen(); return; }
+  shot.blob=blob; const p=$('shotPrev'); if(p.dataset.url) URL.revokeObjectURL(p.dataset.url); p.dataset.url=URL.createObjectURL(blob); p.src=p.dataset.url; p.hidden=false; $('ghost').hidden=true;
+  $('shotLive').style.display='none'; $('shotReview').style.display='flex'; $('shotHint').textContent='Gefällt euch das Foto? Sonst einfach wiederholen.'; };
+function flash(){ const f=document.createElement('div'); f.style.cssText='position:absolute;inset:0;background:#fff;opacity:.7;z-index:8;transition:opacity .25s;pointer-events:none'; $('stage').appendChild(f); requestAnimationFrame(()=>{ f.style.opacity='0'; }); setTimeout(()=>f.remove(),300); }
+$('shotKeep').onclick=async()=>{ await saveShot(shot.blob,shot.steps[shot.i]); shot.blob=null; nextStep(); };
+$('shotRetake').onclick=()=>{ shot.blob=null; shotScreen(); };
+$('roundUndo').onclick=async()=>{ if(shot.nr>0){ await phDel([phKey(shot.day,'rund',shot.nr)]); shot.nr--; shotScreen(); } };
+$('roundDone').onclick=()=>nextStep();
+$('ghostBtn').onclick=()=>{ shot.ghostOn=!shot.ghostOn; setGhost(shot.steps[shot.i]); $('ghostBtn').textContent=shot.ghostOn?'Geisterbild aus':'Geisterbild an'; };
+$('shotCancel').onclick=()=>{ endShots(); showScreen('start'); };
+$('progBtn').onclick=async()=>{ unlockAudio(); const d=chosenDay(); let all=[]; try{ all=await phAll(); }catch(e){ $('camNote').textContent='Fotos können auf diesem Gerät nicht gespeichert werden.'; return; }
+  const has=k=>all.some(r=>r.key===k); if(!d){ if(all.length) openPlayer(''); else $('camNote').textContent='Der Baufortschritt startet am 1. Dezember.'; return; }
+  const steps=['vorne','hinten'].filter(k=>!has(phKey(d,k))); if(d===24&&!all.some(r=>r.day===24&&r.kind==='rund')) steps.push('rund');
+  if(steps.length) startShots(d,steps); else openPlayer(''); };
+
+// --- Diashow ---
+let pv={frames:[],t0:0,raf:0,playing:false,rec:null,video:null};
+async function loadFrames(){ const all=await phAll(), out=[]; const by=k=>all.filter(r=>r.kind===k).sort((a,b)=>a.day-b.day||a.nr-b.nr);
+  for(const [k,label,hold] of [['vorne','von vorne',.8],['hinten','von hinten',.8],['rund','Finale',.28]]){ const list=by(k);
+    for(const r of list){ try{ const img=await createImageBitmap(r.blob); out.push({img,day:r.day,kind:k,label,hold,first:r===list[0]}); }catch(e){} } }
+  return out; }
+function drawCover(ctx,img,W2,H2,a){ const s=Math.max(W2/img.width,H2/img.height), w=img.width*s, h=img.height*s; ctx.globalAlpha=a; ctx.drawImage(img,(W2-w)/2,(H2-h)/2,w,h); ctx.globalAlpha=1; }
+function timeline(){ const fade=.3; let t=0; const seg=[]; pv.frames.forEach((f,i)=>{ const reps=f.kind==='rund'?2:1; seg.push({f,start:t,dur:f.hold}); t+=f.hold; }); 
+  const rund=pv.frames.filter(f=>f.kind==='rund'); rund.forEach(f=>{ seg.push({f,start:t,dur:f.hold}); t+=f.hold; }); // Finale zweimal drehen
+  return {seg,total:t+1.2,fade}; }
+function renderAt(tl,t,c){ const ctx=c.getContext('2d'), W2=c.width, H2=c.height; ctx.fillStyle='#0B1C36'; ctx.fillRect(0,0,W2,H2);
+  const i=tl.seg.findIndex(s=>t<s.start+s.dur); const k=i<0?tl.seg.length-1:i, s=tl.seg[k]; if(!s) return;
+  const prev=tl.seg[k-1], fin=Math.min(1,(t-s.start)/tl.fade);
+  if(prev&&fin<1&&s.f.kind!=='rund') drawCover(ctx,prev.f.img,W2,H2,1); drawCover(ctx,s.f.img,W2,H2,s.f.kind==='rund'?1:fin);
+  const u=Math.min(W2,H2)/390, txt=s.f.kind==='rund'?'Tag 24 · Finale':`Tag ${s.f.day} · ${s.f.label}`;
+  ctx.font=`800 ${Math.round(16*u)}px Montserrat, sans-serif`; const tw=ctx.measureText(txt).width, px=16*u, py=Math.max(18*u,(H2*.04));
+  ctx.fillStyle='rgba(11,28,54,.78)'; ctx.beginPath(); ctx.roundRect?ctx.roundRect(px,py,tw+28*u,34*u,17*u):ctx.rect(px,py,tw+28*u,34*u); ctx.fill();
+  ctx.fillStyle='#F6C343'; ctx.textBaseline='middle'; ctx.fillText(txt,px+14*u,py+17*u);
+  if(s.f.first&&t-s.start<1.2&&s.f.kind!=='rund'){ ctx.globalAlpha=Math.max(0,1-(t-s.start)/1.2); ctx.fillStyle='#fff'; ctx.font=`400 ${Math.round(34*u)}px "Archivo Black", sans-serif`; ctx.textAlign='center';
+    ctx.fillText(s.f.kind==='vorne'?'Von vorne':'Von hinten',W2/2,H2*.42); ctx.textAlign='left'; ctx.globalAlpha=1; } }
+function sizePv(){ const c=$('pvCv'), d=Math.min(2,devicePixelRatio||1); c.width=Math.round(innerWidth*d); c.height=Math.round(innerHeight*d); }
+function playShow(withMusic){ cancelAnimationFrame(pv.raf); const tl=timeline(); if(!pv.frames.length) return Promise.resolve();
+  pv.t0=performance.now(); pv.playing=true; if(withMusic&&tunes.jingle){ player.loop=true; playMelody(1); }
+  return new Promise(res=>{ const step=()=>{ const t=(performance.now()-pv.t0)/1000; renderAt(tl,Math.min(t,tl.total),$('pvCv'));
+    if(t<tl.total&&pv.playing) pv.raf=requestAnimationFrame(step); else { pv.playing=false; if(withMusic){ player.loop=false; try{player.pause()}catch(e){} } res(); } }; step(); }); }
+async function openPlayer(msg){ showScreen(''); $('hud').style.display='none'; document.body.classList.add('photo'); $('player').style.display='block'; sizePv();
+  $('pvMsg').textContent='Lade Fotos …'; $('pvShare').style.display='none'; pv.video=null;
+  pv.frames=await loadFrames().catch(()=>[]); const d=chosenDay(), all=await phAll().catch(()=>[]);
+  $('pvRetake').style.display=(d&&all.some(r=>r.day===d))?'':'none'; $('pvSave').style.display=pv.frames.length&&window.MediaRecorder?'':'none';
+  const days=new Set(pv.frames.map(f=>f.day)).size; $('pvMsg').textContent=pv.frames.length?(msg||`Baufortschritt: ${days} ${days===1?'Tag':'Tage'}`):'Noch keine Fotos.';
+  await playShow(true); }
+function closePlayer(){ pv.playing=false; cancelAnimationFrame(pv.raf); player.loop=false; try{player.pause()}catch(e){} $('player').style.display='none'; document.body.classList.remove('photo'); showScreen('start'); }
+$('pvAgain').onclick=()=>{ unlockAudio(); playShow(true); };
+$('pvBack').onclick=closePlayer;
+$('pvRetake').onclick=()=>{ const d=chosenDay(); if(!d) return; closePlayer(); startShots(d,d===24?['vorne','hinten','rund']:['vorne','hinten']); };
+$('pvSave').onclick=async()=>{ if(!window.MediaRecorder||!pv.frames.length) return; const c=$('pvCv');
+  const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm']; const mime=types.find(t=>{ try{ return MediaRecorder.isTypeSupported(t);}catch(e){ return false; } })||'';
+  const tracks=[...c.captureStream(30).getVideoTracks()]; let ac=null;
+  try{ const AC=window.AudioContext||window.webkitAudioContext; ac=new AC(); await ac.resume(); const ab=await ac.decodeAudioData(await (await fetch(tunes.jingle)).arrayBuffer()); const src=ac.createBufferSource(); src.buffer=ab; src.loop=true; const dst=ac.createMediaStreamDestination(); src.connect(dst); src.start(); tracks.push(...dst.stream.getAudioTracks()); }catch(e){}
+  const rec=new MediaRecorder(new MediaStream(tracks),mime?{mimeType:mime,videoBitsPerSecond:5e6}:undefined), chunks=[];
+  rec.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); }; const stopped=new Promise(r=>rec.onstop=r);
+  $('pvMsg').textContent='Video wird erstellt … bitte warten'; $('pvSave').disabled=true; rec.start(500); await playShow(false); rec.stop(); await stopped; try{ ac&&ac.close(); }catch(e){}
+  $('pvSave').disabled=false; const type=rec.mimeType||mime||'video/webm'; pv.video=new File([new Blob(chunks,{type})],'Adventskiste_Baufortschritt.'+(type.includes('mp4')?'mp4':'webm'),{type});
+  $('pvMsg').textContent='Video ist fertig.'; $('pvShare').style.display=''; };
+$('pvShare').onclick=()=>{ const f=pv.video; if(!f) return;
+  if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:'Baufortschritt'}).catch(()=>{}); return; }
+  const u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); };
+
+// --- Sichern & Importieren ---
+async function phStatusText(){ try{ const all=await phAll(), days=new Set(all.map(r=>r.day)).size; $('phStatus').textContent=all.length?`${all.length} Fotos von ${days} ${days===1?'Tag':'Tagen'} auf diesem Gerät.`:'Noch keine Fotos auf diesem Gerät.'; }catch(e){ $('phStatus').textContent=''; } }
+let bkFile=null;
+$('bkBtn').onclick=async()=>{ // 1. Tipp: Sicherung erstellen, 2. Tipp: teilen (iOS verlangt das Teilen direkt im Tipp)
+  if(bkFile){ const f=bkFile; bkFile=null; $('bkBtn').textContent='Fotos sichern';
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:'Adventskiste Fotos'}).catch(()=>{}); return; }
+    const u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); return; }
+  const all=(await phAll()).sort((a,b)=>phName(a).localeCompare(phName(b))); if(!all.length){ $('phStatus').textContent='Noch keine Fotos zum Sichern.'; return; }
+  $('phStatus').textContent='Sicherung wird erstellt …'; const files=[]; for(const r of all) files.push({name:phName(r),ts:r.ts,data:new Uint8Array(await r.blob.arrayBuffer())});
+  const d=new Date(); bkFile=new File([makeZip(files)],`Adventskiste_Fotos_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.zip`,{type:'application/zip'});
+  $('bkBtn').textContent='Sicherung teilen'; $('phStatus').textContent=`${all.length} Fotos bereit – jetzt „Sicherung teilen“ tippen (z. B. „In Dateien sichern“).`; };
+$('imBtn').onclick=()=>$('imFile').click();
+$('imFile').onchange=async()=>{ const fl=[...$('imFile').files]; $('imFile').value=''; if(!fl.length) return; $('phStatus').textContent='Importiere …'; let ok=0, skip=0;
+  const take=async(name,u8,ts)=>{ const id=parseId(readExifDesc(u8))||parseId(name); if(!id||id.day<1||id.day>24){ skip++; return; }
+    const rec={key:phKey(id.day,id.kind,id.nr),day:id.day,kind:id.kind,nr:id.kind==='rund'?(id.nr||1):0,ts:ts||Date.now(),blob:new Blob([u8],{type:'image/jpeg'})}; await phPut(rec); ok++; };
+  for(const f of fl){ const u8=new Uint8Array(await f.arrayBuffer());
+    if(u8[0]===0x50&&u8[1]===0x4B){ for(const e of await readZip(u8)) if(/\.jpe?g$/i.test(e.name)) await take(e.name.split('/').pop(),e.data); }
+    else if(u8[0]===0xFF&&u8[1]===0xD8) await take(f.name,u8,f.lastModified); else skip++; }
+  await phStatusText(); $('phStatus').textContent=`${ok} Fotos importiert${skip?`, ${skip} nicht erkannt`:''}. `+$('phStatus').textContent; };
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&mode!=='cam'&&mode!=='photo'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } });
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(location.hash==='#adventskiste') $('camNote').textContent='Tippe auf „Kiste scannen“ – dann leuchtet eure Kiste.';
 }

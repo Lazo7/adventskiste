@@ -16,6 +16,7 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | Bauanleitung | Öffnet die PDF des Tages im eigenen Betrachter (PDF.js) mit Seitenzahl, Zoom (+/−) und Schließen-Kreuz. Bereits geöffnete Anleitungen sind offline verfügbar. |
 | Ohne Kamera | Zeigt den Schneemann-Deckel als Bild; Antippen startet Animation und Melodie. |
 | Melodie | „Jingle Bells“ an allen Tagen, „Stille Nacht“ an Heiligabend (gemeinfrei, im Browser erzeugt). |
+| Baufortschritt | Nach dem Bauen zwei Fotos (schräg vorne/hinten) mit Geisterbild vom Vortag; an Tag 24 zusätzlich 12 Fotos rundherum. Danach Diashow aller Tage mit Melodie, als Video speicherbar. |
 | Version | Unten auf der Startseite; Tipp darauf zeigt „Was ist neu?“. |
 | Installierbar | Als App auf dem Home-Bildschirm (iOS: Teilen → „Zum Home-Bildschirm“, Android: „App installieren“). |
 
@@ -39,6 +40,14 @@ Zuordnung Tag → Beutel: Tag 1–5 = Beutel 2–6, Tag 6 = Beutel 1, ab Tag 7 =
 - **Einmessung zurücksetzen** – löscht die gespeicherte Einmessung (zweimal tippen).
 - **QR-Aufkleber** – erzeugt den Aufkleber als A4-PDF mit Schnittmarken in 9 × 12, 11,25 × 15 oder 14 × 18,75 cm und öffnet das Teilen-Menü. Auf 100 % drucken.
 
+### Baufortschritt
+
+- **Fotos:** Nach dem Bauen „Baufortschritt“ tippen → Foto schräg von vorne → Foto schräg von hinten (jeweils „Übernehmen“ oder „Wiederholen“). Das Geisterbild vom Vortag hilft, dieselbe Perspektive zu treffen.
+- **Tag 24:** danach 12 Fotos rundherum – das Modell bleibt stehen, nach jedem Foto ein Stück weitergehen.
+- **Ansehen:** Sind die Fotos des Tages da, spielt „Baufortschritt“ die Diashow. Dort: „Als Video speichern“ → „Video teilen“, „Heute neu fotografieren“.
+- **Verpasster Tag:** In den Einstellungen per „Tag wählen“ auf den Tag springen und nachfotografieren.
+- **Sichern/Übertragen:** Einstellungen → „Fotos sichern“ (ZIP, z. B. „In Dateien sichern“) bzw. „Fotos importieren“ auf dem anderen Gerät. Dateinamen und EXIF-Beschreibung enthalten Tag, Beutel und Ansicht, damit die Reihenfolge immer rekonstruierbar ist.
+
 ### Deckel einmessen
 
 Einmal pro Gerät nötig (Speicherung im Browser), und erneut, wenn der Aufkleber verschoben wurde. Der Aufkleber muss flach auf dem Deckel kleben.
@@ -61,6 +70,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 - **Animation:** SVG mit SMIL-Animationen; Texturen aus einem entzerrten Foto des Deckels (`assets/`): `lid.webp` (ganzer Deckel), `body.webp` und `hat.webp` (freigestellter Schneemann), `patch.webp` (Hintergrund unter dem Schneemann). Die Helligkeit wird ans Kamerabild angepasst.
 - **Audio:** Melodien werden mit `OfflineAudioContext` in WAV gerendert und über ein `<audio>`-Element abgespielt (funktioniert auf iOS auch bei Lautlos-Schalter und aktiver Kamera).
 - **PDF:** Anleitungen mit [PDF.js](https://mozilla.github.io/pdf.js/) 3.11 (Legacy-Build); der Aufkleber wird im Browser gezeichnet und als PDF zusammengesetzt (Teilen über Web Share API).
+- **Baufortschritt:** Fotos als JPEG mit EXIF-Beschreibung in IndexedDB (`ak-fotos`); Diashow auf Canvas, Video per `MediaRecorder` (Canvas-Stream + Melodie); Sicherung als unkomprimiertes ZIP, Import liest ZIP (auch komprimiert) und Einzelbilder.
 - **Offline:** Service Worker `sw.js` (Seite immer zuerst aus dem Netz, Bibliotheken und Bilder aus dem Cache, geöffnete Anleitungen werden mitgespeichert). Bei Änderungen an Dateien im Cache die Versionsnummer `CACHE` erhöhen.
 
 ### Dateien
