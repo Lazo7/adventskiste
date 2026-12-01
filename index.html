@@ -109,10 +109,12 @@ button.wide{width:100%}
    <defs>
     <path id="mouthP" d="M374,626 C395,702 505,712 554,607 C505,712 395,702 374,626Z"><animate attributeName="d" dur="3s" repeatCount="indefinite" keyTimes="0;.15;.7;.85;1" values="M374,626 C395,702 505,712 554,607 C505,712 395,702 374,626Z;M374,626 C395,702 505,712 554,607 C528,782 388,786 374,626Z;M374,626 C395,702 505,712 554,607 C528,782 388,786 374,626Z;M374,626 C395,702 505,712 554,607 C505,712 395,702 374,626Z;M374,626 C395,702 505,712 554,607 C505,712 395,702 374,626Z"/></path>
     <clipPath id="mClip"><use href="#mouthP"/></clipPath>
+    <clipPath id="lblClip"><polygon id="lblPoly" points="0,0"/></clipPath>
     <filter id="arLight" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR id="fR" type="linear" slope="1"/><feFuncG id="fG" type="linear" slope="1"/><feFuncB id="fB" type="linear" slope="1"/></feComponentTransfer></filter>
    </defs>
    <image id="arLid" href="assets/lid.webp" width="900" height="1210" style="display:none"/>
    <g filter="url(#arLight)">
+    <image id="arCover" href="assets/lid.webp" width="900" height="1210" clip-path="url(#lblClip)" style="display:none"/>
     <image id="arPatch" href="assets/patch.webp" width="900" height="1210"/>
     <g>
      <animateTransform attributeName="transform" type="rotate" dur="1.6s" repeatCount="indefinite" values="0 450 1210;-2 450 1210;2 450 1210;-1.2 450 1210;0 450 1210"/>
@@ -432,9 +434,14 @@ function setAR(quad){ const h=homog(TEX,quad); $('ar').style.transform=`matrix3d
 // Einmessung: Deckelecken + Wangenmitten, gespeichert im Koordinatensystem des QR-Codes (0..1)
 let lidQ=null, cheekQ=null, lidA=null;
 function setLidQ(cal,store=true){ lidQ=cal?cal.lid:null; cheekQ=null; lidA=null; trk.H=null; lidTarget=null; lidCur=null;
+  setLabelCover(lidQ);
   if(lidQ){ lidA=homog(TEX,lidQ); cheekQ=(cal.cheeks&&cal.cheeks.length===2)?cal.cheeks:CHEEKS_TEX.map(c=>hApply(lidA,c)); }
   if(store) try{ if(cal) localStorage.setItem('ak-lid-v2',JSON.stringify({lid:lidQ,cheeks:cal.cheeks||null})); else { localStorage.removeItem('ak-lid-v2'); localStorage.removeItem('ak-lid-v1'); } }catch(e){} }
 const trk={H:null,t:0,qr:null,qrT:0};
+// Aufkleber abdecken: Fläche des Aufklebers (inkl. Papierrand) in QR-Koordinaten -> mit dem Originaldeckel übermalen
+const LABEL_Q=(()=>{ const mg=.28, x0=-75/210-mg, x1=285/210+mg, y0=-150/210-mg, y1=330/210+mg; return [[x0,y0],[x1,y0],[x1,y1],[x0,y1]]; })();
+function setLabelCover(lq){ const c=$('arCover'); if(!lq){ c.style.display='none'; return; }
+  const inv=hInv(homog(TEX,lq)); $('lblPoly').setAttribute('points',LABEL_Q.map(p=>hApply(inv,p).map(v=>v.toFixed(1)).join(',')).join(' ')); c.style.display=''; }
 const CHEEKS_TEX=[[369,605],[562,587]], CHEEK_R=42;
 // Ausgleichsrechnung: Homographie aus mehr als 4 Punktpaaren (gewichtet)
 function normT(pts){ const cx0=pts.reduce((s,p)=>s+p[0],0)/pts.length, cy0=pts.reduce((s,p)=>s+p[1],0)/pts.length;
@@ -646,7 +653,7 @@ function drawLens(i){ const p=calPts[i], v=$('cam'), m=vmap(), LR=66, Z=3; let l
   drawMarker(cx,lx,ly,MR*Z*.55,i,true); cx.restore();
   cx.save(); cx.beginPath(); cx.arc(lx,ly,LR,0,7); cx.lineWidth=3; cx.strokeStyle='#F6C343'; cx.stroke(); cx.restore(); }
 function drawCalib(){ const m=vmap(); cx.save(); cx.lineWidth=3;
-  if(calFrozen){ const q=calFrozen.map(p=>toScr(p,m)); cx.strokeStyle='rgba(127,209,255,.8)'; cx.beginPath(); q.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])); cx.closePath(); cx.stroke(); }
+  if(calFrozen&&calPhase!=='check'){ const q=calFrozen.map(p=>toScr(p,m)); cx.strokeStyle='rgba(127,209,255,.8)'; cx.beginPath(); q.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])); cx.closePath(); cx.stroke(); }
   else if(calQR&&performance.now()-calQRt<400){ const q=calQR.map(p=>toScr(p,m)); cx.strokeStyle='#5BC07F'; cx.beginPath(); q.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])); cx.closePath(); cx.stroke(); }
   if(calPhase==='place'||calPhase==='adjust'){
     if(calPts.every(Boolean)){ cx.strokeStyle='rgba(246,195,67,.7)'; cx.lineWidth=2; cx.setLineDash([8,6]); cx.beginPath(); calPts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])); cx.closePath(); cx.stroke(); cx.setLineDash([]); }
@@ -668,15 +675,15 @@ $('calBtn').onclick=async()=>{ unlockAudio(); showScreen(''); $('calUI').style.d
   try{ await startCam('calib'); calAim(); }catch(e){ $('calUI').style.display='none'; showScreen('settings'); $('calStatus').textContent='Kamera nicht verfügbar – Einmessen geht nur mit Kamera.'; } };
 $('calShot').onclick=()=>{ if(calQR&&performance.now()-calQRt<700){ calFrozen=calQR.map(p=>p.slice()); $('cam').pause(); calPts=[null,null,null,null]; calPlaceText(); }
   else calSet('aim','Aufkleber nicht erkannt – etwas näher heran oder ruhiger halten, dann nochmal „Foto machen“.'); };
-$('calDone').onclick=()=>{ if(!calPts.every(Boolean)) return; lidCur=calPts.map(p=>p.slice()); setAR(lidCur); $('ar').classList.add('vis'); arPlay();
+$('calDone').onclick=()=>{ if(!calPts.every(Boolean)) return; { const m0=vmap(), inv0=hInv(homog(QU,calFrozen)); setLabelCover(calPts.map(p=>hApply(inv0,toVid(p,m0)))); } lidCur=calPts.map(p=>p.slice()); setAR(lidCur); $('ar').classList.add('vis'); arPlay();
   calSet('check','Sitzen Rahmen und Schneemann richtig auf dem Deckel? Dann speichern.'); };
-$('calEdit').onclick=()=>{ arStop(); lidCur=null; calPlaceText(); };
-$('calRedo').onclick=()=>calAim();
+$('calEdit').onclick=()=>{ arStop(); lidCur=null; setLabelCover(lidQ); calPlaceText(); };
+$('calRedo').onclick=()=>{ setLabelCover(lidQ); calAim(); };
 $('calSave').onclick=()=>{ const m=vmap(), inv=hInv(homog(QU,calFrozen)), lv=calPts.map(p=>toVid(p,m)), Ht=homog(TEX,lv);
   const ch=findCheeks($('cam'),m,CHEEKS_TEX.map(c=>hApply(Ht,c)),cheekR(Ht),2.6);
   setLidQ({lid:lv.map(p=>hApply(inv,p)),cheeks:ch?ch.map(p=>hApply(inv,p)):null});
   stopAll(); openSettings(); $('calStatus').textContent='Gespeichert – der Deckel ist eingemessen.'; };
-$('calCancel').onclick=()=>{ stopAll(); openSettings(); };
+$('calCancel').onclick=()=>{ setLabelCover(lidQ); stopAll(); openSettings(); };
 $('againBtn').onclick=()=>{ unlockAudio(); celebrating=false; $('card').classList.remove('show'); celebrate(); };
 $('backBtn').onclick=()=>{ stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent='Kamera auf den Aufkleber der Kiste halten'; };
 // Direkt aus dem QR-Code geöffnet: Hinweis anzeigen
