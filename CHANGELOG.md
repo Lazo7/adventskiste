@@ -2,6 +2,15 @@
 
 Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt diesen Verlauf in Kurzform. Bei neuen Änderungen die Liste `VERSIONS` in `index.html` und diese Datei ergänzen.
 
+## 2026-12-02
+
+### Version 2.2.1 – Aufkleber im Querformat
+- **QR-Aufkleber im Querformat 4 : 3:** gleiche Höhe wie bisher, dafür breiter. Der QR-Code sitzt links und ist rund 1,5-mal so groß, der Text („UNSERE Adventskiste für Karla, Andrea & Lazo – Hier scannen“) steht rechts daneben.
+- Größen **16 × 12 cm, 20 × 15 cm, 25 × 18,75 cm** (Höhen wie bisher 12 / 15 / 18,75 cm); die PDF ist jetzt A4 quer mit Schnittmarken.
+- Der neue Aufkleber hat eine eigene Kennung im QR-Code (`#adventskiste-q`). Die App erkennt, welcher Aufkleber auf der Kiste klebt, und deckt jeweils die richtige Fläche ab.
+- Die Einmessung merkt sich, mit welchem Aufkleber sie gemacht wurde. Klebt ein anderer Aufkleber auf der Kiste, leuchtet bis zum neuen Einmessen nur der Rahmen um den QR-Code, und die App weist darauf hin.
+- Offline-Cache auf v11.
+
 ## 2026-12-01
 
 ### Version 2.2 – Galerie im Baufortschritt

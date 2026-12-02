@@ -42,7 +42,7 @@ Zuordnung Tag → Beutel: Tag 1–5 = Beutel 2–6, Tag 6 = Beutel 1, ab Tag 7 =
 - **Bedruckte Steine statt Sticker** – zeigt überall die bedruckten Steine, die die Sticker ersetzen.
 - **Tüten je Beutel** – Anzahl der Tüten pro Beutelnummer in Bau-Reihenfolge (− / +); vorbelegt Beutel 2 und 3 mit je 2.
 - **Eigene Musik wählen / Standardmusik** – Musik für Diashow und Video im Baufortschritt; die Datei bleibt nur auf dem Gerät.
-- **QR-Aufkleber** – erzeugt den Aufkleber als A4-PDF mit Schnittmarken in 9 × 12, 11,25 × 15 oder 14 × 18,75 cm und öffnet das Teilen-Menü. Auf 100 % drucken.
+- **QR-Aufkleber** – erzeugt den Aufkleber im Querformat als A4-PDF (quer) mit Schnittmarken in 16 × 12, 20 × 15 oder 25 × 18,75 cm – QR-Code links, Text rechts und öffnet das Teilen-Menü. Auf 100 % drucken. Nach dem Wechsel auf einen neuen Aufkleber einmal „Deckel einmessen“.
 
 ### Nächsten Tag vorbereiten
 

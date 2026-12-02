@@ -83,7 +83,7 @@ a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;font-size:14px;min-height:44px}
 #labelView{overflow:auto;justify-content:flex-start;padding-top:max(24px,env(safe-area-inset-top))}
-#labelCv{position:static;inset:auto;width:min(62vw,300px);height:auto;aspect-ratio:3/4;border-radius:14px;box-shadow:0 8px 30px #0008;flex:none}
+#labelCv{position:static;inset:auto;width:min(90vw,440px);height:auto;aspect-ratio:4/3;border-radius:14px;box-shadow:0 8px 30px #0008;flex:none}
 .seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .seg button{background:#ffffff18;color:#fff;font-size:14px;min-height:44px;padding:0 14px;border:1px solid #ffffff44}
 .seg button.on{background:var(--gold);color:#0B1C36;border-color:var(--gold)}
@@ -299,15 +299,15 @@ button.wide{width:100%}
   </div>
 
   <div class="screen" id="labelView" style="display:none">
-    <canvas id="labelCv" width="720" height="960" aria-label="Vorschau QR-Aufkleber"></canvas>
+    <canvas id="labelCv" width="960" height="720" aria-label="Vorschau QR-Aufkleber"></canvas>
     <div class="seg" role="group" aria-label="Größe">
-      <button data-size="1">9 × 12 cm</button><button data-size="1.25">11,25 × 15 cm</button><button data-size="1.5625">14 × 18,75 cm</button>
+      <button data-size="1">16 × 12 cm</button><button data-size="1.25">20 × 15 cm</button><button data-size="1.5625">25 × 18,75 cm</button>
     </div>
     <div class="row">
       <button class="go" id="shareBtn">Als PDF teilen</button>
       <button class="ghost" id="labelBack">Zurück</button>
     </div>
-    <div class="small" id="labelNote">Die PDF ist A4 mit Schnittmarken. Auf 100 % drucken, nicht „an Seite anpassen“.</div>
+    <div class="small" id="labelNote">Die PDF ist A4 quer mit Schnittmarken. Auf 100 % drucken, nicht „an Seite anpassen“.</div>
   </div>
 
 
@@ -474,6 +474,7 @@ function openSettings(){ $('pinBox').style.display='none'; $('dayLabel').style.d
 $('setBtn').onclick=openSettings;
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['2.2.1','02.12.2026',['QR-Aufkleber im Querformat: gleiche Höhe, breiter, QR-Code links deutlich größer, Text rechts daneben','Größen 16 × 12, 20 × 15 und 25 × 18,75 cm, PDF auf A4 quer','Alter Aufkleber funktioniert weiter; nach dem Wechsel einmal den Deckel neu einmessen']],
  ['2.2','01.12.2026',['Baufortschritt öffnet jetzt eine Galerie','Oben die Sequenz zum Abspielen, darunter der Schalter vorne / hinten (an Tag 24 auch rundherum)','Unten einzelne Tage mit Pfeilen oder Wischen durchblättern, Tippen zeigt das Foto groß','„Heute fotografieren“ und „Neu fotografieren“ direkt in der Galerie']],
  ['2.1','01.12.2026',['Neu: „Nächsten Tag vorbereiten“ – Beutelnummer, Anzahl Tüten und benötigte Sticker mit Bild','Einstellungen: Tüten je Beutel eintragen (mit + und −)','Einstellungen: bedruckte Steine statt Sticker','Tageskarte zeigt, welche Sticker bzw. bedruckten Steine heute dran sind','Baufortschritt mit „Carol of the Bells“ oder eigener Musik']],
  ['2.0','01.12.2026',['Neu: Baufortschritt – jeden Tag zwei Fotos (schräg vorne und hinten) mit Geisterbild vom Vortag','An Tag 24 zusätzlich 12 Fotos rundherum','Baufortschritt als Diashow mit Melodie, als Video speichern und teilen','Fotos sichern (ZIP) und auf einem anderen Gerät importieren','Einstellungen ganz unten bei der Version']],
@@ -579,14 +580,14 @@ function drawBox(t){ // gezeichnete Kiste (ohne Kamera)
 function loop(ts){
   const t=ts/1000; cx.clearRect(0,0,W,H);
   if(mode==='box'){ const q=boxQuad(); setAR(q); $('ar').classList.add('vis'); if(celebrating&&Math.random()<(reduce?.08:.35)) burst(W/2,q[0][1]+20,3); }
-  if(mode==='cam' && lidQ && lidTarget){ const age=(performance.now()-lidSeen)/1000;
+  if(mode==='cam' && calOk() && lidTarget){ const age=(performance.now()-lidSeen)/1000;
     if(!lidCur) lidCur=lidTarget.map(p=>p.slice());
     else { const d=Math.max(...lidCur.map((p,i)=>Math.hypot(lidTarget[i][0]-p[0],lidTarget[i][1]-p[1]))), a=Math.min(.6,Math.max(.1,d/70));
       lidCur=lidCur.map((p,i)=>[p[0]+(lidTarget[i][0]-p[0])*a,p[1]+(lidTarget[i][1]-p[1])*a]); }
     setAR(lidCur); $('ar').classList.toggle('vis',age<1.2);
     if(celebrating&&age<1.2&&Math.random()<(reduce?.08:.35)){ const c=lidCenter(lidCur); burst(c.x,c.y,3); } }
   if(mode==='calib') drawCalib();
-  if(mode==='cam' && target && !lidQ){ const age=(performance.now()-lastSeen)/1000, a=Math.max(0,1-Math.max(0,age-.4)/1.2);
+  if(mode==='cam' && target && !calOk()){ const age=(performance.now()-lastSeen)/1000, a=Math.max(0,1-Math.max(0,age-.4)/1.2);
     if(a>0){ const q=expand(target,2.3); drawGlow(q,t,a); if(celebrating&&Math.random()<(reduce?.1:.45)){const c=center(q);burst(c.x,c.y,3);} } }
   // Schnee
   { cx.fillStyle='#fff'; snow.forEach(f=>{f.y+=f.s/H*(reduce?1:2.2);f.x+=Math.sin(t+f.w)*.0004;if(f.y>1)f.y=-.02;cx.globalAlpha=.75;cx.beginPath();cx.arc(f.x*W,f.y*H,f.r,0,7);cx.fill();}); cx.globalAlpha=1; }
@@ -611,15 +612,18 @@ function hInv(m){ const [a,b,c,d,e,f,g,h,i]=m, A=e*i-f*h, B=-(d*i-f*g), C=d*h-e*
 function setAR(quad){ const h=homog(TEX,quad); $('ar').style.transform=`matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,${h[8]})`; }
 // Einmessung: Deckelecken + Wangenmitten, gespeichert im Koordinatensystem des QR-Codes (0..1)
 let lidQ=null, cheekQ=null, lidA=null;
-function setLidQ(cal,store=true){ lidQ=cal?cal.lid:null; cheekQ=null; lidA=null; trk.H=null; lidTarget=null; lidCur=null;
+function setLidQ(cal,store=true){ lidQ=cal?cal.lid:null; calLbl=cal&&cal.lbl==='q'?'q':'p'; cheekQ=null; lidA=null; trk.H=null; lidTarget=null; lidCur=null;
   setLabelCover(lidQ);
   if(lidQ){ lidA=homog(TEX,lidQ); cheekQ=(cal.cheeks&&cal.cheeks.length===2)?cal.cheeks:CHEEKS_TEX.map(c=>hApply(lidA,c)); }
-  if(store) try{ if(cal) localStorage.setItem('ak-lid-v2',JSON.stringify({lid:lidQ,cheeks:cal.cheeks||null})); else { localStorage.removeItem('ak-lid-v2'); localStorage.removeItem('ak-lid-v1'); } }catch(e){} }
-const trk={H:null,t:0,qr:null,qrT:0};
+  if(store) try{ if(cal) localStorage.setItem('ak-lid-v2',JSON.stringify({lid:lidQ,cheeks:cal.cheeks||null,lbl:calLbl})); else { localStorage.removeItem('ak-lid-v2'); localStorage.removeItem('ak-lid-v1'); } }catch(e){} }
+const trk={H:null,t:0,qr:null,qrT:0,lbl:null};
 // Aufkleber abdecken: Fläche des Aufklebers (inkl. Papierrand) in QR-Koordinaten -> mit dem Originaldeckel übermalen
-const LABEL_Q=(()=>{ const mg=.28, x0=-75/210-mg, x1=285/210+mg, y0=-150/210-mg, y1=330/210+mg; return [[x0,y0],[x1,y0],[x1,y1],[x0,y1]]; })();
+// p = alter Hochformat-Aufkleber, q = Querformat (ab 2.2.1); Maße in Entwurfseinheiten, QR-Code bei (qx,qy) mit Kantenlänge qs
+const LBL={p:{w:360,h:480,qx:75,qy:150,qs:210},q:{w:640,h:480,qx:44,qy:84,qs:312}};
+function labelQ(t){ const g=LBL[t]||LBL.p, mg=58.8/g.qs, x0=-g.qx/g.qs-mg, x1=(g.w-g.qx)/g.qs+mg, y0=-g.qy/g.qs-mg, y1=(g.h-g.qy)/g.qs+mg; return [[x0,y0],[x1,y0],[x1,y1],[x0,y1]]; }
+let calLbl='p'; const calOk=()=>!!lidQ&&(!trk.lbl||trk.lbl===calLbl);
 function setLabelCover(lq){ const c=$('arCover'); if(!lq){ c.style.display='none'; return; }
-  const inv=hInv(homog(TEX,lq)); $('lblPoly').setAttribute('points',LABEL_Q.map(p=>hApply(inv,p).map(v=>v.toFixed(1)).join(',')).join(' ')); c.style.display=''; }
+  const inv=hInv(homog(TEX,lq)); $('lblPoly').setAttribute('points',labelQ(calLbl).map(p=>hApply(inv,p).map(v=>v.toFixed(1)).join(',')).join(' ')); c.style.display=''; }
 const CHEEKS_TEX=[[369,605],[562,587]], CHEEK_R=42;
 // Ausgleichsrechnung: Homographie aus mehr als 4 Punktpaaren (gewichtet)
 function normT(pts){ const cx0=pts.reduce((s,p)=>s+p[0],0)/pts.length, cy0=pts.reduce((s,p)=>s+p[1],0)/pts.length;
@@ -647,6 +651,7 @@ function setBright(k){ ['fR','fG','fB'].forEach(id=>$(id).setAttribute('slope',k
     for(let j=0;j<n;j++){ const t=j/n, x=x0+(x1-x0)*t, y=y0+(y1-y0)*t, c=cols[k%4];
       out+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="12" fill="${c}"><animate attributeName="opacity" dur="0.9s" begin="${(-(k%3)*0.3).toFixed(1)}s" repeatCount="indefinite" values="1;.25;.25;1"/></circle>`; k++; } }
   $('arLights').innerHTML=out; }
+window.__lbl={calOk:()=>calOk(),cal:()=>calLbl,set:v=>{trk.lbl=v;}};
 window.__ar={homog,hApply,hInv,homogLS:(a,b,c)=>homogLS(a,b,c),isPink:(r,g,b)=>isPink(r,g,b)};
 function lidCenter(q){ return {x:(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4, y:(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4}; }
 function boxQuad(){ const h=Math.min(H*.5,W*.78*1210/900), w=h*900/1210, x=(W-w)/2, y=Math.max(64,H*.09); return [[x,y],[x+w,y],[x+w,y+h],[x,y+h]]; }
@@ -665,39 +670,46 @@ $('card').addEventListener('click',e=>{ if(e.target.closest('button,a')) return;
 function celebrate(){
   celebrating=true; celebrateT=performance.now()/1000; $('hint').style.display='none';
   const d=chosenDay()||1; playMelody(d); showCard();
+  if(mode==='cam'&&lidQ&&!calOk()){ $('hint').textContent='Neuer Aufkleber erkannt – bitte in den Einstellungen „Deckel einmessen“.'; $('hint').style.display='block'; setTimeout(()=>{ if(celebrating) $('hint').style.display='none'; },7000); }
   arPlay();
   const c=mode==='cam'&&lidCur?lidCenter(lidCur):mode==='cam'&&target?center(expand(target,2.3)):{x:W/2,y:H*.3};
   burst(c.x,c.y,special?220:120); if(special) setTimeout(()=>burst(c.x,c.y,160),900);
 }
 // ---------- QR-Aufkleber als PDF (Teilen-Menü statt Drucken) ----------
 let labelSize=1, labelPdf=null, labelBusy=null;
-const LBL_URL=()=>location.origin+location.pathname+'#adventskiste';
-function drawLabel(c){ // Entwurf in 360×480 Einheiten, skaliert auf die Leinwand
-  const q=qrcode(0,'H'); q.addData(LBL_URL()); q.make(); const n=q.getModuleCount();
-  const x=c.getContext('2d'), k=c.width/360; x.setTransform(k,0,0,k,0,0);
-  const g=x.createLinearGradient(0,0,0,480); g.addColorStop(0,'#0E2342'); g.addColorStop(1,'#1C3F6B'); x.fillStyle=g; x.fillRect(0,0,360,480);
-  x.strokeStyle='rgba(246,195,67,.6)'; x.lineWidth=1.5; x.beginPath(); x.roundRect?x.roundRect(10,10,340,460,16):x.rect(10,10,340,460); x.stroke();
-  x.textAlign='center'; x.fillStyle='#F6C343'; x.font='800 14px Montserrat'; if('letterSpacing' in x) x.letterSpacing='4px'; x.fillText('UNSERE',180,52); if('letterSpacing' in x) x.letterSpacing='0px';
-  x.fillStyle='#fff'; x.font='40px "Archivo Black"'; x.fillText('Adventskiste',180,96);
-  x.font='700 16px Montserrat'; x.fillText('für Karla, Andrea & Lazo',180,126);
-  const qs=210,qx=75,qy=150,cs=qs/n; x.fillStyle='#fff'; x.beginPath(); x.roundRect?x.roundRect(qx-14,qy-14,qs+28,qs+28,14):x.rect(qx-14,qy-14,qs+28,qs+28); x.fill();
+const LBL_URL=()=>location.origin+location.pathname+'#adventskiste-q';
+function drawLabel(c){ // Querformat, Entwurf in 640×480 Einheiten, skaliert auf die Leinwand
+  const q=qrcode(0,'H'); q.addData(LBL_URL()); q.make(); const n=q.getModuleCount(), G=LBL.q;
+  const x=c.getContext('2d'), k=c.width/G.w; x.setTransform(k,0,0,k,0,0);
+  const g=x.createLinearGradient(0,0,0,G.h); g.addColorStop(0,'#0E2342'); g.addColorStop(1,'#1C3F6B'); x.fillStyle=g; x.fillRect(0,0,G.w,G.h);
+  x.strokeStyle='rgba(246,195,67,.6)'; x.lineWidth=1.5; x.beginPath(); x.roundRect?x.roundRect(10,10,G.w-20,G.h-20,16):x.rect(10,10,G.w-20,G.h-20); x.stroke();
+  const qs=G.qs,qx=G.qx,qy=G.qy,cs=qs/n,pad=16,cxq=qx+qs/2,cyq=qy+qs/2; x.fillStyle='#fff'; x.beginPath(); x.roundRect?x.roundRect(qx-pad,qy-pad,qs+2*pad,qs+2*pad,16):x.rect(qx-pad,qy-pad,qs+2*pad,qs+2*pad); x.fill();
   x.fillStyle='#0E2342'; for(let r=0;r<n;r++) for(let cc=0;cc<n;cc++) if(q.isDark(r,cc)) x.fillRect(qx+cc*cs,qy+r*cs,cs+.05,cs+.05);
-  x.fillStyle='#fff'; x.beginPath(); x.arc(180,qy+qs/2,19,0,7); x.fill(); x.fillStyle='#D7263D'; x.beginPath(); x.arc(180,qy+qs/2,15,0,7); x.fill();
-  x.fillStyle='#F6C343'; x.beginPath(); for(let i=0;i<10;i++){ const an=-Math.PI/2+i*Math.PI/5, rr=i%2?4:9; x.lineTo(180+rr*Math.cos(an),qy+qs/2+rr*Math.sin(an)); } x.fill();
-  x.fillStyle='#F6C343'; x.font='26px "Archivo Black"'; x.fillText('Hier scannen',180,qy+qs+56);
-  x.fillStyle='rgba(255,255,255,.85)'; x.font='600 13px Montserrat'; x.fillText('… und die Kiste leuchtet',180,qy+qs+80); }
+  x.fillStyle='#fff'; x.beginPath(); x.arc(cxq,cyq,27,0,7); x.fill(); x.fillStyle='#D7263D'; x.beginPath(); x.arc(cxq,cyq,22,0,7); x.fill();
+  x.fillStyle='#F6C343'; x.beginPath(); for(let i=0;i<10;i++){ const an=-Math.PI/2+i*Math.PI/5, rr=i%2?5.5:13; x.lineTo(cxq+rr*Math.cos(an),cyq+rr*Math.sin(an)); } x.fill();
+  // Text rechts neben dem QR-Code
+  const tx=(qx+qs+pad+G.w-14)/2, mw=G.w-14-(qx+qs+pad)-28;
+  const fit=(t,font,px,y)=>{ let p=px; do{ x.font=font.replace('#',p); p-=1; }while(x.measureText(t).width>mw&&p>8); x.fillText(t,tx,y); };
+  x.textAlign='center'; x.textBaseline='alphabetic';
+  x.fillStyle='#F6C343'; if('letterSpacing' in x) x.letterSpacing='4px'; fit('UNSERE','800 #px Montserrat',15,112); if('letterSpacing' in x) x.letterSpacing='0px';
+  x.fillStyle='#fff'; fit('Advents-','#px "Archivo Black"',42,162); fit('kiste','#px "Archivo Black"',42,208);
+  x.font='700 17px Montserrat'; fit('für Karla,','700 #px Montserrat',17,246); fit('Andrea & Lazo','700 #px Montserrat',17,268);
+  x.strokeStyle='rgba(246,195,67,.5)'; x.lineWidth=1.5; x.beginPath(); x.moveTo(tx-60,296); x.lineTo(tx+60,296); x.stroke();
+  x.fillStyle='#F6C343'; fit('Hier scannen','#px "Archivo Black"',28,340);
+  x.fillStyle='rgba(255,255,255,.85)'; fit('… und die Kiste leuchtet','600 #px Montserrat',14,366);
+  x.fillStyle='#F6C343'; x.beginPath(); x.moveTo(qx+qs+pad+10,cyq+0); x.lineTo(qx+qs+pad+24,cyq-10); x.lineTo(qx+qs+pad+24,cyq+10); x.fill(); }
 function latin1(str){ const map={'„':0x84,'“':0x93,'–':0x96,'×':0xD7,'…':0x85}; return Uint8Array.from([...str].map(ch=>map[ch]??(ch.charCodeAt(0)<256?ch.charCodeAt(0):63))); }
 async function buildLabelPdf(scale){
-  const c=document.createElement('canvas'); c.width=1200; c.height=1600; drawLabel(c);
+  const c=document.createElement('canvas'); c.width=1920; c.height=1440; drawLabel(c);
   const jpg=new Uint8Array(await (await new Promise(r=>c.toBlob(r,'image/jpeg',.95))).arrayBuffer());
-  const PW=595.28, PH=841.89, cm=28.3465, w=9*cm*scale, h=12*cm*scale, x0=(PW-w)/2, y0=(PH-h)/2+20;
+  const PW=841.89, PH=595.28, cm=28.3465, w=16*cm*scale, h=12*cm*scale, x0=(PW-w)/2, y0=(PH-h)/2+8;
   const f=v=>v.toFixed(2); let cs=`q ${f(w)} 0 0 ${f(h)} ${f(x0)} ${f(y0)} cm /Im1 Do Q\n0.5 G 0.6 w\n`;
   [[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]].forEach(([px,py],i)=>{ const sx=i===1||i===2?1:-1, sy=i>=2?1:-1;
     cs+=`${f(px+sx*4)} ${f(py)} m ${f(px+sx*18)} ${f(py)} l S\n${f(px)} ${f(py+sy*4)} m ${f(px)} ${f(py+sy*18)} l S\n`; });
-  const sz=scale===1?'9 × 12 cm':scale===1.25?'11,25 × 15 cm':'14 × 18,75 cm';
-  const t1=`Adventskiste – QR-Aufkleber ${sz}. An den Schnittmarken ausschneiden.`, t2='Auf 100 % drucken (nicht „an Seite anpassen“).';
+  const sz=scale===1?'16 × 12 cm':scale===1.25?'20 × 15 cm':'25 × 18,75 cm';
+  const t1=`Adventskiste – QR-Aufkleber ${sz} (Querformat). An den Schnittmarken ausschneiden. Auf 100 % drucken (nicht „an Seite anpassen“).`;
   const tx=(t,yy)=>{ const b=latin1(t); let esc=''; b.forEach(v=>{ esc+=(v===40||v===41||v===92)?'\\'+String.fromCharCode(v):(v<32||v>126)?'\\'+v.toString(8).padStart(3,'0'):String.fromCharCode(v); }); return `BT /F1 9 Tf 0.35 g ${f(x0)} ${f(yy)} Td (${esc}) Tj ET\n`; };
-  cs+=tx(t1,y0-34)+tx(t2,y0-46);
+  cs+=tx(t1,y0-15);
   const parts=[], offs=[]; let len=0; const push=d=>{ const u=typeof d==='string'?latin1(d):d; parts.push(u); len+=u.length; };
   push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
   const obj=(n,body,stream)=>{ offs[n]=len; push(`${n} 0 obj\n`); push(body); if(stream){ push('\nstream\n'); push(stream); push('\nendstream'); } push('\nendobj\n'); };
@@ -746,7 +758,7 @@ async function findQR(v,m,now){
   const s=Math.min(1,(full?1100:900)/Math.max(roi.w,roi.h)); off.width=Math.round(roi.w*s); off.height=Math.round(roi.h*s);
   octx.drawImage(v,roi.x,roi.y,roi.w,roi.h,0,0,off.width,off.height);
   const code=window.jsQR(octx.getImageData(0,0,off.width,off.height).data,off.width,off.height,{inversionAttempts:'dontInvert'});
-  if(code&&/adventskiste/i.test(code.data)){ const L=code.location; const pts=[L.topLeftCorner,L.topRightCorner,L.bottomRightCorner,L.bottomLeftCorner].map(p=>[roi.x+p.x/s,roi.y+p.y/s]); trk.qr=pts; trk.qrT=now; return pts; }
+  if(code&&/adventskiste/i.test(code.data)){ trk.lbl=/adventskiste-q/i.test(code.data)?'q':'p'; const L=code.location; const pts=[L.topLeftCorner,L.topRightCorner,L.bottomRightCorner,L.bottomLeftCorner].map(p=>[roi.x+p.x/s,roi.y+p.y/s]); trk.qr=pts; trk.qrT=now; return pts; }
   return null; }
 function cheekR(Hm){ /* Hm: Textur -> Video */ return CHEEKS_TEX.reduce((s,c)=>{ const a=hApply(Hm,c), b=hApply(Hm,[c[0]+CHEEK_R,c[1]]), d=hApply(Hm,[c[0],c[1]+CHEEK_R]); return s+(Math.hypot(b[0]-a[0],b[1]-a[1])+Math.hypot(d[0]-a[0],d[1]-a[1]))/4; },0); }
 function findCheeks(v,m,pred,r,win){ const out=[], size=2*r*win; if(size<12||size>m.vw) return null;
@@ -770,7 +782,7 @@ async function scanStep(){
   const qr=await findQR(v,m,now); if(tokNow!==scanTok) return;
   if(mode==='calib'){ if(qr){ calQR=qr; calQRt=now; } return; }
   if(qr){ target=qr.map(p=>{const s0=toScr(p,m); return {x:s0[0],y:s0[1]};}); lastSeen=now; }
-  if(lidQ&&cheekQ){ let Hn=null; // Hn: QR-Koordinaten -> Video
+  if(lidQ&&cheekQ&&calOk()){ let Hn=null; // Hn: QR-Koordinaten -> Video
     if(qr){ const Hq=homog(QU,qr), pred=cheekQ.map(c=>hApply(Hq,c)), ch=findCheeks(v,m,pred,cheekR(hMul(Hq,lidA)),2.6);
       Hn=ch?homogLS([...QU,...cheekQ],[...qr,...ch],[1,1,1,1,2.5,2.5]):Hq;
       if(ch&&!sane(lidQ.map(p=>hApply(Hn,p)),m)) Hn=Hq;
@@ -788,7 +800,7 @@ async function startCam(purpose){
   const live=stream&&stream.getVideoTracks().some(t=>t.readyState==='live');
   if(!live){ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false}); }
   const v=$('cam'); if(v.srcObject!==stream) v.srcObject=stream; v.classList.add('on'); if(v.paused) await v.play();
-  await loadJsQR(); mode=purpose||'cam'; trk.qr=null; trk.H=null; scanTok++; scanLoop(scanTok); }
+  await loadJsQR(); mode=purpose||'cam'; trk.qr=null; trk.H=null; trk.lbl=null; scanTok++; scanLoop(scanTok); }
 function stopAll(){ scanTok++; /* Kamera-Stream bleibt kurz offen, damit iOS nicht erneut fragt */ clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },120000); $('cam').classList.remove('on'); mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); arStop(); lidCur=null; lidTarget=null; $('arLid').style.display='none'; $('arPatch').style.display=''; setBright(1); $('calUI').style.display='none'; drag=null; }
 $('goBtn').onclick=async()=>{
   unlockAudio(); $('start').style.display='none'; $('hud').style.display='block'; $('hint').style.display='block';
@@ -859,7 +871,7 @@ $('calEdit').onclick=()=>{ arStop(); lidCur=null; setLabelCover(lidQ); calPlaceT
 $('calRedo').onclick=()=>{ setLabelCover(lidQ); calAim(); };
 $('calSave').onclick=()=>{ const m=vmap(), inv=hInv(homog(QU,calFrozen)), lv=calPts.map(p=>toVid(p,m)), Ht=homog(TEX,lv);
   const ch=findCheeks($('cam'),m,CHEEKS_TEX.map(c=>hApply(Ht,c)),cheekR(Ht),2.6);
-  setLidQ({lid:lv.map(p=>hApply(inv,p)),cheeks:ch?ch.map(p=>hApply(inv,p)):null});
+  setLidQ({lid:lv.map(p=>hApply(inv,p)),cheeks:ch?ch.map(p=>hApply(inv,p)):null,lbl:trk.lbl||'q'});
   stopAll(); openSettings(); $('calStatus').textContent='Gespeichert – der Deckel ist eingemessen.'; };
 $('calCancel').onclick=()=>{ setLabelCover(lidQ); stopAll(); openSettings(); };
 $('againBtn').onclick=()=>{ unlockAudio(); celebrating=false; $('card').classList.remove('show'); celebrate(); };
