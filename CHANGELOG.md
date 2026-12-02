@@ -16,6 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 2.3 | Schneemann steht auf, zwei Animationen (voll / leer) | siehe Abschnitt |
 | [2.2.2](https://github.com/Lazo7/adventskiste/tree/9ed997db76b9d1d9c69e75dce39d252c1b32d756) | Aufkleber wahlweise hoch oder quer | [`9ed997d`](https://github.com/Lazo7/adventskiste/commit/9ed997db76b9d1d9c69e75dce39d252c1b32d756) |
 | [2.2.1](https://github.com/Lazo7/adventskiste/tree/b20419c7392039dcf4b1ef290c0c38bc985f6f73) | Aufkleber im Querformat | [`b20419c`](https://github.com/Lazo7/adventskiste/commit/b20419c7392039dcf4b1ef290c0c38bc985f6f73) |
 | [2.2](https://github.com/Lazo7/adventskiste/tree/cbcfc748b04c7af74cde2b4c284a0cceea3abbc2) | Galerie im Baufortschritt | [`cbcfc74`](https://github.com/Lazo7/adventskiste/commit/cbcfc748b04c7af74cde2b4c284a0cceea3abbc2) |
@@ -31,6 +32,16 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-02
+
+### Version 2.3 – Schneemann steht auf
+- **Neue Animation:** Der Schneemann löst sich vom Deckel. Sein Oberkörper rollt sich wie ein Blatt Papier, das man an einer Kante hochzieht, mit leichter Krümmung nach oben und kommt dem Betrachter entgegen. Die untere Kante bleibt am Deckel.
+- **Deckel bleibt abgedeckt:** Wo der Schneemann war, liegt eine schlichte Fläche in Deckelfarbe mit Punkten (`assets/bg.webp`). Dazu fallen Schneeflocken, und ein weicher Schatten fällt unter den aufgerollten Teil.
+- **Erster Scan des Tages (Kiste voll):** Er richtet sich schwungvoll auf und wippt aufgeregt, grinst breit, und der Hut fliegt mit Salto und Funken hoch. Eine Sprechblase mit Geschenk sagt „Heute ist was drin! Schau in die Kiste!“. Melodie wie bisher.
+- **Jeder weitere Scan am selben Tag (Kiste leer):** Er richtet sich nur halb auf, schaut traurig und schüttelt den Kopf. Die Sprechblase mit Mond sagt „Heute ist die Kiste leer … Morgen wieder!“. Danach sinkt er zurück und schläft mit „Z Z Z“ ein. Dazu eine kurze, leise Melodie.
+- Neuer Tag ab **Mitternacht**. Wer über die Einstellungen einen anderen Tag wählt, sieht für diesen Tag wieder die volle Animation. „Nochmal“ auf der Tageskarte wiederholt dieselbe Animation.
+- Die **Lichterkette** leuchtet bei beiden Animationen.
+- Technik: Die Animation läuft auf einem Canvas im Deckel-Koordinatensystem und wird in Streifen perspektivisch gebogen. Die alte SVG-Animation (wackeln, grinsen) ist ersetzt.
+- Offline-Cache auf v13.
 
 ### Version 2.2.2 – Aufkleber wahlweise hoch oder quer
 <sub>Commit [`9ed997d`](https://github.com/Lazo7/adventskiste/commit/9ed997db76b9d1d9c69e75dce39d252c1b32d756)</sub>

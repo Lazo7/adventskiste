@@ -11,7 +11,7 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | Bereich | Was passiert |
 | --- | --- |
 | Kiste scannen | Kamera erkennt den QR-Aufkleber, legt Schneemann-Animation, Leuchtrahmen und Lichterkette perspektivisch auf den Deckel, spielt eine Melodie und zeigt die Tageskarte. |
-| Schneemann-Animation | Schneemann wackelt, Hut kippelt und hüpft, er grinst mit Zähnen, Wangen glühen, Augen blinzeln. Der Aufkleber wird dabei vollständig abgedeckt. |
+| Schneemann-Animation | Der Schneemann löst sich vom Deckel und rollt sich nach oben dem Betrachter entgegen; dahinter bleibt der Deckel in Deckelfarbe mit Schnee abgedeckt, der Aufkleber ebenso. Erster Scan des Tages: aufgeregt, Hut fliegt, „Heute ist was drin! Schau in die Kiste!“. Jeder weitere Scan am selben Tag: traurig, „Heute ist die Kiste leer … Morgen wieder!“, schläft ein. Neuer Tag ab Mitternacht. |
 | Tageskarte | Tag, Beutelnummer und Text des Tages. Klappt nach 5 Sekunden zu einer schmalen Leiste zusammen, Tipp klappt sie wieder auf. |
 | Bauanleitung | Öffnet die PDF des Tages im eigenen Betrachter (PDF.js) mit Seitenzahl, Zoom (+/−) und Schließen-Kreuz. Bereits geöffnete Anleitungen sind offline verfügbar. |
 | Ohne Kamera | Zeigt den Schneemann-Deckel als Bild; Antippen startet Animation und Melodie. |
@@ -104,4 +104,4 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **2.2.2**. Große neue Funktionen erhöhen die Hauptversion (1.3 Schneemann-Deckel, 2.0 Baufortschritt), Erweiterungen die Nebenversion, Korrekturen die dritte Stelle. Alle Versionen mit Inhalt und Link zum jeweiligen Commit stehen im [Änderungsverlauf](CHANGELOG.md).
+Aktuell: **2.3**. Große neue Funktionen erhöhen die Hauptversion (1.3 Schneemann-Deckel, 2.0 Baufortschritt), Erweiterungen die Nebenversion, Korrekturen die dritte Stelle. Alle Versionen mit Inhalt und Link zum jeweiligen Commit stehen im [Änderungsverlauf](CHANGELOG.md).

@@ -64,6 +64,7 @@ select option{color:#000}
 #ar{position:absolute;left:0;top:0;width:900px;height:1210px;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .35s;will-change:transform}
 #ar.vis{opacity:1}
 #ar svg{display:block;width:900px;height:1210px;overflow:visible}
+#ar #arCv{position:absolute;inset:auto;left:0;top:0;width:900px;height:1210px}
 #calUI{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,460px);background:#0B1C36ee;border:1.5px solid var(--gold);border-radius:22px;padding:16px 18px;text-align:center;z-index:5}
 #calText{font-weight:700;margin-bottom:12px}
 #calUI{pointer-events:none;background:#0B1C36d9;transition:opacity .2s}
@@ -175,30 +176,13 @@ button.wide{width:100%}
   <video id="cam" playsinline muted></video>
   <div id="ar"><svg id="arSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1210" width="900" height="1210">
    <defs>
-    <path id="mouthP" d="M374,626 C395,702 505,712 554,607 C505,712 395,702 374,626Z"><animate attributeName="d" dur="3s" repeatCount="indefinite" keyTimes="0;.15;.7;.85;1" values="M374,626 C395,702 505,712 554,607 C505,712 395,702 374,626Z;M374,626 C395,702 505,712 554,607 C528,782 388,786 374,626Z;M374,626 C395,702 505,712 554,607 C528,782 388,786 374,626Z;M374,626 C395,702 505,712 554,607 C505,712 395,702 374,626Z;M374,626 C395,702 505,712 554,607 C505,712 395,702 374,626Z"/></path>
-    <clipPath id="mClip"><use href="#mouthP"/></clipPath>
     <clipPath id="lblClip"><polygon id="lblPoly" points="0,0"/></clipPath>
     <filter id="arLight" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR id="fR" type="linear" slope="1"/><feFuncG id="fG" type="linear" slope="1"/><feFuncB id="fB" type="linear" slope="1"/></feComponentTransfer></filter>
    </defs>
    <image id="arLid" href="assets/lid.webp" width="900" height="1210" style="display:none"/>
    <g filter="url(#arLight)">
     <image id="arCover" href="assets/lid.webp" width="900" height="1210" clip-path="url(#lblClip)" style="display:none"/>
-    <image id="arPatch" href="assets/patch.webp" width="900" height="1210"/>
-    <g>
-     <animateTransform attributeName="transform" type="rotate" dur="1.6s" repeatCount="indefinite" values="0 450 1210;-2 450 1210;2 450 1210;-1.2 450 1210;0 450 1210"/>
-     <image href="assets/body.webp" width="900" height="1210"/>
-     <circle cx="369" cy="605" r="42" fill="#F07C9C" opacity="0"><animate attributeName="opacity" dur="3s" repeatCount="indefinite" keyTimes="0;.15;.7;.85;1" values="0;.5;.5;0;0"/></circle>
-     <circle cx="562" cy="587" r="42" fill="#F07C9C" opacity="0"><animate attributeName="opacity" dur="3s" repeatCount="indefinite" keyTimes="0;.15;.7;.85;1" values="0;.5;.5;0;0"/></circle>
-     <use href="#mouthP" fill="#5E0F1C" stroke="#3B2626" stroke-width="4" stroke-linejoin="round"/>
-     <g clip-path="url(#mClip)"><path d="M368,628 C395,704 505,714 558,604" stroke="#FFFFFF" stroke-width="24" fill="none"/><ellipse cx="462" cy="735" rx="50" ry="24" fill="#E8647C"/></g>
-     <ellipse cx="418" cy="554" rx="16" ry="0" fill="#F7F3E9"><animate attributeName="ry" dur="4s" repeatCount="indefinite" keyTimes="0;.88;.94;1" values="0;0;15;0"/></ellipse>
-     <ellipse cx="497" cy="549" rx="16" ry="0" fill="#F7F3E9"><animate attributeName="ry" dur="4s" repeatCount="indefinite" keyTimes="0;.88;.94;1" values="0;0;15;0"/></ellipse>
-     <g>
-      <animateTransform attributeName="transform" type="rotate" dur=".8s" repeatCount="indefinite" values="0 455 520;3 455 520;-3 455 520;0 455 520"/>
-      <animateTransform attributeName="transform" type="translate" additive="sum" dur=".8s" repeatCount="indefinite" values="0 0;0 -10;0 0;0 -4;0 0"/>
-      <image href="assets/hat.webp" width="900" height="1210"/>
-     </g>
-    </g>
+    <image id="arBg" href="assets/bg.webp" width="900" height="1210"/>
    </g>
    <g id="arGlow"><animate attributeName="opacity" dur="1.2s" repeatCount="indefinite" values=".75;1;.75"/>
     <rect x="0" y="0" width="900" height="1210" rx="12" fill="none" stroke="#F6C343" stroke-opacity=".14" stroke-width="56"/>
@@ -207,7 +191,7 @@ button.wide{width:100%}
     <rect x="0" y="0" width="900" height="1210" rx="12" fill="none" stroke="#FFF4C9" stroke-width="6"/>
     <g id="arLights"></g>
    </g>
-  </svg></div>
+  </svg><canvas id="arCv" width="900" height="1210"></canvas></div>
   <canvas id="fx"></canvas>
 
   <div class="screen" id="start">
@@ -475,6 +459,7 @@ function openSettings(){ $('pinBox').style.display='none'; $('dayLabel').style.d
 $('setBtn').onclick=openSettings;
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['2.3','02.12.2026',['Neue Schneemann-Animation: Er löst sich vom Deckel und rollt sich wie ein Blatt Papier nach oben, dem Betrachter entgegen','Dahinter bleibt der Deckel abgedeckt: schlichte Deckelfarbe mit Schneeflocken','Erster Scan des Tages: aufgeregt, Hut fliegt mit Funken, Sprechblase „Heute ist was drin! Schau in die Kiste!“','Jeder weitere Scan am selben Tag: schüttelt traurig den Kopf, „Heute ist die Kiste leer … Morgen wieder!“, schläft ein','Neuer Tag ab Mitternacht; Lichterkette bei beiden Animationen']],
  ['2.2.2','02.12.2026',['QR-Aufkleber: Umschalter Hochformat / Querformat in der Druckansicht','Hochformat ist wieder der ursprüngliche Aufkleber (9 × 12, 11,25 × 15, 14 × 18,75 cm, A4 hoch)','Beide Aufkleber werden erkannt; mit dem alten Aufkleber bleibt die bisherige Einmessung gültig']],
  ['2.2.1','02.12.2026',['QR-Aufkleber im Querformat: gleiche Höhe, breiter, QR-Code links deutlich größer, Text rechts daneben','Größen 16 × 12, 20 × 15 und 25 × 18,75 cm, PDF auf A4 quer','Alter Aufkleber funktioniert weiter; nach dem Wechsel einmal den Deckel neu einmessen']],
  ['2.2','01.12.2026',['Baufortschritt öffnet jetzt eine Galerie','Oben die Sequenz zum Abspielen, darunter der Schalter vorne / hinten (an Tag 24 auch rundherum)','Unten einzelne Tage mit Pfeilen oder Wischen durchblättern, Tippen zeigt das Foto groß','„Heute fotografieren“ und „Neu fotografieren“ direkt in der Galerie']],
@@ -509,6 +494,7 @@ $('resetBtn').onclick=()=>{ if(!resetArm){ resetArm=true; $('resetBtn').textCont
 const JINGLE="E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2";
 const CAROL_M="A#4:1 A4:.5 A#4:.5 G4:1 ";
 const CAROL=(CAROL_M.repeat(4)+"D5:1 C5:.5 D5:.5 A#4:1 ".repeat(4)+"A#5:1 A5:.5 A#5:.5 G5:1 ".repeat(4)+CAROL_M.repeat(2)+"G4:3").trim(); // Ostinato aus „Schtschedryk“ (Leontowytsch 1916), gemeinfrei
+const SLEEP="G5:1 E5:1 C5:1.5 G4:1 C5:3";
 const SILENT="G5:1.5 A5:.5 G5:1 E5:3 G5:1.5 A5:.5 G5:1 E5:3 D6:2 D6:1 B5:3 C6:2 C6:1 G5:3 A5:2 A5:1 C6:1.5 B5:.5 A5:1 G5:1.5 A5:.5 G5:1 E5:3";
 // Die Melodien werden einmal vorab in WAV-Dateien gerendert und über ein <audio>-Element abgespielt.
 // Grund: iOS schaltet Web Audio stumm (Lautlos-Schalter, Kamera aktiv) – ein <audio>-Element spielt zuverlässig.
@@ -521,7 +507,7 @@ function wavBlob(ch){ const n=ch.length, buf=new ArrayBuffer(44+n*2), v=new Data
 async function renderMelody(which){
   const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext; if(!OAC) return null;
   const silent=which!=='jingle'; // Glöckchen-Rassel nur bei Jingle Bells
-  const seq=({jingle:JINGLE,silent:SILENT,carol:CAROL})[which].split(' '), beat=({jingle:.3,silent:.42,carol:.34})[which], dur=seq.reduce((s,t)=>s+(+t.split(':')[1])*beat,0);
+  const seq=({jingle:JINGLE,silent:SILENT,carol:CAROL,sleep:SLEEP})[which].split(' '), beat=({jingle:.3,silent:.42,carol:.34,sleep:.4})[which], dur=seq.reduce((s,t)=>s+(+t.split(':')[1])*beat,0);
   const oc=new OAC(1,Math.ceil(SR*(LEAD+dur+1.3)),SR), master=oc.createGain(); master.gain.value=.45;
   const comp=oc.createDynamicsCompressor(); master.connect(comp); comp.connect(oc.destination);
   const bell=(t,f,len,vol)=>[[1,1],[2,.28],[3.01,.09]].forEach(([m,g])=>{const o=oc.createOscillator(),e=oc.createGain();o.type='sine';o.frequency.value=f*m;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol*g,t+.006);e.gain.exponentialRampToValueAtTime(.0001,t+len+.9);o.connect(e);e.connect(master);o.start(t);o.stop(t+len+1);});
@@ -530,7 +516,7 @@ async function renderMelody(which){
   const out=await oc.startRendering(); return URL.createObjectURL(wavBlob(out.getChannelData(0)));
 }
 const SILENCE_URL=URL.createObjectURL(wavBlob(new Float32Array(Math.round(SR*.25))));
-const tunes={}; const tunesReady=Promise.all(['jingle','silent','carol'].map(k=>renderMelody(k).then(u=>tunes[k]=u))).catch(()=>{});
+const tunes={}; const tunesReady=Promise.all(['jingle','silent','carol','sleep'].map(k=>renderMelody(k).then(u=>tunes[k]=u))).catch(()=>{});
 const player=new Audio(); player.setAttribute('playsinline',''); player.preload='auto';
 let unlocked=false; window.__ak={tunes,player};
 function unlockAudio(){ // muss direkt im Tipp-Ereignis laufen
@@ -611,7 +597,8 @@ function homog(src,dst){ const A=[],b=[];
 function hApply(h,[x,y]){ const w=h[6]*x+h[7]*y+h[8]; return [(h[0]*x+h[1]*y+h[2])/w,(h[3]*x+h[4]*y+h[5])/w]; }
 function hInv(m){ const [a,b,c,d,e,f,g,h,i]=m, A=e*i-f*h, B=-(d*i-f*g), C=d*h-e*g, det=a*A+b*B+c*C;
   return [A,-(b*i-c*h),b*f-c*e, B,a*i-c*g,-(a*f-c*d), C,-(a*h-b*g),a*e-b*d].map(v=>v/det); }
-function setAR(quad){ const h=homog(TEX,quad); $('ar').style.transform=`matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,${h[8]})`; }
+let arH=null;
+function setAR(quad){ const h=homog(TEX,quad); arH=h; $('ar').style.transform=`matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,${h[8]})`; }
 // Einmessung: Deckelecken + Wangenmitten, gespeichert im Koordinatensystem des QR-Codes (0..1)
 let lidQ=null, cheekQ=null, lidA=null;
 function setLidQ(cal,store=true){ lidQ=cal?cal.lid:null; calLbl=cal&&cal.lbl==='q'?'q':'p'; cheekQ=null; lidA=null; trk.H=null; lidTarget=null; lidCur=null;
@@ -644,9 +631,96 @@ try{ const j2=JSON.parse(localStorage.getItem('ak-lid-v2')||'null'), j1=JSON.par
   if(j2&&Array.isArray(j2.lid)&&j2.lid.length===4) setLidQ(j2,false); else if(Array.isArray(j1)&&j1.length===4) setLidQ({lid:j1},false); }catch(e){}
 
 const arSvg=$('arSvg'); try{ arSvg.pauseAnimations(); }catch(e){}
-function arPlay(){ try{ arSvg.setCurrentTime(0); arSvg.unpauseAnimations(); }catch(e){} }
-function arStop(){ try{ arSvg.pauseAnimations(); arSvg.setCurrentTime(0); }catch(e){} $('ar').classList.remove('vis'); }
-function setBright(k){ ['fR','fG','fB'].forEach(id=>$(id).setAttribute('slope',k.toFixed(3))); }
+// ---------- Schneemann: löst sich vom Deckel und rollt sich hoch (Canvas im Deckel-Koordinatensystem 900×1210) ----------
+// Stimmung „full“: erster Scan des Tages – aufgeregt, Hut hüpft, „Schau in die Kiste!“
+// Stimmung „empty“: jeder weitere Scan am selben Tag – schüttelt den Kopf, „Morgen wieder!“, schläft ein
+const SM={cv:$('arCv'),spr:document.createElement('canvas'),lay:document.createElement('canvas'),img:{},raf:0,t0:0,mood:'full',run:false,flakes:[],hop:-1,snowCol:'#F4F2EE'};
+const SM_OY=320, SM_HINGE=1040, SM_D=2000, SM_CX=450, SM_CY=605, SM_LC=320;
+SM.spr.width=900; SM.spr.height=1210+SM_OY; SM.lay.width=900; SM.lay.height=1210;
+SM.ctx=SM.cv.getContext('2d'); SM.sx=SM.spr.getContext('2d'); SM.lx=SM.lay.getContext('2d');
+for(let i=0;i<55;i++) SM.flakes.push({x:Math.random()*900,y:Math.random()*1210,r:2.5+Math.random()*4.5,s:40+Math.random()*70,w:Math.random()*6});
+SM.ready=Promise.all(['body','hat'].map(k=>new Promise(r=>{ const im=new Image(); im.onload=()=>{ SM.img[k]=im; r(); }; im.onerror=r; im.src='assets/'+k+'.webp'; })))
+  .then(()=>{ try{ const c=document.createElement('canvas'); c.width=c.height=8; const x=c.getContext('2d'); x.drawImage(SM.img.body,440,680,30,20,0,0,8,8); const d=x.getImageData(0,0,8,8).data; let r=0,g=0,b=0; for(let i=0;i<d.length;i+=4){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; } const n=d.length/4; SM.snowCol=`rgb(${r/n|0},${g/n|0},${b/n|0})`; }catch(e){} smDraw(0); });
+const clamp01=v=>Math.max(0,Math.min(1,v)), ease=v=>v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2, easeBack=v=>{ const c=1.9; return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2); };
+const lerp=(a,b,t)=>a+(b-a)*t, seg=(t,a,b)=>clamp01((t-a)/(b-a));
+function smPose(t,mood){ const A=reduce?.35:1, p={th:0,sway:0,hat:{dx:0,dy:0,rot:0},mouth:0,cheek:0,lid:0,bub:0,zzz:0,sad:0};
+  const blink=((t%3.3)>3.12)?1:0;
+  if(mood==='full'){
+    const r=seg(t,.35,1.35); p.th=54*easeBack(r);
+    if(t>1.35){ const k=Math.min(1,(t-1.35)/.4); p.th=54+6*A*k*Math.sin(2*Math.PI*1.7*(t-1.35)); p.sway=.05*A*k*Math.sin(2*Math.PI*.85*(t-1.35)); }
+    p.mouth=ease(seg(t,.5,1.1)); p.cheek=.55*seg(t,.4,1); p.lid=blink;
+    if(t>1.6){ const ph=(t-1.6)%2.6; if(ph<.95){ const q=ph/.95; p.hat.dy=-190*A*Math.sin(Math.PI*q); p.hat.rot=360*ease(q)*(reduce?0:1); p.hat.flip=true; } }
+    p.bub=easeBack(seg(t,1.5,1.9));
+  } else {
+    p.th=32*ease(seg(t,.35,1.8)); p.sad=seg(t,.3,.9); p.lid=Math.max(.45*seg(t,.5,1.2),blink);
+    if(t>1.8&&t<4.4){ const k=Math.min(1,(t-1.8)/.3)*Math.min(1,(4.4-t)/.3); p.sway=.07*A*k*Math.sin(2*Math.PI*1.25*(t-1.8)); }
+    p.hat.rot=-10*seg(t,.6,1.6); p.hat.dx=-14*seg(t,.6,1.6); p.hat.dy=8*seg(t,.6,1.6);
+    p.bub=easeBack(seg(t,2,2.4))*(1-seg(t,5.4,5.9));
+    if(t>4.4){ const s=ease(seg(t,4.4,6.2)); p.th=lerp(32,9,s); p.lid=Math.max(p.lid,lerp(.45,1,s)); p.hat.rot=lerp(-10,-22,s); p.hat.dx=lerp(-14,-34,s); p.hat.dy=lerp(8,30,s); }
+    if(t>6.2){ p.th=9+2.2*Math.sin(2*Math.PI*.28*(t-6.2)); p.zzz=seg(t,6.2,6.8); p.lid=1; }
+  }
+  return p; }
+function smSprite(p){ const x=SM.sx, O=SM_OY; x.clearRect(0,0,900,SM.spr.height); if(!SM.img.body) return;
+  x.drawImage(SM.img.body,0,O);
+  if(p.cheek>0){ x.fillStyle=`rgba(240,124,156,${p.cheek})`; [[369,605],[562,587]].forEach(([cx,cy])=>{ x.beginPath(); x.arc(cx,cy+O,42,0,7); x.fill(); }); }
+  if(p.sad>0){ x.save(); x.globalAlpha=p.sad; x.strokeStyle=SM.snowCol; x.lineWidth=20; x.lineCap='round'; x.beginPath(); x.moveTo(374,626+O); x.bezierCurveTo(395,702+O,505,712+O,554,607+O); x.stroke();
+    x.strokeStyle='#3B2626'; x.lineWidth=7; x.beginPath(); x.moveTo(418,694+O); x.bezierCurveTo(440,668+O,488,668+O,508,692+O); x.stroke(); x.restore(); }
+  else if(p.mouth>0){ const m=p.mouth, path=new Path2D(`M374,${626+O} C395,${702+O} 505,${712+O} 554,${607+O} C${lerp(505,528,m)},${lerp(712,782,m)+O} ${lerp(395,388,m)},${lerp(702,786,m)+O} 374,${626+O}Z`);
+    x.fillStyle='#5E0F1C'; x.fill(path); x.save(); x.clip(path); x.strokeStyle='#fff'; x.lineWidth=24; x.beginPath(); x.moveTo(368,628+O); x.bezierCurveTo(395,704+O,505,714+O,558,604+O); x.stroke();
+    x.fillStyle='#E8647C'; x.beginPath(); x.ellipse(462,735+O,50,24,0,0,7); x.fill(); x.restore(); x.strokeStyle='#3B2626'; x.lineWidth=4; x.lineJoin='round'; x.stroke(path); }
+  if(p.lid>0){ [[418,554],[497,549]].forEach(([cx,cy])=>{ x.save(); x.beginPath(); x.arc(cx,cy+O,18,0,7); x.clip(); x.fillStyle=SM.snowCol; x.fillRect(cx-18,cy+O-18,36,36*p.lid); x.restore();
+    if(p.lid>.95){ x.strokeStyle='#2B2B33'; x.lineWidth=4; x.lineCap='round'; x.beginPath(); x.arc(cx,cy+O-4,12,.15*Math.PI,.85*Math.PI); x.stroke(); } }); }
+  if(SM.img.hat){ x.save(); const hp=p.hat.flip?[458,330]:[455,520]; x.translate(hp[0]+p.hat.dx,hp[1]+O+p.hat.dy); x.rotate(p.hat.rot*Math.PI/180); x.drawImage(SM.img.hat,-hp[0],-hp[1]); x.restore(); } }
+function smCurve(s,th){ if(th<1e-4) return [s,0]; const R=SM_LC/th;
+  if(s<=SM_LC){ const a=s/R; return [R*Math.sin(a),R*(1-Math.cos(a))]; }
+  return [R*Math.sin(th)+(s-SM_LC)*Math.cos(th),R*(1-Math.cos(th))+(s-SM_LC)*Math.sin(th)]; }
+function smProj(s,th,sway){ const [u,z]=smCurve(s,th), k=SM_D/(SM_D-z); return {y:SM_CY+((SM_HINGE-u)-SM_CY)*k,k,dx:sway*s*k,z}; }
+function smPt(x,y,p){ const th=p.th*Math.PI/180, q=smProj(SM_HINGE-y,th,p.sway); return [SM_CX+(x-SM_CX)*q.k+q.dx,q.y]; }
+function smDraw(t){ const c=SM.ctx, p=smPose(t,SM.mood), th=p.th*Math.PI/180; c.clearRect(0,0,900,1210); smSprite(p);
+  // Schatten auf dem Deckel und Schnee im frei gewordenen Bereich
+  const lift=Math.sin(th); if(lift>.01){ const gy=SM_HINGE-150-160*lift, g=c.createRadialGradient(450,gy,10,450,gy,360);
+    g.addColorStop(0,`rgba(20,8,20,${.34*lift})`); g.addColorStop(1,'rgba(20,8,20,0)'); c.save(); c.translate(450,gy); c.scale(1,.62); c.translate(-450,-gy); c.fillStyle=g; c.fillRect(0,0,900,1210); c.restore(); }
+  if(SM.run){ c.fillStyle='rgba(255,255,255,.85)'; SM.flakes.forEach(f=>{ const y=(f.y+t*f.s)%1250-20, xx=f.x+Math.sin(t*.9+f.w)*14; c.beginPath(); c.arc(xx,y,f.r,0,7); c.fill(); }); }
+  // flacher Teil unterhalb der Knickkante
+  c.drawImage(SM.spr,0,SM_HINGE+SM_OY,900,1210-SM_HINGE,0,SM_HINGE,900,1210-SM_HINGE);
+  // aufgerollter Teil in Streifen (unten nach oben, damit der nähere Teil vorne liegt)
+  const L=SM.lx, H=18; L.clearRect(0,0,900,1210);
+  for(let y1=SM_HINGE;y1>-SM_OY+20;y1-=H){ const y0=y1-H, a=smProj(SM_HINGE-y1,th,p.sway), b=smProj(SM_HINGE-y0,th,p.sway), k=(a.k+b.k)/2, dx=(a.dx+b.dx)/2;
+    const dy0=b.y, dh=a.y-b.y+.9; if(dh<=0) continue; const dxl=SM_CX-SM_CX*k+dx;
+    L.drawImage(SM.spr,0,y0+SM_OY,900,H,dxl,dy0,900*k,dh);
+    const phi=Math.min(th,(SM_HINGE-y0)/SM_LC*th), sh=.2*Math.sin(phi); if(sh>.01){ L.save(); L.globalCompositeOperation='source-atop'; L.fillStyle=`rgba(40,20,50,${sh})`; L.fillRect(dxl,dy0,900*k,dh); L.restore(); } }
+  c.drawImage(SM.lay,0,0);
+  if(SM.mood==='full'&&SM.run&&t>1.6){ const ph=(t-1.6)%2.6, n=Math.floor((t-1.6)/2.6); if(ph<.25&&SM.hop!==n){ SM.hop=n; smBurst(smPt(455,330,p),26); } }
+  if(p.bub>0) smBubble(c,p,t); if(p.zzz>0) smZzz(c,p,t); }
+function smBurst(pt,n){ if(!arH) return; const s=hApply(arH,pt); burst(s[0],s[1],n); }
+function smBubble(c,p,t){ const full=SM.mood==='full', a=smPt(full?640:600,full?470:500,p), w=480, h=full?222:236, x0=Math.min(900-w-6,Math.max(6,a[0]-60)), y0=Math.max(8,a[1]-h-70), s=p.bub;
+  c.save(); c.translate(x0+w*.2,y0+h); c.scale(s,s); c.translate(-(x0+w*.2),-(y0+h)); c.globalAlpha=Math.min(1,s*1.3);
+  c.fillStyle='#fff'; c.strokeStyle='#0B1C36'; c.lineWidth=6; c.beginPath(); c.roundRect?c.roundRect(x0,y0,w,h,40):c.rect(x0,y0,w,h); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(x0+w*.16,y0+h-3); c.lineTo(x0+w*.1,y0+h+46); c.lineTo(x0+w*.32,y0+h-3); c.closePath(); c.fill(); c.stroke(); c.fillStyle='#fff'; c.fillRect(x0+w*.16,y0+h-8,w*.16,10);
+  if(full){ const gx=x0+76, gy=y0+h/2+8, j=Math.sin(t*9)*4; c.save(); c.translate(gx,gy+j); c.rotate(Math.sin(t*6)*.12);
+      c.fillStyle='#D7263D'; c.fillRect(-42,-26,84,62); c.fillStyle='#B81E33'; c.fillRect(-48,-40,96,22); c.fillStyle='#F6C343'; c.fillRect(-8,-40,16,76);
+      c.beginPath(); c.ellipse(-16,-48,16,10,-.5,0,7); c.ellipse(16,-48,16,10,.5,0,7); c.fill(); c.restore();
+    c.fillStyle='#0B1C36'; c.textAlign='left'; c.font='54px "Archivo Black", sans-serif'; c.fillText('Heute ist',x0+140,y0+86); c.fillText('was drin!',x0+140,y0+146);
+    c.fillStyle='#D7263D'; c.font='800 31px Montserrat, sans-serif'; c.fillText('Schau in die Kiste!',x0+140,y0+192); }
+  else { const mx=x0+72, my=y0+h/2; c.fillStyle='#F6C343'; c.beginPath(); c.arc(mx,my,40,0,7); c.fill(); c.fillStyle='#fff'; c.beginPath(); c.arc(mx+20,my-12,38,0,7); c.fill();
+    c.fillStyle='#F6C343'; [[mx+40,my+30,7],[mx-26,my-40,5]].forEach(([sx,sy,r])=>{ c.beginPath(); c.arc(sx,sy,r,0,7); c.fill(); });
+    c.fillStyle='#0B1C36'; c.textAlign='left'; c.font='800 33px Montserrat, sans-serif'; c.fillText('Heute ist die',x0+136,y0+66); c.fillText('Kiste leer …',x0+136,y0+106);
+    c.font='52px "Archivo Black", sans-serif'; c.fillStyle='#D7263D'; c.fillText('Morgen',x0+136,y0+166); c.fillText('wieder!',x0+136,y0+218); }
+  c.restore(); }
+function smZzz(c,p,t){ const a=smPt(560,430,p); c.save(); c.textAlign='center'; c.fillStyle='#fff'; c.strokeStyle='#0B1C36'; c.lineWidth=7;
+  for(let i=0;i<3;i++){ const q=((t*.45)+i/3)%1, x=a[0]+40+q*150+Math.sin(q*6+i)*16, y=a[1]-q*280, sz=50+q*60; c.globalAlpha=p.zzz*Math.sin(Math.PI*q);
+    c.font=`${sz|0}px "Archivo Black", sans-serif`; c.strokeText('Z',x,y); c.fillText('Z',x,y); } c.restore(); }
+function smLoop(){ if(!SM.run) return; smDraw((performance.now()-SM.t0)/1000); SM.raf=requestAnimationFrame(smLoop); }
+function smStart(mood){ SM.mood=mood||'full'; SM.t0=performance.now(); SM.hop=-1; SM.run=true; cancelAnimationFrame(SM.raf); SM.ready.then(()=>{ if(SM.run) smLoop(); }); }
+function smStop(){ SM.run=false; cancelAnimationFrame(SM.raf); smDraw(0); }
+// Stimmung: erster Scan des Tages (Kalendertag, Wechsel um Mitternacht) = „full“, danach „empty“
+let sessionMood=null;
+function dayKey(){ const n=new Date(); return `${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}|${chosenDay()||0}`; }
+function scanMood(){ if(sessionMood) return sessionMood; let last=null; try{ last=localStorage.getItem('ak-opened'); }catch(e){}
+  const key=dayKey(); sessionMood=last===key?'empty':'full'; try{ localStorage.setItem('ak-opened',key); }catch(e){} return sessionMood; }
+function arPlay(mood){ try{ arSvg.setCurrentTime(0); arSvg.unpauseAnimations(); }catch(e){} smStart(mood); }
+function arStop(){ try{ arSvg.pauseAnimations(); arSvg.setCurrentTime(0); }catch(e){} smStop(); $('ar').classList.remove('vis'); }
+function setBright(k){ ['fR','fG','fB'].forEach(id=>$(id).setAttribute('slope',k.toFixed(3))); SM.cv.style.filter=Math.abs(k-1)>.01?`brightness(${k.toFixed(3)})`:''; }
 { // Lichterkette rund um den Deckel
   const P=[[0,0],[900,0],[900,1210],[0,1210],[0,0]], cols=['#D7263D','#F6C343','#5BC07F','#7FD1FF']; let out='', k=0;
   for(let e=0;e<4;e++){ const [x0,y0]=P[e],[x1,y1]=P[e+1], L=Math.hypot(x1-x0,y1-y0), n=Math.round(L/100);
@@ -671,9 +745,9 @@ let cardT=0;
 $('card').addEventListener('click',e=>{ if(e.target.closest('button,a')) return; const c=$('card'); c.classList.toggle('mini'); clearTimeout(cardT); if(!c.classList.contains('mini')) cardT=setTimeout(()=>c.classList.add('mini'),8000); });
 function celebrate(){
   celebrating=true; celebrateT=performance.now()/1000; $('hint').style.display='none';
-  const d=chosenDay()||1; playMelody(d); showCard();
+  const d=chosenDay()||1, mood=scanMood(); if(mood==='empty') playUrl(tunes.sleep); else playMelody(d); showCard();
   if(mode==='cam'&&lidQ&&!calOk()){ $('hint').textContent='Neuer Aufkleber erkannt – bitte in den Einstellungen „Deckel einmessen“.'; $('hint').style.display='block'; setTimeout(()=>{ if(celebrating) $('hint').style.display='none'; },7000); }
-  arPlay();
+  arPlay(mood);
   const c=mode==='cam'&&lidCur?lidCenter(lidCur):mode==='cam'&&target?center(expand(target,2.3)):{x:W/2,y:H*.3};
   burst(c.x,c.y,special?220:120); if(special) setTimeout(()=>burst(c.x,c.y,160),900);
 }
@@ -827,11 +901,11 @@ async function startCam(purpose){
   if(!live){ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false}); }
   const v=$('cam'); if(v.srcObject!==stream) v.srcObject=stream; v.classList.add('on'); if(v.paused) await v.play();
   await loadJsQR(); mode=purpose||'cam'; trk.qr=null; trk.H=null; trk.lbl=null; scanTok++; scanLoop(scanTok); }
-function stopAll(){ scanTok++; /* Kamera-Stream bleibt kurz offen, damit iOS nicht erneut fragt */ clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },120000); $('cam').classList.remove('on'); mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); arStop(); lidCur=null; lidTarget=null; $('arLid').style.display='none'; $('arPatch').style.display=''; setBright(1); $('calUI').style.display='none'; drag=null; }
+function stopAll(){ scanTok++; /* Kamera-Stream bleibt kurz offen, damit iOS nicht erneut fragt */ clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },120000); $('cam').classList.remove('on'); mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); arStop(); lidCur=null; lidTarget=null; $('arLid').style.display='none'; setBright(1); $('calUI').style.display='none'; drag=null; }
 $('goBtn').onclick=async()=>{
-  unlockAudio(); $('start').style.display='none'; $('hud').style.display='block'; $('hint').style.display='block';
+  sessionMood=null; unlockAudio(); $('start').style.display='none'; $('hud').style.display='block'; $('hint').style.display='block';
   try{ if(!navigator.mediaDevices?.getUserMedia) throw 0; await startCam(); }
-  catch(e){ stopAll(); mode='box'; $('arLid').style.display=''; $('arPatch').style.display='none'; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
+  catch(e){ stopAll(); mode='box'; $('arLid').style.display=''; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
 };
 cv.addEventListener('click',()=>{ if(mode==='calib') return; unlockAudio(); if(mode==='box'&&!celebrating) celebrate(); });
 
@@ -901,7 +975,7 @@ $('calSave').onclick=()=>{ const m=vmap(), inv=hInv(homog(QU,calFrozen)), lv=cal
   stopAll(); openSettings(); $('calStatus').textContent='Gespeichert – der Deckel ist eingemessen.'; };
 $('calCancel').onclick=()=>{ setLabelCover(lidQ); stopAll(); openSettings(); };
 $('againBtn').onclick=()=>{ unlockAudio(); celebrating=false; $('card').classList.remove('show'); celebrate(); };
-$('backBtn').onclick=()=>{ stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent='Kamera auf den Aufkleber der Kiste halten'; };
+$('backBtn').onclick=()=>{ sessionMood=null; stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent='Kamera auf den Aufkleber der Kiste halten'; };
 // Direkt aus dem QR-Code geöffnet: Hinweis anzeigen
 // ---------- Baufortschritt: Fotos, Diashow, Video, Sicherung ----------
 const PH_DB='ak-fotos', PH_STORE='fotos', ROUND_N=12;
