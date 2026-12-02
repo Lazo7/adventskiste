@@ -1,10 +1,39 @@
 # Änderungsverlauf
 
-Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt diesen Verlauf in Kurzform. Bei neuen Änderungen die Liste `VERSIONS` in `index.html` und diese Datei ergänzen.
+Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt diesen Verlauf in Kurzform. Bei neuen Änderungen die Liste `VERSIONS` in `index.html`, diese Datei und den Git-Tag (`vX.Y` bzw. `vX.Y.Z`) ergänzen.
+
+## Versionierung
+
+Die Nummern folgen dem Schema **Haupt.Neben.Korrektur**:
+
+| Stelle | Wann erhöhen | Beispiel |
+|---|---|---|
+| **Hauptversion** (X.0) | große neue Funktion, die die App spürbar verändert | 1.3 Schneemann-Deckel, 2.0 Baufortschritt |
+| **Nebenversion** (X.Y) | neue Funktion oder sichtbare Erweiterung innerhalb eines Bereichs | 2.1 Nächsten Tag vorbereiten, 2.2.1 Aufkleber im Querformat |
+| **Korrektur** (X.Y.Z) | Fehlerbehebung oder kleine Anpassung ohne neue Funktion | 1.1.1 iPhone-Audio, 1.4.1 Aufkleber abgedeckt |
+
+Jede Version hat einen Git-Tag auf dem passenden Commit.
+
+| Version | Inhalt | Commit |
+|---|---|---|
+| [2.2.1](https://github.com/Lazo7/adventskiste/tree/v2.2.1) | Aufkleber im Querformat | [`v2.2.1`](https://github.com/Lazo7/adventskiste/commits/v2.2.1) |
+| [2.2](https://github.com/Lazo7/adventskiste/tree/v2.2) | Galerie im Baufortschritt | [`v2.2`](https://github.com/Lazo7/adventskiste/commits/v2.2) |
+| [2.1](https://github.com/Lazo7/adventskiste/tree/v2.1) | Nächsten Tag vorbereiten, bedruckte Steine, Musik | [`v2.1`](https://github.com/Lazo7/adventskiste/commits/v2.1) |
+| [2.0](https://github.com/Lazo7/adventskiste/tree/v2.0) | Baufortschritt | [`v2.0`](https://github.com/Lazo7/adventskiste/commits/v2.0) |
+| [1.5](https://github.com/Lazo7/adventskiste/tree/v1.5) | Startseite und Versionshinweis | [`v1.5`](https://github.com/Lazo7/adventskiste/commits/v1.5) |
+| [1.4.1](https://github.com/Lazo7/adventskiste/tree/v1.4.1) | Aufkleber unter der Animation abgedeckt | [`v1.4.1`](https://github.com/Lazo7/adventskiste/commits/v1.4.1) |
+| [1.4](https://github.com/Lazo7/adventskiste/tree/v1.4) | Einstellungen, Einmessen, Erkennung, Aufkleber-PDF | [`v1.4`](https://github.com/Lazo7/adventskiste/commits/v1.4) |
+| [1.3](https://github.com/Lazo7/adventskiste/tree/v1.3) | Schneemann-Deckel | [`v1.3`](https://github.com/Lazo7/adventskiste/commits/v1.3) |
+| [1.2](https://github.com/Lazo7/adventskiste/tree/v1.2) | Bauanleitung im eigenen Betrachter | [`v1.2`](https://github.com/Lazo7/adventskiste/commits/v1.2) |
+| [1.1.1](https://github.com/Lazo7/adventskiste/tree/v1.1.1) | iOS-Korrekturen | [`v1.1.1`](https://github.com/Lazo7/adventskiste/commits/v1.1.1) |
+| [1.1](https://github.com/Lazo7/adventskiste/tree/v1.1) | PWA, PIN | [`v1.1`](https://github.com/Lazo7/adventskiste/commits/v1.1) |
+| [1.0](https://github.com/Lazo7/adventskiste/tree/v1.0) | Erste Version | [`v1.0`](https://github.com/Lazo7/adventskiste/commits/v1.0) |
 
 ## 2026-12-02
 
 ### Version 2.2.1 – Aufkleber im Querformat
+<sub>Tag [`v2.2.1`](https://github.com/Lazo7/adventskiste/releases/tag/v2.2.1)</sub>
+
 - **QR-Aufkleber im Querformat 4 : 3:** gleiche Höhe wie bisher, dafür breiter. Der QR-Code sitzt links und ist rund 1,5-mal so groß, der Text („UNSERE Adventskiste für Karla, Andrea & Lazo – Hier scannen“) steht rechts daneben.
 - Größen **16 × 12 cm, 20 × 15 cm, 25 × 18,75 cm** (Höhen wie bisher 12 / 15 / 18,75 cm); die PDF ist jetzt A4 quer mit Schnittmarken.
 - Der neue Aufkleber hat eine eigene Kennung im QR-Code (`#adventskiste-q`). Die App erkennt, welcher Aufkleber auf der Kiste klebt, und deckt jeweils die richtige Fläche ab.
@@ -14,6 +43,8 @@ Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt
 ## 2026-12-01
 
 ### Version 2.2 – Galerie im Baufortschritt
+<sub>Tag [`v2.2`](https://github.com/Lazo7/adventskiste/releases/tag/v2.2)</sub>
+
 - „Baufortschritt“ öffnet jetzt eine **Galerie** statt direkt Kamera oder Diashow.
 - **Oben:** Vorschaubild der Sequenz mit Play-Knopf; Tipp spielt sie im Vollbild (mit „Als Video speichern“).
 - **Mitte:** antippbares Wort **„von vorne / von hinten“** (an Tag 24 zusätzlich „rundherum“). Es schaltet die Sequenz und das Tagesbild um. Die Sequenzen von vorne und von hinten enden mit dem Finale rundherum.
@@ -23,6 +54,8 @@ Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt
 - Offline-Cache auf v10.
 
 ### Version 2.1 – Nächsten Tag vorbereiten, bedruckte Steine, Musik
+<sub>Tag [`v2.1`](https://github.com/Lazo7/adventskiste/releases/tag/v2.1)</sub>
+
 - Neuer Menüpunkt **Nächsten Tag vorbereiten** auf der Startseite: zeigt Tag und Beutelnummer des nächsten Tages, wie viele Tüten mit dieser Nummer bereitgelegt werden müssen und ob der Stickerbogen gebraucht wird – mit Bild jedes Stickers aus der Anleitung.
 - **Tüten je Beutel** (Einstellungen): für jeden der 24 Beutel in Bau-Reihenfolge die Anzahl der Tüten, mit − und +. Vorbelegt: Beutel 2 und 3 je 2 Tüten, sonst 1.
 - **Bedruckte Steine statt Sticker** (Einstellungen): Wer die Sticker durch bedruckte Steine ersetzt, sieht statt „Sticker“ die passenden bedruckten Steine („ersetzt Sticker 25 – Michael-Jordan-Aufsteller“).
@@ -32,6 +65,8 @@ Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt
 - Offline-Cache auf v9.
 
 ### Version 2.0 – Baufortschritt
+<sub>Tag [`v2.0`](https://github.com/Lazo7/adventskiste/releases/tag/v2.0)</sub>
+
 - Neuer Menüpunkt **Baufortschritt** auf der Startseite: Nach dem Bauen macht man zwei Fotos (schräg von vorne, schräg von hinten); jedes Foto kann übernommen oder wiederholt werden.
 - **Geisterbild:** Das Foto vom Vortag liegt halbdurchsichtig über dem Kamerabild, damit jeden Tag aus derselben Perspektive fotografiert wird (abschaltbar).
 - **Finale an Tag 24:** zusätzlich 12 Fotos rundherum, selbst ausgelöst, „Letztes wiederholen“ möglich.
@@ -42,15 +77,21 @@ Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt
 - „Einstellungen“ sitzt jetzt ganz unten über dem Versionshinweis.
 
 ### Version 1.5 – Startseite und Versionshinweis
+<sub>Tag [`v1.5`](https://github.com/Lazo7/adventskiste/releases/tag/v1.5)</sub>
+
 - Startseite: „UNSERE LEGO“ über dem Titel.
 - Versionshinweis ganz unten auf der Startseite; Tipp darauf öffnet „Was ist neu?“ mit allen Versionen.
 
 ### Version 1.4.1 – Aufkleber unter der Animation abgedeckt
+<sub>Tag [`v1.4.1`](https://github.com/Lazo7/adventskiste/releases/tag/v1.4.1)</sub>
+
 - Die Fläche des Aufklebers (inkl. ca. 1,5 cm Papierrand) wird mit dem passenden Ausschnitt des Original-Deckelfotos übermalt – unter der Animation ist vom Aufkleber nichts mehr zu sehen.
 - Die Abdeckung wird aus dem QR-Code berechnet und passt damit zu jeder Druckgröße des Aufklebers.
 - In der Vorschau beim Einmessen wird die QR-Umrandung nicht mehr eingeblendet.
 
 ### Version 1.4 – Einstellungen, Einmessen, Erkennung, Tageskarte, Aufkleber-PDF
+<sub>Tag [`v1.4`](https://github.com/Lazo7/adventskiste/releases/tag/v1.4)</sub>
+
 - „Anderen Tag ansehen“ → **Einstellungen** (ohne PIN).
 - Einstellungen: Tag wählen (neue PIN), Deckel einmessen mit Statusanzeige, Einmessung zurücksetzen, QR-Aufkleber.
 - **Deckel einmessen neu:** Standbild, Ecken antippen und danach verschieben; Eckkreise mit ausgeschnittenem Viertel, das sich an den Deckelkanten ausrichtet; Lupe beim Ziehen; alle vier mit „Fertig“ bestätigen; Vorschau mit „Speichern“ / „Ecken korrigieren“. Das Hinweisfeld lässt Antippen durch und blendet sich beim Ziehen aus.
@@ -61,6 +102,8 @@ Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt
 - Kamera läuft nach dem Schließen einer Anleitung zuverlässig weiter.
 
 ### Version 1.3 – Schneemann-Deckel
+<sub>Tag [`v1.3`](https://github.com/Lazo7/adventskiste/releases/tag/v1.3)</sub>
+
 - Leuchtrahmen und Lichterkette folgen der Kontur des Deckels statt eines Rechtecks um den QR-Code.
 - Schneemann aus dem Deckelfoto freigestellt und animiert (Wackeln, Hut, Grinsen, Wangen, Blinzeln).
 - Erste Version von „Deckel einmessen“ (vier Ecken antippen).
@@ -69,18 +112,26 @@ Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt
 ## 2026-11-30
 
 ### Version 1.2 – Bauanleitung im eigenen Betrachter
+<sub>Tag [`v1.2`](https://github.com/Lazo7/adventskiste/releases/tag/v1.2)</sub>
+
 - PDFs öffnen in der App (PDF.js) mit Seitenzahl, Zoom und Schließen-Kreuz, das beim Antippen erscheint; Android-Zurück-Taste schließt.
 - iOS: Kamerabild bleibt nach „Zurück“ und erneutem Scannen im Vollbild.
 
 ### Version 1.1.1 – iOS-Korrekturen
+<sub>Tag [`v1.1.1`](https://github.com/Lazo7/adventskiste/releases/tag/v1.1.1)</sub>
+
 - Melodie wird vorab gerendert und über ein Audio-Element abgespielt (iOS hat Web Audio stummgeschaltet).
 - Kamerafreigabe wird wiederverwendet, damit iOS nicht bei jedem Scan neu fragt.
 
 ### Version 1.1 – PWA, PIN
+<sub>Tag [`v1.1`](https://github.com/Lazo7/adventskiste/releases/tag/v1.1)</sub>
+
 - App-Icon (Kalenderblatt mit Geschenkbox, Stern und Beutel), Manifest, Offline-Cache.
 - PIN-Sperre für den Tagessprung.
 
 ### Version 1.0 – Erste Version
+<sub>Tag [`v1.0`](https://github.com/Lazo7/adventskiste/releases/tag/v1.0)</sub>
+
 - Scan-App mit Melodie, Lichteffekten und Tageskarte; Rätsel-Tipps an Tag 1–4, Filmabend an Tag 5.
 - 24 Bauanleitungen als einzelne PDFs mit Titelseite und Tagesnummer.
 - QR-Aufkleber zum Drucken.
