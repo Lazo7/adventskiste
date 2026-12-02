@@ -16,7 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 2.3 | Schneemann steht auf, zwei Animationen (voll / leer) | siehe Abschnitt |
+| [2.3](https://github.com/Lazo7/adventskiste/tree/231b27b40f2f0b2af85ac9de9853311e50dd7ae5) | Schneemann steht auf, zwei Animationen (voll / leer) | [`231b27b`](https://github.com/Lazo7/adventskiste/commit/231b27b40f2f0b2af85ac9de9853311e50dd7ae5) |
 | [2.2.2](https://github.com/Lazo7/adventskiste/tree/9ed997db76b9d1d9c69e75dce39d252c1b32d756) | Aufkleber wahlweise hoch oder quer | [`9ed997d`](https://github.com/Lazo7/adventskiste/commit/9ed997db76b9d1d9c69e75dce39d252c1b32d756) |
 | [2.2.1](https://github.com/Lazo7/adventskiste/tree/b20419c7392039dcf4b1ef290c0c38bc985f6f73) | Aufkleber im Querformat | [`b20419c`](https://github.com/Lazo7/adventskiste/commit/b20419c7392039dcf4b1ef290c0c38bc985f6f73) |
 | [2.2](https://github.com/Lazo7/adventskiste/tree/cbcfc748b04c7af74cde2b4c284a0cceea3abbc2) | Galerie im Baufortschritt | [`cbcfc74`](https://github.com/Lazo7/adventskiste/commit/cbcfc748b04c7af74cde2b4c284a0cceea3abbc2) |
@@ -34,6 +34,8 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-02
 
 ### Version 2.3 – Schneemann steht auf
+<sub>Commit [`231b27b`](https://github.com/Lazo7/adventskiste/commit/231b27b40f2f0b2af85ac9de9853311e50dd7ae5)</sub>
+
 - **Neue Animation:** Der Schneemann löst sich vom Deckel. Sein Oberkörper rollt sich wie ein Blatt Papier, das man an einer Kante hochzieht, mit leichter Krümmung nach oben und kommt dem Betrachter entgegen. Die untere Kante bleibt am Deckel.
 - **Deckel bleibt abgedeckt:** Wo der Schneemann war, liegt eine schlichte Fläche in Deckelfarbe mit Punkten (`assets/bg.webp`). Dazu fallen Schneeflocken, und ein weicher Schatten fällt unter den aufgerollten Teil.
 - **Erster Scan des Tages (Kiste voll):** Er richtet sich schwungvoll auf und wippt aufgeregt, grinst breit, und der Hut fliegt mit Salto und Funken hoch. Eine Sprechblase mit Geschenk sagt „Heute ist was drin! Schau in die Kiste!“. Melodie wie bisher.
