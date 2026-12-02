@@ -16,6 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 2.3.2 | Baufortschritt quadratisch und aufrecht | siehe Abschnitt |
 | [2.3.1](https://github.com/Lazo7/adventskiste/tree/8ac02951335c77e8ba81083202ff647811b31bbd) | Runder Kopf | [`8ac0295`](https://github.com/Lazo7/adventskiste/commit/8ac02951335c77e8ba81083202ff647811b31bbd) |
 | [2.3](https://github.com/Lazo7/adventskiste/tree/231b27b40f2f0b2af85ac9de9853311e50dd7ae5) | Schneemann steht auf, zwei Animationen (voll / leer) | [`231b27b`](https://github.com/Lazo7/adventskiste/commit/231b27b40f2f0b2af85ac9de9853311e50dd7ae5) |
 | [2.2.2](https://github.com/Lazo7/adventskiste/tree/9ed997db76b9d1d9c69e75dce39d252c1b32d756) | Aufkleber wahlweise hoch oder quer | [`9ed997d`](https://github.com/Lazo7/adventskiste/commit/9ed997db76b9d1d9c69e75dce39d252c1b32d756) |
@@ -33,6 +34,14 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-02
+
+### Version 2.3.2 – Baufortschritt quadratisch und aufrecht
+- **Format 1 : 1:** Galerie, Diashow und Video zeigen von jedem Foto die quadratische Mitte. Die kurze Seite bleibt ganz, die lange wird gleichmäßig beschnitten. Das Originalfoto bleibt vollständig gespeichert und kommt auch so in die Sicherung. Das Video ist jetzt 1080 × 1080.
+- **Galerie:** Sequenz oben und Tagesbild unten sind gleich groß und quadratisch. Der Umschalter ist nur noch ein Wort: **Vorne**, **Hinten** bzw. an Tag 24 **Rundherum**.
+- **Fotografieren:** Ein quadratischer Rahmen zeigt den späteren Ausschnitt, außerhalb ist das Kamerabild abgedunkelt. Das Geisterbild vom Vortag liegt genau im Rahmen.
+- **Quer gehaltenes Handy oder iPad:** Beim Auslösen liest die App den Lagesensor und speichert das Foto aufrecht, der Rahmen zeigt dann „Wird aufrecht gespeichert“. Auf iPhone und iPad fragt das System einmal nach „Bewegung und Ausrichtung“. Ist die Displaydrehung an und die App dreht mit, wird nichts doppelt gedreht.
+- **Großansicht:** Neuer Knopf **„Drehen“** dreht das Foto in 90°-Schritten im Uhrzeigersinn und speichert es, auch für schon gemachte Fotos.
+- Offline-Cache auf v15.
 
 ### Version 2.3.1 – Runder Kopf
 <sub>Commit [`8ac0295`](https://github.com/Lazo7/adventskiste/commit/8ac02951335c77e8ba81083202ff647811b31bbd)</sub>

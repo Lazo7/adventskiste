@@ -52,7 +52,8 @@ Sticker-Tage: 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK` i
 
 ### Baufortschritt
 
-- **Galerie:** „Baufortschritt“ öffnet die Galerie. Oben die Sequenz (Tipp = Vollbild), in der Mitte das antippbare Wort „von vorne / von hinten / rundherum“, unten die Tage mit ‹ › oder Wischen; Tipp aufs Tagesbild zeigt es groß mit „Neu fotografieren“.
+- **Galerie:** „Baufortschritt“ öffnet die Galerie. Oben die Sequenz (Tipp = Vollbild), in der Mitte das antippbare Wort „Vorne / Hinten / Rundherum“, unten die Tage mit ‹ › oder Wischen – beide Vorschauen quadratisch und gleich groß. Tipp aufs Tagesbild zeigt es groß mit „Drehen“ und „Neu fotografieren“.
+- **Format:** Angezeigt und ins Video übernommen wird die quadratische Bildmitte; das Original bleibt gespeichert. Quer fotografierte Bilder werden über den Lagesensor automatisch aufrecht gespeichert.
 - **Fotos:** Nach dem Bauen in der Galerie „Heute fotografieren“ tippen → Foto schräg von vorne → Foto schräg von hinten (jeweils „Übernehmen“ oder „Wiederholen“). Das Geisterbild vom Vortag hilft, dieselbe Perspektive zu treffen.
 - **Tag 24:** danach 12 Fotos rundherum – das Modell bleibt stehen, nach jedem Foto ein Stück weitergehen.
 - **Ansehen:** Sequenz oben antippen. Im Vollbild: „Nochmal“, „Als Video speichern“ → „Video teilen“, „Zurück zur Galerie“.
@@ -104,4 +105,4 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **2.3.1**. Große neue Funktionen erhöhen die Hauptversion (1.3 Schneemann-Deckel, 2.0 Baufortschritt), Erweiterungen die Nebenversion, Korrekturen die dritte Stelle. Alle Versionen mit Inhalt und Link zum jeweiligen Commit stehen im [Änderungsverlauf](CHANGELOG.md).
+Aktuell: **2.3.2**. Große neue Funktionen erhöhen die Hauptversion (1.3 Schneemann-Deckel, 2.0 Baufortschritt), Erweiterungen die Nebenversion, Korrekturen die dritte Stelle. Alle Versionen mit Inhalt und Link zum jeweiligen Commit stehen im [Änderungsverlauf](CHANGELOG.md).
