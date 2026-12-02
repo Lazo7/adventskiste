@@ -150,6 +150,28 @@ body.photo #fx{display:none}
 .bagRow output{min-width:2ch;text-align:center;font:800 20px Montserrat,sans-serif}
 .switch{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;width:100%;justify-content:center;min-height:44px}
 .switch input{width:22px;height:22px;accent-color:#F6C343}
+#requests{justify-content:flex-start;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.reqbox{width:min(92vw,460px);display:flex;flex-direction:column;text-align:left}
+.reqbox[hidden],.reqmeta[hidden]{display:none}
+.reqbox h2{font:400 26px/1.1 "Archivo Black",sans-serif;margin:0 0 12px;text-align:center}
+.reqmeta{font-size:13px;opacity:.75;margin:-4px 0 8px;text-align:center}
+#reqTxt{width:100%;box-sizing:border-box;height:min(50dvh,480px);min-height:180px;border:1px solid #F6C34366;background:#0B1C36cc;color:#fff;border-radius:14px;padding:12px;font:500 16px/1.45 Montserrat,sans-serif;resize:vertical}
+#reqTxt::placeholder{color:#ffffff88}
+.reqnote{font-size:13px;opacity:.8;margin-top:6px;min-height:1.2em}
+.stackbtns{display:grid;gap:8px;margin-top:12px}
+.twobtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.threebtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.reqbox button{min-height:48px;padding:0 10px;font-size:16px}
+.reqbox button.go{box-shadow:0 0 0 2px #fff}
+.addreq{width:100%;margin-bottom:10px}
+.reqitems{display:grid;max-height:min(52dvh,500px);overflow:auto;border:1px solid #F6C34355;border-radius:14px;background:#0B1C36aa}
+.reqitem{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;border-top:1px solid #ffffff22}
+.reqitem:first-child{border-top:0}
+.reqtxt{border:0;background:transparent;color:#fff;text-align:left;padding:10px 12px;display:grid;gap:4px;min-width:0;min-height:0!important;font:500 15px/1.4 Montserrat,sans-serif}
+.reqtxt .tx{white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.reqtxt .dt{font-size:13px;opacity:.65}
+.reqitem .del{width:44px;height:44px;min-height:44px!important;margin:2px 2px 0 0;border-radius:10px;border:0;background:transparent;color:#ffffffaa;font-size:22px;padding:0}
+.reqempty{padding:14px 12px;opacity:.7;font-size:14px}
 #changelog{justify-content:flex-start;padding-top:max(28px,env(safe-area-inset-top));gap:16px}
 #changelog h2{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0}
 .clog{width:min(92vw,460px);flex:1;min-height:0;overflow-y:auto;text-align:left;background:#0B1C36aa;border:1px solid #F6C34355;border-radius:18px;padding:14px 18px}
@@ -238,7 +260,28 @@ button.wide{width:100%}
   <div class="screen" id="changelog" style="display:none">
     <h2>Was ist neu?</h2>
     <div class="clog" id="clogList"></div>
+    <button class="ghost" id="reqBtn">Requests</button>
     <button class="go" id="clogBack">Schließen</button>
+  </div>
+  <!-- Requests: Ideen und Wünsche für die App sammeln (wie in der Arbeitszeit-App) -->
+  <div class="screen" id="requests" style="display:none">
+    <div id="reqEdit" class="reqbox">
+      <h2 id="reqTitle">Neuer Request</h2>
+      <div class="reqmeta" id="reqMeta" hidden></div>
+      <textarea id="reqTxt" placeholder="Deine Idee – so ausführlich du willst …" aria-label="Text des Requests"></textarea>
+      <div class="reqnote" id="reqEditMsg"></div>
+      <div class="stackbtns">
+        <button class="ghost" id="reqListBtn">Abgegebene Requests</button>
+        <div class="twobtns"><button class="ghost" id="reqDone">Schließen</button><button class="go" id="reqSave">Speichern</button></div>
+      </div>
+    </div>
+    <div id="reqList" class="reqbox" hidden>
+      <h2>Abgegebene Requests</h2>
+      <button class="ghost addreq" id="reqNew">+ Neuer Request</button>
+      <div class="reqitems" id="reqItems"></div>
+      <div class="reqnote" id="reqMsg"></div>
+      <div class="threebtns"><button class="ghost" id="reqCopy">Kopieren</button><button class="ghost" id="reqTxtBtn">Als .txt</button><button class="go" id="reqClose">Fertig</button></div>
+    </div>
   </div>
 
   <div class="screen" id="settings" style="display:none">
@@ -454,13 +497,14 @@ addEventListener('resize',()=>{ if($('viewer').classList.contains('open')&&vDoc)
 const PIN_HASH='9e1ec162f773c04318ed5c3cb6a22854e4e75e712cc391b9343c47809562bd77';
 async function pinOk(v){ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('adventskiste:'+v)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===PIN_HASH; }catch(e){ return false; } }
 let dayUnlocked=false; try{ dayUnlocked=sessionStorage.getItem('ak-day-unlocked')==='1'; }catch(e){}
-function showScreen(id){ ['start','settings','labelView','changelog','prep','bags','gallery'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
+function showScreen(id){ ['start','settings','labelView','changelog','prep','bags','gallery','requests'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
 function calStatusText(){ $('calStatus').textContent=lidQ?'Deckel ist eingemessen.':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetItem').style.display=(HAS_PDF&&lidQ)?'':'none'; }
 function openSettings(){ $('pinBox').style.display='none'; $('dayLabel').style.display='none'; $('dayBtn').style.display='';
   ['calItem','labelItem','phItem','musItem'].forEach(k=>$(k).style.display=HAS_PDF?'':'none'); $('printedChk').checked=printed(); phStatusText(); bkFile=null; $('bkBtn').textContent='Fotos sichern'; resetArm=false; $('resetBtn').textContent='Einmessung zurücksetzen'; calStatusText(); showScreen('settings'); }
 $('setBtn').onclick=openSettings;
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['2.4','02.12.2026',['Neu: Requests – Ideen und Wünsche für die App sammeln, erreichbar über die Versionsseite','Bearbeiten, Löschen, Entwurf bleibt erhalten; alle Requests kopieren oder als .txt teilen','Requests sind in der Fotosicherung enthalten und werden beim Import zusammengeführt']],
  ['2.3.3','02.12.2026',['Geisterbild sitzt beim Fotografieren wieder genau im quadratischen Rahmen (war zu weit oben)']],
  ['2.3.2','02.12.2026',['Baufortschritt quadratisch: Galerie, Diashow und Video zeigen die Mitte jedes Fotos im Format 1 : 1, das Original bleibt gespeichert','Sequenz und Tagesbild gleich groß, Umschalter nur noch ein Wort: Vorne, Hinten, Rundherum','Beim Fotografieren zeigt ein quadratischer Rahmen den späteren Ausschnitt','Quer gehaltenes Handy oder iPad: Foto wird automatisch aufrecht gespeichert (Lagesensor)','Großansicht: „Drehen“ in 90°-Schritten, auch für schon gemachte Fotos']],
  ['2.3.1','02.12.2026',['Schneemann-Kopf zu einer runden Form ergänzt – wenn der Hut hüpft, ist der Kopf nicht mehr oben abgeschnitten','Linkes Auge vervollständigt, Hut liegt vor dem Kopf']],
@@ -1187,18 +1231,67 @@ $('bkBtn').onclick=async()=>{ // 1. Tipp: Sicherung erstellen, 2. Tipp: teilen (
   if(bkFile){ const f=bkFile; bkFile=null; $('bkBtn').textContent='Fotos sichern';
     if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:'Adventskiste Fotos'}).catch(()=>{}); return; }
     const u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); return; }
-  const all=(await phAll()).sort((a,b)=>phName(a).localeCompare(phName(b))); if(!all.length){ $('phStatus').textContent='Noch keine Fotos zum Sichern.'; return; }
+  const all=(await phAll()).sort((a,b)=>phName(a).localeCompare(phName(b))), reqs=getReqs(); if(!all.length&&!reqs.length){ $('phStatus').textContent='Noch keine Fotos zum Sichern.'; return; }
   $('phStatus').textContent='Sicherung wird erstellt …'; const files=[]; for(const r of all) files.push({name:phName(r),ts:r.ts,data:new Uint8Array(await r.blob.arrayBuffer())});
+  if(reqs.length) files.push({name:'Adventskiste_Requests.json',ts:Date.now(),data:new TextEncoder().encode(JSON.stringify({app:'adventskiste',requests:reqs},null,1))});
   const d=new Date(); bkFile=new File([makeZip(files)],`Adventskiste_Fotos_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.zip`,{type:'application/zip'});
-  $('bkBtn').textContent='Sicherung teilen'; $('phStatus').textContent=`${all.length} Fotos bereit – jetzt „Sicherung teilen“ tippen (z. B. „In Dateien sichern“).`; };
+  $('bkBtn').textContent='Sicherung teilen'; $('phStatus').textContent=`${all.length} Fotos${reqs.length?` und ${reqs.length} Requests`:''} bereit – jetzt „Sicherung teilen“ tippen (z. B. „In Dateien sichern“).`; };
 $('imBtn').onclick=()=>$('imFile').click();
-$('imFile').onchange=async()=>{ const fl=[...$('imFile').files]; $('imFile').value=''; if(!fl.length) return; $('phStatus').textContent='Importiere …'; let ok=0, skip=0;
+$('imFile').onchange=async()=>{ const fl=[...$('imFile').files]; $('imFile').value=''; if(!fl.length) return; $('phStatus').textContent='Importiere …'; let ok=0, skip=0, rq=0;
   const take=async(name,u8,ts)=>{ const id=parseId(readExifDesc(u8))||parseId(name); if(!id||id.day<1||id.day>24){ skip++; return; }
     const rec={key:phKey(id.day,id.kind,id.nr),day:id.day,kind:id.kind,nr:id.kind==='rund'?(id.nr||1):0,ts:ts||Date.now(),blob:new Blob([u8],{type:'image/jpeg'})}; await phPut(rec); ok++; };
   for(const f of fl){ const u8=new Uint8Array(await f.arrayBuffer());
-    if(u8[0]===0x50&&u8[1]===0x4B){ for(const e of await readZip(u8)) if(/\.jpe?g$/i.test(e.name)) await take(e.name.split('/').pop(),e.data); }
+    if(u8[0]===0x50&&u8[1]===0x4B){ for(const e of await readZip(u8)){ if(/\.jpe?g$/i.test(e.name)) await take(e.name.split('/').pop(),e.data); else if(/Requests\.json$/i.test(e.name)){ try{ rq+=mergeReqs(JSON.parse(new TextDecoder().decode(e.data)).requests); }catch(err){} } } }
     else if(u8[0]===0xFF&&u8[1]===0xD8) await take(f.name,u8,f.lastModified); else skip++; }
-  await phStatusText(); $('phStatus').textContent=`${ok} Fotos importiert${skip?`, ${skip} nicht erkannt`:''}. `+$('phStatus').textContent; };
+  await phStatusText(); $('phStatus').textContent=`${ok} Fotos importiert${rq?`, ${rq} Requests übernommen`:''}${skip?`, ${skip} nicht erkannt`:''}. `+$('phStatus').textContent; };
+
+// ---------- Requests (wie in der Arbeitszeit-App): ak-requests = [{ id, t:Text, c:angelegt, u:geändert }], Entwurf in ak-reqDraft ----------
+const lsJ={ get:k=>{ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set:(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function getReqs(){ const v=lsJ.get('ak-requests'); return Array.isArray(v)?v.filter(x=>x&&typeof x.t==='string'):[]; }
+function setReqs(list){ lsJ.set('ak-requests',list); renderReqBtn(); }
+const fullDate=t=>{ const d=new Date(t); return isNaN(d)?'':pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear(); };
+function renderReqBtn(){ const n=getReqs().length; $('reqBtn').textContent='Requests'+(n?' ('+n+')':''); }
+const RQ={edit:null,orig:''};
+function reqDirty(){ return RQ.edit&&$('reqTxt').value!==RQ.orig; }
+function showReqEdit(id,msg){ const r=id?getReqs().find(x=>x.id===id):null; RQ.edit=r?r.id:null;
+  $('reqEdit').hidden=false; $('reqList').hidden=true; $('reqTitle').textContent=r?'Request bearbeiten':'Neuer Request';
+  $('reqMeta').hidden=!r; if(r) $('reqMeta').textContent='Angelegt am '+fullDate(r.c)+(r.u?' · geändert am '+fullDate(r.u):'');
+  $('reqTxt').value=r?r.t:(lsJ.get('ak-reqDraft')||''); RQ.orig=$('reqTxt').value;
+  $('reqEditMsg').textContent=msg||(r?'„Speichern“ überschreibt diesen Request.':'Der Entwurf bleibt erhalten, bis du ihn speicherst.');
+  $('reqListBtn').textContent='Abgegebene Requests ('+getReqs().length+')'; }
+function showReqList(msg){ RQ.edit=null; $('reqEdit').hidden=true; $('reqList').hidden=false; const list=getReqs().slice().reverse();
+  $('reqItems').innerHTML=list.length?list.map(r=>'<div class="reqitem"><button class="reqtxt" data-req="'+escH(r.id)+'"><span class="tx">'+escH(r.t)+'</span><span class="dt">'+fullDate(r.c)+(r.u?' · geändert '+fullDate(r.u):'')+'</span></button>'+
+    '<button class="del" data-reqdel="'+escH(r.id)+'" aria-label="Request löschen">×</button></div>').join(''):'<div class="reqempty">Noch keine Requests abgegeben.</div>';
+  $('reqMsg').textContent=msg||(list.length?'Antippen zum Bearbeiten.':''); $('reqItems').scrollTop=0; }
+const leaveReq=()=>!reqDirty()||confirm('Änderungen an diesem Request verwerfen?');
+$('reqBtn').onclick=()=>{ showReqEdit(null); showScreen('requests'); };
+$('reqTxt').addEventListener('input',e=>{ if(!RQ.edit){ const v=e.target.value; if(v.trim()) lsJ.set('ak-reqDraft',v); else try{ localStorage.removeItem('ak-reqDraft'); }catch(err){} } });
+$('reqSave').onclick=()=>{ const t=$('reqTxt').value.replace(/\s+$/,'');
+  if(!t.trim()){ $('reqEditMsg').textContent=RQ.edit?'Der Text ist leer. Zum Löschen in der Liste auf × tippen.':'Schreib zuerst deine Idee.'; return; }
+  const list=getReqs(), now=new Date().toISOString();
+  if(RQ.edit){ const r=list.find(x=>x.id===RQ.edit); if(r&&r.t!==t){ r.t=t; r.u=now; setReqs(list); } showReqList('Änderung gespeichert.'); }
+  else { list.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,c:now}); setReqs(list); try{ localStorage.removeItem('ak-reqDraft'); }catch(e){}
+    showReqEdit(null,'Request gespeichert. Das Feld ist frei für die nächste Idee.'); } };
+$('reqListBtn').onclick=()=>{ if(leaveReq()) showReqList(); };
+$('reqNew').onclick=()=>showReqEdit(null);
+$('reqDone').onclick=()=>{ if(leaveReq()) showScreen('changelog'); };
+$('reqClose').onclick=()=>showScreen('changelog');
+$('reqItems').addEventListener('click',e=>{ const d=e.target.closest('[data-reqdel]');
+  if(d){ if(!confirm('Diesen Request löschen? Das lässt sich nicht rückgängig machen.')) return; setReqs(getReqs().filter(x=>x.id!==d.dataset.reqdel)); showReqList('Request gelöscht.'); return; }
+  const r=e.target.closest('[data-req]'); if(r) showReqEdit(r.dataset.req); });
+function reqsText(){ return getReqs().map((r,i)=>'Request '+(i+1)+' ('+fullDate(r.c)+(r.u?', geändert '+fullDate(r.u):'')+')\n'+r.t).join('\n\n'); }
+$('reqCopy').onclick=()=>{ const v=reqsText(); if(!v){ $('reqMsg').textContent='Die Liste ist leer.'; return; }
+  const fallback=()=>{ $('reqMsg').textContent='Kopieren nicht möglich – nutze „Als .txt“.'; };
+  try{ navigator.clipboard.writeText(v).then(()=>{ $('reqMsg').textContent='Alle Requests kopiert.'; },fallback); }catch(e){ fallback(); } };
+$('reqTxtBtn').onclick=async()=>{ const v=reqsText(); if(!v){ $('reqMsg').textContent='Die Liste ist leer.'; return; }
+  const d=new Date(), name=`adventskiste-requests-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.txt`;
+  try{ const file=new File([v],name,{type:'text/plain'}); if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:name}); $('reqMsg').textContent='Als .txt geteilt.'; return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([v],{type:'text/plain;charset=utf-8'})); a.download=name; document.body.appendChild(a); a.click(); a.remove(); $('reqMsg').textContent='Als .txt gespeichert.'; };
+function mergeReqs(inc){ if(!Array.isArray(inc)) return 0; const list=getReqs(); let n=0;
+  inc.filter(x=>x&&typeof x.t==='string'&&x.id).forEach(x=>{ const o=list.find(y=>y.id===x.id); if(!o){ list.push(x); n++; } else if((x.u||x.c||'')>(o.u||o.c||'')){ Object.assign(o,x); n++; } });
+  list.sort((a,b)=>(a.c||'').localeCompare(b.c||'')); setReqs(list); return n; }
+renderReqBtn();
 // ---------- Sticker / bedruckte Steine je Bautag (aus den Anleitungen ermittelt) ----------
 // [Nummer, Beschreibung, Anzahl, Bild]
 const STK={

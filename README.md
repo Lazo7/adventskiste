@@ -18,6 +18,7 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | Melodie | „Jingle Bells“ an allen Tagen, „Stille Nacht“ an Heiligabend (gemeinfrei, im Browser erzeugt). |
 | Baufortschritt | Galerie: oben die Sequenz, darunter der Schalter vorne/hinten, unten die einzelnen Tage zum Durchblättern. Fotos: zwei pro Tag (schräg vorne/hinten) mit Geisterbild vom Vortag; an Tag 24 zusätzlich 12 Fotos rundherum. Diashow aller Tage mit „Carol of the Bells“ (Glocken-Motiv aus „Schtschedryk“, gemeinfrei) oder eigener Musik, als Video speicherbar. |
 | Nächsten Tag vorbereiten | Tag und Beutelnummer von morgen, Anzahl der Tüten mit dieser Nummer und die benötigten Sticker bzw. bedruckten Steine mit Bild. |
+| Requests | Über die Versionsseite: Ideen und Wünsche für die App sammeln, bearbeiten, löschen, kopieren oder als .txt teilen; in der Fotosicherung enthalten. |
 | Version | Unten auf der Startseite; Tipp darauf zeigt „Was ist neu?“. Schema Haupt.Neben.Korrektur, siehe [CHANGELOG](CHANGELOG.md#versionierung). |
 | Installierbar | Als App auf dem Home-Bildschirm (iOS: Teilen → „Zum Home-Bildschirm“, Android: „App installieren“). |
 
@@ -105,4 +106,4 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **2.3.3**. Große neue Funktionen erhöhen die Hauptversion (1.3 Schneemann-Deckel, 2.0 Baufortschritt), Erweiterungen die Nebenversion, Korrekturen die dritte Stelle. Alle Versionen mit Inhalt und Link zum jeweiligen Commit stehen im [Änderungsverlauf](CHANGELOG.md).
+Aktuell: **2.4**. Große neue Funktionen erhöhen die Hauptversion (1.3 Schneemann-Deckel, 2.0 Baufortschritt), Erweiterungen die Nebenversion, Korrekturen die dritte Stelle. Alle Versionen mit Inhalt und Link zum jeweiligen Commit stehen im [Änderungsverlauf](CHANGELOG.md).

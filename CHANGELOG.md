@@ -16,6 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 2.4 | Requests | siehe Abschnitt |
 | [2.3.3](https://github.com/Lazo7/adventskiste/tree/0b3a3bba41ded36658871846573ded6455dc1791) | Geisterbild im Rahmen | [`0b3a3bb`](https://github.com/Lazo7/adventskiste/commit/0b3a3bba41ded36658871846573ded6455dc1791) |
 | [2.3.2](https://github.com/Lazo7/adventskiste/tree/a7ec9c063fc75a89bd48e57dcc91800449bd7390) | Baufortschritt quadratisch und aufrecht | [`a7ec9c0`](https://github.com/Lazo7/adventskiste/commit/a7ec9c063fc75a89bd48e57dcc91800449bd7390) |
 | [2.3.1](https://github.com/Lazo7/adventskiste/tree/8ac02951335c77e8ba81083202ff647811b31bbd) | Runder Kopf | [`8ac0295`](https://github.com/Lazo7/adventskiste/commit/8ac02951335c77e8ba81083202ff647811b31bbd) |
@@ -35,6 +36,14 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-02
+
+### Version 2.4 – Requests
+- Neu: **Requests**, eine Sammlung von Ideen und Wünschen für die App, aufgebaut wie in der Arbeitszeit-App. Erreichbar über die Versionsseite („Was ist neu?“ → „Requests (n)“).
+- **Neuer Request:** großes Textfeld. Ein angefangener Entwurf bleibt erhalten, bis er gespeichert wird, auch nach dem Schließen. „Speichern“ legt den Request an und leert das Feld für die nächste Idee.
+- **Abgegebene Requests:** Liste, neueste oben, mit Datum. Antippen öffnet den Request zum Bearbeiten (mit „Angelegt am … · geändert am …“), × löscht nach Rückfrage. Ungespeicherte Änderungen werden vor dem Verlassen abgefragt.
+- **Kopieren** oder **Als .txt** teilen (`adventskiste-requests-JJJJ-MM-TT.txt`), nummeriert mit Datum.
+- Gespeichert auf dem Gerät (`ak-requests`, Entwurf `ak-reqDraft`). Die **Fotosicherung** enthält die Requests als `Adventskiste_Requests.json`. Beim Import werden sie zusammengeführt: neue kommen dazu, und bei gleichen Requests gewinnt die neuere Fassung.
+- Offline-Cache auf v17.
 
 ### Version 2.3.3 – Geisterbild im Rahmen
 <sub>Commit [`0b3a3bb`](https://github.com/Lazo7/adventskiste/commit/0b3a3bba41ded36658871846573ded6455dc1791)</sub>
