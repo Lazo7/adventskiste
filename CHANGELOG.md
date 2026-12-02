@@ -16,6 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 2.3.1 | Runder Kopf | siehe Abschnitt |
 | [2.3](https://github.com/Lazo7/adventskiste/tree/231b27b40f2f0b2af85ac9de9853311e50dd7ae5) | Schneemann steht auf, zwei Animationen (voll / leer) | [`231b27b`](https://github.com/Lazo7/adventskiste/commit/231b27b40f2f0b2af85ac9de9853311e50dd7ae5) |
 | [2.2.2](https://github.com/Lazo7/adventskiste/tree/9ed997db76b9d1d9c69e75dce39d252c1b32d756) | Aufkleber wahlweise hoch oder quer | [`9ed997d`](https://github.com/Lazo7/adventskiste/commit/9ed997db76b9d1d9c69e75dce39d252c1b32d756) |
 | [2.2.1](https://github.com/Lazo7/adventskiste/tree/b20419c7392039dcf4b1ef290c0c38bc985f6f73) | Aufkleber im Querformat | [`b20419c`](https://github.com/Lazo7/adventskiste/commit/b20419c7392039dcf4b1ef290c0c38bc985f6f73) |
@@ -32,6 +33,12 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-02
+
+### Version 2.3.1 – Runder Kopf
+- Der Kopf des Schneemanns war oben gerade abgeschnitten, weil der Hut ihn im Original verdeckt. Wenn der Hut hüpft, sah man die Kante. Jetzt ist der Kopf zu einer vollständigen runden Form ergänzt, mit derselben Schnee-Struktur und der blauen Schattierung am linken Rand (`assets/body.webp`).
+- Das linke Auge, das an der Kante halb fehlte, ist vervollständigt.
+- Der Hut liegt als eigene Ebene vor dem Kopf.
+- Offline-Cache auf v14, damit das neue Bild auf allen Geräten ankommt.
 
 ### Version 2.3 – Schneemann steht auf
 <sub>Commit [`231b27b`](https://github.com/Lazo7/adventskiste/commit/231b27b40f2f0b2af85ac9de9853311e50dd7ae5)</sub>
