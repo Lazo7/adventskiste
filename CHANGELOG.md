@@ -16,7 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 2.4 | Requests | siehe Abschnitt |
+| [2.4](https://github.com/Lazo7/adventskiste/tree/6ad567f1f543f914f42efaf28cf6f328d32fe862) | Requests | [`6ad567f`](https://github.com/Lazo7/adventskiste/commit/6ad567f1f543f914f42efaf28cf6f328d32fe862) |
 | [2.3.3](https://github.com/Lazo7/adventskiste/tree/0b3a3bba41ded36658871846573ded6455dc1791) | Geisterbild im Rahmen | [`0b3a3bb`](https://github.com/Lazo7/adventskiste/commit/0b3a3bba41ded36658871846573ded6455dc1791) |
 | [2.3.2](https://github.com/Lazo7/adventskiste/tree/a7ec9c063fc75a89bd48e57dcc91800449bd7390) | Baufortschritt quadratisch und aufrecht | [`a7ec9c0`](https://github.com/Lazo7/adventskiste/commit/a7ec9c063fc75a89bd48e57dcc91800449bd7390) |
 | [2.3.1](https://github.com/Lazo7/adventskiste/tree/8ac02951335c77e8ba81083202ff647811b31bbd) | Runder Kopf | [`8ac0295`](https://github.com/Lazo7/adventskiste/commit/8ac02951335c77e8ba81083202ff647811b31bbd) |
@@ -38,6 +38,8 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-02
 
 ### Version 2.4 – Requests
+<sub>Commit [`6ad567f`](https://github.com/Lazo7/adventskiste/commit/6ad567f1f543f914f42efaf28cf6f328d32fe862)</sub>
+
 - Neu: **Requests**, eine Sammlung von Ideen und Wünschen für die App, aufgebaut wie in der Arbeitszeit-App. Erreichbar über die Versionsseite („Was ist neu?“ → „Requests (n)“).
 - **Neuer Request:** großes Textfeld. Ein angefangener Entwurf bleibt erhalten, bis er gespeichert wird, auch nach dem Schließen. „Speichern“ legt den Request an und leert das Feld für die nächste Idee.
 - **Abgegebene Requests:** Liste, neueste oben, mit Datum. Antippen öffnet den Request zum Bearbeiten (mit „Angelegt am … · geändert am …“), × löscht nach Rückfrage. Ungespeicherte Änderungen werden vor dem Verlassen abgefragt.
