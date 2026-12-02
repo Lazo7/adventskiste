@@ -299,8 +299,9 @@ button.wide{width:100%}
   </div>
 
   <div class="screen" id="labelView" style="display:none">
+    <div class="seg" id="fmtSeg" role="group" aria-label="Format"><button data-fmt="p">Hochformat</button><button data-fmt="q">Querformat</button></div>
     <canvas id="labelCv" width="960" height="720" aria-label="Vorschau QR-Aufkleber"></canvas>
-    <div class="seg" role="group" aria-label="Größe">
+    <div class="seg" id="sizeSeg" role="group" aria-label="Größe">
       <button data-size="1">16 × 12 cm</button><button data-size="1.25">20 × 15 cm</button><button data-size="1.5625">25 × 18,75 cm</button>
     </div>
     <div class="row">
@@ -474,6 +475,7 @@ function openSettings(){ $('pinBox').style.display='none'; $('dayLabel').style.d
 $('setBtn').onclick=openSettings;
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['2.2.2','02.12.2026',['QR-Aufkleber: Umschalter Hochformat / Querformat in der Druckansicht','Hochformat ist wieder der ursprüngliche Aufkleber (9 × 12, 11,25 × 15, 14 × 18,75 cm, A4 hoch)','Beide Aufkleber werden erkannt; mit dem alten Aufkleber bleibt die bisherige Einmessung gültig']],
  ['2.2.1','02.12.2026',['QR-Aufkleber im Querformat: gleiche Höhe, breiter, QR-Code links deutlich größer, Text rechts daneben','Größen 16 × 12, 20 × 15 und 25 × 18,75 cm, PDF auf A4 quer','Alter Aufkleber funktioniert weiter; nach dem Wechsel einmal den Deckel neu einmessen']],
  ['2.2','01.12.2026',['Baufortschritt öffnet jetzt eine Galerie','Oben die Sequenz zum Abspielen, darunter der Schalter vorne / hinten (an Tag 24 auch rundherum)','Unten einzelne Tage mit Pfeilen oder Wischen durchblättern, Tippen zeigt das Foto groß','„Heute fotografieren“ und „Neu fotografieren“ direkt in der Galerie']],
  ['2.1','01.12.2026',['Neu: „Nächsten Tag vorbereiten“ – Beutelnummer, Anzahl Tüten und benötigte Sticker mit Bild','Einstellungen: Tüten je Beutel eintragen (mit + und −)','Einstellungen: bedruckte Steine statt Sticker','Tageskarte zeigt, welche Sticker bzw. bedruckten Steine heute dran sind','Baufortschritt mit „Carol of the Bells“ oder eigener Musik']],
@@ -619,7 +621,7 @@ function setLidQ(cal,store=true){ lidQ=cal?cal.lid:null; calLbl=cal&&cal.lbl==='
 const trk={H:null,t:0,qr:null,qrT:0,lbl:null};
 // Aufkleber abdecken: Fläche des Aufklebers (inkl. Papierrand) in QR-Koordinaten -> mit dem Originaldeckel übermalen
 // p = alter Hochformat-Aufkleber, q = Querformat (ab 2.2.1); Maße in Entwurfseinheiten, QR-Code bei (qx,qy) mit Kantenlänge qs
-const LBL={p:{w:360,h:480,qx:75,qy:150,qs:210},q:{w:640,h:480,qx:44,qy:84,qs:312}};
+const LBL={p:{w:360,h:480,qx:75,qy:150,qs:210},q:{w:640,h:480,qx:44,qy:84,qs:312}}; // beide Aufkleber bleiben druckbar und werden erkannt
 function labelQ(t){ const g=LBL[t]||LBL.p, mg=58.8/g.qs, x0=-g.qx/g.qs-mg, x1=(g.w-g.qx)/g.qs+mg, y0=-g.qy/g.qs-mg, y1=(g.h-g.qy)/g.qs+mg; return [[x0,y0],[x1,y0],[x1,y1],[x0,y1]]; }
 let calLbl='p'; const calOk=()=>!!lidQ&&(!trk.lbl||trk.lbl===calLbl);
 function setLabelCover(lq){ const c=$('arCover'); if(!lq){ c.style.display='none'; return; }
@@ -677,9 +679,27 @@ function celebrate(){
 }
 // ---------- QR-Aufkleber als PDF (Teilen-Menü statt Drucken) ----------
 let labelSize=1, labelPdf=null, labelBusy=null;
-const LBL_URL=()=>location.origin+location.pathname+'#adventskiste-q';
-function drawLabel(c){ // Querformat, Entwurf in 640×480 Einheiten, skaliert auf die Leinwand
-  const q=qrcode(0,'H'); q.addData(LBL_URL()); q.make(); const n=q.getModuleCount(), G=LBL.q;
+// Hochformat-QR: #adventskiste (wie der ursprüngliche Aufkleber), Querformat-QR: #adventskiste-q
+const LBL_URL=f=>location.origin+location.pathname+(f==='q'?'#adventskiste-q':'#adventskiste');
+let labelFmt='q'; try{ labelFmt=localStorage.getItem('ak-lbl-fmt')==='p'?'p':'q'; }catch(e){}
+const LBL_SIZES={p:['9 × 12 cm','11,25 × 15 cm','14 × 18,75 cm'],q:['16 × 12 cm','20 × 15 cm','25 × 18,75 cm']};
+function drawLabelP(c){ // Hochformat, Entwurf in 360×480 Einheiten, skaliert auf die Leinwand
+  const q=qrcode(0,'H'); q.addData(LBL_URL('p')); q.make(); const n=q.getModuleCount();
+  const x=c.getContext('2d'), k=c.width/360; x.setTransform(k,0,0,k,0,0);
+  const g=x.createLinearGradient(0,0,0,480); g.addColorStop(0,'#0E2342'); g.addColorStop(1,'#1C3F6B'); x.fillStyle=g; x.fillRect(0,0,360,480);
+  x.strokeStyle='rgba(246,195,67,.6)'; x.lineWidth=1.5; x.beginPath(); x.roundRect?x.roundRect(10,10,340,460,16):x.rect(10,10,340,460); x.stroke();
+  x.textAlign='center'; x.fillStyle='#F6C343'; x.font='800 14px Montserrat'; if('letterSpacing' in x) x.letterSpacing='4px'; x.fillText('UNSERE',180,52); if('letterSpacing' in x) x.letterSpacing='0px';
+  x.fillStyle='#fff'; x.font='40px "Archivo Black"'; x.fillText('Adventskiste',180,96);
+  x.font='700 16px Montserrat'; x.fillText('für Karla, Andrea & Lazo',180,126);
+  const qs=210,qx=75,qy=150,cs=qs/n; x.fillStyle='#fff'; x.beginPath(); x.roundRect?x.roundRect(qx-14,qy-14,qs+28,qs+28,14):x.rect(qx-14,qy-14,qs+28,qs+28); x.fill();
+  x.fillStyle='#0E2342'; for(let r=0;r<n;r++) for(let cc=0;cc<n;cc++) if(q.isDark(r,cc)) x.fillRect(qx+cc*cs,qy+r*cs,cs+.05,cs+.05);
+  x.fillStyle='#fff'; x.beginPath(); x.arc(180,qy+qs/2,19,0,7); x.fill(); x.fillStyle='#D7263D'; x.beginPath(); x.arc(180,qy+qs/2,15,0,7); x.fill();
+  x.fillStyle='#F6C343'; x.beginPath(); for(let i=0;i<10;i++){ const an=-Math.PI/2+i*Math.PI/5, rr=i%2?4:9; x.lineTo(180+rr*Math.cos(an),qy+qs/2+rr*Math.sin(an)); } x.fill();
+  x.fillStyle='#F6C343'; x.font='26px "Archivo Black"'; x.fillText('Hier scannen',180,qy+qs+56);
+  x.fillStyle='rgba(255,255,255,.85)'; x.font='600 13px Montserrat'; x.fillText('… und die Kiste leuchtet',180,qy+qs+80); }
+function drawLabel(c){ if(labelFmt==='p') drawLabelP(c); else drawLabelQ(c); }
+function drawLabelQ(c){ // Querformat, Entwurf in 640×480 Einheiten, skaliert auf die Leinwand
+  const q=qrcode(0,'H'); q.addData(LBL_URL('q')); q.make(); const n=q.getModuleCount(), G=LBL.q;
   const x=c.getContext('2d'), k=c.width/G.w; x.setTransform(k,0,0,k,0,0);
   const g=x.createLinearGradient(0,0,0,G.h); g.addColorStop(0,'#0E2342'); g.addColorStop(1,'#1C3F6B'); x.fillStyle=g; x.fillRect(0,0,G.w,G.h);
   x.strokeStyle='rgba(246,195,67,.6)'; x.lineWidth=1.5; x.beginPath(); x.roundRect?x.roundRect(10,10,G.w-20,G.h-20,16):x.rect(10,10,G.w-20,G.h-20); x.stroke();
@@ -700,16 +720,16 @@ function drawLabel(c){ // Querformat, Entwurf in 640×480 Einheiten, skaliert au
   x.fillStyle='#F6C343'; x.beginPath(); x.moveTo(qx+qs+pad+10,cyq+0); x.lineTo(qx+qs+pad+24,cyq-10); x.lineTo(qx+qs+pad+24,cyq+10); x.fill(); }
 function latin1(str){ const map={'„':0x84,'“':0x93,'–':0x96,'×':0xD7,'…':0x85}; return Uint8Array.from([...str].map(ch=>map[ch]??(ch.charCodeAt(0)<256?ch.charCodeAt(0):63))); }
 async function buildLabelPdf(scale){
-  const c=document.createElement('canvas'); c.width=1920; c.height=1440; drawLabel(c);
+  const P=labelFmt==='p', c=document.createElement('canvas'); c.width=P?1200:1920; c.height=P?1600:1440; drawLabel(c);
   const jpg=new Uint8Array(await (await new Promise(r=>c.toBlob(r,'image/jpeg',.95))).arrayBuffer());
-  const PW=841.89, PH=595.28, cm=28.3465, w=16*cm*scale, h=12*cm*scale, x0=(PW-w)/2, y0=(PH-h)/2+8;
+  const PW=P?595.28:841.89, PH=P?841.89:595.28, cm=28.3465, w=(P?9:16)*cm*scale, h=12*cm*scale, x0=(PW-w)/2, y0=(PH-h)/2+(P?20:8);
   const f=v=>v.toFixed(2); let cs=`q ${f(w)} 0 0 ${f(h)} ${f(x0)} ${f(y0)} cm /Im1 Do Q\n0.5 G 0.6 w\n`;
   [[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]].forEach(([px,py],i)=>{ const sx=i===1||i===2?1:-1, sy=i>=2?1:-1;
     cs+=`${f(px+sx*4)} ${f(py)} m ${f(px+sx*18)} ${f(py)} l S\n${f(px)} ${f(py+sy*4)} m ${f(px)} ${f(py+sy*18)} l S\n`; });
-  const sz=scale===1?'16 × 12 cm':scale===1.25?'20 × 15 cm':'25 × 18,75 cm';
-  const t1=`Adventskiste – QR-Aufkleber ${sz} (Querformat). An den Schnittmarken ausschneiden. Auf 100 % drucken (nicht „an Seite anpassen“).`;
+  const sz=LBL_SIZES[labelFmt][[1,1.25,1.5625].indexOf(scale)];
+  const t1=`Adventskiste – QR-Aufkleber ${sz} (${P?'Hochformat':'Querformat'}). An den Schnittmarken ausschneiden. Auf 100 % drucken (nicht „an Seite anpassen“).`;
   const tx=(t,yy)=>{ const b=latin1(t); let esc=''; b.forEach(v=>{ esc+=(v===40||v===41||v===92)?'\\'+String.fromCharCode(v):(v<32||v>126)?'\\'+v.toString(8).padStart(3,'0'):String.fromCharCode(v); }); return `BT /F1 9 Tf 0.35 g ${f(x0)} ${f(yy)} Td (${esc}) Tj ET\n`; };
-  cs+=tx(t1,y0-15);
+  if(P) cs+=tx(`Adventskiste – QR-Aufkleber ${sz} (Hochformat). An den Schnittmarken ausschneiden.`,y0-34)+tx('Auf 100 % drucken (nicht „an Seite anpassen“).',y0-46); else cs+=tx(t1,y0-15);
   const parts=[], offs=[]; let len=0; const push=d=>{ const u=typeof d==='string'?latin1(d):d; parts.push(u); len+=u.length; };
   push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
   const obj=(n,body,stream)=>{ offs[n]=len; push(`${n} 0 obj\n`); push(body); if(stream){ push('\nstream\n'); push(stream); push('\nendstream'); } push('\nendobj\n'); };
@@ -720,15 +740,21 @@ async function buildLabelPdf(scale){
   const xref=len; let xr=`xref\n0 7\n0000000000 65535 f \n`; for(let i=1;i<=6;i++) xr+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
   push(xr+`trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
   return new Blob(parts,{type:'application/pdf'}); }
+function setLabelFmt(f){ labelFmt=f; try{ localStorage.setItem('ak-lbl-fmt',f); }catch(e){} const c=$('labelCv'), P=f==='p';
+  c.width=P?720:960; c.height=P?960:720; c.style.aspectRatio=P?'3/4':'4/3'; c.style.width=P?'min(62vw,300px)':'min(90vw,440px)';
+  document.querySelectorAll('#fmtSeg button').forEach(bb=>bb.classList.toggle('on',bb.dataset.fmt===f));
+  document.querySelectorAll('#sizeSeg button').forEach((bb,i)=>bb.textContent=LBL_SIZES[f][i]);
+  $('labelNote').textContent=`Die PDF ist A4 ${P?'hoch':'quer'} mit Schnittmarken. Auf 100 % drucken, nicht „an Seite anpassen“.`; drawLabel(c); }
 function prepareLabel(){ labelPdf=null; $('shareBtn').disabled=true; $('shareBtn').textContent='PDF wird erstellt …';
-  document.querySelectorAll('.seg button').forEach(bb=>bb.classList.toggle('on',+bb.dataset.size===labelSize));
+  document.querySelectorAll('#sizeSeg button').forEach(bb=>bb.classList.toggle('on',+bb.dataset.size===labelSize));
   const my=labelBusy=buildLabelPdf(labelSize).then(bl=>{ if(my!==labelBusy) return; labelPdf=bl; $('shareBtn').disabled=false; $('shareBtn').textContent='Als PDF teilen'; })
     .catch(()=>{ $('labelNote').textContent='PDF konnte nicht erstellt werden.'; }); }
 async function showLabel(){
   await loadScript([LIB_DIR+'qrcode.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js']);
   try{ await document.fonts.load('40px "Archivo Black"'); await document.fonts.load('800 14px Montserrat'); }catch(e){}
-  drawLabel($('labelCv')); showScreen('labelView'); prepareLabel(); }
-document.querySelectorAll('.seg button').forEach(bb=>bb.onclick=()=>{ labelSize=+bb.dataset.size; prepareLabel(); });
+  setLabelFmt(labelFmt); showScreen('labelView'); prepareLabel(); }
+document.querySelectorAll('#sizeSeg button').forEach(bb=>bb.onclick=()=>{ labelSize=+bb.dataset.size; prepareLabel(); });
+document.querySelectorAll('#fmtSeg button').forEach(bb=>bb.onclick=()=>{ if(bb.dataset.fmt===labelFmt) return; setLabelFmt(bb.dataset.fmt); prepareLabel(); });
 $('labelBtn').onclick=()=>showLabel().catch(()=>{ $('calStatus').textContent='Aufkleber konnte nicht erzeugt werden.'; });
 $('labelBack').onclick=()=>showScreen('settings');
 $('shareBtn').onclick=()=>{ if(!labelPdf) return; // muss direkt im Tipp passieren (iOS)

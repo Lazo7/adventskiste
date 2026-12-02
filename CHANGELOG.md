@@ -16,6 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 2.2.2 | Aufkleber wahlweise hoch oder quer | siehe unten |
 | [2.2.1](https://github.com/Lazo7/adventskiste/tree/b20419c7392039dcf4b1ef290c0c38bc985f6f73) | Aufkleber im Querformat | [`b20419c`](https://github.com/Lazo7/adventskiste/commit/b20419c7392039dcf4b1ef290c0c38bc985f6f73) |
 | [2.2](https://github.com/Lazo7/adventskiste/tree/cbcfc748b04c7af74cde2b4c284a0cceea3abbc2) | Galerie im Baufortschritt | [`cbcfc74`](https://github.com/Lazo7/adventskiste/commit/cbcfc748b04c7af74cde2b4c284a0cceea3abbc2) |
 | [2.1](https://github.com/Lazo7/adventskiste/tree/de561a679e005c66fabeb75d74d38f9320487455) | Nächsten Tag vorbereiten, bedruckte Steine, Musik | [`de561a6`](https://github.com/Lazo7/adventskiste/commit/de561a679e005c66fabeb75d74d38f9320487455) |
@@ -30,6 +31,12 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-02
+
+### Version 2.2.2 – Aufkleber wahlweise hoch oder quer
+- **Umschalter Hochformat / Querformat** in der Druckansicht des QR-Aufklebers; die App merkt sich die Wahl.
+- **Hochformat** ist wieder der ursprüngliche Aufkleber (9 × 12, 11,25 × 15, 14 × 18,75 cm, PDF A4 hoch), unverändert in Layout und QR-Inhalt (`#adventskiste`).
+- **Querformat** wie in 2.2.1 (16 × 12, 20 × 15, 25 × 18,75 cm, PDF A4 quer, QR-Inhalt `#adventskiste-q`).
+- Erkennung: Die App liest am QR-Code ab, welcher Aufkleber klebt. Mit dem alten Hochformat-Aufkleber bleibt die bisherige Einmessung gültig, es muss nicht neu eingemessen werden. Nur beim Wechsel auf den anderen Aufkleber ist einmal „Deckel einmessen“ nötig.
 
 ### Version 2.2.1 – Aufkleber im Querformat
 <sub>Commit [`b20419c`](https://github.com/Lazo7/adventskiste/commit/b20419c7392039dcf4b1ef290c0c38bc985f6f73)</sub>
