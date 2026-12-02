@@ -16,7 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 2.3.3 | Geisterbild im Rahmen | siehe Abschnitt |
+| [2.3.3](https://github.com/Lazo7/adventskiste/tree/0b3a3bba41ded36658871846573ded6455dc1791) | Geisterbild im Rahmen | [`0b3a3bb`](https://github.com/Lazo7/adventskiste/commit/0b3a3bba41ded36658871846573ded6455dc1791) |
 | [2.3.2](https://github.com/Lazo7/adventskiste/tree/a7ec9c063fc75a89bd48e57dcc91800449bd7390) | Baufortschritt quadratisch und aufrecht | [`a7ec9c0`](https://github.com/Lazo7/adventskiste/commit/a7ec9c063fc75a89bd48e57dcc91800449bd7390) |
 | [2.3.1](https://github.com/Lazo7/adventskiste/tree/8ac02951335c77e8ba81083202ff647811b31bbd) | Runder Kopf | [`8ac0295`](https://github.com/Lazo7/adventskiste/commit/8ac02951335c77e8ba81083202ff647811b31bbd) |
 | [2.3](https://github.com/Lazo7/adventskiste/tree/231b27b40f2f0b2af85ac9de9853311e50dd7ae5) | Schneemann steht auf, zwei Animationen (voll / leer) | [`231b27b`](https://github.com/Lazo7/adventskiste/commit/231b27b40f2f0b2af85ac9de9853311e50dd7ae5) |
@@ -37,6 +37,8 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-02
 
 ### Version 2.3.3 – Geisterbild im Rahmen
+<sub>Commit [`0b3a3bb`](https://github.com/Lazo7/adventskiste/commit/0b3a3bba41ded36658871846573ded6455dc1791)</sub>
+
 - Beim Fotografieren saß das Geisterbild vom Vortag zu weit oben statt genau im quadratischen Rahmen. Ursache: Die Position wurde gesetzt und gleich danach von einer allgemeinen Angabe (`inset`) wieder überschrieben. Jetzt liegt es deckungsgleich im Rahmen.
 - Offline-Cache auf v16.
 
