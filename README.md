@@ -105,4 +105,4 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **2.3.2**. Große neue Funktionen erhöhen die Hauptversion (1.3 Schneemann-Deckel, 2.0 Baufortschritt), Erweiterungen die Nebenversion, Korrekturen die dritte Stelle. Alle Versionen mit Inhalt und Link zum jeweiligen Commit stehen im [Änderungsverlauf](CHANGELOG.md).
+Aktuell: **2.3.3**. Große neue Funktionen erhöhen die Hauptversion (1.3 Schneemann-Deckel, 2.0 Baufortschritt), Erweiterungen die Nebenversion, Korrekturen die dritte Stelle. Alle Versionen mit Inhalt und Link zum jeweiligen Commit stehen im [Änderungsverlauf](CHANGELOG.md).
