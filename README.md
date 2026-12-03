@@ -19,7 +19,7 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | Baufortschritt | Galerie: oben die Sequenz, darunter der Schalter vorne/hinten, unten die einzelnen Tage zum Durchblättern. Fotos: zwei pro Tag (schräg vorne/hinten) mit Geisterbild vom Vortag; an Tag 24 zusätzlich 12 Fotos rundherum. Diashow aller Tage mit „Carol of the Bells“ (Glocken-Motiv aus „Schtschedryk“, gemeinfrei) oder eigener Musik, als Video speicherbar. |
 | Nächsten Tag vorbereiten | Tag und Beutelnummer von morgen, Anzahl der Tüten mit dieser Nummer und die benötigten Sticker bzw. bedruckten Steine mit Bild. |
 | Requests | Über die Versionsseite: Ideen und Wünsche für die App sammeln, bearbeiten, löschen, kopieren oder als .txt teilen; Sync mit `requests.json` im Repo, Status Neu / Geplant / Umgesetzt / Geparkt. |
-| Eltern-Bereich | Hinter der PIN: Tag wählen, alle 24 Anleitungen, Scan von heute zurücksetzen, PIN ändern, Requests-Sync einrichten. |
+| Eltern-Bereich | Hinter der PIN: Tag wählen, neuer Tag und volle Kiste (automatisch zur Uhrzeit oder manuell nach Bestätigung), alle 24 Anleitungen, Scan von heute zurücksetzen, PIN ändern, Requests-Sync einrichten. |
 | Einführung | Beim ersten Start sechs Karten mit Einrichtung der Eltern-PIN; wieder aufrufbar in den Einstellungen. |
 | Version | Unten auf der Startseite; Tipp darauf zeigt „Was ist neu?“. Schema Haupt.Neben.Korrektur, siehe [CHANGELOG](CHANGELOG.md#versionierung). |
 | Installierbar | Als App auf dem Home-Bildschirm (iOS: Teilen → „Zum Home-Bildschirm“, Android: „App installieren“). |
@@ -43,7 +43,7 @@ Zuordnung Tag → Beutel: Tag 1–5 = Beutel 2–6, Tag 6 = Beutel 1, ab Tag 7 =
 - **Deckel einmessen** – siehe unten.
 - **Einmessung zurücksetzen** – löscht die gespeicherte Einmessung (zweimal tippen).
 - **Bedruckte Steine statt Sticker** – zeigt überall die bedruckten Steine, die die Sticker ersetzen.
-- **Tüten je Beutel** – Anzahl der Tüten pro Beutelnummer in Bau-Reihenfolge (− / +); vorbelegt Beutel 2 und 3 mit je 2.
+- **Beutelzuordnung** – je Beutel die Zahl der Tüten und die Sticker mit Bogen bzw. die Zahl der Drucksteine; „Anzahl bearbeiten“ nach Eltern-PIN.
 - **Eigene Musik wählen / Standardmusik** – Musik für Diashow und Video im Baufortschritt; die Datei bleibt nur auf dem Gerät.
 - **QR-Aufkleber** – Umschalter **Hochformat** (ursprünglicher Aufkleber, 9 × 12, 11,25 × 15 oder 14 × 18,75 cm, A4 hoch) oder **Querformat** (QR-Code links größer, Text rechts; 16 × 12, 20 × 15 oder 25 × 18,75 cm, A4 quer). Erzeugt eine PDF mit Schnittmarken und öffnet das Teilen-Menü. Auf 100 % drucken. Beide Aufkleber werden erkannt; nur beim Wechsel auf den anderen Aufkleber einmal „Deckel einmessen“.
 
@@ -108,7 +108,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **2.5.1**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **2.6**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 

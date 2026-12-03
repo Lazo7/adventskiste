@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 2.6 | Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung | siehe Abschnitt |
 | [2.5.1](https://github.com/Lazo7/adventskiste/tree/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) | Sticker und Tüten nach echten Daten | [`4f048f4`](https://github.com/Lazo7/adventskiste/commit/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) |
 | [2.5](https://github.com/Lazo7/adventskiste/tree/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) | Eltern-Bereich, Einführung, Requests-Sync | [`610728e`](https://github.com/Lazo7/adventskiste/commit/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) |
 | [2.4](https://github.com/Lazo7/adventskiste/tree/6ad567f1f543f914f42efaf28cf6f328d32fe862) | Requests | [`6ad567f`](https://github.com/Lazo7/adventskiste/commit/6ad567f1f543f914f42efaf28cf6f328d32fe862) |
@@ -44,6 +45,17 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-04
+
+### Version 2.6 – Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung
+- **Vorbereitung bestätigen:** Unter „Nächsten Tag vorbereiten“ gibt es im manuellen Modus den Knopf **„Vorbereitung abgeschlossen“** (mit Eltern-PIN, rückgängig machbar). Die Bestätigung merkt sich die App intern. Erst ab dem nächsten Tageswechsel gilt die Kiste wieder als voll, und dann wechseln auch Tag und Beutel.
+- **Neuer Tag und volle Kiste** (Eltern-Bereich):
+  - **Automatisch zur Uhrzeit** (Standard 00:00): neuer Tag und volle Kiste immer gleichzeitig zur gewählten Uhrzeit.
+  - **Manuell nach Bestätigung:** Der Tag wechselt zur gewählten Uhrzeit. Voll ist die Kiste nur, wenn die Vorbereitung für diesen Tag bestätigt wurde. Sonst zeigt der Schneemann „Die Kiste ist noch nicht gepackt – Gleich geht’s los!“. Beim Umstellen gilt der laufende Tag als gepackt. „Scan von heute zurücksetzen“ markiert den Tag ebenfalls als gepackt.
+- **Beutelzuordnung** (vorher „Tüten je Beutel“): je Beutel die Zahl der Tüten und daneben die Sticker mit Bogen bzw. die Zahl der Drucksteine. **„Anzahl bearbeiten“** blendet − und + erst nach der Eltern-PIN ein. „Auf Liste zurücksetzen“ gibt es nur im Bearbeiten-Modus.
+- **KEEP OUT (Nr. 10)** gibt es doch als bedruckten Stein, er sitzt auf der Rückseite der Tür. Der Hinweis an Tag 13 entfällt.
+- Offline-Cache auf v21.
 
 ## 2026-12-03
 
