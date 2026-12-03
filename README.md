@@ -51,7 +51,7 @@ Zuordnung Tag → Beutel: Tag 1–5 = Beutel 2–6, Tag 6 = Beutel 1, ab Tag 7 =
 
 Zeigt für den nächsten Tag die Beutelnummer, wie viele Tüten bereitgelegt werden müssen und – an Sticker-Tagen – jeden Sticker mit Nummer und Bild aus der Anleitung (bzw. den bedruckten Stein, der ihn ersetzt). Nach dem Scannen gibt es an diesen Tagen auf der Tageskarte zusätzlich den Knopf „Sticker (n)“ / „Steine (n)“.
 
-Sticker-Tage: 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK` in `index.html`, Bilder in `assets/sticker/`).
+Sticker-Tage: 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK` in `index.html`). Bogen 1 = Sticker 1–25, Bogen 2 (Spiegelfolie) = 26–34. Bilder: `assets/sticker/s*.webp` (Ausschnitt aus der Anleitung), `assets/sticker/k<Nr>.webp` (Sticker vom Bogen). Bedruckte Steine gibt es für alle außer Nr. 10.
 
 ### Baufortschritt
 
@@ -108,7 +108,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **2.5**. Große neue Funktionen erhöhen die Hauptversion (1.3 Schneemann-Deckel, 2.0 Baufortschritt), Erweiterungen die Nebenversion, Korrekturen die dritte Stelle. Alle Versionen mit Inhalt und Link zum jeweiligen Commit stehen im [Änderungsverlauf](CHANGELOG.md).
+Aktuell: **2.5.1**. Große neue Funktionen erhöhen die Hauptversion (1.3 Schneemann-Deckel, 2.0 Baufortschritt), Erweiterungen die Nebenversion, Korrekturen die dritte Stelle. Alle Versionen mit Inhalt und Link zum jeweiligen Commit stehen im [Änderungsverlauf](CHANGELOG.md).
 
 ## Requests und Review
 

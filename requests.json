@@ -5,32 +5,55 @@
   {
    "id": "mx6qgjwwpne5",
    "t": "Requestsync - eine txt in github, beim Start der Anwendung kurzer Check und sync der Request Liste. Sync System muss ausgearbeitet werden, Merge von verschiedenen Quellen sichergestellt. Verschieden Stände können von versch. Geräten gleichzeitig stammen. Sync beim Speichern des Requests? Liste wird dann im Gerät als Planned dargestellt, skizzieren ob Request Review stattfindet",
-   "c": "2026-12-02T23:04:26.576Z"
+   "c": "2026-12-02T23:04:26.576Z",
+   "s": "umgesetzt",
+   "n": "Sync über requests.json, Schreiben nur mit Schlüssel; Review im Chat mit „Requests prüfen“.",
+   "sm": "2026-12-03T20:06:07.000Z",
+   "v": "2.5"
   },
   {
    "id": "mx6qit29z1q4",
    "t": "3d Visaualisierung des Baufortschritt. Brickbuilder Modell kann auf der Kiste dargestellt werden in AR. Lidar Zugriff auf iPhone?",
-   "c": "2026-12-02T23:06:11.745Z"
+   "c": "2026-12-02T23:06:11.745Z",
+   "s": "geparkt",
+   "n": "Nach Weihnachten: Safari auf dem iPhone hat kein WebXR-AR, LiDAR ist für Web-Apps nicht erreichbar. Weg über Apples AR-Ansicht (USDZ) prüfen.",
+   "sm": "2026-12-03T20:06:07.000Z"
   },
   {
    "id": "mx6qkqyw5rti",
    "t": "Scanereignisreset in den Einstellungen. erfolgtes scanereignis kann resettet werden, Kiste wird dann wieder mit Inhalt animiert",
-   "c": "2026-12-02T23:07:42.344Z"
+   "c": "2026-12-02T23:07:42.344Z",
+   "s": "umgesetzt",
+   "n": "Eltern-Bereich → „Scan von heute zurücksetzen“.",
+   "sm": "2026-12-03T20:06:07.000Z",
+   "v": "2.5"
   },
   {
    "id": "mx6qoa62weuz",
    "t": "ganze Anleitung verfügbar machen im Tag wählen Menü, Überarbeitung des Tag wählen: zB.: pin Code Wechsel",
-   "c": "2026-12-02T23:10:27.194Z"
+   "c": "2026-12-02T23:10:27.194Z",
+   "s": "umgesetzt",
+   "n": "Eltern-Bereich mit allen 24 Anleitungen und „PIN ändern“. Die Original-PDF ist zu groß für GitHub (255 MB).",
+   "sm": "2026-12-03T20:06:07.000Z",
+   "v": "2.5"
   },
   {
    "id": "mx6qov394xw0",
    "t": "Tutorial, pin Einrichtung, einführung",
-   "c": "2026-12-02T23:10:54.309Z"
+   "c": "2026-12-02T23:10:54.309Z",
+   "s": "umgesetzt",
+   "n": "Einführung beim ersten Start mit Einrichtung der Eltern-PIN.",
+   "sm": "2026-12-03T20:06:07.000Z",
+   "v": "2.5"
   },
   {
    "id": "mx6slpjbmqk3",
    "t": "sticker mögen werden nicht richtig angezeigt. Daten werden manuell geliefert, beutelanzahlseite wird überarbeitet",
-   "c": "2026-12-03T00:04:26.375Z"
+   "c": "2026-12-03T00:04:26.375Z",
+   "s": "umgesetzt",
+   "n": "Sticker neu abgeglichen (Tag 3: Nr. 19), Bogen 1/2 (Spiegelfolie), Tüten nach Liste; Steinedrucker deckt alles ab außer Nr. 10.",
+   "sm": "2026-12-03T20:06:07.000Z",
+   "v": "2.5.1"
   }
  ]
 }

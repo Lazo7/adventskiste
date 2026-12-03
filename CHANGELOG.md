@@ -16,6 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 2.5.1 | Sticker und Tüten nach echten Daten | siehe Abschnitt |
 | [2.5](https://github.com/Lazo7/adventskiste/tree/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) | Eltern-Bereich, Einführung, Requests-Sync | [`610728e`](https://github.com/Lazo7/adventskiste/commit/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) |
 | [2.4](https://github.com/Lazo7/adventskiste/tree/6ad567f1f543f914f42efaf28cf6f328d32fe862) | Requests | [`6ad567f`](https://github.com/Lazo7/adventskiste/commit/6ad567f1f543f914f42efaf28cf6f328d32fe862) |
 | [2.3.3](https://github.com/Lazo7/adventskiste/tree/0b3a3bba41ded36658871846573ded6455dc1791) | Geisterbild im Rahmen | [`0b3a3bb`](https://github.com/Lazo7/adventskiste/commit/0b3a3bba41ded36658871846573ded6455dc1791) |
@@ -37,6 +38,18 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-03
+
+### Version 2.5.1 – Sticker und Tüten nach echten Daten
+Umsetzung von Request 6 vom 03.12.2026.
+- **Sticker neu abgeglichen:** Alle 24 Anleitungen habe ich über die Sticker-Nummern im Text der PDF erneut ausgewertet und mit den eingescannten Stickerbögen verglichen.
+  - Neu: **Tag 3 (Beutel 4) – Sticker 19, Familienbild.** Er fehlte bisher.
+  - Die übrigen Tage stimmten: 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23 und 24.
+  - Alle Beschreibungen sind nach den Stickerbögen korrigiert.
+- **Zwei Bögen:** Bogen 1 hat die Sticker 1–25. **Bogen 2 ist die Spiegelfolie** mit den Stickern 26–34 und wirkt deshalb im Scan dunkel. Je Tag steht, welcher Bogen gebraucht wird. Zu jedem Sticker gibt es jetzt neben dem Ausschnitt aus der Anleitung auch ein Bild des Stickers selbst (`assets/sticker/k<Nr>.webp`).
+- **Bedruckte Steine (Steinedrucker):** mit dem Foto des Sets abgeglichen. Alle Sticker sind als Stein dabei, auch die doppelten (3, 6, 32). Nur **Nr. 10 „KEEP OUT“** fehlt. Die App zeigt an Tag 13 deshalb „7 bedruckte Steine und Bogen 1 – 1 Sticker“.
+- **Tüten je Beutel** laut Liste: Beutel 2, 3, 11 und 24 je 2 Tüten, Beutel 18 und 21 je 3, alle anderen 1 – zusammen 32 Tüten. Die bisher gespeicherten Werte werden einmalig durch die Liste ersetzt. Die Seite zeigt jetzt die Summe, markiert mehr als eine Tüte gelb und hat „Auf Liste zurücksetzen“.
+- **Requests-Review:** Requests 1, 3, 4 und 5 → Umgesetzt · 2.5, Request 6 → Umgesetzt · 2.5.1, Request 2 (3D) → Geparkt.
+- Offline-Cache auf v19.
 
 ### Version 2.5 – Eltern-Bereich, Einführung, Requests-Sync
 <sub>Commit [`610728e`](https://github.com/Lazo7/adventskiste/commit/610728e8622a17cd8850bd0339f7b1a8cfeb8afd)</sub>

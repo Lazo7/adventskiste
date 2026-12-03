@@ -161,12 +161,16 @@ body.photo #fx{display:none}
 .prepHead div{margin-top:4px}
 .stkGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stk{background:#fff;color:#0B1C36;border-radius:12px;padding:6px;text-align:center;font-size:13px;font-weight:700}
+.stkPic{position:relative}
 .stk img{width:100%;height:110px;object-fit:contain;display:block}
+.stk img.stkK{position:absolute;right:2px;bottom:2px;width:auto;height:auto;max-width:44%;max-height:56px;border-radius:6px;box-shadow:0 1px 4px #0006;background:#fff}
 .stk span{display:block;line-height:1.25;margin-top:4px}
 .bagRow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff18}
 .bagRow .lbl{flex:1;font-weight:700}
 .bagRow .lbl small{display:block;font-weight:500;opacity:.7}
 .bagRow button{min-height:44px;min-width:44px;padding:0;font-size:22px;background:#ffffff22;color:#fff}
+.bagRow.multi output{color:var(--gold)}
+.bagRow.multi .lbl{color:var(--gold)}
 .bagRow output{min-width:2ch;text-align:center;font:800 20px Montserrat,sans-serif}
 .switch{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;width:100%;justify-content:center;min-height:44px}
 .switch input{width:22px;height:22px;accent-color:#F6C343}
@@ -282,9 +286,9 @@ button.wide{width:100%}
   </div>
   <div class="screen" id="bags" style="display:none">
     <h2>Tüten je Beutel</h2>
-    <div class="small">Wie viele Tüten gehören zu jeder Beutelnummer? In Bau-Reihenfolge.</div>
+    <div class="small" id="bagSum">Wie viele Tüten gehören zu jeder Beutelnummer? In Bau-Reihenfolge.</div>
     <div class="clog" id="bagList"></div>
-    <button class="go" id="bagsBack">Fertig</button>
+    <div class="row" style="width:min(92vw,460px)"><button class="ghost" id="bagsReset" style="flex:1">Auf Liste zurücksetzen</button><button class="go" id="bagsBack" style="flex:1">Fertig</button></div>
   </div>
   <div class="screen" id="parents" style="display:none">
     <h2>Eltern-Bereich</h2>
@@ -592,6 +596,7 @@ function openSettings(){ $('pinBox').style.display='none'; $('dayBtn').style.dis
 $('setBtn').onclick=openSettings;
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['2.5.1','03.12.2026',['Sticker neu abgeglichen mit Anleitung und Stickerbögen: Tag 3 bekommt das Familienbild (Sticker 19), alle Beschreibungen korrigiert','Bogen 1 und Bogen 2 (Spiegelfolie) werden je Tag angezeigt, dazu das Bild des Stickers','Bedruckte Steine: Alle Sticker gibt es als Stein, nur „KEEP OUT“ (Nr. 10) bleibt ein Sticker','Tüten je Beutel nach deiner Liste vorbelegt (11 ×2, 18 ×3, 21 ×3, 24 ×2), Seite mit Summe, Markierung und Zurücksetzen']],
  ['2.5','03.12.2026',['Eltern-Bereich hinter der PIN: Tag wählen, alle 24 Anleitungen, Scan von heute zurücksetzen, PIN ändern, sperren','Einführung beim ersten Start mit Einrichtung der Eltern-PIN, jederzeit in den Einstellungen wieder aufrufbar','Requests-Sync über GitHub: beim Start, beim Speichern und beim Öffnen der Liste; Status Neu, Geplant, Umgesetzt, Geparkt','Schreiben nach GitHub nur mit Schlüssel (Eltern-Bereich), andere Geräte lesen den Status mit']],
  ['2.4','02.12.2026',['Neu: Requests – Ideen und Wünsche für die App sammeln, erreichbar über die Versionsseite','Bearbeiten, Löschen, Entwurf bleibt erhalten; alle Requests kopieren oder als .txt teilen','Requests sind in der Fotosicherung enthalten und werden beim Import zusammengeführt']],
  ['2.3.3','02.12.2026',['Geisterbild sitzt beim Fotografieren wieder genau im quadratischen Rahmen (war zu weit oben)']],
@@ -1465,39 +1470,55 @@ addEventListener('online',()=>syncReqs());
 renderReqBtn(); setTimeout(syncReqs,1500);
 // ---------- Sticker / bedruckte Steine je Bautag (aus den Anleitungen ermittelt) ----------
 // [Nummer, Beschreibung, Anzahl, Bild]
+// Sticker je Bautag, aus den 24 Anleitungen ermittelt (Stand 03.12.2026, mit Stickerbögen abgeglichen).
+// [Nummer, Beschreibung, Anzahl, Bild der Bauanleitung]; Bogen 1 = Nr. 1–25, Bogen 2 (Spiegelfolie) = Nr. 26–34.
+// Bild des Stickers selbst: assets/sticker/k<Nr>.webp. Für Nr. 10 („KEEP OUT“) gibt es keinen bedruckten Stein.
 const STK={
- 5:[['7','Bild-Fliese 2×2',1,'7'],['25','Michael-Jordan-Aufsteller',1,'25']],
- 6:[['1','Van-Wand „OH- PLUMBING“',1,'1'],['2','Van-Wand „KAY & HEATING“',1,'2'],['4','Van-Wand „OH- PLUMBING“',1,'4'],['5','Van-Wand „KAY & HEATING“',1,'5'],['3','Nummernschild „AEK37“',2,'3']],
- 7:[['30','Schwarze Fliese 1×6',1,'30']],
- 8:[['15','Uhr',1,'15'],['9','Runde Fliese (Kranz)',1,'9'],['28','Schallplatte',1,'28']],
- 9:[['34','Empire State Building',1,'34']],
+ 3:[['19','Familienbild',1,'19']],
+ 5:[['7','Bild mit Haus',1,'7'],['25','Basketball-Aufsteller „23“',1,'25']],
+ 6:[['1','Transporter-Seite „OH- PLUMBING“',1,'1'],['2','Transporter-Seite „KAY & HEATING“',1,'2'],['4','Transporter-Seite „OH- PLUMBING“',1,'4'],['5','Transporter-Seite „KAY & HEATING“',1,'5'],['3','Nummernschild „AEK37“',1,'3a'],['3','Nummernschild „AEK37“',1,'3b']],
+ 7:[['30','Schild mit „M“',1,'30']],
+ 8:[['15','Wanduhr (rund)',1,'15'],['9','Runde gelbe Fliese',1,'9'],['28','Schallplatte',1,'28']],
+ 9:[['34','Wolkenkratzer',1,'34']],
  10:[['33','Eiffelturm',1,'33']],
- 11:[['17','Porträt',1,'17'],['23','Porträt Kevin (rund)',1,'23']],
- 13:[['16','Digitalwecker',1,'16'],['18','Porträt',1,'18'],['22','Porträt Kate (rund)',1,'22'],['31','Spiegel (rund)',1,'31'],['11','Rote Fliese 1×2',1,'11'],['10','Türschild Buzz’ Zimmer',1,'10'],['8','Poster an der Tür',1,'8'],['24','Bild im Rahmen',1,'24']],
- 14:[['14','„X-MAS SALE“-Fliese',1,'14']],
- 16:[['20','Rote Fliese 1×2 (Gitter)',1,'20']],
+ 11:[['17','Porträt Junge',1,'17'],['23','Porträt Mann (rund)',1,'23']],
+ 13:[['16','Digitalwecker 12:00',1,'16'],['18','Porträt Mann',1,'18'],['22','Porträt Frau (rund)',1,'22'],['31','Spiegel (rund)',1,'31'],['11','Rote Fliese mit Zahnbürste',1,'11'],['10','„KEEP OUT“-Schild',1,'10'],['8','Poster an der Tür',1,'8'],['24','Bild im Rahmen',1,'24']],
+ 14:[['14','„X-MAS SALE“-Karton',1,'14']],
+ 16:[['20','Rotes Gitter',1,'20']],
  19:[['26','Schlachtplan',1,'26']],
- 21:[['13','Graue Fliese 2×4',1,'13']],
- 23:[['6','Pizzakarton „Little Nero’s“',1,'6a'],['6','Pizzakarton „Little Nero’s“ (Fahne)',1,'6b'],['27','Kühlschrank mit Magneten',1,'27'],['32','Geldbündel',2,'32'],['21','Fernsehbild',1,'21'],['29','Fliese 1×2 rot-weiß',1,'29']],
+ 21:[['13','Fliese mit roter Socke',1,'13']],
+ 23:[['6','Pizzakarton „Little Nero’s“',1,'6a'],['27','Kühlschranktür mit Magneten',1,'27'],['32','Geldbündel',2,'32'],['21','Fernsehbild',1,'21'],['6','Pizzakarton „Little Nero’s“',1,'6b'],['29','Kofferanhänger',1,'29']],
  24:[['12','Piratenflagge',1,'12']]};
+const NO_PRINT=new Set(['10']); // bei Steinedrucker nicht dabei
+const stkSheet=nr=>+nr>25?2:1;
 const stkCount=d=>(STK[d]||[]).reduce((s,x)=>s+x[2],0);
 const printed=()=>{ try{ return localStorage.getItem('ak-printed')==='1'; }catch(e){ return false; } };
 const stkWord=n=>printed()?(n===1?'bedruckter Stein':'bedruckte Steine'):(n===1?'Sticker':'Sticker');
-function bagCounts(){ let o={}; try{ o=JSON.parse(localStorage.getItem('ak-bags')||'{}'); }catch(e){} return Object.assign({2:2,3:2},o); }
+// Tüten je Beutelnummer laut Liste vom 03.12.2026 (alle übrigen 1). Einmalig ersetzt sie die bisher gespeicherten Werte.
+const BAG_DEF={2:2,3:2,11:2,18:3,21:3,24:2};
+try{ if(localStorage.getItem('ak-bags-v')!=='2'){ localStorage.removeItem('ak-bags'); localStorage.setItem('ak-bags-v','2'); } }catch(e){}
+function bagCounts(){ let o={}; try{ o=JSON.parse(localStorage.getItem('ak-bags')||'{}'); }catch(e){} return Object.assign({},BAG_DEF,o); }
 function setBagCount(b,n){ const o=bagCounts(); o[b]=Math.max(1,Math.min(9,n)); try{ localStorage.setItem('ak-bags',JSON.stringify(o)); }catch(e){} }
 const bagN=b=>bagCounts()[b]||1;
 function nextDay(){ const d=chosenDay(); if(!d) return (m===11&&dd>24)?null:1; return d<24?d+1:null; }
+function stkPlan(d){ const it=STK[d]||[], P=printed(), r={stk:0,brick:0,sheets:new Set()};
+  it.forEach(([nr,,cnt])=>{ if(P&&!NO_PRINT.has(nr)) r.brick+=cnt; else { r.stk+=cnt; r.sheets.add(stkSheet(nr)); } }); return r; }
+const sheetTxt=set=>[...set].sort().map(b=>b===2?'Bogen 2 (Spiegelfolie)':'Bogen 1').join(' und ');
 function openPrep(d,isToday){ showScreen('prep'); const head=$('prepHead'), list=$('prepList'); list.innerHTML='';
   $('prepTitle').textContent=isToday?`Heute: ${printed()?'Bedruckte Steine':'Sticker'}`:'Nächsten Tag vorbereiten';
   if(!d){ head.innerHTML=''; const b=document.createElement('b'); b.textContent='Geschafft!'; head.appendChild(b); const t=document.createElement('div'); t.textContent='Alle 24 Tage sind gebaut – frohe Weihnachten!'; head.appendChild(t); list.style.display='none'; return; }
   const bag=bagFor(d), n=bagN(bag), c=stkCount(d);
   head.innerHTML=''; const b=document.createElement('b'); b.textContent=`Tag ${d} · Beutel ${bag}`; head.appendChild(b);
   const l1=document.createElement('div'); l1.textContent=`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} bereitlegen`; head.appendChild(l1);
-  const l2=document.createElement('div'); l2.textContent=c?(printed()?`${c} ${stkWord(c)} bereitlegen`:`Stickerbogen bereitlegen – ${c} Sticker`):'Keine Sticker an diesem Tag'; head.appendChild(l2);
+  const pl=stkPlan(d), parts=[]; if(pl.brick) parts.push(`${pl.brick} ${pl.brick===1?'bedruckten Stein':'bedruckte Steine'}`); if(pl.stk) parts.push(`${sheetTxt(pl.sheets)} – ${pl.stk} Sticker`);
+  const l2=document.createElement('div'); l2.textContent=c?parts.join(' und ')+' bereitlegen':'Keine Sticker an diesem Tag'; head.appendChild(l2);
   list.style.display=c?'':'none'; if(!c) return;
   const g=document.createElement('div'); g.className='stkGrid';
-  STK[d].forEach(([nr,txt,cnt,img])=>{ const it=document.createElement('div'); it.className='stk'; const im=document.createElement('img'); im.src=`assets/sticker/s${img}.webp`; im.alt=txt; im.loading='lazy';
-    const sp=document.createElement('span'); sp.textContent=(printed()?`Ersetzt Sticker ${nr}`:`Sticker ${nr}`)+(cnt>1?` · ${cnt}×`:'')+' – '+txt; if(HAS_PDF) it.appendChild(im); it.appendChild(sp); g.appendChild(it); });
+  STK[d].forEach(([nr,txt,cnt,img])=>{ const it=document.createElement('div'); it.className='stk'; const brick=printed()&&!NO_PRINT.has(nr);
+    if(HAS_PDF){ const pic=document.createElement('div'); pic.className='stkPic'; const im=document.createElement('img'); im.src=`assets/sticker/s${img}.webp`; im.alt=`So kommt ${txt} an das Modell`; im.loading='lazy';
+      const k=document.createElement('img'); k.className='stkK'; k.src=`assets/sticker/k${nr}.webp`; k.alt=`Sticker ${nr}`; k.loading='lazy'; pic.append(im,k); it.appendChild(pic); }
+    const sp=document.createElement('span'); sp.textContent=(brick?`Bedruckter Stein statt Sticker ${nr}`:`Sticker ${nr} · Bogen ${stkSheet(nr)}${stkSheet(nr)===2?' (Spiegel)':''}`)+(cnt>1?` · ${cnt}×`:'')+' – '+txt+(printed()&&!brick?' (kein bedruckter Stein, Sticker verwenden)':'');
+    it.appendChild(sp); g.appendChild(it); });
   list.appendChild(g); list.scrollTop=0; }
 $('prepBtn').onclick=()=>openPrep(nextDay(),false);
 let prepFromCard=false;
@@ -1507,16 +1528,20 @@ function updateCardStk(d){ const c=d?stkCount(d):0, b=$('cStk'); b.style.display
 // Einstellungen: bedruckte Steine, Tüten je Beutel
 $('printedChk').checked=printed();
 $('printedChk').onchange=()=>{ try{ localStorage.setItem('ak-printed',$('printedChk').checked?'1':'0'); }catch(e){} };
-function renderBags(){ const box=$('bagList'); box.innerHTML='';
+function bagTotal(){ let t=0; for(let b=1;b<=24;b++) t+=bagN(b); return t; }
+function bagSumTxt(){ $('bagSum').textContent=`Insgesamt ${bagTotal()} Tüten für 24 Beutelnummern. Mehr als eine Tüte ist gelb markiert.`; }
+function renderBags(){ const box=$('bagList'); box.innerHTML=''; bagSumTxt();
   for(let d=1;d<=24;d++){ const bag=bagFor(d), row=document.createElement('div'); row.className='bagRow';
     const lbl=document.createElement('div'); lbl.className='lbl'; lbl.textContent=`Beutel ${bag}`; const sm=document.createElement('small'); sm.textContent=`Tag ${d}`; lbl.appendChild(sm);
     const minus=document.createElement('button'); minus.textContent='−'; minus.setAttribute('aria-label',`Beutel ${bag} weniger`);
     const out=document.createElement('output'); out.textContent=bagN(bag);
     const plus=document.createElement('button'); plus.textContent='+'; plus.setAttribute('aria-label',`Beutel ${bag} mehr`);
-    minus.onclick=()=>{ setBagCount(bag,bagN(bag)-1); out.textContent=bagN(bag); }; plus.onclick=()=>{ setBagCount(bag,bagN(bag)+1); out.textContent=bagN(bag); };
+    const upd=()=>{ out.textContent=bagN(bag); row.classList.toggle('multi',bagN(bag)>1); bagSumTxt(); }; upd();
+    minus.onclick=()=>{ setBagCount(bag,bagN(bag)-1); upd(); }; plus.onclick=()=>{ setBagCount(bag,bagN(bag)+1); upd(); };
     row.append(lbl,minus,out,plus); box.appendChild(row); } }
 $('bagsBtn').onclick=()=>{ renderBags(); showScreen('bags'); $('bagList').scrollTop=0; };
 $('bagsBack').onclick=()=>openSettings();
+$('bagsReset').onclick=()=>{ try{ localStorage.removeItem('ak-bags'); }catch(e){} renderBags(); };
 // Musik im Baufortschritt: Carol of the Bells oder eigene Datei
 let ownMusicUrl=null;
 async function miscGet(k){ const db=await phOpen(); return new Promise((res,rej)=>{ const q=db.transaction('misc').objectStore('misc').get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); }); }
