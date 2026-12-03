@@ -16,7 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 2.5 | Eltern-Bereich, Einführung, Requests-Sync | siehe Abschnitt |
+| [2.5](https://github.com/Lazo7/adventskiste/tree/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) | Eltern-Bereich, Einführung, Requests-Sync | [`610728e`](https://github.com/Lazo7/adventskiste/commit/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) |
 | [2.4](https://github.com/Lazo7/adventskiste/tree/6ad567f1f543f914f42efaf28cf6f328d32fe862) | Requests | [`6ad567f`](https://github.com/Lazo7/adventskiste/commit/6ad567f1f543f914f42efaf28cf6f328d32fe862) |
 | [2.3.3](https://github.com/Lazo7/adventskiste/tree/0b3a3bba41ded36658871846573ded6455dc1791) | Geisterbild im Rahmen | [`0b3a3bb`](https://github.com/Lazo7/adventskiste/commit/0b3a3bba41ded36658871846573ded6455dc1791) |
 | [2.3.2](https://github.com/Lazo7/adventskiste/tree/a7ec9c063fc75a89bd48e57dcc91800449bd7390) | Baufortschritt quadratisch und aufrecht | [`a7ec9c0`](https://github.com/Lazo7/adventskiste/commit/a7ec9c063fc75a89bd48e57dcc91800449bd7390) |
@@ -39,6 +39,8 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-03
 
 ### Version 2.5 – Eltern-Bereich, Einführung, Requests-Sync
+<sub>Commit [`610728e`](https://github.com/Lazo7/adventskiste/commit/610728e8622a17cd8850bd0339f7b1a8cfeb8afd)</sub>
+
 Umsetzung der Requests 1, 3, 4 und 5 vom 03.12.2026.
 - **Eltern-Bereich** (Einstellungen → „Eltern-Bereich“, PIN einmal pro Sitzung):
   - Tag wählen
