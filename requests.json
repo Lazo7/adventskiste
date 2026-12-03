@@ -1,5 +1,36 @@
 {
  "app": "adventskiste",
  "hinweis": "Wird von der App synchronisiert. Status s: neu | geplant | umgesetzt | geparkt, v: Version, n: Notiz, sm: Zeitpunkt der Statusänderung.",
- "requests": []
+ "requests": [
+  {
+   "id": "mx6qgjwwpne5",
+   "t": "Requestsync - eine txt in github, beim Start der Anwendung kurzer Check und sync der Request Liste. Sync System muss ausgearbeitet werden, Merge von verschiedenen Quellen sichergestellt. Verschieden Stände können von versch. Geräten gleichzeitig stammen. Sync beim Speichern des Requests? Liste wird dann im Gerät als Planned dargestellt, skizzieren ob Request Review stattfindet",
+   "c": "2026-12-02T23:04:26.576Z"
+  },
+  {
+   "id": "mx6qit29z1q4",
+   "t": "3d Visaualisierung des Baufortschritt. Brickbuilder Modell kann auf der Kiste dargestellt werden in AR. Lidar Zugriff auf iPhone?",
+   "c": "2026-12-02T23:06:11.745Z"
+  },
+  {
+   "id": "mx6qkqyw5rti",
+   "t": "Scanereignisreset in den Einstellungen. erfolgtes scanereignis kann resettet werden, Kiste wird dann wieder mit Inhalt animiert",
+   "c": "2026-12-02T23:07:42.344Z"
+  },
+  {
+   "id": "mx6qoa62weuz",
+   "t": "ganze Anleitung verfügbar machen im Tag wählen Menü, Überarbeitung des Tag wählen: zB.: pin Code Wechsel",
+   "c": "2026-12-02T23:10:27.194Z"
+  },
+  {
+   "id": "mx6qov394xw0",
+   "t": "Tutorial, pin Einrichtung, einführung",
+   "c": "2026-12-02T23:10:54.309Z"
+  },
+  {
+   "id": "mx6slpjbmqk3",
+   "t": "sticker mögen werden nicht richtig angezeigt. Daten werden manuell geliefert, beutelanzahlseite wird überarbeitet",
+   "c": "2026-12-03T00:04:26.375Z"
+  }
+ ]
 }
