@@ -1,16 +1,24 @@
 # Änderungsverlauf
 
-Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt diesen Verlauf in Kurzform. Bei neuen Änderungen die Liste `VERSIONS` in `index.html`, diese Datei (mit Commit-Link) und den Git-Tag (`vX.Y` bzw. `vX.Y.Z`) ergänzen.
+Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt diesen Verlauf in Kurzform. Bei neuen Änderungen die Liste `VERSIONS` in `index.html`, diese Datei (mit Commit-Link) und den Git-Tag (`vX.Y` bzw. `vX.Y.Z`) ergänzen. Welche Stelle steigt, regelt der Abschnitt [Versionierung](#versionierung).
 
 ## Versionierung
 
-Die Nummern folgen dem Schema **Haupt.Neben.Korrektur**:
+Schema **Haupt.Neben.Korrektur**. Jede Lieferung bekommt eine eigene Nummer. Was man in der App nicht sieht (Doku, Tests, Offline-Cache), bekommt keine Nummer.
 
-| Stelle | Wann erhöhen | Beispiel |
+Zur Orientierung, der tägliche Ablauf der Kinder: Kiste scannen → Schneemann-Animation → Tageskarte → Anleitung → bauen → Foto.
+
+| Stelle | Wann erhöhen | Beispiele |
 |---|---|---|
-| **Hauptversion** (X.0) | große neue Funktion, die die App spürbar verändert | 1.3 Schneemann-Deckel, 2.0 Baufortschritt |
-| **Nebenversion** (X.Y) | neue Funktion oder sichtbare Erweiterung innerhalb eines Bereichs | 2.1 Nächsten Tag vorbereiten, 2.2.1 Aufkleber im Querformat |
-| **Korrektur** (X.Y.Z) | Fehlerbehebung oder kleine Anpassung ohne neue Funktion | 1.1.1 iPhone-Audio, 1.4.1 Aufkleber abgedeckt |
+| **Hauptversion** (X.0) | Der tägliche Ablauf der Kinder ändert sich spürbar, z. B. ein neuer Schritt. | 2.0 Baufortschritt (Foto als neuer Schritt) |
+| **Nebenversion** (X.Y) | Neue Funktion oder neuer Bildschirm, auch für Eltern. Neue Optik bei gleicher Funktion. | 1.3 Schneemann-Deckel, 2.2 Galerie, 2.4 Requests, 2.5 Eltern-Bereich |
+| **Korrektur** (X.Y.Z) | Option oder Anpassung an etwas Bestehendem, korrigierte Daten, Fehlerbehebung. | 2.2.1 Aufkleber im Querformat, 2.3.2 Fotos quadratisch, 2.5.1 Sticker und Tüten |
+
+Weitere Regeln:
+- Setzt eine Lieferung mehrere Änderungen oder Requests um, bekommt sie eine Nummer. Die größte Änderung bestimmt die Stufe.
+- Jede Nachbesserung nach einer Lieferung bekommt eine eigene Korrekturnummer.
+- Funktionen nur für Eltern sind höchstens eine Nebenversion, solange sich der Ablauf der Kinder nicht ändert.
+- Claude schlägt bei jeder Lieferung die Nummer mit einer Zeile Begründung vor, Lazo bestätigt.
 
 Jede Version verweist auf den Commit, mit dem sie fertig war.
 

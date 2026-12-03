@@ -9,7 +9,7 @@
    "s": "umgesetzt",
    "v": "2.5",
    "n": "Sync über requests.json, Schreiben nur mit Schlüssel; Review im Chat mit „Requests prüfen“.",
-   "sm": "2026-12-03T20:06:07.000Z"
+   "sm": "2026-12-03T22:30:00.000Z"
   },
   {
    "id": "mx6qit29z1q4",
@@ -17,7 +17,7 @@
    "c": "2026-12-02T23:06:11.745Z",
    "s": "geparkt",
    "n": "Nach Weihnachten: Safari auf dem iPhone hat kein WebXR-AR, LiDAR ist für Web-Apps nicht erreichbar. Weg über Apples AR-Ansicht (USDZ) prüfen.",
-   "sm": "2026-12-03T20:06:07.000Z"
+   "sm": "2026-12-03T22:30:00.000Z"
   },
   {
    "id": "mx6qkqyw5rti",
@@ -26,7 +26,7 @@
    "s": "umgesetzt",
    "v": "2.5",
    "n": "Eltern-Bereich → „Scan von heute zurücksetzen“.",
-   "sm": "2026-12-03T20:06:07.000Z"
+   "sm": "2026-12-03T22:30:00.000Z"
   },
   {
    "id": "mx6qoa62weuz",
@@ -35,7 +35,7 @@
    "s": "umgesetzt",
    "v": "2.5",
    "n": "Eltern-Bereich mit allen 24 Anleitungen und „PIN ändern“. Die Original-PDF ist zu groß für GitHub (255 MB).",
-   "sm": "2026-12-03T20:06:07.000Z"
+   "sm": "2026-12-03T22:30:00.000Z"
   },
   {
    "id": "mx6qov394xw0",
@@ -44,7 +44,7 @@
    "s": "umgesetzt",
    "v": "2.5",
    "n": "Einführung beim ersten Start mit Einrichtung der Eltern-PIN.",
-   "sm": "2026-12-03T20:06:07.000Z"
+   "sm": "2026-12-03T22:30:00.000Z"
   },
   {
    "id": "mx6slpjbmqk3",
@@ -54,7 +54,7 @@
    "s": "umgesetzt",
    "v": "2.5.1",
    "n": "Sticker neu abgeglichen (Tag 3: Nr. 19), Bogen 1/2 (Spiegelfolie), Tüten nach Liste; Steinedrucker deckt alles ab außer Nr. 10.",
-   "sm": "2026-12-03T20:06:07.000Z"
+   "sm": "2026-12-03T22:30:00.000Z"
   }
  ]
 }
