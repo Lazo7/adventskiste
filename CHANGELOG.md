@@ -16,7 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 2.5.1 | Sticker und Tüten nach echten Daten | siehe Abschnitt |
+| [2.5.1](https://github.com/Lazo7/adventskiste/tree/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) | Sticker und Tüten nach echten Daten | [`4f048f4`](https://github.com/Lazo7/adventskiste/commit/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) |
 | [2.5](https://github.com/Lazo7/adventskiste/tree/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) | Eltern-Bereich, Einführung, Requests-Sync | [`610728e`](https://github.com/Lazo7/adventskiste/commit/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) |
 | [2.4](https://github.com/Lazo7/adventskiste/tree/6ad567f1f543f914f42efaf28cf6f328d32fe862) | Requests | [`6ad567f`](https://github.com/Lazo7/adventskiste/commit/6ad567f1f543f914f42efaf28cf6f328d32fe862) |
 | [2.3.3](https://github.com/Lazo7/adventskiste/tree/0b3a3bba41ded36658871846573ded6455dc1791) | Geisterbild im Rahmen | [`0b3a3bb`](https://github.com/Lazo7/adventskiste/commit/0b3a3bba41ded36658871846573ded6455dc1791) |
@@ -40,6 +40,8 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-03
 
 ### Version 2.5.1 – Sticker und Tüten nach echten Daten
+<sub>Commit [`4f048f4`](https://github.com/Lazo7/adventskiste/commit/4f048f4fcf6e759ca57d5704b7ba84caec186fd2)</sub>
+
 Umsetzung von Request 6 vom 03.12.2026.
 - **Sticker neu abgeglichen:** Alle 24 Anleitungen habe ich über die Sticker-Nummern im Text der PDF erneut ausgewertet und mit den eingescannten Stickerbögen verglichen.
   - Neu: **Tag 3 (Beutel 4) – Sticker 19, Familienbild.** Er fehlte bisher.
