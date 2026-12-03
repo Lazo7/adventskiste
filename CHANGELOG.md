@@ -1,6 +1,6 @@
 # Änderungsverlauf
 
-Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt diesen Verlauf in Kurzform. Bei neuen Änderungen die Liste `VERSIONS` in `index.html`, diese Datei (mit Commit-Link) und den Git-Tag (`vX.Y` bzw. `vX.Y.Z`) ergänzen. Welche Stelle steigt, regelt der Abschnitt [Versionierung](#versionierung).
+Die Versionsnummer steht unten auf der Startseite der App; ein Tipp darauf zeigt diesen Verlauf in Kurzform. Bei neuen Änderungen die Liste `VERSIONS` in `index.html` und diese Datei mit Link zum Commit ergänzen. Welche Stelle steigt, regelt der Abschnitt [Versionierung](#versionierung).
 
 ## Versionierung
 
