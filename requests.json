@@ -1,0 +1,5 @@
+{
+ "app": "adventskiste",
+ "hinweis": "Wird von der App synchronisiert. Status s: neu | geplant | umgesetzt | geparkt, v: Version, n: Notiz, sm: Zeitpunkt der Statusänderung.",
+ "requests": []
+}

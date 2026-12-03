@@ -89,6 +89,26 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
 .seg button{background:#ffffff18;color:#fff;font-size:14px;min-height:44px;padding:0 14px;border:1px solid #ffffff44}
 .seg button.on{background:var(--gold);color:#0B1C36;border-color:var(--gold)}
 #settings{gap:18px}
+#parents{justify-content:flex-start;gap:16px;padding-top:max(28px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom));overflow-y:auto}
+#parents h2,#intro h2{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0}
+.pdfGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.pdfGrid[hidden]{display:none}
+.pdfGrid button{min-height:52px;padding:4px;font-size:14px;line-height:1.2;background:#ffffff1c;color:#fff}
+.pdfGrid button small{display:block;font-weight:600;opacity:.7;font-size:12px}
+.pdfGrid button.today{box-shadow:0 0 0 2px var(--gold)}
+.pinchg[hidden]{display:none}
+.pinchg input{width:9em}
+.pinchg input::placeholder{letter-spacing:0}
+#intro{gap:18px;padding:max(28px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+.introCard{width:min(88vw,400px);background:#0B1C36cc;border:1.5px solid #F6C34388;border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.introIcon{font-size:64px;line-height:1}
+.introCard p{margin:0;font-size:17px;line-height:1.45}
+.introDots{display:flex;gap:8px}
+.introDots i{width:9px;height:9px;border-radius:50%;background:#ffffff44}
+.introDots i.on{background:var(--gold)}
+.introNav{width:min(88vw,400px)}
+.introNav button{flex:1}
+.linkbtn{background:none;color:#ffffffbb;font-weight:700;min-height:44px;text-decoration:underline;text-underline-offset:4px;padding:0 16px}
 .bottomlinks{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:0}
 .verlink{background:none;color:#fff;opacity:.55;font:600 12px Montserrat,sans-serif;min-height:36px;padding:0 16px;letter-spacing:.04em}
 #progBtn{min-width:16em}
@@ -171,6 +191,15 @@ body.photo #fx{display:none}
 .reqtxt .tx{white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .reqtxt .dt{font-size:13px;opacity:.65}
 .reqitem .del{width:44px;height:44px;min-height:44px!important;margin:2px 2px 0 0;border-radius:10px;border:0;background:transparent;color:#ffffffaa;font-size:22px;padding:0}
+.syncrow{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.85;margin:-4px 0 10px}
+.syncrow span{flex:1}
+.reqbox .syncrow button{min-height:40px;min-width:44px;padding:0;font-size:20px}
+.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;padding:2px 8px;border-radius:999px;margin-right:6px;background:#ffffff26;color:#fff;vertical-align:1px}
+.chip.st-geplant{background:var(--gold);color:#0B1C36}.chip.st-umgesetzt{background:#2FA36B}.chip.st-geparkt{background:#ffffff14;color:#ffffffaa}.chip.local{background:transparent;box-shadow:inset 0 0 0 1px #ffffff66}
+.reqtxt .rn{font-size:13px;color:var(--gold)}
+.ghbox{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left}
+.ghbox[hidden]{display:none}
+.ghbox input{font:600 15px Montserrat,sans-serif;min-height:46px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;padding:0 12px}
 .reqempty{padding:14px 12px;opacity:.7;font-size:14px}
 #changelog{justify-content:flex-start;padding-top:max(28px,env(safe-area-inset-top));gap:16px}
 #changelog h2{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0}
@@ -257,6 +286,62 @@ button.wide{width:100%}
     <div class="clog" id="bagList"></div>
     <button class="go" id="bagsBack">Fertig</button>
   </div>
+  <div class="screen" id="parents" style="display:none">
+    <h2>Eltern-Bereich</h2>
+    <div class="setlist">
+      <div class="setitem">
+        <label class="small" id="dayLabel">Tag
+          <select id="daySel" aria-label="Tag auswählen"></select>
+        </label>
+      </div>
+      <div class="setitem">
+        <button class="ghost wide" id="scanResetBtn">Scan von heute zurücksetzen</button>
+        <div class="small" id="scanResetMsg" role="status"></div>
+      </div>
+      <div class="setitem" id="allPdfItem">
+        <button class="ghost wide" id="allPdfBtn" aria-expanded="false">Alle Anleitungen</button>
+        <div class="pdfGrid" id="pdfGrid" hidden></div>
+      </div>
+      <div class="setitem">
+        <button class="ghost wide" id="pinChgBtn">PIN ändern</button>
+        <form class="pinbox pinchg" id="pinChg" hidden>
+          <input id="pinNew1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Neue PIN" aria-label="Neue PIN" autocomplete="off">
+          <input id="pinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Wiederholen" aria-label="Neue PIN wiederholen" autocomplete="off">
+          <button class="ghost" type="submit">Speichern</button>
+          <div class="small" id="pinChgMsg" role="status"></div>
+        </form>
+      </div>
+      <div class="setitem" id="ghItem">
+        <button class="ghost wide" id="ghBtn" aria-expanded="false">Requests-Sync (GitHub)</button>
+        <div class="ghbox" id="ghBox" hidden>
+          <div class="small">Mit einem GitHub-Schlüssel schreibt dieses Gerät Requests in die Datei <b>requests.json</b> im Repo. Ohne Schlüssel liest es nur. Schlüssel anlegen auf github.com → Settings → Developer settings → Fine-grained tokens: nur Repository „adventskiste“, Recht „Contents: Read and write“.</div>
+          <input id="ghTok" type="password" placeholder="github_pat_…" aria-label="GitHub-Schlüssel" autocomplete="off" spellcheck="false">
+          <div class="row" style="width:100%"><button class="ghost" id="ghSave" style="flex:1">Speichern</button><button class="ghost" id="ghDel" style="flex:1">Entfernen</button></div>
+          <div class="small" id="ghStatus" role="status"></div>
+        </div>
+      </div>
+      <div class="setitem">
+        <button class="ghost wide" id="lockBtn">Eltern-Bereich sperren</button>
+      </div>
+    </div>
+    <button class="go" id="parBack">Fertig</button>
+  </div>
+  <div class="screen" id="intro" style="display:none">
+    <div class="introCard">
+      <div class="introIcon" id="introIcon" aria-hidden="true"></div>
+      <h2 id="introTitle"></h2>
+      <p id="introText"></p>
+      <form class="pinbox pinchg" id="introPin" hidden>
+        <input id="introPin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="Eltern-PIN" autocomplete="off">
+        <input id="introPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Wiederholen" aria-label="Eltern-PIN wiederholen" autocomplete="off">
+        <button class="ghost" type="submit">PIN festlegen</button>
+        <div class="small" id="introPinMsg" role="status"></div>
+      </form>
+    </div>
+    <div class="introDots" id="introDots" aria-hidden="true"></div>
+    <div class="row introNav"><button class="ghost" id="introPrev">Zurück</button><button class="go" id="introNext">Weiter</button></div>
+    <button class="linkbtn" id="introSkip">Überspringen</button>
+  </div>
   <div class="screen" id="changelog" style="display:none">
     <h2>Was ist neu?</h2>
     <div class="clog" id="clogList"></div>
@@ -277,6 +362,7 @@ button.wide{width:100%}
     </div>
     <div id="reqList" class="reqbox" hidden>
       <h2>Abgegebene Requests</h2>
+      <div class="syncrow"><span id="reqSync" role="status"></span><button class="ghost" id="reqSyncBtn" aria-label="Jetzt synchronisieren">↻</button></div>
       <button class="ghost addreq" id="reqNew">+ Neuer Request</button>
       <div class="reqitems" id="reqItems"></div>
       <div class="reqnote" id="reqMsg"></div>
@@ -288,15 +374,12 @@ button.wide{width:100%}
     <h2>Einstellungen</h2>
     <div class="setlist">
       <div class="setitem">
-        <button class="ghost wide" id="dayBtn">Tag wählen</button>
+        <button class="ghost wide" id="dayBtn">Eltern-Bereich</button>
         <form class="pinbox" id="pinBox" style="display:none">
           <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="PIN eingeben" autocomplete="off">
           <button class="ghost" id="pinOk" type="submit">OK</button>
           <div class="small" id="pinMsg" role="status"></div>
         </form>
-        <label class="small" id="dayLabel" style="display:none">Tag
-          <select id="daySel" aria-label="Tag auswählen"></select>
-        </label>
       </div>
       <div class="setitem" id="calItem">
         <button class="ghost wide" id="calBtn">Deckel einmessen</button>
@@ -321,6 +404,9 @@ button.wide{width:100%}
         <div class="row" style="width:100%"><button class="ghost" id="bkBtn" style="flex:1">Fotos sichern</button><button class="ghost" id="imBtn" style="flex:1">Fotos importieren</button></div>
         <input type="file" id="imFile" accept=".zip,application/zip,image/jpeg,.jpg,.jpeg" multiple hidden>
         <div class="small" id="phStatus"></div>
+      </div>
+      <div class="setitem">
+        <button class="ghost wide" id="introBtn">Einführung ansehen</button>
       </div>
     </div>
     <button class="go" id="setBack">Fertig</button>
@@ -494,16 +580,19 @@ $('vPlus').onclick=e=>{ e.stopPropagation(); setZoom(1); };
 $('vMinus').onclick=e=>{ e.stopPropagation(); setZoom(-1); };
 addEventListener('resize',()=>{ if($('viewer').classList.contains('open')&&vDoc){ vToken++; $('vScroll').querySelectorAll('.pw').forEach(freePage); layoutPages(); if(vObs) $('vScroll').querySelectorAll('.pw').forEach(p=>{vObs.unobserve(p);vObs.observe(p);}); } });
 // ---------- Einstellungen (PIN nur für "Tag wählen") ----------
-const PIN_HASH='9e1ec162f773c04318ed5c3cb6a22854e4e75e712cc391b9343c47809562bd77';
-async function pinOk(v){ try{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('adventskiste:'+v)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')===PIN_HASH; }catch(e){ return false; } }
+const PIN_HASH='9e1ec162f773c04318ed5c3cb6a22854e4e75e712cc391b9343c47809562bd77'; // Standard, bis auf dem Gerät eine eigene PIN festgelegt ist (ak-pin)
+async function pinHash(v){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('adventskiste:'+v)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+const ownPin=()=>{ try{ return localStorage.getItem('ak-pin'); }catch(e){ return null; } };
+async function pinOk(v){ try{ return (await pinHash(v))===(ownPin()||PIN_HASH); }catch(e){ return false; } }
 let dayUnlocked=false; try{ dayUnlocked=sessionStorage.getItem('ak-day-unlocked')==='1'; }catch(e){}
-function showScreen(id){ ['start','settings','labelView','changelog','prep','bags','gallery','requests'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
+function showScreen(id){ ['start','settings','labelView','changelog','prep','bags','gallery','requests','parents','intro'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
 function calStatusText(){ $('calStatus').textContent=lidQ?'Deckel ist eingemessen.':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetItem').style.display=(HAS_PDF&&lidQ)?'':'none'; }
-function openSettings(){ $('pinBox').style.display='none'; $('dayLabel').style.display='none'; $('dayBtn').style.display='';
+function openSettings(){ $('pinBox').style.display='none'; $('dayBtn').style.display='';
   ['calItem','labelItem','phItem','musItem'].forEach(k=>$(k).style.display=HAS_PDF?'':'none'); $('printedChk').checked=printed(); phStatusText(); bkFile=null; $('bkBtn').textContent='Fotos sichern'; resetArm=false; $('resetBtn').textContent='Einmessung zurücksetzen'; calStatusText(); showScreen('settings'); }
 $('setBtn').onclick=openSettings;
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['2.5','03.12.2026',['Eltern-Bereich hinter der PIN: Tag wählen, alle 24 Anleitungen, Scan von heute zurücksetzen, PIN ändern, sperren','Einführung beim ersten Start mit Einrichtung der Eltern-PIN, jederzeit in den Einstellungen wieder aufrufbar','Requests-Sync über GitHub: beim Start, beim Speichern und beim Öffnen der Liste; Status Neu, Geplant, Umgesetzt, Geparkt','Schreiben nach GitHub nur mit Schlüssel (Eltern-Bereich), andere Geräte lesen den Status mit']],
  ['2.4','02.12.2026',['Neu: Requests – Ideen und Wünsche für die App sammeln, erreichbar über die Versionsseite','Bearbeiten, Löschen, Entwurf bleibt erhalten; alle Requests kopieren oder als .txt teilen','Requests sind in der Fotosicherung enthalten und werden beim Import zusammengeführt']],
  ['2.3.3','02.12.2026',['Geisterbild sitzt beim Fotografieren wieder genau im quadratischen Rahmen (war zu weit oben)']],
  ['2.3.2','02.12.2026',['Baufortschritt quadratisch: Galerie, Diashow und Video zeigen die Mitte jedes Fotos im Format 1 : 1, das Original bleibt gespeichert','Sequenz und Tagesbild gleich groß, Umschalter nur noch ein Wort: Vorne, Hinten, Rundherum','Beim Fotografieren zeigt ein quadratischer Rahmen den späteren Ausschnitt','Quer gehaltenes Handy oder iPad: Foto wird automatisch aufrecht gespeichert (Lagesensor)','Großansicht: „Drehen“ in 90°-Schritten, auch für schon gemachte Fotos']],
@@ -529,12 +618,46 @@ $('verBtn').onclick=()=>{ const box=$('clogList'); box.innerHTML='';
   box.scrollTop=0; showScreen('changelog'); };
 $('clogBack').onclick=()=>showScreen('start');
 $('setBack').onclick=()=>{ renderToday(); showScreen('start'); };
-$('dayBtn').onclick=()=>{ $('dayBtn').style.display='none';
-  if(dayUnlocked){ $('dayLabel').style.display=''; return; }
+$('dayBtn').onclick=()=>{ if(dayUnlocked){ openParents(); return; } $('dayBtn').style.display='none';
   $('pinBox').style.display='flex'; $('pinIn').value=''; $('pinMsg').textContent=''; $('pinIn').focus(); };
 $('pinBox').addEventListener('submit',async ev=>{ ev.preventDefault();
-  if(await pinOk($('pinIn').value.trim())){ dayUnlocked=true; try{sessionStorage.setItem('ak-day-unlocked','1')}catch(e){} $('pinBox').style.display='none'; $('dayLabel').style.display=''; }
+  if(await pinOk($('pinIn').value.trim())){ dayUnlocked=true; try{sessionStorage.setItem('ak-day-unlocked','1')}catch(e){} $('pinBox').style.display='none'; $('dayBtn').style.display=''; openParents(); }
   else { $('pinMsg').textContent='Falsche PIN'; $('pinIn').value=''; $('pinIn').focus(); } });
+// ---------- Eltern-Bereich: Tag wählen, Scan zurücksetzen, alle Anleitungen, PIN ändern ----------
+function openParents(){ $('scanResetMsg').textContent=''; $('ghBox').hidden=true; $('ghItem').style.display=HAS_PDF?'':'none'; $('pinChg').hidden=true; $('pdfGrid').hidden=true; $('allPdfBtn').setAttribute('aria-expanded','false');
+  $('allPdfItem').style.display=HAS_PDF?'':'none'; showScreen('parents'); $('parents').scrollTop=0; }
+$('parBack').onclick=()=>{ renderToday(); openSettings(); };
+$('ghBtn').onclick=()=>{ const b=$('ghBox'); b.hidden=!b.hidden; $('ghBtn').setAttribute('aria-expanded',String(!b.hidden)); renderSync(); };
+$('lockBtn').onclick=()=>{ dayUnlocked=false; try{ sessionStorage.removeItem('ak-day-unlocked'); }catch(e){} openSettings(); };
+$('scanResetBtn').onclick=()=>{ try{ localStorage.removeItem('ak-opened'); }catch(e){} sessionMood=null; $('scanResetMsg').textContent='Zurückgesetzt – der nächste Scan zeigt wieder die volle Kiste.'; };
+$('allPdfBtn').onclick=()=>{ const g=$('pdfGrid'), open=g.hidden; g.hidden=!open; $('allPdfBtn').setAttribute('aria-expanded',String(open)); if(!open) return; g.innerHTML='';
+  const today=chosenDay(); for(let d=1;d<=24;d++){ const b=document.createElement('button'); b.type='button'; b.textContent=`Tag ${d}`; const sm=document.createElement('small'); sm.textContent=`Beutel ${bagFor(d)}`; b.appendChild(sm);
+    if(d===today) b.classList.add('today'); b.onclick=()=>openViewer(pdfFor(d)); g.appendChild(b); } };
+async function setPin(a,b,msgEl){ a=a.trim(); b=b.trim(); msgEl.style.color=''; if(!/^\d{4,6}$/.test(a)){ msgEl.textContent='Bitte 4 bis 6 Ziffern.'; return false; } if(a!==b){ msgEl.textContent='Die beiden Eingaben sind verschieden.'; return false; }
+  try{ localStorage.setItem('ak-pin',await pinHash(a)); }catch(e){ msgEl.textContent='Speichern nicht möglich.'; return false; } msgEl.textContent='PIN gespeichert – gilt auf diesem Gerät.'; msgEl.style.color='#B9F3CF'; return true; }
+$('pinChgBtn').onclick=()=>{ const f=$('pinChg'); f.hidden=!f.hidden; $('pinNew1').value=''; $('pinNew2').value=''; $('pinChgMsg').textContent=''; if(!f.hidden) $('pinNew1').focus(); };
+$('pinChg').addEventListener('submit',async ev=>{ ev.preventDefault(); if(await setPin($('pinNew1').value,$('pinNew2').value,$('pinChgMsg'))){ $('pinNew1').value=''; $('pinNew2').value=''; } });
+// ---------- Einführung beim ersten Start (wieder aufrufbar in den Einstellungen) ----------
+const INTRO=[['🎄','Willkommen!','Eure Adventskiste: Jeden Tag ein Beutel – nach 24 Tagen steht euer Haus. Hier kurz, wie die App funktioniert.'],
+ ['📦','Kiste scannen','„Kiste scannen“ tippen und die Kamera auf den QR-Aufkleber am Deckel halten. Der Schneemann zeigt euch, ob heute schon etwas in der Kiste ist.'],
+ ['📖','Bauanleitung','Auf der Tageskarte öffnet „Bauanleitung“ genau die Seiten für heute – mit Zoom zum Heranholen.'],
+ ['🎁','Nächsten Tag vorbereiten','Zeigt, welche Tüten und Sticker für morgen in die Kiste kommen.'],
+ ['📸','Baufortschritt','Nach dem Bauen zwei Fotos machen – am Ende wird daraus ein Video vom ganzen Aufbau.'],
+ ['🔒','Eltern-PIN','Mit der PIN kommt ihr in den Eltern-Bereich: Tag wählen, alle Anleitungen, Scan zurücksetzen. Die PIN gilt nur auf diesem Gerät.']];
+let introI=0, introFirst=false;
+function renderIntro(){ const [ic,t,x]=INTRO[introI], last=introI===INTRO.length-1; $('introIcon').textContent=ic; $('introTitle').textContent=t; $('introText').textContent=x;
+  const pinStep=last&&!ownPin(); $('introPin').hidden=!pinStep; $('introPinMsg').textContent=''; if(last&&ownPin()) $('introText').textContent=x+' Eine eigene PIN ist schon eingerichtet – ändern könnt ihr sie im Eltern-Bereich.';
+  $('introPrev').style.visibility=introI?'visible':'hidden'; $('introNext').textContent=last?(pinStep?'Später':'Los geht’s'):'Weiter'; $('introSkip').style.visibility=last?'hidden':'visible';
+  $('introDots').innerHTML=INTRO.map((_,i)=>`<i class="${i===introI?'on':''}"></i>`).join(''); }
+function openIntro(first){ introFirst=!!first; introI=0; renderIntro(); showScreen('intro'); }
+function closeIntro(){ try{ localStorage.setItem('ak-intro','1'); }catch(e){} if(introFirst) showScreen('start'); else openSettings(); }
+$('introNext').onclick=()=>{ if(introI<INTRO.length-1){ introI++; renderIntro(); } else closeIntro(); };
+$('introPrev').onclick=()=>{ if(introI>0){ introI--; renderIntro(); } };
+$('introSkip').onclick=()=>{ introI=INTRO.length-1; renderIntro(); };
+$('introPin').addEventListener('submit',async ev=>{ ev.preventDefault(); if(await setPin($('introPin1').value,$('introPin2').value,$('introPinMsg'))){ $('introNext').textContent='Los geht’s'; $('introPin').querySelectorAll('input,button').forEach(e=>e.disabled=true); } });
+$('introBtn').onclick=()=>openIntro(false);
+(()=>{ let x0=null; $('intro').addEventListener('pointerdown',e=>{ x0=e.clientX; }); $('intro').addEventListener('pointerup',e=>{ if(x0==null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)>60&&!e.target.closest('input,button')){ if(dx<0) $('introNext').onclick(); else $('introPrev').onclick(); } }); })();
+try{ if(!localStorage.getItem('ak-intro')) setTimeout(()=>{ if($('start').style.display!=='none') openIntro(true); },300); }catch(e){}
 let resetArm=false, resetT=0;
 $('resetBtn').onclick=()=>{ if(!resetArm){ resetArm=true; $('resetBtn').textContent='Wirklich zurücksetzen? Nochmal tippen'; clearTimeout(resetT); resetT=setTimeout(()=>{resetArm=false;$('resetBtn').textContent='Einmessung zurücksetzen';},4000); return; }
   resetArm=false; setLidQ(null); $('resetBtn').textContent='Einmessung zurücksetzen'; calStatusText(); };
@@ -1245,42 +1368,56 @@ $('imFile').onchange=async()=>{ const fl=[...$('imFile').files]; $('imFile').val
     else if(u8[0]===0xFF&&u8[1]===0xD8) await take(f.name,u8,f.lastModified); else skip++; }
   await phStatusText(); $('phStatus').textContent=`${ok} Fotos importiert${rq?`, ${rq} Requests übernommen`:''}${skip?`, ${skip} nicht erkannt`:''}. `+$('phStatus').textContent; };
 
-// ---------- Requests (wie in der Arbeitszeit-App): ak-requests = [{ id, t:Text, c:angelegt, u:geändert }], Entwurf in ak-reqDraft ----------
+// ---------- Requests (wie in der Arbeitszeit-App) + Sync über GitHub ----------
+// ak-requests = [{ id, t:Text, c:angelegt, u:geändert, d:gelöscht (Löschmarke), s:Status neu|geplant|umgesetzt|geparkt, v:Version, n:Notiz, sm:Status geändert }]
+// Inhalt (t/c/u/d) und Status (s/v/n/sm) werden getrennt nach ihrem Zeitstempel zusammengeführt: Textänderungen auf dem Gerät überschreiben nie den Review-Status.
 const lsJ={ get:k=>{ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set:(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function getReqs(){ const v=lsJ.get('ak-requests'); return Array.isArray(v)?v.filter(x=>x&&typeof x.t==='string'):[]; }
-function setReqs(list){ lsJ.set('ak-requests',list); renderReqBtn(); }
+function allReqs(){ const v=lsJ.get('ak-requests'); return Array.isArray(v)?v.filter(x=>x&&x.id&&typeof x.t==='string'):[]; }
+function saveAll(list){ lsJ.set('ak-requests',list); renderReqBtn(); }
+function getReqs(){ return allReqs().filter(x=>!x.d); }
+const cTime=x=>x.d||x.u||x.c||'', sTime=x=>x.sm||'';
+function mergeLists(a,b){ const m=new Map(); [...a,...b].forEach(x=>{ if(!x||!x.id||typeof x.t!=='string') return; const o=m.get(x.id); if(!o){ m.set(x.id,{...x}); return; }
+    const cw=cTime(x)>cTime(o)?x:o, sw=sTime(x)>sTime(o)?x:o, r={id:o.id,t:cw.t,c:cw.c||o.c||x.c};
+    if(cw.u) r.u=cw.u; if(cw.d) r.d=cw.d; ['s','v','n','sm'].forEach(k=>{ if(sw[k]!=null) r[k]=sw[k]; }); m.set(o.id,r); });
+  return [...m.values()].sort((p,q)=>(p.c||'').localeCompare(q.c||'')||p.id.localeCompare(q.id)); }
+const canon=l=>JSON.stringify(l.map(x=>Object.keys(x).sort().reduce((o,k)=>(o[k]=x[k],o),{})).sort((p,q)=>p.id<q.id?-1:1));
 const fullDate=t=>{ const d=new Date(t); return isNaN(d)?'':pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear(); };
+const ST={neu:'Neu',geplant:'Geplant',umgesetzt:'Umgesetzt',geparkt:'Geparkt'};
+const stLabel=r=>(ST[r.s]||'Neu')+(r.v&&(r.s==='geplant'||r.s==='umgesetzt')?' · '+r.v:'');
+const remoteIds=()=>new Set(lsJ.get('ak-req-remote')||[]);
 function renderReqBtn(){ const n=getReqs().length; $('reqBtn').textContent='Requests'+(n?' ('+n+')':''); }
 const RQ={edit:null,orig:''};
 function reqDirty(){ return RQ.edit&&$('reqTxt').value!==RQ.orig; }
 function showReqEdit(id,msg){ const r=id?getReqs().find(x=>x.id===id):null; RQ.edit=r?r.id:null;
   $('reqEdit').hidden=false; $('reqList').hidden=true; $('reqTitle').textContent=r?'Request bearbeiten':'Neuer Request';
-  $('reqMeta').hidden=!r; if(r) $('reqMeta').textContent='Angelegt am '+fullDate(r.c)+(r.u?' · geändert am '+fullDate(r.u):'');
+  $('reqMeta').hidden=!r; if(r) $('reqMeta').textContent='Angelegt am '+fullDate(r.c)+(r.u?' · geändert am '+fullDate(r.u):'')+' · '+stLabel(r)+(r.n?' – '+r.n:'');
   $('reqTxt').value=r?r.t:(lsJ.get('ak-reqDraft')||''); RQ.orig=$('reqTxt').value;
   $('reqEditMsg').textContent=msg||(r?'„Speichern“ überschreibt diesen Request.':'Der Entwurf bleibt erhalten, bis du ihn speicherst.');
   $('reqListBtn').textContent='Abgegebene Requests ('+getReqs().length+')'; }
-function showReqList(msg){ RQ.edit=null; $('reqEdit').hidden=true; $('reqList').hidden=false; const list=getReqs().slice().reverse();
-  $('reqItems').innerHTML=list.length?list.map(r=>'<div class="reqitem"><button class="reqtxt" data-req="'+escH(r.id)+'"><span class="tx">'+escH(r.t)+'</span><span class="dt">'+fullDate(r.c)+(r.u?' · geändert '+fullDate(r.u):'')+'</span></button>'+
+function showReqList(msg){ RQ.edit=null; $('reqEdit').hidden=true; $('reqList').hidden=false; const list=getReqs().slice().reverse(), rem=remoteIds();
+  $('reqItems').innerHTML=list.length?list.map(r=>'<div class="reqitem"><button class="reqtxt" data-req="'+escH(r.id)+'"><span class="tx">'+escH(r.t)+'</span>'+(r.n?'<span class="rn">'+escH(r.n)+'</span>':'')+
+    '<span class="dt"><b class="chip st-'+escH(r.s||'neu')+'">'+escH(stLabel(r))+'</b>'+(rem.has(r.id)?'':'<b class="chip local">Nur hier</b>')+fullDate(r.c)+(r.u?' · geändert '+fullDate(r.u):'')+'</span></button>'+
     '<button class="del" data-reqdel="'+escH(r.id)+'" aria-label="Request löschen">×</button></div>').join(''):'<div class="reqempty">Noch keine Requests abgegeben.</div>';
-  $('reqMsg').textContent=msg||(list.length?'Antippen zum Bearbeiten.':''); $('reqItems').scrollTop=0; }
+  $('reqMsg').textContent=msg||(list.length?'Antippen zum Bearbeiten.':''); renderSync(); }
 const leaveReq=()=>!reqDirty()||confirm('Änderungen an diesem Request verwerfen?');
-$('reqBtn').onclick=()=>{ showReqEdit(null); showScreen('requests'); };
+$('reqBtn').onclick=()=>{ showReqEdit(null); showScreen('requests'); syncReqs(); };
 $('reqTxt').addEventListener('input',e=>{ if(!RQ.edit){ const v=e.target.value; if(v.trim()) lsJ.set('ak-reqDraft',v); else try{ localStorage.removeItem('ak-reqDraft'); }catch(err){} } });
 $('reqSave').onclick=()=>{ const t=$('reqTxt').value.replace(/\s+$/,'');
   if(!t.trim()){ $('reqEditMsg').textContent=RQ.edit?'Der Text ist leer. Zum Löschen in der Liste auf × tippen.':'Schreib zuerst deine Idee.'; return; }
-  const list=getReqs(), now=new Date().toISOString();
-  if(RQ.edit){ const r=list.find(x=>x.id===RQ.edit); if(r&&r.t!==t){ r.t=t; r.u=now; setReqs(list); } showReqList('Änderung gespeichert.'); }
-  else { list.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,c:now}); setReqs(list); try{ localStorage.removeItem('ak-reqDraft'); }catch(e){}
+  const list=allReqs(), now=new Date().toISOString();
+  if(RQ.edit){ const r=list.find(x=>x.id===RQ.edit); if(r&&r.t!==t){ r.t=t; r.u=now; saveAll(list); syncSoon(); } showReqList('Änderung gespeichert.'); }
+  else { list.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,c:now,s:'neu'}); saveAll(list); syncSoon(); try{ localStorage.removeItem('ak-reqDraft'); }catch(e){}
     showReqEdit(null,'Request gespeichert. Das Feld ist frei für die nächste Idee.'); } };
 $('reqListBtn').onclick=()=>{ if(leaveReq()) showReqList(); };
 $('reqNew').onclick=()=>showReqEdit(null);
 $('reqDone').onclick=()=>{ if(leaveReq()) showScreen('changelog'); };
 $('reqClose').onclick=()=>showScreen('changelog');
 $('reqItems').addEventListener('click',e=>{ const d=e.target.closest('[data-reqdel]');
-  if(d){ if(!confirm('Diesen Request löschen? Das lässt sich nicht rückgängig machen.')) return; setReqs(getReqs().filter(x=>x.id!==d.dataset.reqdel)); showReqList('Request gelöscht.'); return; }
+  if(d){ if(!confirm('Diesen Request löschen? Das lässt sich nicht rückgängig machen.')) return; const list=allReqs(), r=list.find(x=>x.id===d.dataset.reqdel);
+    if(r){ r.d=new Date().toISOString(); saveAll(list); syncSoon(); } showReqList('Request gelöscht.'); return; }
   const r=e.target.closest('[data-req]'); if(r) showReqEdit(r.dataset.req); });
-function reqsText(){ return getReqs().map((r,i)=>'Request '+(i+1)+' ('+fullDate(r.c)+(r.u?', geändert '+fullDate(r.u):'')+')\n'+r.t).join('\n\n'); }
+function reqsText(){ return getReqs().map((r,i)=>'Request '+(i+1)+' ('+fullDate(r.c)+(r.u?', geändert '+fullDate(r.u):'')+') · '+stLabel(r)+'\n'+r.t+(r.n?'\n→ '+r.n:'')).join('\n\n'); }
 $('reqCopy').onclick=()=>{ const v=reqsText(); if(!v){ $('reqMsg').textContent='Die Liste ist leer.'; return; }
   const fallback=()=>{ $('reqMsg').textContent='Kopieren nicht möglich – nutze „Als .txt“.'; };
   try{ navigator.clipboard.writeText(v).then(()=>{ $('reqMsg').textContent='Alle Requests kopiert.'; },fallback); }catch(e){ fallback(); } };
@@ -1288,10 +1425,44 @@ $('reqTxtBtn').onclick=async()=>{ const v=reqsText(); if(!v){ $('reqMsg').textCo
   const d=new Date(), name=`adventskiste-requests-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.txt`;
   try{ const file=new File([v],name,{type:'text/plain'}); if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:name}); $('reqMsg').textContent='Als .txt geteilt.'; return; } }catch(e){ if(e&&e.name==='AbortError') return; }
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([v],{type:'text/plain;charset=utf-8'})); a.download=name; document.body.appendChild(a); a.click(); a.remove(); $('reqMsg').textContent='Als .txt gespeichert.'; };
-function mergeReqs(inc){ if(!Array.isArray(inc)) return 0; const list=getReqs(); let n=0;
-  inc.filter(x=>x&&typeof x.t==='string'&&x.id).forEach(x=>{ const o=list.find(y=>y.id===x.id); if(!o){ list.push(x); n++; } else if((x.u||x.c||'')>(o.u||o.c||'')){ Object.assign(o,x); n++; } });
-  list.sort((a,b)=>(a.c||'').localeCompare(b.c||'')); setReqs(list); return n; }
-renderReqBtn();
+function mergeReqs(inc){ if(!Array.isArray(inc)) return 0; const before=canon(allReqs()), merged=mergeLists(allReqs(),inc); saveAll(merged); syncSoon();
+  return canon(merged)===before?0:inc.filter(x=>x&&x.id).length; }
+// --- Sync: requests.json im Repo; lesen ohne Anmeldung, schreiben nur mit GitHub-Zugangsschlüssel (ak-gh-token) ---
+const GH={api:'https://api.github.com/repos/Lazo7/adventskiste/contents/requests.json',branch:'main'};
+const ghToken=()=>{ try{ return localStorage.getItem('ak-gh-token')||''; }catch(e){ return ''; } };
+const b64enc=s=>btoa(unescape(encodeURIComponent(s))), b64dec=b=>decodeURIComponent(escape(atob(b.replace(/\s/g,''))));
+async function ghGet(){ const h={'Accept':'application/vnd.github+json'}, t=ghToken(); if(t) h.Authorization='Bearer '+t;
+  const r=await fetch(`${GH.api}?ref=${GH.branch}&_=${Date.now()}`,{headers:h,cache:'no-store'});
+  if(r.status===404) return {sha:null,list:[]}; if(r.status===401) throw new Error('auth'); if(!r.ok) throw new Error('HTTP '+r.status);
+  const j=await r.json(), d=JSON.parse(b64dec(j.content||'')||'{}'); return {sha:j.sha,list:Array.isArray(d.requests)?d.requests:[]}; }
+async function ghPut(list,sha){ const n=list.filter(x=>!x.d).length, body={message:`Requests: Sync vom Gerät (${n} Requests)`,branch:GH.branch,
+    content:b64enc(JSON.stringify({app:'adventskiste',hinweis:'Wird von der App synchronisiert. Status s: neu | geplant | umgesetzt | geparkt, v: Version, n: Notiz, sm: Zeitpunkt der Statusänderung.',requests:list},null,1)+'\n')};
+  if(sha) body.sha=sha;
+  const r=await fetch(GH.api,{method:'PUT',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ghToken(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===409||r.status===422) return false; if(r.status===401||r.status===403||r.status===404) throw new Error('auth'); if(!r.ok) throw new Error('HTTP '+r.status); return true; }
+const SY={busy:false,again:false,err:null,last:lsJ.get('ak-sync-last'),t:0};
+function syncSoon(){ clearTimeout(SY.t); SY.t=setTimeout(syncReqs,800); }
+async function syncReqs(){ if(!HAS_PDF) return; if(SY.busy){ SY.again=true; return; } if(navigator.onLine===false){ SY.err='offline'; renderSync(); return; }
+  SY.busy=true; renderSync();
+  try{ for(let i=0;i<4;i++){ const {sha,list:remote}=await ghGet(), merged=mergeLists(allReqs(),remote); saveAll(merged);
+      if(!ghToken()){ lsJ.set('ak-req-remote',remote.map(x=>x.id)); SY.err=null; break; }
+      if(canon(merged)===canon(remote)||await ghPut(merged,sha)){ lsJ.set('ak-req-remote',merged.map(x=>x.id)); SY.err=null; break; }
+      if(i===3) throw new Error('conflict'); }
+    SY.last=new Date().toISOString(); lsJ.set('ak-sync-last',SY.last); }
+  catch(e){ SY.err=e.message==='auth'?'auth':'net'; }
+  SY.busy=false; if(!$('reqList').hidden&&$('requests').style.display!=='none') showReqList($('reqMsg').textContent); else renderSync();
+  if(SY.again){ SY.again=false; syncReqs(); } }
+function syncText(){ if(SY.busy) return 'Synchronisiere …'; if(SY.err==='offline') return 'Offline – wird später synchronisiert.'; if(SY.err==='auth') return 'GitHub-Zugang abgelehnt – Schlüssel im Eltern-Bereich prüfen.';
+  if(SY.err) return 'Sync gerade nicht möglich – später nochmal.'; const t=SY.last?new Date(SY.last):null, ts=t?` · zuletzt ${fullDate(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:'';
+  return (ghToken()?'Mit GitHub synchronisiert':'Nur lesen – Status kommt von GitHub, neue Requests bleiben auf diesem Gerät')+ts; }
+function renderSync(){ const e=$('reqSync'); if(e) e.textContent=HAS_PDF?syncText():''; const g=$('ghStatus'); if(g) g.textContent=ghToken()?'Schlüssel ist eingerichtet – dieses Gerät darf Requests nach GitHub schreiben.':'Kein Schlüssel – dieses Gerät liest nur.'; }
+$('reqSyncBtn').onclick=()=>syncReqs();
+$('ghSave').onclick=()=>{ const v=$('ghTok').value.trim(); if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)){ $('ghStatus').textContent='Das sieht nicht wie ein GitHub-Schlüssel aus (beginnt mit github_pat_).'; return; }
+  try{ localStorage.setItem('ak-gh-token',v); }catch(e){} $('ghTok').value=''; renderSync(); $('ghStatus').textContent='Gespeichert – teste die Verbindung …';
+  SY.err=null; syncReqs().then(()=>{ $('ghStatus').textContent=SY.err==='auth'?'GitHub lehnt den Schlüssel ab. Rechte prüfen: nur dieses Repo, „Contents: Read and write“.':SY.err?'Gespeichert, aber GitHub ist gerade nicht erreichbar.':'Verbunden – dieses Gerät schreibt jetzt Requests nach GitHub.'; }); };
+$('ghDel').onclick=()=>{ try{ localStorage.removeItem('ak-gh-token'); }catch(e){} renderSync(); };
+addEventListener('online',()=>syncReqs());
+renderReqBtn(); setTimeout(syncReqs,1500);
 // ---------- Sticker / bedruckte Steine je Bautag (aus den Anleitungen ermittelt) ----------
 // [Nummer, Beschreibung, Anzahl, Bild]
 const STK={

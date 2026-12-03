@@ -16,6 +16,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 2.5 | Eltern-Bereich, Einführung, Requests-Sync | siehe Abschnitt |
 | [2.4](https://github.com/Lazo7/adventskiste/tree/6ad567f1f543f914f42efaf28cf6f328d32fe862) | Requests | [`6ad567f`](https://github.com/Lazo7/adventskiste/commit/6ad567f1f543f914f42efaf28cf6f328d32fe862) |
 | [2.3.3](https://github.com/Lazo7/adventskiste/tree/0b3a3bba41ded36658871846573ded6455dc1791) | Geisterbild im Rahmen | [`0b3a3bb`](https://github.com/Lazo7/adventskiste/commit/0b3a3bba41ded36658871846573ded6455dc1791) |
 | [2.3.2](https://github.com/Lazo7/adventskiste/tree/a7ec9c063fc75a89bd48e57dcc91800449bd7390) | Baufortschritt quadratisch und aufrecht | [`a7ec9c0`](https://github.com/Lazo7/adventskiste/commit/a7ec9c063fc75a89bd48e57dcc91800449bd7390) |
@@ -34,6 +35,26 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-03
+
+### Version 2.5 – Eltern-Bereich, Einführung, Requests-Sync
+Umsetzung der Requests 1, 3, 4 und 5 vom 03.12.2026.
+- **Eltern-Bereich** (Einstellungen → „Eltern-Bereich“, PIN einmal pro Sitzung):
+  - Tag wählen
+  - **Alle Anleitungen:** alle 24 Tagesanleitungen zum Öffnen, der heutige Tag ist markiert. Die Original-PDF passt mit 255 MB nicht ins Repo, GitHub erlaubt höchstens 100 MB pro Datei.
+  - **Scan von heute zurücksetzen:** Der nächste Scan zeigt wieder die volle Kiste.
+  - **PIN ändern:** 4–6 Ziffern, gilt auf diesem Gerät (`ak-pin`, als SHA-256).
+  - Requests-Sync (GitHub) einrichten
+  - Eltern-Bereich sperren
+- **Einführung beim ersten Start:** sechs Karten (Willkommen, Kiste scannen, Bauanleitung, Nächsten Tag vorbereiten, Baufortschritt, Eltern-PIN). Auf der letzten Karte wird die Eltern-PIN festgelegt. Mit „Später“ gilt weiter die bisherige PIN. Wieder aufrufbar über Einstellungen → „Einführung ansehen“.
+- **Requests-Sync über GitHub:**
+  - Die Liste liegt als `requests.json` im Repo. Synchronisiert wird beim Start, beim Speichern oder Löschen, beim Öffnen der Liste, wenn das Gerät wieder online ist, und mit ↻ von Hand.
+  - Lesen geht ohne Anmeldung. Schreiben braucht einen GitHub-Schlüssel (fine-grained, nur dieses Repo, „Contents: Read and write“), der nur auf dem Gerät gespeichert wird.
+  - Zusammenführen: Jeder Request hat eine Kennung. Text (`t`, `c`, `u`, `d`) und Review-Status (`s`, `v`, `n`, `sm`) werden getrennt nach ihrem Zeitstempel zusammengeführt. Eine Textänderung auf dem Gerät überschreibt also nie den Status. Gelöschte Requests bleiben als Löschmarke erhalten, damit sie nicht von einem anderen Gerät zurückkommen.
+  - Gleichzeitiges Schreiben: GitHub lehnt veraltete Stände ab. Die App lädt dann neu, führt zusammen und versucht es erneut, bis zu viermal.
+  - **Status je Request:** Neu, Geplant · Version, Umgesetzt · Version, Geparkt, dazu eine Notiz aus dem Review. „Nur hier“ markiert Requests, die noch nicht auf GitHub sind.
+- Offline-Cache auf v18.
 
 ## 2026-12-02
 
