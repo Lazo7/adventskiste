@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 2.6 | Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung | siehe Abschnitt |
+| [2.6](https://github.com/Lazo7/adventskiste/tree/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) | Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung | [`f7a81d4`](https://github.com/Lazo7/adventskiste/commit/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) |
 | [2.5.1](https://github.com/Lazo7/adventskiste/tree/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) | Sticker und Tüten nach echten Daten | [`4f048f4`](https://github.com/Lazo7/adventskiste/commit/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) |
 | [2.5](https://github.com/Lazo7/adventskiste/tree/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) | Eltern-Bereich, Einführung, Requests-Sync | [`610728e`](https://github.com/Lazo7/adventskiste/commit/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) |
 | [2.4](https://github.com/Lazo7/adventskiste/tree/6ad567f1f543f914f42efaf28cf6f328d32fe862) | Requests | [`6ad567f`](https://github.com/Lazo7/adventskiste/commit/6ad567f1f543f914f42efaf28cf6f328d32fe862) |
@@ -49,6 +49,8 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-04
 
 ### Version 2.6 – Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung
+<sub>Commit [`f7a81d4`](https://github.com/Lazo7/adventskiste/commit/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5)</sub>
+
 - **Vorbereitung bestätigen:** Unter „Nächsten Tag vorbereiten“ gibt es im manuellen Modus den Knopf **„Vorbereitung abgeschlossen“** (mit Eltern-PIN, rückgängig machbar). Die Bestätigung merkt sich die App intern. Erst ab dem nächsten Tageswechsel gilt die Kiste wieder als voll, und dann wechseln auch Tag und Beutel.
 - **Neuer Tag und volle Kiste** (Eltern-Bereich):
   - **Automatisch zur Uhrzeit** (Standard 00:00): neuer Tag und volle Kiste immer gleichzeitig zur gewählten Uhrzeit.
