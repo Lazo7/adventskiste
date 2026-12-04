@@ -61,6 +61,12 @@
    "t": "Bugfix: wenn man auf Kiste scannen geht, die Kamera beendet wird der Kamera feed abgestellt und der schneeeffekt weiter abgespielt. Zurück ins Menü kommt man nicht. Vor dem Fix nach Umsetzung fragen, Beenden sollte angeboten werden wenn länger nichts erkannt wird.",
    "c": "2026-12-04T12:26:41.989Z",
    "s": "neu"
+  },
+  {
+   "id": "mx9i7pnc38rj",
+   "t": "Settings Sync, ähnlich des request syncs, sollen alle weiteren Einstellungen gesynct werden und global übernommen werden. Sinnvolle Abstimmung festlegen und mit anderen Requests einplanen",
+   "c": "2026-12-04T21:36:55.704Z",
+   "s": "neu"
   }
  ]
 }
