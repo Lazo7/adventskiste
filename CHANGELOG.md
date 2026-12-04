@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 2.6.1 | Kiste scannen: Zurück, Hilfe nach 20 s, Kamera aus | – |
+| [2.6.1](https://github.com/Lazo7/adventskiste/tree/785c622694a459bc1f8c242a819672c7d699fde7) | Kiste scannen: Zurück, Hilfe nach 20 s, Kamera aus | [`785c622`](https://github.com/Lazo7/adventskiste/commit/785c622694a459bc1f8c242a819672c7d699fde7) |
 | [2.6](https://github.com/Lazo7/adventskiste/tree/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) | Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung | [`f7a81d4`](https://github.com/Lazo7/adventskiste/commit/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) |
 | [2.5.1](https://github.com/Lazo7/adventskiste/tree/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) | Sticker und Tüten nach echten Daten | [`4f048f4`](https://github.com/Lazo7/adventskiste/commit/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) |
 | [2.5](https://github.com/Lazo7/adventskiste/tree/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) | Eltern-Bereich, Einführung, Requests-Sync | [`610728e`](https://github.com/Lazo7/adventskiste/commit/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) |
@@ -50,7 +50,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-04
 
 ### Version 2.6.1 – Kiste scannen: Wege zurück
-<sub>Commit folgt</sub>
+<sub>Commit [`785c622`](https://github.com/Lazo7/adventskiste/commit/785c622694a459bc1f8c242a819672c7d699fde7)</sub>
 
 Bugfix aus dem Request vom 04.12.: Wurde beim Scannen nichts erkannt oder brach die Kamera ab, kam man nicht mehr ins Menü, und der Schnee lief weiter. Umgesetzt nach dem abgestimmten Mockup.
 
