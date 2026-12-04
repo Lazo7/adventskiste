@@ -41,7 +41,20 @@ select{background:#ffffff18;color:#fff;border:1px solid #ffffff44;font-size:16px
 select option{color:#000}
 .small{font-size:13px;opacity:.75;max-width:28em}
 #hud{display:none}
-#hint{position:absolute;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#0B1C36cc;padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+#hint{position:absolute;top:calc(max(16px,env(safe-area-inset-top)) + 64px);left:50%;transform:translateX(-50%);background:#0B1C36d9;padding:10px 18px;border-radius:22px;font-weight:700;font-size:15px;line-height:1.35;width:max-content;max-width:min(340px,calc(100vw - 32px));text-align:center;text-wrap:balance;z-index:5}
+#scanX{position:absolute;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));z-index:6;display:flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 14px;background:#0B1C36d1;color:#fff;font-size:16px}
+#scanX svg{width:20px;height:20px;flex:none}
+#hud.camoff #scanX,#hud.camoff #hint{display:none}
+.scanCard{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,460px);background:#0B1C36f0;border:1.5px solid var(--gold);border-radius:22px;padding:18px 20px 16px;text-align:center;z-index:7;animation:scanUp .5s cubic-bezier(.2,1.4,.4,1)}
+.scanCard[hidden],#camOff[hidden]{display:none}
+.scanCard .day{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:13px}
+.scanCard .bag{font:400 28px/1.1 "Archivo Black",sans-serif;margin:4px 0 6px}
+.scanCard p{margin:0 0 12px;font-size:16px}
+.scanCard .row{flex-wrap:nowrap}.scanCard .row button{flex:1;padding:0 8px;font-size:16px;white-space:nowrap}
+button.gold{background:var(--gold);color:#0B1C36}
+#camOff{position:absolute;inset:0;z-index:7;background:#05070C;display:flex;justify-content:center;align-items:flex-start;padding-top:28vh}
+#camOff>svg{width:72px;height:72px}
+@keyframes scanUp{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 #card{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(92vw,460px);background:#0B1C36ee;border:1.5px solid var(--gold);border-radius:22px;padding:18px 20px 16px;text-align:center;transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
 #card.show{transform:translate(-50%,0)}
 #card .day{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:13px}
@@ -234,7 +247,7 @@ button.wide{width:100%}
 #card.mini .row{margin-top:8px}
 #card.mini a.btn,#card.mini button{min-height:40px;font-size:15px;padding:0 18px}
 #fx{touch-action:none}
-@media (prefers-reduced-motion:reduce){#card{transition:none}}
+@media (prefers-reduced-motion:reduce){#card{transition:none}.scanCard{animation:none}}
 </style>
 </head>
 <body>
@@ -506,7 +519,23 @@ button.wide{width:100%}
     </div>
   </div>
   <div id="hud">
-    <div id="hint">Kamera auf den Aufkleber der Kiste halten</div>
+    <button class="ghost" id="scanX"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Zurück</button>
+    <div id="hint" role="status">Kamera auf den Aufkleber der Kiste halten</div>
+    <div class="scanCard" id="scanHelp" role="dialog" aria-label="Kiste noch nicht gefunden" hidden>
+      <div class="day">NOCH NICHT GEFUNDEN</div>
+      <div class="bag">Wo ist die Kiste?</div>
+      <p>Halte die Kamera näher an den Aufkleber auf dem Deckel. Helles Licht hilft.</p>
+      <div class="row"><button class="gold" id="helpGo">Weiter suchen</button><button class="ghost" id="helpEnd">Beenden</button></div>
+    </div>
+    <div id="camOff" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3l2-2.5h8L18 7h3v12H3z"/><circle cx="12" cy="13" r="3.5"/><path d="M2 2l20 20"/></svg>
+      <div class="scanCard" role="dialog" aria-label="Kamera ist aus">
+        <div class="day">KAMERA AUS</div>
+        <div class="bag">Die Kamera ist aus</div>
+        <p>Vielleicht hat eine andere App sie kurz gebraucht.</p>
+        <div class="row"><button class="gold" id="camRe">Neu starten</button><button class="ghost" id="camMenu">Zum Menü</button></div>
+      </div>
+    </div>
     <div id="card" role="status">
       <div class="day" id="cDay"></div>
       <div class="bag" id="cBag"></div>
@@ -627,6 +656,7 @@ function openSettings(){ $('pinBox').style.display='none'; $('dayBtn').style.dis
 $('setBtn').onclick=openSettings;
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['2.6.1','04.12.2026',['Kiste scannen: „Zurück“ oben links ist von Anfang an da – auch wenn noch nichts erkannt wurde','Nach 10 s ohne Erkennung ein Tipp, nach 20 s die Karte „Wo ist die Kiste?“ mit „Weiter suchen“ und „Beenden“','Bricht die Kamera ab, stoppt auch der Schnee: Karte „Die Kamera ist aus“ mit „Neu starten“ und „Zum Menü“']],
  ['2.6','04.12.2026',['„Nächsten Tag vorbereiten“: Vorbereitung bestätigen (mit Eltern-PIN) – im manuellen Modus ist die Kiste erst danach wieder voll','Eltern-Bereich: neuer Tag und volle Kiste automatisch zur Uhrzeit (Standard 00:00) oder manuell nach Bestätigung','Beutelzuordnung statt „Tüten je Beutel“: Tüten, Sticker mit Bogen bzw. Drucksteine je Beutel; Anzahl erst nach Freischalten mit PIN änderbar','KEEP OUT (Nr. 10) gibt es doch als bedruckten Stein – Hinweis an Tag 13 entfällt']],
  ['2.5.1','03.12.2026',['Sticker neu abgeglichen mit Anleitung und Stickerbögen: Tag 3 bekommt das Familienbild (Sticker 19), alle Beschreibungen korrigiert','Bogen 1 und Bogen 2 (Spiegelfolie) werden je Tag angezeigt, dazu das Bild des Stickers','Bedruckte Steine: Alle Sticker gibt es als Stein, nur „KEEP OUT“ (Nr. 10) bleibt ein Sticker','Tüten je Beutel nach deiner Liste vorbelegt (11 ×2, 18 ×3, 21 ×3, 24 ×2), Seite mit Summe, Markierung und Zurücksetzen']],
  ['2.5','03.12.2026',['Eltern-Bereich hinter der PIN: Tag wählen, alle 24 Anleitungen, Scan von heute zurücksetzen, PIN ändern, sperren','Einführung beim ersten Start mit Einrichtung der Eltern-PIN, jederzeit in den Einstellungen wieder aufrufbar','Requests-Sync über GitHub: beim Start, beim Speichern und beim Öffnen der Liste; Status Neu, Geplant, Umgesetzt, Geparkt','Schreiben nach GitHub nur mit Schlüssel (Eltern-Bereich), andere Geräte lesen den Status mit']],
@@ -747,7 +777,7 @@ const cv=$('fx'), cx=cv.getContext('2d'); let W=0,H=0,DPR=1;
 function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
 addEventListener('resize',resize); resize();
 const snow=Array.from({length:reduce?40:110},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,s:.2+Math.random()*.6,w:Math.random()*6}));
-let sparks=[], target=null, lastSeen=0, celebrating=false, celebrateT=0, mode='idle', special=false;
+let sparks=[], target=null, lastSeen=0, celebrating=false, celebrateT=0, mode='idle', special=false, snowA=1;
 let lidTarget=null, lidCur=null, lidSeen=0, arBright=1;
 const COLORS=['#F6C343','#FFFFFF','#D7263D','#7FD1FF','#5BC07F'];
 function burst(x,y,n){ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*(special?7:5);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:1,c:COLORS[i%COLORS.length],r:1.5+Math.random()*3.5,star:Math.random()<.4});} }
@@ -792,7 +822,7 @@ function loop(ts){
   if(mode==='cam' && target && !calOk()){ const age=(performance.now()-lastSeen)/1000, a=Math.max(0,1-Math.max(0,age-.4)/1.2);
     if(a>0){ const q=expand(target,2.3); drawGlow(q,t,a); if(celebrating&&Math.random()<(reduce?.1:.45)){const c=center(q);burst(c.x,c.y,3);} } }
   // Schnee
-  { cx.fillStyle='#fff'; snow.forEach(f=>{f.y+=f.s/H*(reduce?1:2.2);f.x+=Math.sin(t+f.w)*.0004;if(f.y>1)f.y=-.02;cx.globalAlpha=.75;cx.beginPath();cx.arc(f.x*W,f.y*H,f.r,0,7);cx.fill();}); cx.globalAlpha=1; }
+  if(snowA>0){ cx.fillStyle='#fff'; snow.forEach(f=>{f.y+=f.s/H*(reduce?1:2.2);f.x+=Math.sin(t+f.w)*.0004;if(f.y>1)f.y=-.02;cx.globalAlpha=.75*snowA;cx.beginPath();cx.arc(f.x*W,f.y*H,f.r,0,7);cx.fill();}); cx.globalAlpha=1; }
   // Funken
   sparks=sparks.filter(p=>p.life>0); sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.vx*=.99;p.life-=.012;cx.globalAlpha=Math.max(0,p.life);cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=10;if(p.star)star(p.x,p.y,p.r*1.8);else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();}});
   cx.globalAlpha=1;cx.shadowBlur=0;
@@ -965,6 +995,7 @@ function showCard(){
 let cardT=0;
 $('card').addEventListener('click',e=>{ if(e.target.closest('button,a')) return; const c=$('card'); c.classList.toggle('mini'); clearTimeout(cardT); if(!c.classList.contains('mini')) cardT=setTimeout(()=>c.classList.add('mini'),8000); });
 function celebrate(){
+  scanTimersStop(); $('scanHelp').hidden=true; snowA=1;
   celebrating=true; celebrateT=performance.now()/1000; $('hint').style.display='none';
   const d=chosenDay()||1, mood=scanMood(); if(mood!=='full') playUrl(tunes.sleep); else playMelody(d); showCard();
   if(mode==='cam'&&lidQ&&!calOk()){ $('hint').textContent='Neuer Aufkleber erkannt – bitte in den Einstellungen „Deckel einmessen“.'; $('hint').style.display='block'; setTimeout(()=>{ if(celebrating) $('hint').style.display='none'; },7000); }
@@ -1120,14 +1151,36 @@ async function scanLoop(tok){ while(tok===scanTok){ const t0=performance.now(); 
 async function startCam(purpose){
   const live=stream&&stream.getVideoTracks().some(t=>t.readyState==='live');
   if(!live){ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false}); }
+  stream.getVideoTracks().forEach(t=>{ if(t._ak) return; t._ak=1; t.addEventListener('ended',()=>{ if(mode==='cam'&&!celebrating&&$('hud').style.display==='block') camLost(); }); });
   const v=$('cam'); if(v.srcObject!==stream) v.srcObject=stream; v.classList.add('on'); if(v.paused) await v.play();
   await loadJsQR(); mode=purpose||'cam'; trk.qr=null; trk.H=null; trk.lbl=null; scanTok++; scanLoop(scanTok); }
-function stopAll(){ scanTok++; /* Kamera-Stream bleibt kurz offen, damit iOS nicht erneut fragt */ clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },120000); $('cam').classList.remove('on'); mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); arStop(); lidCur=null; lidTarget=null; $('arLid').style.display='none'; setBright(1); $('calUI').style.display='none'; drag=null; }
-$('goBtn').onclick=async()=>{
-  sessionMood=null; unlockAudio(); $('start').style.display='none'; $('hud').style.display='block'; $('hint').style.display='block';
-  try{ if(!navigator.mediaDevices?.getUserMedia) throw 0; await startCam(); }
-  catch(e){ stopAll(); mode='box'; $('arLid').style.display=''; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
-};
+function stopAll(){ scanUiReset(); scanTok++; /* Kamera-Stream bleibt kurz offen, damit iOS nicht erneut fragt */ clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },120000); $('cam').classList.remove('on'); mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); arStop(); lidCur=null; lidTarget=null; $('arLid').style.display='none'; setBright(1); $('calUI').style.display='none'; drag=null; }
+// ---------- Scannen: Zurück, Tipp nach 10 s, Hilfe nach 20 s, Kamera-Wächter (2.6.1) ----------
+const SCAN_TIP=10000, SCAN_HELP=20000, HINT0='Kamera auf den Aufkleber der Kiste halten', HINT_TIP='Näher ran – der Aufkleber muss ganz ins Bild';
+const scanT={tip:0,help:0,dog:0,bad:0,ct:-1}; let scanGen=0;
+function scanTimersStop(){ clearTimeout(scanT.tip); clearTimeout(scanT.help); clearInterval(scanT.dog); scanT.bad=0; }
+function scanUiReset(){ scanTimersStop(); $('scanHelp').hidden=true; $('camOff').hidden=true; $('hud').classList.remove('camoff'); snowA=1; }
+function scanTimersStart(){ scanTimersStop(); $('scanHelp').hidden=true; snowA=1; $('hint').textContent=HINT0; $('hint').style.display='block';
+  scanT.tip=setTimeout(()=>{ if(mode==='cam'&&!celebrating) $('hint').textContent=HINT_TIP; },SCAN_TIP);
+  scanT.help=setTimeout(()=>{ if(mode==='cam'&&!celebrating){ $('hint').style.display='none'; $('scanHelp').hidden=false; snowA=.6; } },SCAN_HELP);
+  scanT.ct=-1; scanT.dog=setInterval(camWatch,1000); }
+// Kamera-Wächter: Spur beendet, Video angehalten oder Bild steht seit 3 s → „Kamera aus“
+function camWatch(){ if(mode!=='cam'||celebrating) return; const v=$('cam'), tr=stream&&stream.getVideoTracks()[0];
+  if(!tr||tr.readyState==='ended'){ camLost(); return; }
+  const bad=v.paused||v.ended||v.currentTime===scanT.ct; scanT.ct=v.currentTime; scanT.bad=bad?scanT.bad+1:0; if(scanT.bad>=3) camLost(); }
+function camLost(){ scanTimersStop(); scanTok++; mode='camoff'; target=null; lidTarget=null; lidCur=null; arStop(); $('ar').classList.remove('vis'); $('arLid').style.display='none';
+  $('cam').classList.remove('on'); if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } $('cam').srcObject=null;
+  $('scanHelp').hidden=true; $('hint').style.display='none'; $('hud').classList.add('camoff'); $('camOff').hidden=false; snowA=0; }
+async function startScan(){
+  const g=++scanGen; sessionMood=null; unlockAudio(); scanUiReset(); $('start').style.display='none'; $('hud').style.display='block'; $('hint').textContent=HINT0; $('hint').style.display='block';
+  try{ if(!navigator.mediaDevices?.getUserMedia) throw 0; await startCam(); if(g!==scanGen){ stopAll(); return; } scanTimersStart(); }
+  catch(e){ if(g!==scanGen) return; stopAll(); mode='box'; $('arLid').style.display=''; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
+}
+function goMenu(){ scanGen++; sessionMood=null; stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent=HINT0; }
+$('goBtn').onclick=startScan;
+$('camRe').onclick=startScan;
+$('helpGo').onclick=()=>{ if(mode==='cam') scanTimersStart(); else $('scanHelp').hidden=true; };
+$('scanX').onclick=goMenu; $('helpEnd').onclick=goMenu; $('camMenu').onclick=goMenu;
 cv.addEventListener('click',()=>{ if(mode==='calib') return; unlockAudio(); if(mode==='box'&&!celebrating) celebrate(); });
 
 // ---------- Deckel einmessen: Ecken antippen, Kreise verschieben, Lupe, Fertig ----------
@@ -1196,7 +1249,7 @@ $('calSave').onclick=()=>{ const m=vmap(), inv=hInv(homog(QU,calFrozen)), lv=cal
   stopAll(); openSettings(); $('calStatus').textContent='Gespeichert – der Deckel ist eingemessen.'; };
 $('calCancel').onclick=()=>{ setLabelCover(lidQ); stopAll(); openSettings(); };
 $('againBtn').onclick=()=>{ unlockAudio(); celebrating=false; $('card').classList.remove('show'); celebrate(); };
-$('backBtn').onclick=()=>{ sessionMood=null; stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent='Kamera auf den Aufkleber der Kiste halten'; };
+$('backBtn').onclick=goMenu;
 // Direkt aus dem QR-Code geöffnet: Hinweis anzeigen
 // ---------- Baufortschritt: Fotos, Diashow, Video, Sicherung ----------
 const PH_DB='ak-fotos', PH_STORE='fotos', ROUND_N=12;

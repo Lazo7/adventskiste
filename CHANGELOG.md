@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 2.6.1 | Kiste scannen: Zurück, Hilfe nach 20 s, Kamera aus | – |
 | [2.6](https://github.com/Lazo7/adventskiste/tree/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) | Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung | [`f7a81d4`](https://github.com/Lazo7/adventskiste/commit/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) |
 | [2.5.1](https://github.com/Lazo7/adventskiste/tree/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) | Sticker und Tüten nach echten Daten | [`4f048f4`](https://github.com/Lazo7/adventskiste/commit/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) |
 | [2.5](https://github.com/Lazo7/adventskiste/tree/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) | Eltern-Bereich, Einführung, Requests-Sync | [`610728e`](https://github.com/Lazo7/adventskiste/commit/610728e8622a17cd8850bd0339f7b1a8cfeb8afd) |
@@ -47,6 +48,18 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-04
+
+### Version 2.6.1 – Kiste scannen: Wege zurück
+<sub>Commit folgt</sub>
+
+Bugfix aus dem Request vom 04.12.: Wurde beim Scannen nichts erkannt oder brach die Kamera ab, kam man nicht mehr ins Menü, und der Schnee lief weiter. Umgesetzt nach dem abgestimmten Mockup.
+
+- **„Zurück“** oben links ist beim Scannen von Anfang an da, auch ohne Kamera („Tippe auf die Kiste“). Der Hinweis rückt darunter und darf zweizeilig sein.
+- **Nach 10 s** ohne Erkennung wechselt der Hinweis auf „Näher ran – der Aufkleber muss ganz ins Bild“.
+- **Nach 20 s** erscheint die Karte **„Wo ist die Kiste?“** mit „Weiter suchen“ (Zeit startet neu) und „Beenden“ (Menü). Die Kamera sucht weiter; wird die Kiste noch erkannt, geht es normal weiter. Der Schnee wird solange etwas schwächer.
+- **Kamera aus:** Ein Wächter prüft jede Sekunde, ob das Kamerabild noch läuft. Endet die Kamera oder steht das Bild 3 s lang, stoppen Kamera und Schnee, und die Karte **„Die Kamera ist aus“** bietet „Neu starten“ und „Zum Menü“.
+- Wer während der Kamera-Freigabe schon „Zurück“ tippt, landet sauber im Menü, die Kamera startet nicht mehr nachträglich.
+- Offline-Cache auf v22.
 
 ### Version 2.6 – Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung
 <sub>Commit [`f7a81d4`](https://github.com/Lazo7/adventskiste/commit/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5)</sub>

@@ -60,7 +60,10 @@
    "id": "mx8yk43peyyz",
    "t": "Bugfix: wenn man auf Kiste scannen geht, die Kamera beendet wird der Kamera feed abgestellt und der schneeeffekt weiter abgespielt. Zurück ins Menü kommt man nicht. Vor dem Fix nach Umsetzung fragen, Beenden sollte angeboten werden wenn länger nichts erkannt wird.",
    "c": "2026-12-04T12:26:41.989Z",
-   "s": "neu"
+   "s": "umgesetzt",
+   "v": "2.6.1",
+   "n": "„Zurück“ immer sichtbar, Tipp nach 10 s, Hilfe-Karte nach 20 s, Kamera-Wächter mit „Neu starten“ / „Zum Menü“ – nach Mockup.",
+   "sm": "2026-12-04T22:17:55.000Z"
   },
   {
    "id": "mx9i7pnc38rj",
