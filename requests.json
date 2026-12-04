@@ -67,6 +67,12 @@
    "t": "Settings Sync, ähnlich des request syncs, sollen alle weiteren Einstellungen gesynct werden und global übernommen werden. Sinnvolle Abstimmung festlegen und mit anderen Requests einplanen",
    "c": "2026-12-04T21:36:55.704Z",
    "s": "neu"
+  },
+  {
+   "id": "mx9ijwdcc3io",
+   "t": "Seite „Beutelzuordnung“ wird überarbeitet. Gelb markierung von mehreren Beuteln unnötig. Highlighting des aktuellen Schritts, ausgrauen der abgeschlossenen Schritte. Bei antippen anzeige des Beutelsymbols aus der Anleitung mit Multiplikator nebendrann bei mehreren Beuteln und Anzeige der Drucksteine oder Sticker. Bei hochformat übereinander, querformat nebeneinander. Vor der Umsetzung wie immer besprechung und mockup zur abklärung. Wichtig, abklären der Bildquelle für beutel und steine/sticker. Steine Sticker können gleiche Bildquelle nutzen, aber unterschiedlich dargestellt werden",
+   "c": "2026-12-04T21:46:24.288Z",
+   "s": "neu"
   }
  ]
 }
