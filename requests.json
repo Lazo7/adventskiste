@@ -82,8 +82,8 @@
    "t": "Menü bereinigen: Startseite, Einstellungen und Eltern-Bereich neu sortieren, teilweise sind die einzelnen Punkte nicht sauber zugeordnet. Abschließend optische Anordnung und Spacing überarbeiten. Vorher Vorschläge und Guidelines nach aktuellen App-Design-Richtlinien vorbereiten.",
    "c": "2026-12-04T22:27:54.402Z",
    "s": "neu",
-   "n": "Entschieden: Vorschlag B (eine Einstellungsseite mit gesperrten Gruppen); „Nächsten Tag vorbereiten“ hinter die PIN; Versionsverlauf und Requests bleiben über die Versionsnummer, bekommen aber die neuen Guidelines. Offen: Name des Eltern-Abschnitts, Bauanleitung/Baufortschritt auf der Startseite.",
-   "sm": "2026-12-04T23:25:16.000Z"
+   "n": "Entschieden: eine Einstellungsseite (B) mit gesperrtem Abschnitt „Wichtelwerkstatt“ (Werkstatt öffnen/abschließen; offen bis abschließen, App zu oder 10 Min. Ruhe); „Nächsten Tag vorbereiten“ dort hinein; Startseite mit Heute-Karte Scannen · Bauen · Foto (3.0); „Zurück“ oben links überall plus Wischen vom linken Rand, unten nur echte Aufgaben; Rückfragen als Karte im App-Stil; iPad mittig max. 560 px; Musik als Zeile mit Auswahlseite; Versionsverlauf und Requests bleiben über die Versionsnummer, im neuen Stil.",
+   "sm": "2026-12-04T23:42:39.000Z"
   }
  ]
 }
