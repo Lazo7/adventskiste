@@ -55,6 +55,12 @@
    "v": "2.5.1",
    "n": "Sticker neu abgeglichen (Tag 3: Nr. 19), Bogen 1/2 (Spiegelfolie), Tüten nach Liste; Steinedrucker deckt alles ab außer Nr. 10.",
    "sm": "2026-12-03T22:30:00.000Z"
+  },
+  {
+   "id": "mx8yk43peyyz",
+   "t": "Bugfix: wenn man auf Kiste scannen geht, die Kamera beendet wird der Kamera feed abgestellt und der schneeeffekt weiter abgespielt. Zurück ins Menü kommt man nicht. Vor dem Fix nach Umsetzung fragen, Beenden sollte angeboten werden wenn länger nichts erkannt wird.",
+   "c": "2026-12-04T12:26:41.989Z",
+   "s": "neu"
   }
  ]
 }
