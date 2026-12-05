@@ -63,6 +63,10 @@ Hochformat untereinander, Querformat nebeneinander. Die Bilder lädt die App bei
 
 Sticker-Tage: 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK` in `index.html`). Bogen 1 = Sticker 1–25, Bogen 2 (Spiegelfolie) = 26–34. Die 3D-Bilder entstehen aus der LDraw™-Teilebibliothek (ldraw.org, CC BY 4.0) und den eingescannten Bögen.
 
+### Ganzes Haus in AR (ab 3.3)
+
+Im Fotoalbum die Karte „Das ganze Haus – In AR auf den Tisch stellen“: öffnet `assets/3d/haus.usdz` in Apple AR Quick Look, in Originalgröße, mit fünf einfachen Figuren (Kevin, Harry, Marv, Kate, Marley). Sichtbar nur, wenn in der Wichtelwerkstatt unter Fotos „Ganzes Haus in AR“ eingeschaltet ist und das Gerät Apple AR kann (iPhone, iPad). Nach Tag 24 schaltet sich der Schalter einmalig von selbst ein, sobald alle Fotos gemacht sind. Sticker am Modell folgen mit den Beutelabschnitten aus Studio.
+
 ### Fotoalbum (vorher Baufortschritt)
 
 - **Galerie:** „Fotoalbum“ öffnet die Galerie. Oben die Sequenz (Tipp = Vollbild), in der Mitte das antippbare Wort „Vorne / Hinten / Rundherum“, unten die Tage mit ‹ › oder Wischen – beide Vorschauen quadratisch und gleich groß. Tipp aufs Tagesbild zeigt es groß mit „Drehen“ und „Neu fotografieren“.
@@ -118,7 +122,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.2**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.3**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 

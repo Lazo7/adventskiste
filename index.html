@@ -257,6 +257,16 @@ body.photo #fx{display:none}
 .gArrow:disabled{opacity:.25}
 .gLbl{font-weight:800;min-height:1.3em}
 .gBtns button{flex:1}
+#gallery.withAr{--sq:min(86vw,440px,calc((100dvh - 386px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/2))}
+.arCard{position:relative;width:min(92vw,460px);min-height:72px;box-sizing:border-box;padding:8px 14px 8px 104px;border:1.5px solid #F6C3438c;border-radius:18px;background:#0B1C3699;display:flex;align-items:center;gap:12px;text-align:left;flex:none}
+.arCard[hidden]{display:none}
+.arCard a{position:absolute;inset:0;border-radius:18px;z-index:1}
+.arCard a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.arCard img{position:absolute;left:8px;top:8px;bottom:8px;width:84px;height:calc(100% - 16px);object-fit:contain;background:#E9EEF5;border-radius:12px}
+.arTx{flex:1;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.arTx b{font-weight:800;font-size:16px}.arTx small{font-size:13px;opacity:.8}
+.arCard .chev{width:18px;height:18px;flex:none;opacity:.6;pointer-events:none}
+.lrow .lb small{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:1px}
 .gBtns button.go{font-size:17px;padding:0 12px;min-height:52px}
 #gBig{position:absolute;inset:0;z-index:8;background:#000}
 #gBig img{position:absolute;left:50%;top:max(20px,calc(env(safe-area-inset-top) + 16px));transform:translateX(-50%);width:min(100vw,calc(100dvh - 290px));height:min(100vw,calc(100dvh - 290px));object-fit:cover}
@@ -420,6 +430,10 @@ button.wide{width:100%}
       <button class="gArrow" id="gNext" aria-label="Nächster Tag">›</button>
     </div>
     <div class="gLbl" id="gLbl" role="status"></div>
+    <div class="arCard" id="arCard" hidden>
+      <a rel="ar" id="arLink" href="assets/3d/haus.usdz" aria-label="Das ganze Haus in AR auf den Tisch stellen"><img src="assets/3d/haus.webp" alt="Das ganze Haus als 3D-Modell"></a>
+      <span class="arTx" aria-hidden="true"><b>Das ganze Haus</b><small>In AR auf den Tisch stellen</small></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+    </div>
     <div class="row gBtns" style="width:var(--sq)"><button class="ghost" id="gShoot"></button></div>
   </div>
   <div class="screen list" id="bags" style="display:none"><div class="page">
@@ -481,7 +495,7 @@ button.wide{width:100%}
       <div class="gnote">Antippen zeigt alle Änderungen einer Version.</div>
     </div>
     <div class="grp"><div class="gh">QUELLEN</div>
-      <div class="gnote">3D-Teile der Beutelansicht: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
+      <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
     </div>
   </div></div>
   <!-- Requests: Ideen und Wünsche für die App sammeln -->
@@ -555,6 +569,10 @@ button.wide{width:100%}
         </div>
         <input type="file" id="imFile" accept=".zip,application/zip,image/jpeg,.jpg,.jpeg" multiple hidden>
         <div class="gnote" id="phStatus"></div>
+        <div class="lcard">
+          <label class="lrow" id="arRow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v10l-8 4.5-8-4.5V7z"/><path d="M4 7l8 4.5L20 7M12 11.5v10"/></svg><span class="lb">Ganzes Haus in AR<small>Im Fotoalbum zeigen</small></span><input type="checkbox" class="sw" id="arChk" role="switch" aria-label="Ganzes Haus in AR im Fotoalbum zeigen"><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
+        </div>
+        <div class="gnote">Schaltet sich nach Tag 24 von selbst ein, sobald alle Fotos gemacht sind. Nur auf iPhone und iPad; beim ersten Öffnen lädt die App das Modell (etwa 18 MB).</div>
       </div>
       <div class="grp"><div class="gh">WERKSTATT</div>
         <div class="lcard">
@@ -786,6 +804,7 @@ async function renderToday(){ computeDay(); const d=chosenDay(); let st=0;
   if(d&&HAS_PDF){ let scanned=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); }catch(e){}
     if(scanned){ st=1; try{ const all=await phAll(), has=k=>all.some(r=>r.key===phKey(d,k)); if(has('vorne')&&has('hinten')&&(d!==24||all.some(r=>r.day===24&&r.kind==='rund'))) st=2; }catch(e){} } }
   if(d!==chosenDay()) return;
+  if(d===24&&st===2) arAutoOn();
   $('tcKick').textContent=d?`TAG ${d} · HEUTE`:'ADVENTSKISTE';
   $('todayText').textContent=!d?pre:(st===2?'Geschafft!':`Beutel ${bagFor(d)}`);
   $('tcSteps').hidden=!d||!HAS_PDF;
@@ -858,7 +877,7 @@ function calStatusText(){ $('calVal').textContent=lidQ?'Eingemessen':'Noch nicht
 function dayValText(){ const o=sel.options[sel.selectedIndex]; $('dayVal').textContent=o?o.textContent:''; }
 function wsRender(){ const open=dayUnlocked; $('ws').classList.toggle('locked',!open); $('wsCard').hidden=open; $('wsOpen').hidden=!open; $('lockBtn').hidden=!open;
   $('ws').querySelectorAll('button.lrow,select,input').forEach(el=>{ el.disabled=!open; }); $('pinBox').style.display='none'; $('dayBtn').style.display=''; }
-function openSettings(){ ['grpKiste','phItem','musItem','ghBtn','allPdfBtn'].forEach(k=>$(k).hidden=!HAS_PDF); $('printedChk').checked=printed(); phStatusText(); bkFile=null; $('bkLb').textContent='Fotos sichern';
+function openSettings(){ ['grpKiste','phItem','musItem','ghBtn','allPdfBtn'].forEach(k=>$(k).hidden=!HAS_PDF); $('printedChk').checked=printed(); $('arChk').checked=arOn(); phStatusText(); bkFile=null; $('bkLb').textContent='Fotos sichern';
   calStatusText(); refillInfo(); dayValText(); $('scanResetMsg').textContent=''; $('allPdfVal').textContent='24'; wsRender(); showScreen('settings'); syncSettings(); }
 $('setBtn').onclick=()=>{ setScroll=0; openSettings(); };
 document.querySelectorAll('.navBack[data-to="settings"]').forEach(b=>b.onclick=()=>openSettings());
@@ -873,6 +892,7 @@ function askConfirm(title,text,yes){ return new Promise(res=>{ $('askTitle').tex
   const done=v=>{ $('ask').hidden=true; $('askYes').onclick=null; $('askNo').onclick=null; res(v); }; $('askYes').onclick=()=>done(true); $('askNo').onclick=()=>done(false); $('askNo').focus(); }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.3','05.12.2026',['Das ganze Haus als 3D-Modell in Apple AR: im Fotoalbum die Karte „Das ganze Haus“ – antippen stellt das Modell in Originalgröße auf den Tisch','Mit fünf einfachen Figuren: Kevin, Harry, Marv, Kate und der alte Marley mit Schneeschaufel','In der Wichtelwerkstatt unter Fotos der Schalter „Ganzes Haus in AR“; nach Tag 24 schaltet er sich von selbst ein, sobald alle Fotos gemacht sind','Nur auf iPhone und iPad; das Modell lädt beim ersten Öffnen (etwa 18 MB)','Die Sticker am Modell folgen, sobald die Beutelabschnitte aus Studio da sind']],
  ['3.2','05.12.2026',['Neue Beutelansicht: das Beutelsymbol aus der Anleitung mit Nummer, bei mehreren Tüten „×2“ oder „×3“','Dazu die Sticker des Tages auf dem Bogen in 3D, rot markiert – oder mit „Bedruckte Steine“ die Teile selbst in 3D, wie in der Anleitung; die Tür mit Poster und „KEEP OUT“ dreht sich','Die Ansicht kommt jetzt immer vor der Anleitung, mit dem Knopf „Zur Anleitung“ – auch an Tagen ohne Sticker','Beutelzuordnung neu: heute gold hervorgehoben, erledigte Tage ausgegraut, Antippen öffnet den Beutel; die gelbe Markierung für mehrere Tüten entfällt','„Nächsten Tag vorbereiten“ zeigt dieselbe Ansicht für den nächsten Tag','Tüten je Beutel ändern: Minus und Plus direkt in der Beutelansicht, nur bei offener Wichtelwerkstatt','Sticker 32 heißt jetzt richtig „Makkaroni-Packung“','Querformat: Beutel und Teile nebeneinander','Die 3D-Bilder werden beim ersten Ansehen geladen und sind danach offline da']],
  ['3.1.1','05.12.2026',['Nächsten Tag vorbereiten, Tag 6: Beim Nummernschild „AEK37“ fehlten die Bilder aus der Anleitung – jetzt vorne (Seite 8) und hinten (Seite 13) je ein eigener Ausschnitt']],
  ['3.1','05.12.2026',['Einstellungen werden über GitHub auf allen Geräten gleich: Tageswechsel, bedruckte Steine, Beutelanzahl, QR-Format, „Vorbereitung bestätigt“, Einmessung, „heute schon gescannt“ und die PIN','Die neueste Änderung gewinnt; Geräte ohne Schlüssel merken Änderungen lokal und zeigen „Nur hier“','Vor dem Scan schaut die App kurz nach, ob heute schon auf einem anderen Gerät gescannt wurde','In der Wichtelwerkstatt heißt die Zeile jetzt „Sync mit GitHub“ – ein Schlüssel für Requests und Einstellungen, mit „Jetzt abgleichen“','Die Kamera geht 15 Sekunden nach dem Verlassen des Scans aus (vorher 2 Minuten)']],
@@ -1590,7 +1610,7 @@ function galList(){ return gal.all.filter(r=>r.kind===gal.side).sort((a,b)=>a.da
 function galMissing(d){ const has=k=>gal.all.some(r=>r.key===k); const s=['vorne','hinten'].filter(k=>!has(phKey(d,k))); if(d===24&&!gal.all.some(r=>r.day===24&&r.kind==='rund')) s.push('rund'); return s; }
 function galPick(day){ const list=galList(); if(!list.length) return 0; if(gal.side==='rund') return 0; let i=day?list.findIndex(r=>r.day===day):-1;
   if(i<0&&day){ for(let k=0;k<list.length;k++) if(list[k].day<=day) i=k; } return i<0?list.length-1:i; }
-async function openGallery(opt={}){ $('player').style.display='none'; $('gBig').style.display='none'; document.body.classList.remove('photo'); showScreen('gallery');
+async function openGallery(opt={}){ $('player').style.display='none'; $('gBig').style.display='none'; document.body.classList.remove('photo'); showScreen('gallery'); updateArCard();
   try{ gal.all=await phAll(); }catch(e){ gal.all=[]; $('camNote').textContent='Fotos können auf diesem Gerät nicht gespeichert werden.'; }
   if(opt.side) gal.side=opt.side; if(!galSides().includes(gal.side)) gal.side='vorne';
   gal.idx=galPick(opt.day||chosenDay()); gal.msg=opt.msg||''; renderSeq(); renderDay(); renderShoot(); }
@@ -1800,7 +1820,7 @@ renderReqBtn(); setTimeout(syncReqs,1500);
 // ---------- 3.1: Einstellungen-Sync über settings.json (gleicher Schlüssel wie bei den Requests) ----------
 // Je Einstellung Wert (Text wie im Gerät gespeichert) und Zeitpunkt der letzten Änderung; die neueste Änderung gewinnt.
 const SET_API='https://api.github.com/repos/Lazo7/adventskiste/contents/settings.json';
-const SKEYS={refill:'ak-refill',printed:'ak-printed',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin'};
+const SKEYS={refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin'};
 const lsRaw=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 // Meta: t = Zeitpunkt der letzten lokalen Änderung, v = zuletzt gesehener Wert (zum Erkennen von Änderungen)
 function setNote(){ const m=lsJ.get('ak-set-meta')||{}; m.t=m.t||{}; m.v=m.v||{}; let ch=false;
@@ -1821,7 +1841,8 @@ function setAfterApply(list){
   if(list.includes('lblFmt')) labelFmt=lsRaw('ak-lbl-fmt')==='p'?'p':'q';
   if(list.includes('opened')&&mode!=='cam') sessionMood=null;
   renderToday();
-  if($('settings').style.display==='flex'){ $('printedChk').checked=printed(); calStatusText(); refillInfo(); }
+  if($('settings').style.display==='flex'){ $('printedChk').checked=printed(); $('arChk').checked=arOn(); calStatusText(); refillInfo(); }
+  if($('gallery').style.display==='flex') updateArCard();
   if($('bags').style.display==='flex') renderBags();
   if($('bagv').style.display==='flex') renderBagView(); }
 const SS={busy:false,again:false,err:null,last:lsJ.get('ak-set-last'),local:lsJ.get('ak-set-local')||0,t:0,p:null};
@@ -1888,6 +1909,13 @@ function renderPrepDone(d,isToday){ const box=$('prepDone'), b=$('prepConfirm');
   b.onclick=()=>needPin('prepPin',()=>{ setPrepared(d,!preparedDays().includes(d)); renderPrepDone(d,false); }); }
 function updateCardStk(){} // 3.0: Sticker-Ansicht wandert in den Request Beutelzuordnung
 // Einstellungen: bedruckte Steine, Tüten je Beutel
+// 3.3 Ganzes Haus in AR (Apple Quick Look): Schalter in der Werkstatt, Karte im Fotoalbum
+function arOn(){ try{ return localStorage.getItem('ak-ar')==='1'; }catch(e){ return false; } }
+function arSupported(){ try{ return document.createElement('a').relList.supports('ar'); }catch(e){ return false; } }
+function arAutoOn(){ try{ if(localStorage.getItem('ak-ar-auto')!=='1'){ localStorage.setItem('ak-ar','1'); localStorage.setItem('ak-ar-auto','1'); } }catch(e){} }
+function updateArCard(){ const show=arOn()&&arSupported(); $('arCard').hidden=!show; $('gallery').classList.toggle('withAr',show); }
+$('arChk').onchange=()=>{ try{ localStorage.setItem('ak-ar',$('arChk').checked?'1':'0'); }catch(e){} };
+$('arRow').addEventListener('click',e=>{ if(e.target.id!=='arChk'&&!$('arChk').disabled){ e.preventDefault(); $('arChk').click(); } });
 $('printedChk').checked=printed();
 $('printedChk').onchange=()=>{ try{ localStorage.setItem('ak-printed',$('printedChk').checked?'1':'0'); }catch(e){} };
 $('printedRow').addEventListener('click',e=>{ if(e.target.id!=='printedChk'&&!$('printedChk').disabled){ e.preventDefault(); $('printedChk').click(); } });
