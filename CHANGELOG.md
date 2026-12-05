@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| [3.3](https://github.com/Lazo7/adventskiste/tree/COMMIT33) | Das ganze Haus in AR (Apple), Figuren, Schalter in der Werkstatt | [`COMMIT33`](https://github.com/Lazo7/adventskiste/commit/COMMIT33) |
+| [3.3](https://github.com/Lazo7/adventskiste/tree/d8f601a0cd7006cc16596d3dd267efdd58eab024) | Das ganze Haus in AR (Apple), Figuren, Schalter in der Werkstatt | [`d8f601a`](https://github.com/Lazo7/adventskiste/commit/d8f601a0cd7006cc16596d3dd267efdd58eab024) |
 | [3.2](https://github.com/Lazo7/adventskiste/tree/5d425127fea7ae093c141b04509c0277fe32a8a0) | Beutelansicht mit 3D-Teilen, vor der Anleitung | [`5d42512`](https://github.com/Lazo7/adventskiste/commit/5d425127fea7ae093c141b04509c0277fe32a8a0) |
 | [3.1.1](https://github.com/Lazo7/adventskiste/tree/33f47799e337248eca5e15e58cbb0c94cf7c8d8b) | Tag 6: Bilder zum Nummernschild | [`33f4779`](https://github.com/Lazo7/adventskiste/commit/33f47799e337248eca5e15e58cbb0c94cf7c8d8b) |
 | [3.1](https://github.com/Lazo7/adventskiste/tree/d18267acfdaff330bd311b32c1f077599e1388b8) | Einstellungen-Sync über GitHub, Kamera nach 15 s aus | [`d18267a`](https://github.com/Lazo7/adventskiste/commit/d18267acfdaff330bd311b32c1f077599e1388b8) |
@@ -55,7 +55,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-05
 
 ### Version 3.3 – Das ganze Haus in AR
-<sub>Commit [`COMMIT33`](https://github.com/Lazo7/adventskiste/commit/COMMIT33)</sub>
+<sub>Commit [`d8f601a`](https://github.com/Lazo7/adventskiste/commit/d8f601a0cd7006cc16596d3dd267efdd58eab024)</sub>
 
 Neue Funktion (Phase B des Ablaufplans 3D-Modelle). Entwurf und Freigabe über das Mockup „Gesamtmodell 3.3“, Variante B.
 
