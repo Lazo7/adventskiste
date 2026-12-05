@@ -99,6 +99,12 @@
    "v": "3.1",
    "n": "Kein Fehler, sondern Absicht (schneller Neustart): Wartezeit neu eingestellt – Kamera geht 15 s nach dem Verlassen des Scans aus, vorher 2 Minuten.",
    "sm": "2026-12-05T12:29:29.000Z"
+  },
+  {
+   "id": "mxaek6olq8rc",
+   "t": "Pinabfrage ohne Eingabefeld. Zahlen Feld einblenden oder andere Möglichkeiten abwägen.",
+   "c": "2026-12-05T12:42:25.365Z",
+   "s": "neu"
   }
  ]
 }
