@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.1 | Einstellungen-Sync über GitHub, Kamera nach 15 s aus | – |
 | [3.0](https://github.com/Lazo7/adventskiste/tree/d3c77045c0cf823197d0c819a129fe3c504256dc) | Heute-Karte, Einstellungen mit Wichtelwerkstatt, einheitliche Navigation | [`d3c7704`](https://github.com/Lazo7/adventskiste/commit/d3c77045c0cf823197d0c819a129fe3c504256dc) |
 | [2.6.1](https://github.com/Lazo7/adventskiste/tree/785c622694a459bc1f8c242a819672c7d699fde7) | Kiste scannen: Zurück, Hilfe nach 20 s, Kamera aus | [`785c622`](https://github.com/Lazo7/adventskiste/commit/785c622694a459bc1f8c242a819672c7d699fde7) |
 | [2.6](https://github.com/Lazo7/adventskiste/tree/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) | Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung | [`f7a81d4`](https://github.com/Lazo7/adventskiste/commit/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) |
@@ -49,6 +50,20 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-05
+
+### Version 3.1 – Einstellungen auf allen Geräten gleich
+<sub>Commit folgt</sub>
+
+Neue Funktion für die Wichtelwerkstatt, der Tagesablauf der Kinder bleibt gleich: Nebenversion. Umgesetzt nach den Requests „Settings Sync“ und „Kamera bleibt nach Nutzung aktiv“ und der Abstimmung vom 05.12.
+
+- **Einstellungen-Sync** über `settings.json` im Repo, mit demselben GitHub-Schlüssel wie die Requests. Abgeglichen werden Tageswechsel, bedruckte Steine statt Sticker, Beutelanzahl, QR-Aufkleber-Format, „Vorbereitung bestätigt“, Einmessung des Deckels, „heute schon gescannt“ und die PIN. Je Einstellung zählt die neueste Änderung.
+- **Geräte ohne Schlüssel** lesen nur: Eigene Änderungen gelten auf dem Gerät und werden als „Nur hier“ angezeigt, neuere Werte von GitHub gewinnen.
+- **Abgleich** beim Start, beim Zurückkehren in die App, beim Öffnen der Einstellungen, nach jeder Änderung und mit „Jetzt abgleichen“. Beim Tippen auf „Kiste scannen“ schaut die App parallel zum Kamerastart nach, ob heute schon auf einem anderen Gerät gescannt wurde.
+- **Wichtelwerkstatt:** Die Zeile „Requests-Sync (GitHub)“ heißt jetzt **„Sync mit GitHub“**; die Seite zeigt den Stand von Einstellungen und Requests.
+- **Kamera:** geht 15 Sekunden nach dem Verlassen des Scans aus (vorher 2 Minuten). Ein schnelles „Nochmal“ startet weiterhin sofort.
+- Bleiben auf dem Gerät: Einführung gesehen, GitHub-Schlüssel, offene Werkstatt, gewählter Tag, eigene Musik, Fotos.
+- Hinweis: Das Repo ist öffentlich, also auch `settings.json` – einschließlich des Prüfwerts der PIN. Abgestimmt: Die PIN schützt nur vor Neugier und Versehen, nicht vor Absicht.
+- Offline-Cache auf v24.
 
 ### Version 3.0 – Heute-Karte, Wichtelwerkstatt, einheitliche Navigation
 <sub>Commit [`d3c7704`](https://github.com/Lazo7/adventskiste/commit/d3c77045c0cf823197d0c819a129fe3c504256dc)</sub>

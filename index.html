@@ -121,6 +121,7 @@ button.gold{background:var(--gold);color:#0B1C36}
 .wsCard .pinbox{justify-content:flex-start}
 button.wide{width:100%}
 .wsOpen{font-size:13px;line-height:1.4;padding:0 16px;color:var(--gold)}
+.syncline{display:flex;flex-direction:column;gap:2px}.syncline .small{max-width:none;opacity:.85}
 .subbox{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px}
 .subbox input:not([type=checkbox]){font:600 16px Montserrat,sans-serif;min-height:48px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;padding:0 12px}
 .subbox .pinbox{flex-direction:column;align-items:stretch}
@@ -524,7 +525,7 @@ button.wide{width:100%}
       <div class="grp"><div class="gh">WERKSTATT</div>
         <div class="lcard">
           <button class="lrow" id="pinChgBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10a4 4 0 1 0-3 3.9V17h2v2h2v-2l1-1v-2.1M8 10h.01"/></svg><span class="lb">PIN ändern</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
-          <button class="lrow" id="ghBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg><span class="lb">Requests-Sync (GitHub)</span><span class="val" id="ghVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+          <button class="lrow" id="ghBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg><span class="lb">Sync mit GitHub</span><span class="val" id="ghVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
         </div>
       </div>
       <div class="grp"><div class="gh">ZURÜCKSETZEN</div>
@@ -589,10 +590,18 @@ button.wide{width:100%}
 
   <div class="screen list" id="ghsync" style="display:none"><div class="page">
     <button class="navBack" id="ghBack" type="button" data-to="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
-    <h2 class="ptitle">Requests-Sync</h2>
+    <h2 class="ptitle">Sync mit GitHub</h2>
+    <div class="grp"><div class="gh">STAND</div>
+      <div class="lcard"><div class="subbox">
+        <div class="syncline"><b>Einstellungen</b><span class="small" id="setSyncLine" role="status"></span></div>
+        <div class="syncline"><b>Requests</b><span class="small" id="reqSyncLine" role="status"></span></div>
+        <button class="ghost" id="syncNow">Jetzt abgleichen</button>
+      </div></div>
+      <div class="gnote">Abgeglichen werden Tageswechsel, bedruckte Steine, Beutelanzahl, QR-Format, „Vorbereitung bestätigt“, Einmessung, „heute schon gescannt“ und die PIN. Die neueste Änderung gewinnt. Einführung, eigene Musik und Fotos bleiben auf dem Gerät.</div>
+    </div>
     <div class="grp"><div class="gh">GITHUB-SCHLÜSSEL</div>
       <div class="lcard"><div class="subbox ghbox" id="ghBox">
-        <div class="small" style="max-width:none;opacity:.85">Mit einem GitHub-Schlüssel schreibt dieses Gerät Requests in die Datei <b>requests.json</b> im Repo. Ohne Schlüssel liest es nur. Schlüssel anlegen auf github.com → Settings → Developer settings → Fine-grained tokens: nur Repository „adventskiste“, Recht „Contents: Read and write“.</div>
+        <div class="small" style="max-width:none;opacity:.85">Mit einem GitHub-Schlüssel schreibt dieses Gerät Requests und Einstellungen in die Dateien <b>requests.json</b> und <b>settings.json</b> im Repo. Ohne Schlüssel liest es nur. Schlüssel anlegen auf github.com → Settings → Developer settings → Fine-grained tokens: nur Repository „adventskiste“, Recht „Contents: Read and write“.</div>
         <input id="ghTok" type="password" placeholder="github_pat_…" aria-label="GitHub-Schlüssel" autocomplete="off" spellcheck="false">
         <div class="twobtns"><button class="gold" id="ghSave">Speichern</button><button class="ghost" id="ghDel">Entfernen</button></div>
       </div></div>
@@ -816,7 +825,7 @@ function dayValText(){ const o=sel.options[sel.selectedIndex]; $('dayVal').textC
 function wsRender(){ const open=dayUnlocked; $('ws').classList.toggle('locked',!open); $('wsCard').hidden=open; $('wsOpen').hidden=!open; $('lockBtn').hidden=!open;
   $('ws').querySelectorAll('button.lrow,select,input').forEach(el=>{ el.disabled=!open; }); $('pinBox').style.display='none'; $('dayBtn').style.display=''; }
 function openSettings(){ ['grpKiste','phItem','musItem','ghBtn','allPdfBtn'].forEach(k=>$(k).hidden=!HAS_PDF); $('printedChk').checked=printed(); phStatusText(); bkFile=null; $('bkLb').textContent='Fotos sichern';
-  calStatusText(); refillInfo(); dayValText(); $('scanResetMsg').textContent=''; $('ghVal').textContent=ghToken()?'Verbunden':'Nur lesen'; $('allPdfVal').textContent='24'; wsRender(); showScreen('settings'); }
+  calStatusText(); refillInfo(); dayValText(); $('scanResetMsg').textContent=''; $('allPdfVal').textContent='24'; wsRender(); showScreen('settings'); syncSettings(); }
 $('setBtn').onclick=()=>{ setScroll=0; openSettings(); };
 document.querySelectorAll('.navBack[data-to="settings"]').forEach(b=>b.onclick=()=>openSettings());
 function goSub(id){ showScreen(id); }
@@ -830,6 +839,7 @@ function askConfirm(title,text,yes){ return new Promise(res=>{ $('askTitle').tex
   const done=v=>{ $('ask').hidden=true; $('askYes').onclick=null; $('askNo').onclick=null; res(v); }; $('askYes').onclick=()=>done(true); $('askNo').onclick=()=>done(false); $('askNo').focus(); }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.1','05.12.2026',['Einstellungen werden über GitHub auf allen Geräten gleich: Tageswechsel, bedruckte Steine, Beutelanzahl, QR-Format, „Vorbereitung bestätigt“, Einmessung, „heute schon gescannt“ und die PIN','Die neueste Änderung gewinnt; Geräte ohne Schlüssel merken Änderungen lokal und zeigen „Nur hier“','Vor dem Scan schaut die App kurz nach, ob heute schon auf einem anderen Gerät gescannt wurde','In der Wichtelwerkstatt heißt die Zeile jetzt „Sync mit GitHub“ – ein Schlüssel für Requests und Einstellungen, mit „Jetzt abgleichen“','Die Kamera geht 15 Sekunden nach dem Verlassen des Scans aus (vorher 2 Minuten)']],
  ['3.0','05.12.2026',['Neue Startseite mit Heute-Karte: Scannen · Bauen · Foto – der große Knopf zeigt den nächsten Schritt („Kiste scannen“, „Weiter bauen“, „Foto vom Tag“)','Vor dem Scan keine Anleitung mehr auf der Startseite, damit das Rätsel nicht verraten wird; „Baufortschritt“ heißt jetzt „Fotoalbum“','Einstellungen neu sortiert als gruppierte Liste; der Eltern-Bereich heißt Wichtelwerkstatt und liegt mit Schloss auf derselben Seite','„Nächsten Tag vorbereiten“ ist in die Wichtelwerkstatt umgezogen; sie schließt sich nach 10 Minuten ohne Tippen von selbst','„Zurück“ oben links auf jeder Seite, dazu Wischen vom linken Rand; Zurücksetzen und Löschen mit Rückfrage-Karte','Versionen und Requests im neuen Stil, Requests nach Status gruppiert; auf dem iPad stehen Listen mittig']],
  ['2.6.1','04.12.2026',['Kiste scannen: „Zurück“ oben links ist von Anfang an da – auch wenn noch nichts erkannt wurde','Nach 10 s ohne Erkennung ein Tipp, nach 20 s die Karte „Wo ist die Kiste?“ mit „Weiter suchen“ und „Beenden“','Bricht die Kamera ab, stoppt auch der Schnee: Karte „Die Kamera ist aus“ mit „Neu starten“ und „Zum Menü“']],
  ['2.6','04.12.2026',['„Nächsten Tag vorbereiten“: Vorbereitung bestätigen (mit Eltern-PIN) – im manuellen Modus ist die Kiste erst danach wieder voll','Eltern-Bereich: neuer Tag und volle Kiste automatisch zur Uhrzeit (Standard 00:00) oder manuell nach Bestätigung','Beutelzuordnung statt „Tüten je Beutel“: Tüten, Sticker mit Bogen bzw. Drucksteine je Beutel; Anzahl erst nach Freischalten mit PIN änderbar','KEEP OUT (Nr. 10) gibt es doch als bedruckten Stein – Hinweis an Tag 13 entfällt']],
@@ -875,7 +885,7 @@ function saveRefill(){ if($('refillMode').value==='manual'&&refillCfg().mode!=='
   const t=/^\d\d:\d\d$/.test($('refillTime').value)?$('refillTime').value:'00:00'; try{ localStorage.setItem('ak-refill',JSON.stringify({mode:$('refillMode').value,time:t})); }catch(e){} sessionMood=null; refillInfo(); renderToday(); }
 $('refillMode').onchange=saveRefill; $('refillTime').onchange=saveRefill;
 function openParents(){ wsRender(); }
-$('ghBtn').onclick=()=>{ renderSync(); goSub('ghsync'); };
+$('ghBtn').onclick=()=>{ renderSync(); goSub('ghsync'); syncSettings(); };
 $('refillRow').onclick=()=>{ refillInfo(); goSub('refillS'); };
 $('musItem').onclick=()=>goSub('music');
 sel.addEventListener('change',dayValText);
@@ -1332,7 +1342,7 @@ async function startCam(purpose){
   stream.getVideoTracks().forEach(t=>{ if(t._ak) return; t._ak=1; t.addEventListener('ended',()=>{ if(mode==='cam'&&!celebrating&&$('hud').style.display==='block') camLost(); }); });
   const v=$('cam'); if(v.srcObject!==stream) v.srcObject=stream; v.classList.add('on'); if(v.paused) await v.play();
   await loadJsQR(); mode=purpose||'cam'; trk.qr=null; trk.H=null; trk.lbl=null; scanTok++; scanLoop(scanTok); }
-function stopAll(){ scanUiReset(); scanTok++; /* Kamera-Stream bleibt kurz offen, damit iOS nicht erneut fragt */ clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },120000); $('cam').classList.remove('on'); mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); arStop(); lidCur=null; lidTarget=null; $('arLid').style.display='none'; setBright(1); $('calUI').style.display='none'; drag=null; }
+function stopAll(){ scanUiReset(); scanTok++; /* Kamera-Stream bleibt 15 s offen, damit ein erneuter Scan sofort startet und iOS nicht erneut fragt */ clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },15000); $('cam').classList.remove('on'); mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); arStop(); lidCur=null; lidTarget=null; $('arLid').style.display='none'; setBright(1); $('calUI').style.display='none'; drag=null; }
 // ---------- Scannen: Zurück, Tipp nach 10 s, Hilfe nach 20 s, Kamera-Wächter (2.6.1) ----------
 const SCAN_TIP=10000, SCAN_HELP=20000, HINT0='Kamera auf den Aufkleber der Kiste halten', HINT_TIP='Näher ran – der Aufkleber muss ganz ins Bild';
 const scanT={tip:0,help:0,dog:0,bad:0,ct:-1}; let scanGen=0;
@@ -1350,7 +1360,7 @@ function camLost(){ scanTimersStop(); scanTok++; mode='camoff'; target=null; lid
   $('cam').classList.remove('on'); if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } $('cam').srcObject=null;
   $('scanHelp').hidden=true; $('hint').style.display='none'; $('hud').classList.add('camoff'); $('camOff').hidden=false; snowA=0; }
 async function startScan(){
-  const g=++scanGen; sessionMood=null; unlockAudio(); scanUiReset(); $('start').style.display='none'; $('hud').style.display='block'; $('hint').textContent=HINT0; $('hint').style.display='block';
+  const g=++scanGen; sessionMood=null; unlockAudio(); scanUiReset(); syncSettings(); /* 3.1: parallel zum Kamerastart nachsehen, ob heute schon auf einem anderen Gerät gescannt wurde */ $('start').style.display='none'; $('hud').style.display='block'; $('hint').textContent=HINT0; $('hint').style.display='block';
   try{ if(!navigator.mediaDevices?.getUserMedia) throw 0; await startCam(); if(g!==scanGen){ stopAll(); return; } scanTimersStart(); }
   catch(e){ if(g!==scanGen) return; stopAll(); mode='box'; $('arLid').style.display=''; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
 }
@@ -1737,17 +1747,71 @@ async function syncReqs(){ if(!HAS_PDF) return; if(SY.busy){ SY.again=true; retu
   catch(e){ SY.err=e.message==='auth'?'auth':'net'; }
   SY.busy=false; if(!$('reqList').hidden&&$('requests').style.display!=='none') showReqList($('reqMsg').textContent); else renderSync();
   if(SY.again){ SY.again=false; syncReqs(); } }
-function syncText(){ if(SY.busy) return 'Synchronisiere …'; if(SY.err==='offline') return 'Offline – wird später synchronisiert.'; if(SY.err==='auth') return 'GitHub-Zugang abgelehnt – Schlüssel in der Wichtelwerkstatt prüfen.';
+function syncText(){ if(SY.busy) return 'Synchronisiere …'; if(SY.err==='offline') return 'Offline – wird später synchronisiert.'; if(SY.err==='auth') return 'GitHub-Zugang abgelehnt – Schlüssel unter „Sync mit GitHub“ prüfen.';
   if(SY.err) return 'Sync gerade nicht möglich – später nochmal.'; const t=SY.last?new Date(SY.last):null, ts=t?` · zuletzt ${fullDate(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:'';
   return (ghToken()?'Mit GitHub synchronisiert':'Nur lesen – Status kommt von GitHub, neue Requests bleiben auf diesem Gerät')+ts; }
-function renderSync(){ const e=$('reqSync'); if(e) e.textContent=HAS_PDF?syncText():''; const g=$('ghStatus'); if(g) g.textContent=ghToken()?'Schlüssel ist eingerichtet – dieses Gerät darf Requests nach GitHub schreiben.':'Kein Schlüssel – dieses Gerät liest nur.'; }
+function renderSync(){ const e=$('reqSync'); if(e) e.textContent=HAS_PDF?syncText():''; const g=$('ghStatus'); if(g) g.textContent=ghToken()?'Schlüssel ist eingerichtet – dieses Gerät schreibt Requests und Einstellungen nach GitHub.':'Kein Schlüssel – dieses Gerät liest nur.';
+  const r=$('reqSyncLine'); if(r) r.textContent=syncText(); const sl=$('setSyncLine'); if(sl) try{ sl.textContent=setSyncText(); }catch(e){}
+  const v=$('ghVal'); if(v) v.textContent=ghToken()?'Verbunden':((()=>{ try{ return SS.local; }catch(e){ return 0; } })()?'Nur hier ('+SS.local+')':'Nur lesen'); }
 $('reqSyncBtn').onclick=()=>syncReqs();
 $('ghSave').onclick=()=>{ const v=$('ghTok').value.trim(); if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)){ $('ghStatus').textContent='Das sieht nicht wie ein GitHub-Schlüssel aus (beginnt mit github_pat_).'; return; }
   try{ localStorage.setItem('ak-gh-token',v); }catch(e){} $('ghTok').value=''; renderSync(); $('ghStatus').textContent='Gespeichert – teste die Verbindung …';
-  SY.err=null; syncReqs().then(()=>{ $('ghStatus').textContent=SY.err==='auth'?'GitHub lehnt den Schlüssel ab. Rechte prüfen: nur dieses Repo, „Contents: Read and write“.':SY.err?'Gespeichert, aber GitHub ist gerade nicht erreichbar.':'Verbunden – dieses Gerät schreibt jetzt Requests nach GitHub.'; }); };
-$('ghDel').onclick=()=>{ try{ localStorage.removeItem('ak-gh-token'); }catch(e){} renderSync(); };
+  SY.err=null; Promise.all([syncReqs(),syncSettings()]).then(()=>{ $('ghStatus').textContent=SY.err==='auth'?'GitHub lehnt den Schlüssel ab. Rechte prüfen: nur dieses Repo, „Contents: Read and write“.':SY.err?'Gespeichert, aber GitHub ist gerade nicht erreichbar.':'Verbunden – dieses Gerät schreibt jetzt Requests und Einstellungen nach GitHub.'; }); };
+$('syncNow').onclick=()=>{ syncReqs(); syncSettings(); };
+$('ghDel').onclick=()=>{ try{ localStorage.removeItem('ak-gh-token'); }catch(e){} renderSync(); syncSettings(); };
 addEventListener('online',()=>syncReqs());
 renderReqBtn(); setTimeout(syncReqs,1500);
+// ---------- 3.1: Einstellungen-Sync über settings.json (gleicher Schlüssel wie bei den Requests) ----------
+// Je Einstellung Wert (Text wie im Gerät gespeichert) und Zeitpunkt der letzten Änderung; die neueste Änderung gewinnt.
+const SET_API='https://api.github.com/repos/Lazo7/adventskiste/contents/settings.json';
+const SKEYS={refill:'ak-refill',printed:'ak-printed',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin'};
+const lsRaw=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+// Meta: t = Zeitpunkt der letzten lokalen Änderung, v = zuletzt gesehener Wert (zum Erkennen von Änderungen)
+function setNote(){ const m=lsJ.get('ak-set-meta')||{}; m.t=m.t||{}; m.v=m.v||{}; let ch=false;
+  for(const [n,k] of Object.entries(SKEYS)){ const v=lsRaw(k); if(!(n in m.v)){ m.v[n]=v; m.t[n]=m.t[n]||0; ch=true; } else if(m.v[n]!==v){ m.v[n]=v; m.t[n]=Date.now(); m.dirty=true; ch=true; } }
+  if(ch) lsJ.set('ak-set-meta',m); return m; }
+async function setGet(){ const h={'Accept':'application/vnd.github+json'}, t=ghToken(); if(t) h.Authorization='Bearer '+t;
+  const r=await fetch(`${SET_API}?ref=${GH.branch}&_=${Date.now()}`,{headers:h,cache:'no-store'});
+  if(r.status===404) return {sha:null,s:{}}; if(r.status===401) throw new Error('auth'); if(!r.ok) throw new Error('HTTP '+r.status);
+  const j=await r.json(), d=JSON.parse(b64dec(j.content||'')||'{}'); return {sha:j.sha,s:(d&&typeof d.s==='object'&&d.s)||{}}; }
+async function setPut(st,sha){ const body={message:'Einstellungen: Sync vom Gerät',branch:GH.branch,
+    content:b64enc(JSON.stringify({app:'adventskiste',hinweis:'Wird von der App synchronisiert. Je Einstellung v: Wert wie im Gerät gespeichert, t: Zeitpunkt der Änderung (ms).',s:st},null,1)+'\n')};
+  if(sha) body.sha=sha;
+  const r=await fetch(SET_API,{method:'PUT',headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+ghToken(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===409||r.status===422) return false; if(r.status===401||r.status===403||r.status===404) throw new Error('auth'); if(!r.ok) throw new Error('HTTP '+r.status); return true; }
+function setApplyRaw(n,v){ const k=SKEYS[n]; try{ if(v==null){ localStorage.removeItem(k); if(n==='lid') localStorage.removeItem('ak-lid-v1'); } else localStorage.setItem(k,v); }catch(e){} }
+function setAfterApply(list){
+  if(list.includes('lid')){ try{ const j=JSON.parse(lsRaw('ak-lid-v2')||'null'); setLidQ(j&&Array.isArray(j.lid)&&j.lid.length===4?j:null,false); }catch(e){} }
+  if(list.includes('lblFmt')) labelFmt=lsRaw('ak-lbl-fmt')==='p'?'p':'q';
+  if(list.includes('opened')&&mode!=='cam') sessionMood=null;
+  renderToday();
+  if($('settings').style.display==='flex'){ $('printedChk').checked=printed(); calStatusText(); refillInfo(); }
+  if($('bags').style.display==='flex') renderBags(); }
+const SS={busy:false,again:false,err:null,last:lsJ.get('ak-set-last'),local:lsJ.get('ak-set-local')||0,t:0,p:null};
+function setSyncSoon(){ clearTimeout(SS.t); SS.t=setTimeout(syncSettings,1200); }
+function syncSettings(){ if(!HAS_PDF) return Promise.resolve(); if(SS.busy){ SS.again=true; return SS.p; }
+  if(navigator.onLine===false){ SS.err='offline'; renderSync(); return Promise.resolve(); }
+  SS.busy=true; renderSync();
+  SS.p=(async()=>{ try{ for(let i=0;i<4;i++){ const {sha,s:remote}=await setGet(), m=setNote(), out=Object.assign({},remote), applied=[]; let pend=0;
+        for(const n of Object.keys(SKEYS)){ const r=remote[n]&&typeof remote[n].t==='number'?remote[n]:null, lt=m.t[n]||0, lv=m.v[n]==null?null:m.v[n];
+          if(r&&(r.t>lt||(r.t===lt&&r.v!==lv))){ if(r.v!==lv){ setApplyRaw(n,r.v); applied.push(n); } m.v[n]=r.v==null?null:r.v; m.t[n]=r.t; }
+          else if((!r&&(lv!==null||lt>0))||(r&&lt>r.t)){ out[n]={v:lv,t:lt}; pend++; } }
+        m.dirty=false; lsJ.set('ak-set-meta',m); if(applied.length) setAfterApply(applied);
+        if(!pend||!ghToken()){ SS.local=ghToken()?0:pend; break; }
+        if(await setPut(out,sha)){ SS.local=0; break; }
+        if(i===3) throw new Error('conflict'); }
+      SS.err=null; SS.last=new Date().toISOString(); lsJ.set('ak-set-last',SS.last); lsJ.set('ak-set-local',SS.local); }
+    catch(e){ SS.err=e.message==='auth'?'auth':'net'; }
+    SS.busy=false; renderSync(); if(SS.again){ SS.again=false; syncSettings(); } })();
+  return SS.p; }
+function setSyncText(){ if(SS.busy) return 'Gleiche ab …'; if(SS.err==='offline') return 'Offline – wird später abgeglichen.'; if(SS.err==='auth') return 'GitHub-Zugang abgelehnt – Schlüssel prüfen.';
+  if(SS.err) return 'Abgleich gerade nicht möglich – später nochmal.'; const t=SS.last?new Date(SS.last):null, ts=t?` · zuletzt ${fullDate(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:'';
+  if(ghToken()) return 'Mit GitHub abgeglichen'+ts;
+  return (SS.local?`Nur hier: ${SS.local} ${SS.local===1?'Änderung ist':'Änderungen sind'} nur auf diesem Gerät. Neuere Werte von GitHub gewinnen.`:'Nur lesen – Einstellungen kommen von GitHub')+ts; }
+setInterval(()=>{ const m=setNote(); if(m.dirty) setSyncSoon(); },2000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncSettings(); });
+addEventListener('online',()=>syncSettings());
+setTimeout(syncSettings,1800);
 // ---------- Sticker / bedruckte Steine je Bautag (aus den Anleitungen ermittelt) ----------
 // [Nummer, Beschreibung, Anzahl, Bild]
 // Sticker je Bautag, aus den 24 Anleitungen ermittelt (Stand 03.12.2026, mit Stickerbögen abgeglichen).

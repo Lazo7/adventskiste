@@ -69,7 +69,10 @@
    "id": "mx9i7pnc38rj",
    "t": "Settings Sync, ähnlich des request syncs, sollen alle weiteren Einstellungen gesynct werden und global übernommen werden. Sinnvolle Abstimmung festlegen und mit anderen Requests einplanen",
    "c": "2026-12-04T21:36:55.704Z",
-   "s": "neu"
+   "s": "umgesetzt",
+   "v": "3.1",
+   "n": "settings.json mit Tageswechsel, bedruckten Steinen, Beutelanzahl, QR-Format, Vorbereitung, Einmessung, Scan von heute und PIN; neueste Änderung gewinnt, ohne Schlüssel „Nur hier“; Abgleich auch vor dem Scan; Zeile „Sync mit GitHub“.",
+   "sm": "2026-12-05T12:29:29.000Z"
   },
   {
    "id": "mx9ijwdcc3io",
@@ -92,7 +95,10 @@
    "id": "mx9olluobs4w",
    "t": "Kamera modul bleibt nach Nutzung aktiv. Problematisch wegen Ressourcen und Energieverbrauch. Muss nach Aktion deaktiviert werden",
    "c": "2026-12-05T00:35:41.664Z",
-   "s": "neu"
+   "s": "umgesetzt",
+   "v": "3.1",
+   "n": "Kein Fehler, sondern Absicht (schneller Neustart): Wartezeit neu eingestellt – Kamera geht 15 s nach dem Verlassen des Scans aus, vorher 2 Minuten.",
+   "sm": "2026-12-05T12:29:29.000Z"
   }
  ]
 }

@@ -22,6 +22,7 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | Requests | Über die Versionsnummer → Versionen → Requests: nach Status gruppiert (Neu, Geplant, Umgesetzt, Geparkt), „Neuer Request“, bearbeiten, löschen mit Rückfrage, kopieren oder als .txt teilen; Sync mit `requests.json` im Repo. |
 | Einstellungen und Wichtelwerkstatt | Eine Seite mit gruppierten Listen. Frei: Musik im Fotoalbum, Einführung. Hinter der PIN die **Wichtelwerkstatt**: Heute und morgen (Tag wählen, Nächsten Tag vorbereiten, neuer Tag und volle Kiste), Kiste einrichten (Deckel einmessen, QR-Aufkleber), Bauen (bedruckte Steine, Beutelzuordnung, alle Anleitungen), Fotos, Werkstatt (PIN, Requests-Sync), Zurücksetzen mit Rückfrage. Offen bis „Werkstatt abschließen“, App zu oder 10 Minuten ohne Tippen. |
 | Einführung | Beim ersten Start sechs Karten mit Einrichtung der PIN; wieder aufrufbar in den Einstellungen. |
+| Sync mit GitHub | Ein Schlüssel für Requests und Einstellungen (Wichtelwerkstatt → „Sync mit GitHub“). Abgeglichen werden Tageswechsel, bedruckte Steine, Beutelanzahl, QR-Format, „Vorbereitung bestätigt“, Einmessung, „heute schon gescannt“ und die PIN über [`settings.json`](settings.json); die neueste Änderung gewinnt. Geräte ohne Schlüssel lesen nur und zeigen „Nur hier“ für lokale Änderungen. Abgleich beim Start, beim Zurückkehren in die App, beim Öffnen der Einstellungen, nach jeder Änderung, vor dem Scan und mit „Jetzt abgleichen“. Einführung, eigene Musik und Fotos bleiben auf dem Gerät. |
 | Navigation | „Zurück“ oben links auf jeder Unterseite, dazu Wischen vom linken Rand nach rechts (in der installierten App). Auf dem iPad stehen Listen mittig mit höchstens 560 px Breite. |
 | Version | Unten auf der Startseite; Tipp darauf öffnet „Versionen“ mit Änderungsverlauf und Requests. Schema Haupt.Neben.Korrektur, siehe [CHANGELOG](CHANGELOG.md#versionierung). |
 | Installierbar | Als App auf dem Home-Bildschirm (iOS: Teilen → „Zum Home-Bildschirm“, Android: „App installieren“). |
@@ -113,11 +114,11 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.0**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.1**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 
-Die App synchronisiert die Request-Liste mit [`requests.json`](requests.json). Geräte mit GitHub-Schlüssel (Einstellungen → Wichtelwerkstatt → „Requests-Sync (GitHub)“) schreiben, alle anderen lesen nur.
+Die App synchronisiert die Request-Liste mit [`requests.json`](requests.json). Geräte mit GitHub-Schlüssel (Einstellungen → Wichtelwerkstatt → „Sync mit GitHub“) schreiben, alle anderen lesen nur.
 
 Review: Im Chat mit Claude „Requests prüfen“ sagen. Claude liest `requests.json`, bespricht die Punkte und setzt je Request:
 
