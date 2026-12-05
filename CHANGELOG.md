@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.0 | Heute-Karte, Einstellungen mit Wichtelwerkstatt, einheitliche Navigation | – |
+| [3.0](https://github.com/Lazo7/adventskiste/tree/d3c77045c0cf823197d0c819a129fe3c504256dc) | Heute-Karte, Einstellungen mit Wichtelwerkstatt, einheitliche Navigation | [`d3c7704`](https://github.com/Lazo7/adventskiste/commit/d3c77045c0cf823197d0c819a129fe3c504256dc) |
 | [2.6.1](https://github.com/Lazo7/adventskiste/tree/785c622694a459bc1f8c242a819672c7d699fde7) | Kiste scannen: Zurück, Hilfe nach 20 s, Kamera aus | [`785c622`](https://github.com/Lazo7/adventskiste/commit/785c622694a459bc1f8c242a819672c7d699fde7) |
 | [2.6](https://github.com/Lazo7/adventskiste/tree/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) | Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung | [`f7a81d4`](https://github.com/Lazo7/adventskiste/commit/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) |
 | [2.5.1](https://github.com/Lazo7/adventskiste/tree/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) | Sticker und Tüten nach echten Daten | [`4f048f4`](https://github.com/Lazo7/adventskiste/commit/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) |
@@ -51,7 +51,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-05
 
 ### Version 3.0 – Heute-Karte, Wichtelwerkstatt, einheitliche Navigation
-<sub>Commit folgt</sub>
+<sub>Commit [`d3c7704`](https://github.com/Lazo7/adventskiste/commit/d3c77045c0cf823197d0c819a129fe3c504256dc)</sub>
 
 Hauptversion, weil sich der tägliche Ablauf der Kinder auf der Startseite ändert. Umgesetzt nach dem Request „Menü bereinigen“ und dem abgestimmten Mockup.
 
