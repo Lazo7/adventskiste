@@ -113,6 +113,14 @@
    "c": "2026-12-05T18:45:00.000Z",
    "s": "neu",
    "n": "Vorgemerkt bei Phase B (3.3): vorerst nur Apple-Geräte."
+  },
+  {
+   "id": "mxb2eg5afbk2",
+   "t": "Feature-Korrektur Fotozuordnung zum Bautag (kein Bugfix): Ein Foto wird dem Tag zugeordnet, den die App beim Fotografieren für „heute“ hält. Wird der Vortag erst nach dem Tageswechsel fotografiert (z. B. Tag 4 nach Mitternacht), landet das Foto beim nächsten Tag. Fotografiert man diesen Tag dann, kann man nur überschreiben – die Sequenz verliert einen Tag. Die App macht hier keinen Fehler, aber die Nutzung ist nicht eindeutig. Ziel: kein Datenverlust, die Sequenz ist wichtig. Vor der Umsetzung wie immer Review mit Besprechung und Mockup.",
+   "c": "2026-12-05T23:49:48.000Z",
+   "s": "neu",
+   "n": "Review vereinbart. Anlass: Fotos von Tag 4 um 00:53 Uhr als Tag 5 gespeichert (Tageswechsel damals 00:00), aus der Sicherung vom 05.12. als Tag 4 wiederhergestellt. Stufe im Review festlegen.",
+   "sm": "2026-12-05T23:49:48.000Z"
   }
  ]
 }
