@@ -75,15 +75,17 @@
    "id": "mx9ijwdcc3io",
    "t": "Seite „Beutelzuordnung“ wird überarbeitet. Gelb markierung von mehreren Beuteln unnötig. Highlighting des aktuellen Schritts, ausgrauen der abgeschlossenen Schritte. Bei antippen anzeige des Beutelsymbols aus der Anleitung mit Multiplikator nebendrann bei mehreren Beuteln und Anzeige der Drucksteine oder Sticker. Bei hochformat übereinander, querformat nebeneinander. Vor der Umsetzung wie immer besprechung und mockup zur abklärung. Wichtig, abklären der Bildquelle für beutel und steine/sticker. Steine Sticker können gleiche Bildquelle nutzen, aber unterschiedlich dargestellt werden",
    "c": "2026-12-04T21:46:24.288Z",
-   "s": "neu"
+   "s": "neu",
+   "n": "Übernimmt aus dem Menü-Request die Sticker-/Steine-Ansicht beim Bauen (bisher Knopf „Sticker (n)“ in der Tageskarte); dabei klären, wo sie sitzt, z. B. in der Anleitung beim jeweiligen Schritt.",
+   "sm": "2026-12-05T00:02:10.000Z"
   },
   {
    "id": "mx9k19r616a3",
    "t": "Menü bereinigen: Startseite, Einstellungen und Eltern-Bereich neu sortieren, teilweise sind die einzelnen Punkte nicht sauber zugeordnet. Abschließend optische Anordnung und Spacing überarbeiten. Vorher Vorschläge und Guidelines nach aktuellen App-Design-Richtlinien vorbereiten.",
    "c": "2026-12-04T22:27:54.402Z",
    "s": "neu",
-   "n": "Entschieden: eine Einstellungsseite (B) mit gesperrtem Abschnitt „Wichtelwerkstatt“ (Werkstatt öffnen/abschließen; offen bis abschließen, App zu oder 10 Min. Ruhe); „Nächsten Tag vorbereiten“ dort hinein; Startseite mit Heute-Karte Scannen · Bauen · Foto, Bauen gilt mit dem Foto als fertig, ohne Foto bleibt der Schritt offen (Nachholen im Album); alles zusammen als 3.0; „Zurück“ oben links überall plus Wischen vom linken Rand, unten nur echte Aufgaben; Rückfragen als Karte im App-Stil; iPad mittig max. 560 px; Musik als Zeile mit Auswahlseite; Versionsverlauf und Requests bleiben über die Versionsnummer, im neuen Stil.",
-   "sm": "2026-12-04T23:48:48.000Z"
+   "n": "Entschieden: eine Einstellungsseite (B) mit gesperrtem Abschnitt „Wichtelwerkstatt“ (Werkstatt öffnen/abschließen; offen bis abschließen, App zu oder 10 Min. Ruhe); „Nächsten Tag vorbereiten“ dort hinein; Startseite mit Heute-Karte Scannen · Bauen · Foto, Bauen gilt mit dem Foto als fertig, ohne Foto bleibt der Schritt offen (Nachholen im Album); alles zusammen als 3.0; „Zurück“ oben links überall plus Wischen vom linken Rand, unten nur echte Aufgaben; Rückfragen als Karte im App-Stil; iPad mittig max. 560 px; Musik als Zeile mit Auswahlseite; Versionsverlauf und Requests bleiben über die Versionsnummer, im neuen Stil. Knopf „Sticker/Steine (n)“ entfällt auf Heute-Karte und Tageskarte; Sticker-Ansicht beim Bauen wandert in den Request Beutelzuordnung.",
+   "sm": "2026-12-05T00:02:10.000Z"
   }
  ]
 }
