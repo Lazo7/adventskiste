@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.1.1 | Tag 6: Bilder zum Nummernschild | – |
+| [3.1.1](https://github.com/Lazo7/adventskiste/tree/33f47799e337248eca5e15e58cbb0c94cf7c8d8b) | Tag 6: Bilder zum Nummernschild | [`33f4779`](https://github.com/Lazo7/adventskiste/commit/33f47799e337248eca5e15e58cbb0c94cf7c8d8b) |
 | [3.1](https://github.com/Lazo7/adventskiste/tree/d18267acfdaff330bd311b32c1f077599e1388b8) | Einstellungen-Sync über GitHub, Kamera nach 15 s aus | [`d18267a`](https://github.com/Lazo7/adventskiste/commit/d18267acfdaff330bd311b32c1f077599e1388b8) |
 | [3.0](https://github.com/Lazo7/adventskiste/tree/d3c77045c0cf823197d0c819a129fe3c504256dc) | Heute-Karte, Einstellungen mit Wichtelwerkstatt, einheitliche Navigation | [`d3c7704`](https://github.com/Lazo7/adventskiste/commit/d3c77045c0cf823197d0c819a129fe3c504256dc) |
 | [2.6.1](https://github.com/Lazo7/adventskiste/tree/785c622694a459bc1f8c242a819672c7d699fde7) | Kiste scannen: Zurück, Hilfe nach 20 s, Kamera aus | [`785c622`](https://github.com/Lazo7/adventskiste/commit/785c622694a459bc1f8c242a819672c7d699fde7) |
@@ -53,7 +53,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-05
 
 ### Version 3.1.1 – Tag 6: Bilder zum Nummernschild
-<sub>Commit folgt</sub>
+<sub>Commit [`33f4779`](https://github.com/Lazo7/adventskiste/commit/33f47799e337248eca5e15e58cbb0c94cf7c8d8b)</sub>
 
 Korrigierte Daten. Seit 2.5.1 steht das Nummernschild „AEK37“ (Sticker 3) an Tag 6 als zwei Einträge in der Liste – vorne und hinten am Transporter – mit den Bildern `s3a.webp` und `s3b.webp`. Diese Bilder waren nie im Repo; in „Nächsten Tag vorbereiten“ erschien statt des Anleitungsausschnitts ein kaputtes Bild.
 
