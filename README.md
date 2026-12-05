@@ -49,15 +49,19 @@ Alles außer Musik und Einführung liegt in der **Wichtelwerkstatt** und braucht
 - **Deckel einmessen** – siehe unten.
 - **Einmessung zurücksetzen** – löscht die gespeicherte Einmessung (mit Rückfrage).
 - **Bedruckte Steine statt Sticker** – zeigt überall die bedruckten Steine, die die Sticker ersetzen.
-- **Beutelzuordnung** – je Beutel die Zahl der Tüten und die Sticker mit Bogen bzw. die Zahl der Drucksteine; „Anzahl bearbeiten“.
+- **Beutelzuordnung** – Liste der 24 Tage mit Beutelnummer und Tütenzahl; heute hervorgehoben, erledigte Tage ausgegraut. Antippen öffnet die Beutelansicht.
 - **Musik im Fotoalbum** – „Standard (Carol of the Bells)“ oder „Eigene wählen …“ für Diashow und Video; die Datei bleibt nur auf dem Gerät.
 - **QR-Aufkleber** – Umschalter **Hochformat** (ursprünglicher Aufkleber, 9 × 12, 11,25 × 15 oder 14 × 18,75 cm, A4 hoch) oder **Querformat** (QR-Code links größer, Text rechts; 16 × 12, 20 × 15 oder 25 × 18,75 cm, A4 quer). Erzeugt eine PDF mit Schnittmarken und öffnet das Teilen-Menü. Auf 100 % drucken. Beide Aufkleber werden erkannt; nur beim Wechsel auf den anderen Aufkleber einmal „Deckel einmessen“.
 
-### Nächsten Tag vorbereiten
+### Beutelansicht (ab 3.2)
 
-Zeigt für den nächsten Tag die Beutelnummer, wie viele Tüten bereitgelegt werden müssen und – an Sticker-Tagen – jeden Sticker mit Nummer und Bild aus der Anleitung (bzw. den bedruckten Stein, der ihn ersetzt). Der Knopf „Sticker (n)“ auf der Tageskarte entfällt mit 3.0; die Sticker-Ansicht beim Bauen kommt mit dem Request zur Beutelzuordnung.
+Erscheint vor jeder Anleitung („Weiter bauen“ bzw. „Bauanleitung“ nach dem Scan, dann „Zur Anleitung“), in der Beutelzuordnung beim Antippen eines Tages und bei „Nächsten Tag vorbereiten“ für den nächsten Tag. Oben das Beutelsymbol aus der Anleitung mit Nummer, bei mehreren Tüten „×n“; bei offener Wichtelwerkstatt Minus/Plus für die Tütenzahl. Darunter je nach Einstellung „Bedruckte Steine statt Sticker“:
+- **Sticker:** der Bogen in 3D, die Sticker des Tages rot markiert (`assets/3d/boegen/`).
+- **Bedruckte Steine:** die Teile in 3D in Anleitungsperspektive mit Anzahl (`assets/3d/teile/`); die Tür mit Sticker 8 und 10 als Drehanimation.
 
-Sticker-Tage: 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK` in `index.html`). Bogen 1 = Sticker 1–25, Bogen 2 (Spiegelfolie) = 26–34. Bilder: `assets/sticker/s*.webp` (Ausschnitt aus der Anleitung), `assets/sticker/k<Nr>.webp` (Sticker vom Bogen). Bedruckte Steine gibt es für alle außer Nr. 10.
+Hochformat untereinander, Querformat nebeneinander. Die Bilder lädt die App beim ersten Ansehen und hält sie dann offline vor.
+
+Sticker-Tage: 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK` in `index.html`). Bogen 1 = Sticker 1–25, Bogen 2 (Spiegelfolie) = 26–34. Die 3D-Bilder entstehen aus der LDraw™-Teilebibliothek (ldraw.org, CC BY 4.0) und den eingescannten Bögen.
 
 ### Fotoalbum (vorher Baufortschritt)
 
@@ -114,7 +118,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.1.1**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.2**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 

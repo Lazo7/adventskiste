@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bgF" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f5f6"/>
+      <stop offset=".55" stop-color="#e3e5e8"/>
+      <stop offset="1" stop-color="#d4d7db"/>
+    </linearGradient>
+    <linearGradient id="bgS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfd2d6"/>
+      <stop offset="1" stop-color="#bfc3c8"/>
+    </linearGradient>
+    <radialGradient id="bgG" cx=".42" cy=".38" r=".6">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="bgC"><path d="M22 34 Q14 100 22 166 L178 166 Q186 100 178 34 Z"/></clipPath>
+  </defs>
+  <!-- Beutelkörper, leicht gewölbt -->
+  <path d="M22 34 Q14 100 22 166 L178 166 Q186 100 178 34 Z" fill="url(#bgF)" stroke="#9aa0a7" stroke-width="2"/>
+  <!-- angedeutete Teile im Beutel -->
+  <g clip-path="url(#bgC)" fill="#c3c7cc" opacity=".9">
+    <rect x="34" y="50" width="34" height="14" rx="2" transform="rotate(-18 51 57)"/>
+    <rect x="120" y="46" width="40" height="18" rx="2" transform="rotate(12 140 55)"/>
+    <rect x="40" y="118" width="24" height="24" rx="2" transform="rotate(10 52 130)"/>
+    <rect x="132" y="120" width="30" height="16" rx="2" transform="rotate(-22 147 128)"/>
+    <rect x="86" y="140" width="38" height="10" rx="2"/>
+    <rect x="146" y="88" width="16" height="30" rx="2" transform="rotate(8 154 103)"/>
+    <rect x="30" y="84" width="14" height="26" rx="2" transform="rotate(-6 37 97)"/>
+    <g fill="#b6bbc1">
+      <circle cx="40" cy="55" r="2.6"/><circle cx="50" cy="52" r="2.6"/><circle cx="60" cy="49" r="2.6"/>
+      <circle cx="128" cy="52" r="2.6"/><circle cx="138" cy="54" r="2.6"/><circle cx="148" cy="56" r="2.6"/>
+      <circle cx="47" cy="125" r="2.6"/><circle cx="57" cy="127" r="2.6"/><circle cx="46" cy="135" r="2.6"/><circle cx="56" cy="137" r="2.6"/>
+    </g>
+  </g>
+  <!-- Glanz -->
+  <path d="M22 34 Q14 100 22 166 L178 166 Q186 100 178 34 Z" fill="url(#bgG)"/>
+  <path d="M34 46 Q30 100 36 150" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+  <!-- Schweißnähte oben und unten mit Zackenrand -->
+  <path d="M20 22 L180 22 L180 38 L20 38 Z" fill="url(#bgS)"/>
+  <path d="M20 162 L180 162 L180 178 L20 178 Z" fill="url(#bgS)"/>
+  <path id="zz" d="M20 22 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 Z" fill="url(#bgS)"/>
+  <use href="#zz" transform="matrix(1 0 0 -1 0 200)"/>
+  <g stroke="#aeb3b9" stroke-width="1">
+    <line x1="22" y1="27" x2="178" y2="27"/><line x1="22" y1="31" x2="178" y2="31"/>
+    <line x1="22" y1="169" x2="178" y2="169"/><line x1="22" y1="173" x2="178" y2="173"/>
+  </g>
+</svg>

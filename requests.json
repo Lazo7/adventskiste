@@ -78,9 +78,10 @@
    "id": "mx9ijwdcc3io",
    "t": "Seite „Beutelzuordnung“ wird überarbeitet. Gelb markierung von mehreren Beuteln unnötig. Highlighting des aktuellen Schritts, ausgrauen der abgeschlossenen Schritte. Bei antippen anzeige des Beutelsymbols aus der Anleitung mit Multiplikator nebendrann bei mehreren Beuteln und Anzeige der Drucksteine oder Sticker. Bei hochformat übereinander, querformat nebeneinander. Vor der Umsetzung wie immer besprechung und mockup zur abklärung. Wichtig, abklären der Bildquelle für beutel und steine/sticker. Steine Sticker können gleiche Bildquelle nutzen, aber unterschiedlich dargestellt werden",
    "c": "2026-12-04T21:46:24.288Z",
-   "s": "neu",
-   "n": "Übernimmt aus dem Menü-Request die Sticker-/Steine-Ansicht beim Bauen (bisher Knopf „Sticker (n)“ in der Tageskarte); dabei klären, wo sie sitzt, z. B. in der Anleitung beim jeweiligen Schritt.",
-   "sm": "2026-12-05T00:02:10.000Z"
+   "s": "umgesetzt",
+   "n": "Umgesetzt in 3.2: Liste mit Hervorhebung von heute und ausgegrauten erledigten Tagen; Antippen zeigt das Beutelsymbol aus der Anleitung (Vektorgrafik) mit ×n und die Sticker auf dem Bogen in 3D bzw. die bedruckten Steine in 3D. Hochformat untereinander, Querformat nebeneinander. Bildquelle: eingescannte Bögen und LDraw-Teile. Die Ansicht kommt außerdem vor jeder Anleitung und bei „Nächsten Tag vorbereiten“.",
+   "sm": "2026-12-05T18:30:00.000Z",
+   "v": "3.2"
   },
   {
    "id": "mx9k19r616a3",

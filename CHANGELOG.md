@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| [3.2](https://github.com/Lazo7/adventskiste/tree/COMMIT32) | Beutelansicht mit 3D-Teilen, vor der Anleitung | [`COMMIT32`](https://github.com/Lazo7/adventskiste/commit/COMMIT32) |
 | [3.1.1](https://github.com/Lazo7/adventskiste/tree/33f47799e337248eca5e15e58cbb0c94cf7c8d8b) | Tag 6: Bilder zum Nummernschild | [`33f4779`](https://github.com/Lazo7/adventskiste/commit/33f47799e337248eca5e15e58cbb0c94cf7c8d8b) |
 | [3.1](https://github.com/Lazo7/adventskiste/tree/d18267acfdaff330bd311b32c1f077599e1388b8) | Einstellungen-Sync über GitHub, Kamera nach 15 s aus | [`d18267a`](https://github.com/Lazo7/adventskiste/commit/d18267acfdaff330bd311b32c1f077599e1388b8) |
 | [3.0](https://github.com/Lazo7/adventskiste/tree/d3c77045c0cf823197d0c819a129fe3c504256dc) | Heute-Karte, Einstellungen mit Wichtelwerkstatt, einheitliche Navigation | [`d3c7704`](https://github.com/Lazo7/adventskiste/commit/d3c77045c0cf823197d0c819a129fe3c504256dc) |
@@ -51,6 +52,23 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-05
+
+### Version 3.2 – Beutelansicht mit 3D-Teilen
+<sub>Commit [`COMMIT32`](https://github.com/Lazo7/adventskiste/commit/COMMIT32)</sub>
+
+Neue Funktion, setzt den Request „Beutelzuordnung wird überarbeitet“ um. Entwurf und Freigabe über das Mockup „Beutelansicht 3.2“.
+
+- **Beutelansicht:** Beutelsymbol aus der Anleitung, als Vektorgrafik nachgezeichnet, mit der Beutelnummer; bei mehreren Tüten „×2“ bzw. „×3“ daneben. Darunter auf hellem Grund wie in der Anleitung:
+  - Sticker: der Bogen in 3D, die Sticker des Tages rot umrandet, die übrigen blass (`assets/3d/boegen/bogen<1|2>_tag<TT>.webp`, 18 Bilder).
+  - Bedruckte Steine: jedes Teil in 3D in Anleitungsperspektive mit „1x“/„2x“ (`assets/3d/teile/stk<Nr>.webp`, 37 Motive). Sticker 8 und 10 sitzen auf derselben Tür: sie ist eine Animation, die sich alle 2 Sekunden dreht (`stk08_10.webp`).
+- **Vor der Anleitung:** „Weiter bauen“ auf der Heute-Karte und „Bauanleitung“ auf der Tageskarte nach dem Scan öffnen zuerst die Beutelansicht, dann geht es mit „Zur Anleitung“ weiter – an allen Tagen, auch ohne Sticker. Der Knopf bleibt unten sichtbar.
+- **Beutelzuordnung:** Liste im Stil der Einstellungen; heute gold umrandet mit „HEUTE“, erledigte Tage ausgegraut und abgehakt; Antippen öffnet die Beutelansicht. Die gelbe Markierung für mehrere Tüten und „Anzahl bearbeiten“ entfallen.
+- **Tüten je Beutel:** Minus/Plus direkt in der Beutelansicht, nur bei offener Wichtelwerkstatt.
+- **Nächsten Tag vorbereiten:** zeigt dieselbe Ansicht für den nächsten Tag, darunter wie bisher „Vorbereitung abgeschlossen“.
+- **Querformat:** Beutel links, Teile rechts.
+- Sticker 32 heißt „Makkaroni-Packung“ (vorher „Geldbündel“).
+- Die alten Bilder `assets/sticker/` (Anleitungsausschnitte und Sticker) entfallen. Die 3D-Bilder lädt die App beim ersten Ansehen und hält sie dann offline vor. Offline-Cache auf v26.
+- Herkunft der 3D-Bilder: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, CC BY 4.0), gerendert mit three.js; Sticker von den eigenen Bögen gescannt. Hinweis dazu unter „Versionen“ → Quellen.
 
 ### Version 3.1.1 – Tag 6: Bilder zum Nummernschild
 <sub>Commit [`33f4779`](https://github.com/Lazo7/adventskiste/commit/33f47799e337248eca5e15e58cbb0c94cf7c8d8b)</sub>
