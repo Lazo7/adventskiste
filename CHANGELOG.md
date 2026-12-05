@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.0 | Heute-Karte, Einstellungen mit Wichtelwerkstatt, einheitliche Navigation | – |
 | [2.6.1](https://github.com/Lazo7/adventskiste/tree/785c622694a459bc1f8c242a819672c7d699fde7) | Kiste scannen: Zurück, Hilfe nach 20 s, Kamera aus | [`785c622`](https://github.com/Lazo7/adventskiste/commit/785c622694a459bc1f8c242a819672c7d699fde7) |
 | [2.6](https://github.com/Lazo7/adventskiste/tree/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) | Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung | [`f7a81d4`](https://github.com/Lazo7/adventskiste/commit/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) |
 | [2.5.1](https://github.com/Lazo7/adventskiste/tree/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) | Sticker und Tüten nach echten Daten | [`4f048f4`](https://github.com/Lazo7/adventskiste/commit/4f048f4fcf6e759ca57d5704b7ba84caec186fd2) |
@@ -46,6 +47,22 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-05
+
+### Version 3.0 – Heute-Karte, Wichtelwerkstatt, einheitliche Navigation
+<sub>Commit folgt</sub>
+
+Hauptversion, weil sich der tägliche Ablauf der Kinder auf der Startseite ändert. Umgesetzt nach dem Request „Menü bereinigen“ und dem abgestimmten Mockup.
+
+- **Startseite mit Heute-Karte:** Tag, Beutel und die Schritte **Scannen · Bauen · Foto**. Der große rote Knopf zeigt den nächsten Schritt: „Kiste scannen“, nach dem Scan „Weiter bauen“ (öffnet die Anleitung des Tages) mit „Foto vom Tag“ darunter, nach den Fotos „Geschafft!“ mit dem Beutel von morgen und „Fotoalbum ansehen“. Bauen gilt mit den Fotos als fertig; ohne Foto bleibt der Schritt offen und lässt sich im Album nachholen.
+- **Kein Spoiler mehr:** Vor dem Scan gibt es auf der Startseite keine Anleitung. „Baufortschritt“ heißt jetzt **Fotoalbum**. Der Knopf „Sticker (n)“ auf der Tageskarte entfällt; die Sticker-Ansicht beim Bauen kommt mit dem Request zur Beutelzuordnung.
+- **Einstellungen neu sortiert** als gruppierte Liste. Frei: Musik im Fotoalbum (eigene Auswahlseite), Einführung. Darunter die **Wichtelwerkstatt** (vorher Eltern-Bereich) mit Schloss: Heute und morgen (Tag wählen, **Nächsten Tag vorbereiten**, neuer Tag und volle Kiste), Kiste einrichten, Bauen, Fotos, Werkstatt (PIN ändern, Requests-Sync), Zurücksetzen. „Werkstatt öffnen“ mit PIN, offen bis „Werkstatt abschließen“, App zu oder 10 Minuten ohne Tippen.
+- **Navigation:** „Zurück“ oben links auf jeder Unterseite statt „Fertig“ unten; Wischen vom linken Rand nach rechts wirkt genauso (in der installierten App). Unten stehen nur noch echte Aufgaben wie „Vorbereitung abgeschlossen“ oder „Heute fotografieren“.
+- **Rückfragen als Karte im App-Stil** statt Browser-Fenster: Scan zurücksetzen, Einmessung löschen, Request löschen, Änderungen verwerfen.
+- **Versionen und Requests im neuen Stil:** Versionsverlauf als Liste zum Aufklappen, Requests nach Status gruppiert mit „Neuer Request“ als Hauptknopf; nach dem Speichern zurück in die Liste.
+- **iPad:** Listen stehen mittig mit höchstens 560 px Breite.
+- Offline-Cache auf v23.
 
 ## 2026-12-04
 

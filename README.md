@@ -10,18 +10,20 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 
 | Bereich | Was passiert |
 | --- | --- |
+| Startseite mit Heute-Karte | Tag, Beutel und die Schritte Scannen · Bauen · Foto. Der große Knopf zeigt den nächsten Schritt: „Kiste scannen“, nach dem Scan „Weiter bauen“ (öffnet die Anleitung des Tages) und „Foto vom Tag“, nach dem Foto „Geschafft!“ mit Blick auf morgen. Vor dem Scan gibt es keine Anleitung, damit das Rätsel nicht verraten wird. Bauen gilt mit dem Foto als fertig; ohne Foto bleibt der Schritt offen. |
 | Kiste scannen | Kamera erkennt den QR-Aufkleber, legt Schneemann-Animation, Leuchtrahmen und Lichterkette perspektivisch auf den Deckel, spielt eine Melodie und zeigt die Tageskarte. „Zurück“ ist immer da; nach 10 s ohne Erkennung ein Tipp, nach 20 s Hilfe mit „Beenden“; bricht die Kamera ab, gibt es „Neu starten“ oder „Zum Menü“. |
 | Schneemann-Animation | Der Schneemann löst sich vom Deckel und rollt sich nach oben dem Betrachter entgegen; dahinter bleibt der Deckel in Deckelfarbe mit Schnee abgedeckt, der Aufkleber ebenso. Erster Scan des Tages: aufgeregt, Hut fliegt, „Heute ist was drin! Schau in die Kiste!“. Jeder weitere Scan am selben Tag: traurig, „Heute ist die Kiste leer … Morgen wieder!“, schläft ein. Neuer Tag ab Mitternacht. |
 | Tageskarte | Tag, Beutelnummer und Text des Tages. Klappt nach 5 Sekunden zu einer schmalen Leiste zusammen, Tipp klappt sie wieder auf. |
 | Bauanleitung | Öffnet die PDF des Tages im eigenen Betrachter (PDF.js) mit Seitenzahl, Zoom (+/−) und Schließen-Kreuz. Bereits geöffnete Anleitungen sind offline verfügbar. |
 | Ohne Kamera | Zeigt den Schneemann-Deckel als Bild; Antippen startet Animation und Melodie. |
 | Melodie | „Jingle Bells“ an allen Tagen, „Stille Nacht“ an Heiligabend (gemeinfrei, im Browser erzeugt). |
-| Baufortschritt | Galerie: oben die Sequenz, darunter der Schalter vorne/hinten, unten die einzelnen Tage zum Durchblättern. Fotos: zwei pro Tag (schräg vorne/hinten) mit Geisterbild vom Vortag; an Tag 24 zusätzlich 12 Fotos rundherum. Diashow aller Tage mit „Carol of the Bells“ (Glocken-Motiv aus „Schtschedryk“, gemeinfrei) oder eigener Musik, als Video speicherbar. |
+| Fotoalbum | Galerie: oben die Sequenz, darunter der Schalter vorne/hinten, unten die einzelnen Tage zum Durchblättern. Fotos: zwei pro Tag (schräg vorne/hinten) mit Geisterbild vom Vortag; an Tag 24 zusätzlich 12 Fotos rundherum. Diashow aller Tage mit „Carol of the Bells“ (Glocken-Motiv aus „Schtschedryk“, gemeinfrei) oder eigener Musik, als Video speicherbar. |
 | Nächsten Tag vorbereiten | Tag und Beutelnummer von morgen, Anzahl der Tüten mit dieser Nummer und die benötigten Sticker bzw. bedruckten Steine mit Bild. |
-| Requests | Über die Versionsseite: Ideen und Wünsche für die App sammeln, bearbeiten, löschen, kopieren oder als .txt teilen; Sync mit `requests.json` im Repo, Status Neu / Geplant / Umgesetzt / Geparkt. |
-| Eltern-Bereich | Hinter der PIN: Tag wählen, neuer Tag und volle Kiste (automatisch zur Uhrzeit oder manuell nach Bestätigung), alle 24 Anleitungen, Scan von heute zurücksetzen, PIN ändern, Requests-Sync einrichten. |
-| Einführung | Beim ersten Start sechs Karten mit Einrichtung der Eltern-PIN; wieder aufrufbar in den Einstellungen. |
-| Version | Unten auf der Startseite; Tipp darauf zeigt „Was ist neu?“. Schema Haupt.Neben.Korrektur, siehe [CHANGELOG](CHANGELOG.md#versionierung). |
+| Requests | Über die Versionsnummer → Versionen → Requests: nach Status gruppiert (Neu, Geplant, Umgesetzt, Geparkt), „Neuer Request“, bearbeiten, löschen mit Rückfrage, kopieren oder als .txt teilen; Sync mit `requests.json` im Repo. |
+| Einstellungen und Wichtelwerkstatt | Eine Seite mit gruppierten Listen. Frei: Musik im Fotoalbum, Einführung. Hinter der PIN die **Wichtelwerkstatt**: Heute und morgen (Tag wählen, Nächsten Tag vorbereiten, neuer Tag und volle Kiste), Kiste einrichten (Deckel einmessen, QR-Aufkleber), Bauen (bedruckte Steine, Beutelzuordnung, alle Anleitungen), Fotos, Werkstatt (PIN, Requests-Sync), Zurücksetzen mit Rückfrage. Offen bis „Werkstatt abschließen“, App zu oder 10 Minuten ohne Tippen. |
+| Einführung | Beim ersten Start sechs Karten mit Einrichtung der PIN; wieder aufrufbar in den Einstellungen. |
+| Navigation | „Zurück“ oben links auf jeder Unterseite, dazu Wischen vom linken Rand nach rechts (in der installierten App). Auf dem iPad stehen Listen mittig mit höchstens 560 px Breite. |
+| Version | Unten auf der Startseite; Tipp darauf öffnet „Versionen“ mit Änderungsverlauf und Requests. Schema Haupt.Neben.Korrektur, siehe [CHANGELOG](CHANGELOG.md#versionierung). |
 | Installierbar | Als App auf dem Home-Bildschirm (iOS: Teilen → „Zum Home-Bildschirm“, Android: „App installieren“). |
 
 ### Tagesablauf
@@ -37,30 +39,33 @@ Zuordnung Tag → Beutel: Tag 1–5 = Beutel 2–6, Tag 6 = Beutel 1, ab Tag 7 =
 
 ## Bedienung
 
-### Einstellungen (Link auf der Startseite)
+### Einstellungen (unten auf der Startseite)
 
-- **Tag wählen** – springt auf einen anderen Tag (nur mit PIN).
+Alles außer Musik und Einführung liegt in der **Wichtelwerkstatt** und braucht die PIN.
+
+
+- **Tag wählen** – springt auf einen anderen Tag.
 - **Deckel einmessen** – siehe unten.
-- **Einmessung zurücksetzen** – löscht die gespeicherte Einmessung (zweimal tippen).
+- **Einmessung zurücksetzen** – löscht die gespeicherte Einmessung (mit Rückfrage).
 - **Bedruckte Steine statt Sticker** – zeigt überall die bedruckten Steine, die die Sticker ersetzen.
-- **Beutelzuordnung** – je Beutel die Zahl der Tüten und die Sticker mit Bogen bzw. die Zahl der Drucksteine; „Anzahl bearbeiten“ nach Eltern-PIN.
-- **Eigene Musik wählen / Standardmusik** – Musik für Diashow und Video im Baufortschritt; die Datei bleibt nur auf dem Gerät.
+- **Beutelzuordnung** – je Beutel die Zahl der Tüten und die Sticker mit Bogen bzw. die Zahl der Drucksteine; „Anzahl bearbeiten“.
+- **Musik im Fotoalbum** – „Standard (Carol of the Bells)“ oder „Eigene wählen …“ für Diashow und Video; die Datei bleibt nur auf dem Gerät.
 - **QR-Aufkleber** – Umschalter **Hochformat** (ursprünglicher Aufkleber, 9 × 12, 11,25 × 15 oder 14 × 18,75 cm, A4 hoch) oder **Querformat** (QR-Code links größer, Text rechts; 16 × 12, 20 × 15 oder 25 × 18,75 cm, A4 quer). Erzeugt eine PDF mit Schnittmarken und öffnet das Teilen-Menü. Auf 100 % drucken. Beide Aufkleber werden erkannt; nur beim Wechsel auf den anderen Aufkleber einmal „Deckel einmessen“.
 
 ### Nächsten Tag vorbereiten
 
-Zeigt für den nächsten Tag die Beutelnummer, wie viele Tüten bereitgelegt werden müssen und – an Sticker-Tagen – jeden Sticker mit Nummer und Bild aus der Anleitung (bzw. den bedruckten Stein, der ihn ersetzt). Nach dem Scannen gibt es an diesen Tagen auf der Tageskarte zusätzlich den Knopf „Sticker (n)“ / „Steine (n)“.
+Zeigt für den nächsten Tag die Beutelnummer, wie viele Tüten bereitgelegt werden müssen und – an Sticker-Tagen – jeden Sticker mit Nummer und Bild aus der Anleitung (bzw. den bedruckten Stein, der ihn ersetzt). Der Knopf „Sticker (n)“ auf der Tageskarte entfällt mit 3.0; die Sticker-Ansicht beim Bauen kommt mit dem Request zur Beutelzuordnung.
 
 Sticker-Tage: 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK` in `index.html`). Bogen 1 = Sticker 1–25, Bogen 2 (Spiegelfolie) = 26–34. Bilder: `assets/sticker/s*.webp` (Ausschnitt aus der Anleitung), `assets/sticker/k<Nr>.webp` (Sticker vom Bogen). Bedruckte Steine gibt es für alle außer Nr. 10.
 
-### Baufortschritt
+### Fotoalbum (vorher Baufortschritt)
 
-- **Galerie:** „Baufortschritt“ öffnet die Galerie. Oben die Sequenz (Tipp = Vollbild), in der Mitte das antippbare Wort „Vorne / Hinten / Rundherum“, unten die Tage mit ‹ › oder Wischen – beide Vorschauen quadratisch und gleich groß. Tipp aufs Tagesbild zeigt es groß mit „Drehen“ und „Neu fotografieren“.
+- **Galerie:** „Fotoalbum“ öffnet die Galerie. Oben die Sequenz (Tipp = Vollbild), in der Mitte das antippbare Wort „Vorne / Hinten / Rundherum“, unten die Tage mit ‹ › oder Wischen – beide Vorschauen quadratisch und gleich groß. Tipp aufs Tagesbild zeigt es groß mit „Drehen“ und „Neu fotografieren“.
 - **Format:** Angezeigt und ins Video übernommen wird die quadratische Bildmitte; das Original bleibt gespeichert. Quer fotografierte Bilder werden über den Lagesensor automatisch aufrecht gespeichert.
-- **Fotos:** Nach dem Bauen in der Galerie „Heute fotografieren“ tippen → Foto schräg von vorne → Foto schräg von hinten (jeweils „Übernehmen“ oder „Wiederholen“). Das Geisterbild vom Vortag hilft, dieselbe Perspektive zu treffen.
+- **Fotos:** Nach dem Bauen auf der Startseite „Foto vom Tag“ (oder in der Galerie „Heute fotografieren“) tippen → Foto schräg von vorne → Foto schräg von hinten (jeweils „Übernehmen“ oder „Wiederholen“). Das Geisterbild vom Vortag hilft, dieselbe Perspektive zu treffen.
 - **Tag 24:** danach 12 Fotos rundherum – das Modell bleibt stehen, nach jedem Foto ein Stück weitergehen.
 - **Ansehen:** Sequenz oben antippen. Im Vollbild: „Nochmal“, „Als Video speichern“ → „Video teilen“, „Zurück zur Galerie“.
-- **Verpasster Tag:** In den Einstellungen per „Tag wählen“ auf den Tag springen und nachfotografieren.
+- **Verpasster Tag:** In der Wichtelwerkstatt per „Tag wählen“ auf den Tag springen und nachfotografieren.
 - **Sichern/Übertragen:** Einstellungen → „Fotos sichern“ (ZIP, z. B. „In Dateien sichern“) bzw. „Fotos importieren“ auf dem anderen Gerät. Dateinamen und EXIF-Beschreibung enthalten Tag, Beutel und Ansicht, damit die Reihenfolge immer rekonstruierbar ist.
 
 ### Deckel einmessen
@@ -108,11 +113,11 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **2.6.1**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.0**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 
-Die App synchronisiert die Request-Liste mit [`requests.json`](requests.json). Geräte mit GitHub-Schlüssel (Eltern-Bereich → „Requests-Sync (GitHub)“) schreiben, alle anderen lesen nur.
+Die App synchronisiert die Request-Liste mit [`requests.json`](requests.json). Geräte mit GitHub-Schlüssel (Einstellungen → Wichtelwerkstatt → „Requests-Sync (GitHub)“) schreiben, alle anderen lesen nur.
 
 Review: Im Chat mit Claude „Requests prüfen“ sagen. Claude liest `requests.json`, bespricht die Punkte und setzt je Request:
 

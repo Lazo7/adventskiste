@@ -54,6 +54,99 @@ select option{color:#000}
 button.gold{background:var(--gold);color:#0B1C36}
 #camOff{position:absolute;inset:0;z-index:7;background:#05070C;display:flex;justify-content:center;align-items:flex-start;padding-top:28vh}
 #camOff>svg{width:72px;height:72px}
+/* 3.0: Heute-Karte, gruppierte Listen, einheitliche Navigation */
+#start{gap:20px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.startHead{display:flex;flex-direction:column;align-items:center;gap:6px}
+.todayCard{width:min(100%,460px);box-sizing:border-box;border-radius:22px;border:1.5px solid #F6C3438c;background:#0B1C368c;padding:20px;display:flex;flex-direction:column;gap:16px}
+.tcTop{display:flex;flex-direction:column;gap:2px}
+.tcKick{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:13px}
+.tcHead{font:400 26px/1.15 "Archivo Black",sans-serif;text-wrap:balance}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps[hidden],.tcBtns [hidden],#progBtn[hidden]{display:none!important}
+.step{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.6;font-size:14px;font-weight:600}
+.step i{width:40px;height:40px;box-sizing:border-box;border-radius:50%;border:2px solid #ffffff59;display:flex;align-items:center;justify-content:center;font:800 16px Montserrat,sans-serif;font-style:normal}
+.step.now{opacity:1;font-weight:800}.step.now i{border-color:#fff;background:#ffffff1f}
+.step.done{opacity:1}.step.done i{background:var(--gold);border-color:var(--gold);color:#0B1C36}
+.tcBtns{display:flex;flex-direction:column;gap:8px}
+.tcBtns button{width:100%}
+.tcBtns button.go{padding:0 20px}
+.tcDone{opacity:.9}
+#progBtn{min-width:0;display:inline-flex;align-items:center;gap:8px;background:#ffffff14;font-size:15px;padding:0 22px}
+#progBtn svg,#setBtn svg{width:18px;height:18px}
+.startFoot{position:absolute;left:16px;right:16px;bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px}
+#setBtn{width:100%;max-width:560px;min-height:48px;border-radius:14px;background:#ffffff14;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.screen.list{justify-content:flex-start;align-items:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(16px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom));text-align:left;gap:0}
+.page{width:100%;max-width:560px;display:flex;flex-direction:column;gap:24px}
+.page[hidden]{display:none}
+.navBack{align-self:flex-start;flex:none;height:44px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;background:#ffffff1a;color:#fff;font-size:16px;display:inline-flex;align-items:center;gap:6px}
+.navBack svg{width:18px;height:18px}
+.ptitle{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0;padding-left:4px}
+.ptitleRow{display:flex;align-items:center;gap:12px}.ptitleRow .ptitle{flex:1}
+.psub{font-size:14px;opacity:.8;padding-left:4px;margin-top:-16px}
+.psub:empty,.psub[hidden]{display:none}
+.iconbtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:999px;background:#ffffff1a;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.iconbtn svg{width:20px;height:20px}
+.grp{display:flex;flex-direction:column;gap:8px}
+.grp[hidden]{display:none}
+.gh{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:13px;padding-left:16px;display:flex;align-items:center;gap:8px}
+.gh svg{width:14px;height:14px}
+.lcard{border-radius:16px;background:#ffffff1a;overflow:hidden}
+.lrow{position:relative;width:100%;min-height:52px;padding:0 16px;border-radius:0;background:none;color:#fff;display:flex;align-items:center;gap:12px;text-align:left;font:600 17px Montserrat,sans-serif;cursor:pointer;box-sizing:border-box}
+.lrow[hidden]{display:none}
+.lcard>*+*::before{content:"";position:absolute;left:50px;right:0;top:0;height:1px;background:#ffffff1f}
+.lcard>.subbox+*::before,.lcard>*+.subbox::before{left:16px}
+.lrow .ic{width:22px;height:22px;flex:none;color:var(--gold)}
+.lrow .lb{flex:1;min-width:0}
+.lrow .val{font-size:14px;font-weight:500;opacity:.75;text-align:right}
+.lrow .val:empty{display:none}
+.lrow .chev{width:14px;height:14px;flex:none;opacity:.6}
+.lrow .ck{color:var(--gold);font-weight:800;font-size:18px;flex:none}
+.lrow.dz,.lrow.dz .ic{color:#FF9A9A}
+.lrow select{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;border:0;border-radius:0;cursor:pointer}
+.lrow input[type=time]{margin-left:auto}
+.lrow input.sw{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:999px;background:#ffffff33;position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}
+.lrow input.sw::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.lrow input.sw:checked{background:#2FA36B}.lrow input.sw:checked::after{transform:translateX(18px)}
+.lrow input.sw:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lrow .lock{display:none;width:16px;height:16px;flex:none;opacity:.7;color:#fff}
+.ws{display:flex;flex-direction:column;gap:24px}
+.ws.locked .lrow{opacity:.6;cursor:default}
+.ws.locked .lrow .chev,.ws.locked .lrow .val,.ws.locked .lrow input.sw{display:none}
+.ws.locked .lrow .lock{display:block}
+.gnote{font-size:13px;line-height:1.4;opacity:.8;padding:0 16px}
+.gnote:empty{display:none}
+.wsCard{border-radius:16px;border:1.5px solid #F6C34399;background:#F6C34314;padding:16px;display:flex;flex-direction:column;gap:12px}
+.wsCard[hidden],.wsOpen[hidden],#lockBtn[hidden]{display:none}
+.wsCard p{margin:0;font-size:15px;line-height:1.4}
+.wsCard .pinbox{justify-content:flex-start}
+button.wide{width:100%}
+.wsOpen{font-size:13px;line-height:1.4;padding:0 16px;color:var(--gold)}
+.subbox{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px}
+.subbox input:not([type=checkbox]){font:600 16px Montserrat,sans-serif;min-height:48px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;padding:0 12px}
+.subbox .pinbox{flex-direction:column;align-items:stretch}
+.subbox .pinbox input{width:auto;letter-spacing:.2em}
+.reqgroups{display:flex;flex-direction:column;gap:24px}
+.reqgroups .reqitem{position:relative;border-top:0}
+.reqgroups .lcard>*+*::before{left:12px}
+#reqTxt{height:min(46dvh,440px)}
+.vrow{position:relative;width:100%;min-height:52px;padding:14px 16px;border-radius:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left;font:500 15px/1.4 Montserrat,sans-serif}
+.lcard>.vrow+.vrow::before{left:16px}
+.vh{display:flex;align-items:center;gap:10px}
+.vchip{padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;background:#ffffff24}
+.vchip.cur{background:var(--gold);color:#0B1C36}
+.vd{flex:1;font-size:13px;opacity:.75}
+.vh .chev{width:14px;height:14px;opacity:.6;transition:transform .2s}
+.vrow[aria-expanded="true"] .vh .chev{transform:rotate(90deg)}
+.vt{font-weight:600;font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vl{display:none;margin:0;padding-left:1.1em;font-size:14px}
+.vl li{margin:3px 0}
+.vrow[aria-expanded="true"] .vl{display:block}.vrow[aria-expanded="true"] .vt{display:none}
+#ask{position:fixed;inset:0;z-index:60}
+#ask[hidden]{display:none}
+.askBg{position:absolute;inset:0;background:#05070Cb3}
+button.danger{background:var(--red);color:#fff}
+#prep>.navBack,#bags>.navBack,#gallery>.navBack,#labelView>.navBack{align-self:flex-start}
+#gallery>.navBack{margin-bottom:4px}
 @keyframes scanUp{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
 #card{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(92vw,460px);background:#0B1C36ee;border:1.5px solid var(--gold);border-radius:22px;padding:18px 20px 16px;text-align:center;transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
 #card.show{transform:translate(-50%,0)}
@@ -274,22 +367,31 @@ button.wide{width:100%}
   <canvas id="fx"></canvas>
 
   <div class="screen" id="start">
-    <div class="kicker">UNSERE LEGO</div>
-    <h1>Adventskiste</h1>
-    <div class="names">für Karla, Andrea &amp; Lazo</div>
-    <div class="today" id="todayText"></div>
-    <button class="go" id="goBtn">Kiste scannen</button>
-    <a class="btn ghost" id="sPdf">Bauanleitung für heute</a>
-    <button class="ghost" id="progBtn">Baufortschritt</button>
-    <button class="ghost" id="prepBtn">Nächsten Tag vorbereiten</button>
+    <div class="startHead">
+      <div class="kicker">UNSERE LEGO</div>
+      <h1>Adventskiste</h1>
+      <div class="names">für Karla, Andrea &amp; Lazo</div>
+    </div>
+    <div class="todayCard" id="todayCard">
+      <div class="tcTop"><div class="tcKick" id="tcKick"></div><div class="tcHead" id="todayText"></div></div>
+      <div class="steps" id="tcSteps" role="list" aria-label="Schritte für heute"><div class="step" role="listitem"><i>1</i>Scannen</div><div class="step" role="listitem"><i>2</i>Bauen</div><div class="step" role="listitem"><i>3</i>Foto</div></div>
+      <div class="tcBtns">
+        <button class="go" id="goBtn">Kiste scannen</button>
+        <button class="go" id="buildBtn" hidden>Weiter bauen</button>
+        <button class="ghost" id="photoBtn" hidden>Foto vom Tag</button>
+        <div class="tcDone" id="tcDone" hidden></div>
+        <button class="gold" id="albumBtn" hidden>Fotoalbum ansehen</button>
+      </div>
+    </div>
+    <button class="ghost" id="progBtn"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM9 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM21 17l-5-5-7 7"/></svg>Fotoalbum</button>
     <div class="small" id="camNote"></div>
-    <div class="bottomlinks">
-      <button class="linkish" id="setBtn">Einstellungen</button>
-      <button class="verlink" id="verBtn" aria-label="Änderungsverlauf anzeigen"></button>
+    <div class="startFoot">
+      <button id="setBtn"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4"/></svg>Einstellungen</button>
+      <button class="verlink" id="verBtn" aria-label="Versionen und Requests anzeigen"></button>
     </div>
   </div>
-
   <div class="screen" id="prep" style="display:none">
+    <button class="navBack" id="prepBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
     <h2 id="prepTitle">Nächsten Tag vorbereiten</h2>
     <div class="prepHead" id="prepHead"></div>
     <div class="clog" id="prepList"></div>
@@ -298,10 +400,10 @@ button.wide{width:100%}
       <div class="pinSlot" id="prepPin"></div>
       <div class="small" id="prepDoneMsg" role="status"></div>
     </div>
-    <button class="go" id="prepBack">Fertig</button>
   </div>
   <div class="screen" id="gallery" style="display:none">
-    <h2>Baufortschritt</h2>
+    <button class="navBack" id="gBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button>
+    <h2>Fotoalbum</h2>
     <button class="gSeq" id="gSeq" aria-label="Sequenz abspielen"><img id="gSeqImg" alt=""><span class="gPlay" aria-hidden="true"></span><span class="gCap" id="gSeqCap"></span></button>
     <button class="gSide" id="gSide" aria-label="Ansicht wechseln"></button>
     <div class="gDayBox">
@@ -310,63 +412,15 @@ button.wide{width:100%}
       <button class="gArrow" id="gNext" aria-label="Nächster Tag">›</button>
     </div>
     <div class="gLbl" id="gLbl" role="status"></div>
-    <div class="row gBtns"><button class="ghost" id="gShoot"></button><button class="ghost" id="gBack">Zurück</button></div>
+    <div class="row gBtns" style="width:var(--sq)"><button class="ghost" id="gShoot"></button></div>
   </div>
   <div class="screen" id="bags" style="display:none">
+    <button class="navBack" id="bagsBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
     <h2>Beutelzuordnung</h2>
     <div class="small" id="bagSum"></div>
     <div class="clog" id="bagList"></div>
     <div class="pinSlot" id="bagPin"></div>
-    <div class="row" style="width:min(92vw,460px)"><button class="ghost" id="bagsEdit" style="flex:1">Anzahl bearbeiten</button><button class="ghost" id="bagsReset" style="flex:1" hidden>Auf Liste zurücksetzen</button><button class="go" id="bagsBack" style="flex:1">Fertig</button></div>
-  </div>
-  <div class="screen" id="parents" style="display:none">
-    <h2>Eltern-Bereich</h2>
-    <div class="setlist">
-      <div class="setitem">
-        <label class="small" id="dayLabel">Tag
-          <select id="daySel" aria-label="Tag auswählen"></select>
-        </label>
-      </div>
-      <div class="setitem">
-        <button class="ghost wide" id="scanResetBtn">Scan von heute zurücksetzen</button>
-        <div class="small" id="scanResetMsg" role="status"></div>
-      </div>
-      <div class="setitem">
-        <div class="small" style="font-weight:800;opacity:1">Neuer Tag und volle Kiste</div>
-        <select id="refillMode" aria-label="Wann die Kiste wieder voll ist">
-          <option value="auto">Automatisch zur Uhrzeit</option>
-          <option value="manual">Manuell nach Bestätigung</option>
-        </select>
-        <label class="small">Tageswechsel um <input id="refillTime" type="time" value="00:00" aria-label="Uhrzeit des Tageswechsels"></label>
-        <div class="small" id="refillInfo"></div>
-      </div>
-      <div class="setitem" id="allPdfItem">
-        <button class="ghost wide" id="allPdfBtn" aria-expanded="false">Alle Anleitungen</button>
-        <div class="pdfGrid" id="pdfGrid" hidden></div>
-      </div>
-      <div class="setitem">
-        <button class="ghost wide" id="pinChgBtn">PIN ändern</button>
-        <form class="pinbox pinchg" id="pinChg" hidden>
-          <input id="pinNew1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Neue PIN" aria-label="Neue PIN" autocomplete="off">
-          <input id="pinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Wiederholen" aria-label="Neue PIN wiederholen" autocomplete="off">
-          <button class="ghost" type="submit">Speichern</button>
-          <div class="small" id="pinChgMsg" role="status"></div>
-        </form>
-      </div>
-      <div class="setitem" id="ghItem">
-        <button class="ghost wide" id="ghBtn" aria-expanded="false">Requests-Sync (GitHub)</button>
-        <div class="ghbox" id="ghBox" hidden>
-          <div class="small">Mit einem GitHub-Schlüssel schreibt dieses Gerät Requests in die Datei <b>requests.json</b> im Repo. Ohne Schlüssel liest es nur. Schlüssel anlegen auf github.com → Settings → Developer settings → Fine-grained tokens: nur Repository „adventskiste“, Recht „Contents: Read and write“.</div>
-          <input id="ghTok" type="password" placeholder="github_pat_…" aria-label="GitHub-Schlüssel" autocomplete="off" spellcheck="false">
-          <div class="row" style="width:100%"><button class="ghost" id="ghSave" style="flex:1">Speichern</button><button class="ghost" id="ghDel" style="flex:1">Entfernen</button></div>
-          <div class="small" id="ghStatus" role="status"></div>
-        </div>
-      </div>
-      <div class="setitem">
-        <button class="ghost wide" id="lockBtn">Eltern-Bereich sperren</button>
-      </div>
-    </div>
-    <button class="go" id="parBack">Fertig</button>
+    <div class="row" style="width:min(92vw,460px)"><button class="ghost" id="bagsEdit" style="flex:1">Anzahl bearbeiten</button><button class="ghost" id="bagsReset" style="flex:1" hidden>Auf Liste zurücksetzen</button></div>
   </div>
   <div class="screen" id="intro" style="display:none">
     <div class="introCard">
@@ -374,8 +428,8 @@ button.wide{width:100%}
       <h2 id="introTitle"></h2>
       <p id="introText"></p>
       <form class="pinbox pinchg" id="introPin" hidden>
-        <input id="introPin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="Eltern-PIN" autocomplete="off">
-        <input id="introPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Wiederholen" aria-label="Eltern-PIN wiederholen" autocomplete="off">
+        <input id="introPin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="PIN" autocomplete="off">
+        <input id="introPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Wiederholen" aria-label="PIN wiederholen" autocomplete="off">
         <button class="ghost" type="submit">PIN festlegen</button>
         <div class="small" id="introPinMsg" role="status"></div>
       </form>
@@ -384,77 +438,170 @@ button.wide{width:100%}
     <div class="row introNav"><button class="ghost" id="introPrev">Zurück</button><button class="go" id="introNext">Weiter</button></div>
     <button class="linkbtn" id="introSkip">Überspringen</button>
   </div>
-  <div class="screen" id="changelog" style="display:none">
-    <h2>Was ist neu?</h2>
-    <div class="clog" id="clogList"></div>
-    <button class="ghost" id="reqBtn">Requests</button>
-    <button class="go" id="clogBack">Schließen</button>
-  </div>
-  <!-- Requests: Ideen und Wünsche für die App sammeln (wie in der Arbeitszeit-App) -->
-  <div class="screen" id="requests" style="display:none">
-    <div id="reqEdit" class="reqbox">
-      <h2 id="reqTitle">Neuer Request</h2>
-      <div class="reqmeta" id="reqMeta" hidden></div>
+  <div class="screen list" id="changelog" style="display:none"><div class="page">
+    <button class="navBack" id="clogBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button>
+    <h2 class="ptitle">Versionen</h2>
+    <div class="grp"><div class="gh">IDEEN UND WÜNSCHE</div>
+      <div class="lcard"><button class="lrow" id="reqBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span class="lb">Requests</span><span class="val" id="reqVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="grp"><div class="gh">ÄNDERUNGSVERLAUF</div>
+      <div class="lcard" id="clogList"></div>
+      <div class="gnote">Antippen zeigt alle Änderungen einer Version.</div>
+    </div>
+  </div></div>
+  <!-- Requests: Ideen und Wünsche für die App sammeln -->
+  <div class="screen list" id="requests" style="display:none">
+    <div id="reqList" class="page">
+      <button class="navBack" id="reqClose" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Versionen</button>
+      <div class="ptitleRow"><h2 class="ptitle">Requests</h2><button class="iconbtn" id="reqSyncBtn" aria-label="Jetzt synchronisieren"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg></button></div>
+      <div class="psub" id="reqSync" role="status"></div>
+      <button class="gold wide" id="reqNew">Neuer Request</button>
+      <div class="reqgroups" id="reqItems"></div>
+      <div class="gnote" id="reqMsg"></div>
+      <div class="twobtns"><button class="ghost" id="reqCopy">Alle kopieren</button><button class="ghost" id="reqTxtBtn">Als .txt teilen</button></div>
+    </div>
+    <div id="reqEdit" class="page" hidden>
+      <button class="navBack" id="reqDone" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Requests</button>
+      <h2 class="ptitle" id="reqTitle">Neuer Request</h2>
+      <div class="psub" id="reqMeta" hidden></div>
       <textarea id="reqTxt" placeholder="Deine Idee – so ausführlich du willst …" aria-label="Text des Requests"></textarea>
-      <div class="reqnote" id="reqEditMsg"></div>
-      <div class="stackbtns">
-        <button class="ghost" id="reqListBtn">Abgegebene Requests</button>
-        <div class="twobtns"><button class="ghost" id="reqDone">Schließen</button><button class="go" id="reqSave">Speichern</button></div>
+      <div class="gnote" id="reqEditMsg"></div>
+      <button class="gold wide" id="reqSave">Speichern</button>
+      <button class="ghost wide" id="reqListBtn" hidden>Abgegebene Requests</button>
+    </div>
+  </div>
+  <div class="screen list" id="settings" style="display:none"><div class="page">
+    <button class="navBack" id="setBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button>
+    <h2 class="ptitle">Einstellungen</h2>
+    <div class="grp"><div class="gh">KLANG UND HILFE</div>
+      <div class="lcard">
+        <button class="lrow" id="musItem" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><span class="lb">Musik im Fotoalbum</span><span class="val" id="musVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="lrow" id="introBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="lb">Einführung ansehen</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
-    <div id="reqList" class="reqbox" hidden>
-      <h2>Abgegebene Requests</h2>
-      <div class="syncrow"><span id="reqSync" role="status"></span><button class="ghost" id="reqSyncBtn" aria-label="Jetzt synchronisieren">↻</button></div>
-      <button class="ghost addreq" id="reqNew">+ Neuer Request</button>
-      <div class="reqitems" id="reqItems"></div>
-      <div class="reqnote" id="reqMsg"></div>
-      <div class="threebtns"><button class="ghost" id="reqCopy">Kopieren</button><button class="ghost" id="reqTxtBtn">Als .txt</button><button class="go" id="reqClose">Fertig</button></div>
-    </div>
-  </div>
-
-  <div class="screen" id="settings" style="display:none">
-    <h2>Einstellungen</h2>
-    <div class="setlist">
-      <div class="setitem">
-        <button class="ghost wide" id="dayBtn">Eltern-Bereich</button>
+    <div class="grp"><div class="gh"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>WICHTELWERKSTATT</div>
+      <div class="wsCard" id="wsCard">
+        <p>Hier bereiten die Wichtel die Kiste vor. Mit PIN für Erwachsene.</p>
+        <button class="gold wide" id="dayBtn">Werkstatt öffnen</button>
         <form class="pinbox" id="pinBox" style="display:none">
           <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="PIN eingeben" autocomplete="off">
-          <button class="ghost" id="pinOk" type="submit">OK</button>
+          <button class="ghost" id="pinOk" type="submit">Öffnen</button>
           <div class="small" id="pinMsg" role="status"></div>
         </form>
       </div>
-      <div class="setitem" id="calItem">
-        <button class="ghost wide" id="calBtn">Deckel einmessen</button>
-        <div class="small" id="calStatus"></div>
+      <div class="wsOpen" id="wsOpen" hidden>Werkstatt offen · schließt sich nach 10 Minuten ohne Tippen von selbst.</div>
+    </div>
+    <div class="ws locked" id="ws">
+      <div class="grp"><div class="gh">HEUTE UND MORGEN</div>
+        <div class="lcard">
+          <label class="lrow" id="dayLabel"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg><span class="lb">Tag wählen</span><span class="val" id="dayVal"></span><select id="daySel" aria-label="Tag auswählen"></select><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
+          <button class="lrow" id="prepBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span class="lb">Nächsten Tag vorbereiten</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+          <button class="lrow" id="refillRow" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span class="lb">Neuer Tag und volle Kiste</span><span class="val" id="refillVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+        </div>
       </div>
-      <div class="setitem" id="resetItem">
-        <button class="ghost wide" id="resetBtn">Einmessung zurücksetzen</button>
+      <div class="grp" id="grpKiste"><div class="gh">KISTE EINRICHTEN</div>
+        <div class="lcard">
+          <button class="lrow" id="calBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg><span class="lb">Deckel einmessen</span><span class="val" id="calVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+          <button class="lrow" id="labelBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg><span class="lb">QR-Aufkleber</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+        </div>
+        <div class="gnote" id="calStatus"></div>
       </div>
-      <div class="setitem" id="labelItem">
-        <button class="ghost wide" id="labelBtn">QR-Aufkleber</button>
+      <div class="grp"><div class="gh">BAUEN</div>
+        <div class="lcard">
+          <label class="lrow" id="printedRow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10H3zM6 9V6h4v3M14 9V6h4v3"/></svg><span class="lb">Bedruckte Steine statt Sticker</span><input type="checkbox" class="sw" id="printedChk" role="switch" aria-label="Bedruckte Steine statt Sticker"><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
+          <button class="lrow" id="bagsBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0"/></svg><span class="lb">Beutelzuordnung</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+          <button class="lrow" id="allPdfBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></svg><span class="lb">Alle Anleitungen</span><span class="val" id="allPdfVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+        </div>
       </div>
-      <div class="setitem">
-        <label class="switch"><input type="checkbox" id="printedChk"><span>Bedruckte Steine statt Sticker</span></label>
-        <button class="ghost wide" id="bagsBtn">Beutelzuordnung</button>
-      </div>
-      <div class="setitem" id="musItem">
-        <div class="row" style="width:100%"><button class="ghost" id="musBtn" style="flex:1">Eigene Musik wählen</button><button class="ghost" id="musReset" style="flex:1">Standardmusik</button></div>
-        <input type="file" id="musFile" accept="audio/*" hidden>
-        <div class="small" id="musStatus"></div>
-      </div>
-      <div class="setitem" id="phItem">
-        <div class="row" style="width:100%"><button class="ghost" id="bkBtn" style="flex:1">Fotos sichern</button><button class="ghost" id="imBtn" style="flex:1">Fotos importieren</button></div>
+      <div class="grp" id="phItem"><div class="gh">FOTOS</div>
+        <div class="lcard">
+          <button class="lrow" id="bkBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span class="lb" id="bkLb">Fotos sichern</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+          <button class="lrow" id="imBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span class="lb">Fotos importieren</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+        </div>
         <input type="file" id="imFile" accept=".zip,application/zip,image/jpeg,.jpg,.jpeg" multiple hidden>
-        <div class="small" id="phStatus"></div>
+        <div class="gnote" id="phStatus"></div>
       </div>
-      <div class="setitem">
-        <button class="ghost wide" id="introBtn">Einführung ansehen</button>
+      <div class="grp"><div class="gh">WERKSTATT</div>
+        <div class="lcard">
+          <button class="lrow" id="pinChgBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10a4 4 0 1 0-3 3.9V17h2v2h2v-2l1-1v-2.1M8 10h.01"/></svg><span class="lb">PIN ändern</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+          <button class="lrow" id="ghBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg><span class="lb">Requests-Sync (GitHub)</span><span class="val" id="ghVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+        </div>
+      </div>
+      <div class="grp"><div class="gh">ZURÜCKSETZEN</div>
+        <div class="lcard">
+          <button class="lrow dz" id="scanResetBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg><span class="lb">Scan von heute zurücksetzen</span><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+          <button class="lrow dz" id="resetBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg><span class="lb">Einmessung zurücksetzen</span><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+        </div>
+        <div class="gnote">Beides fragt vorher nach und sagt, was danach passiert.</div>
+        <div class="gnote" id="scanResetMsg" role="status"></div>
       </div>
     </div>
-    <button class="go" id="setBack">Fertig</button>
-  </div>
+    <button class="ghost wide" id="lockBtn" hidden>Werkstatt abschließen</button>
+  </div></div>
+
+  <div class="screen list" id="music" style="display:none"><div class="page">
+    <button class="navBack" id="musBack" type="button" data-to="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
+    <h2 class="ptitle">Musik</h2>
+    <div class="grp"><div class="gh">FÜR DIASHOW UND VIDEO IM FOTOALBUM</div>
+      <div class="lcard">
+        <button class="lrow" id="musReset" type="button"><span class="lb">Standard (Carol of the Bells)</span><span class="ck" id="musCkStd">✓</span></button>
+        <button class="lrow" id="musBtn" type="button"><span class="lb">Eigene wählen …</span><span class="ck" id="musCkOwn">✓</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <input type="file" id="musFile" accept="audio/*" hidden>
+      <div class="gnote" id="musStatus"></div>
+    </div>
+  </div></div>
+
+  <div class="screen list" id="refillS" style="display:none"><div class="page">
+    <button class="navBack" id="refillBack" type="button" data-to="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
+    <h2 class="ptitle">Neuer Tag und volle Kiste</h2>
+    <div class="grp"><div class="gh">TAGESWECHSEL</div>
+      <div class="lcard">
+        <label class="lrow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg><span class="lb">Volle Kiste</span><span class="val" id="refillModeVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><select id="refillMode" aria-label="Wann die Kiste wieder voll ist"><option value="auto">Automatisch zur Uhrzeit</option><option value="manual">Manuell nach Bestätigung</option></select></label>
+        <label class="lrow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span class="lb">Neuer Tag um</span><input id="refillTime" type="time" value="00:00" aria-label="Uhrzeit des Tageswechsels"></label>
+      </div>
+      <div class="gnote" id="refillInfo"></div>
+    </div>
+  </div></div>
+
+  <div class="screen list" id="allpdf" style="display:none"><div class="page">
+    <button class="navBack" id="allPdfBack" type="button" data-to="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
+    <h2 class="ptitle">Alle Anleitungen</h2>
+    <div class="psub">Der heutige Tag ist markiert.</div>
+    <div class="pdfGrid" id="pdfGrid"></div>
+  </div></div>
+
+  <div class="screen list" id="pinchgS" style="display:none"><div class="page">
+    <button class="navBack" id="pinChgBack" type="button" data-to="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
+    <h2 class="ptitle">PIN ändern</h2>
+    <div class="grp"><div class="gh">NEUE PIN</div>
+      <div class="lcard"><div class="subbox">
+        <form class="pinbox pinchg" id="pinChg">
+          <input id="pinNew1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Neue PIN" aria-label="Neue PIN" autocomplete="off">
+          <input id="pinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Wiederholen" aria-label="Neue PIN wiederholen" autocomplete="off">
+          <button class="gold" type="submit">Speichern</button>
+          <div class="small" id="pinChgMsg" role="status"></div>
+        </form>
+      </div></div>
+      <div class="gnote">4 bis 6 Ziffern. Die PIN gilt nur auf diesem Gerät.</div>
+    </div>
+  </div></div>
+
+  <div class="screen list" id="ghsync" style="display:none"><div class="page">
+    <button class="navBack" id="ghBack" type="button" data-to="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
+    <h2 class="ptitle">Requests-Sync</h2>
+    <div class="grp"><div class="gh">GITHUB-SCHLÜSSEL</div>
+      <div class="lcard"><div class="subbox ghbox" id="ghBox">
+        <div class="small" style="max-width:none;opacity:.85">Mit einem GitHub-Schlüssel schreibt dieses Gerät Requests in die Datei <b>requests.json</b> im Repo. Ohne Schlüssel liest es nur. Schlüssel anlegen auf github.com → Settings → Developer settings → Fine-grained tokens: nur Repository „adventskiste“, Recht „Contents: Read and write“.</div>
+        <input id="ghTok" type="password" placeholder="github_pat_…" aria-label="GitHub-Schlüssel" autocomplete="off" spellcheck="false">
+        <div class="twobtns"><button class="gold" id="ghSave">Speichern</button><button class="ghost" id="ghDel">Entfernen</button></div>
+      </div></div>
+      <div class="gnote" id="ghStatus" role="status"></div>
+    </div>
+  </div></div>
 
   <div class="screen" id="labelView" style="display:none">
+    <button class="navBack" id="labelBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
     <div class="seg" id="fmtSeg" role="group" aria-label="Format"><button data-fmt="p">Hochformat</button><button data-fmt="q">Querformat</button></div>
     <canvas id="labelCv" width="960" height="720" aria-label="Vorschau QR-Aufkleber"></canvas>
     <div class="seg" id="sizeSeg" role="group" aria-label="Größe">
@@ -462,7 +609,6 @@ button.wide{width:100%}
     </div>
     <div class="row">
       <button class="go" id="shareBtn">Als PDF teilen</button>
-      <button class="ghost" id="labelBack">Zurück</button>
     </div>
     <div class="small" id="labelNote">Die PDF ist A4 quer mit Schnittmarken. Auf 100 % drucken, nicht „an Seite anpassen“.</div>
   </div>
@@ -543,13 +689,14 @@ button.wide{width:100%}
       <ul id="cList"></ul>
       <div class="row">
         <a class="btn gold" id="cPdf">Bauanleitung</a>
-        <button class="ghost" id="cStk" style="display:none"></button>
         <button class="ghost" id="againBtn">Nochmal</button>
         <button class="ghost" id="backBtn">Zurück</button>
       </div>
     </div>
   </div>
 </div>
+
+<div id="ask" hidden><div class="askBg"></div><div class="scanCard" role="dialog" aria-modal="true" aria-labelledby="askTitle"><div class="day">SICHER?</div><div class="bag" id="askTitle"></div><p id="askText"></p><div class="row"><button class="ghost" id="askNo">Abbrechen</button><button class="danger" id="askYes"></button></div></div></div>
 
 <div id="viewer" aria-modal="true" role="dialog" aria-label="Bauanleitung">
   <div id="vScroll"></div>
@@ -591,7 +738,18 @@ const sel=$('daySel');
 sel.innerHTML='<option value="auto">Heute</option>'+Array.from({length:24},(_,i)=>`<option value="${i+1}">Tag ${i+1}</option>`).join('');
 function chosenDay(){return sel.value==='auto'?autoDay:+sel.value}
 function setPdf(a,d){ if(HAS_PDF&&d){a.href=pdfFor(d);a.style.display='';a.onclick=e=>{e.preventDefault();openViewer(pdfFor(d));};} else a.style.display='none'; }
-function renderToday(){computeDay(); const d=chosenDay();$('todayText').textContent=d?`Tag ${d}: Heute ist Beutel ${bagFor(d)} dran.`:pre; setPdf($('sPdf'),d);}
+// 3.0: Heute-Karte – Scannen · Bauen · Foto; der Hauptknopf zeigt den nächsten Schritt
+async function renderToday(){ computeDay(); const d=chosenDay(); let st=0;
+  if(d&&HAS_PDF){ let scanned=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); }catch(e){}
+    if(scanned){ st=1; try{ const all=await phAll(), has=k=>all.some(r=>r.key===phKey(d,k)); if(has('vorne')&&has('hinten')&&(d!==24||all.some(r=>r.day===24&&r.kind==='rund'))) st=2; }catch(e){} } }
+  if(d!==chosenDay()) return;
+  $('tcKick').textContent=d?`TAG ${d} · HEUTE`:'ADVENTSKISTE';
+  $('todayText').textContent=!d?pre:(st===2?'Geschafft!':`Beutel ${bagFor(d)}`);
+  $('tcSteps').hidden=!d||!HAS_PDF;
+  document.querySelectorAll('#tcSteps .step').forEach((el,i)=>{ el.classList.toggle('done',i<st); el.classList.toggle('now',i===st); el.querySelector('i').textContent=i<st?'✓':String(i+1); });
+  $('goBtn').hidden=st!==0; $('buildBtn').hidden=st!==1; $('photoBtn').hidden=st!==1;
+  const nd=d&&d<24?d+1:null; $('tcDone').hidden=st!==2; $('tcDone').textContent=nd?`Morgen geht es mit Beutel ${bagFor(nd)} weiter.`:'Alle 24 Tage gebaut – frohe Weihnachten!';
+  $('albumBtn').hidden=st!==2; $('progBtn').hidden=st===2||!HAS_PDF; }
 sel.onchange=renderToday; renderToday();
 setInterval(()=>{ const a=autoDay; computeDay(); if(a!==autoDay) renderToday(); },60000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) renderToday(); });
@@ -649,13 +807,30 @@ async function pinHash(v){ const b=await crypto.subtle.digest('SHA-256',new Text
 const ownPin=()=>{ try{ return localStorage.getItem('ak-pin'); }catch(e){ return null; } };
 async function pinOk(v){ try{ return (await pinHash(v))===(ownPin()||PIN_HASH); }catch(e){ return false; } }
 let dayUnlocked=false; try{ dayUnlocked=sessionStorage.getItem('ak-day-unlocked')==='1'; }catch(e){}
-function showScreen(id){ ['start','settings','labelView','changelog','prep','bags','gallery','requests','parents','intro'].forEach(k=>$(k).style.display=(k===id)?'flex':'none'); }
-function calStatusText(){ $('calStatus').textContent=lidQ?'Deckel ist eingemessen.':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetItem').style.display=(HAS_PDF&&lidQ)?'':'none'; }
-function openSettings(){ $('pinBox').style.display='none'; $('dayBtn').style.display='';
-  ['calItem','labelItem','phItem','musItem'].forEach(k=>$(k).style.display=HAS_PDF?'':'none'); $('printedChk').checked=printed(); phStatusText(); bkFile=null; $('bkBtn').textContent='Fotos sichern'; resetArm=false; $('resetBtn').textContent='Einmessung zurücksetzen'; calStatusText(); showScreen('settings'); }
-$('setBtn').onclick=openSettings;
+let setScroll=0;
+function showScreen(id){ const se=$('settings'); if(se.style.display==='flex') setScroll=se.scrollTop;
+  ['start','settings','labelView','changelog','prep','bags','gallery','requests','intro','music','refillS','allpdf','pinchgS','ghsync'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
+  if(id==='settings') se.scrollTop=setScroll; else if(id&&$(id)&&$(id).classList.contains('list')) $(id).scrollTop=0; }
+function calStatusText(){ $('calVal').textContent=lidQ?'Eingemessen':'Noch nicht'; $('calStatus').textContent=lidQ?'':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetBtn').hidden=!(HAS_PDF&&lidQ); }
+function dayValText(){ const o=sel.options[sel.selectedIndex]; $('dayVal').textContent=o?o.textContent:''; }
+function wsRender(){ const open=dayUnlocked; $('ws').classList.toggle('locked',!open); $('wsCard').hidden=open; $('wsOpen').hidden=!open; $('lockBtn').hidden=!open;
+  $('ws').querySelectorAll('button.lrow,select,input').forEach(el=>{ el.disabled=!open; }); $('pinBox').style.display='none'; $('dayBtn').style.display=''; }
+function openSettings(){ ['grpKiste','phItem','musItem','ghBtn','allPdfBtn'].forEach(k=>$(k).hidden=!HAS_PDF); $('printedChk').checked=printed(); phStatusText(); bkFile=null; $('bkLb').textContent='Fotos sichern';
+  calStatusText(); refillInfo(); dayValText(); $('scanResetMsg').textContent=''; $('ghVal').textContent=ghToken()?'Verbunden':'Nur lesen'; $('allPdfVal').textContent='24'; wsRender(); showScreen('settings'); }
+$('setBtn').onclick=()=>{ setScroll=0; openSettings(); };
+document.querySelectorAll('.navBack[data-to="settings"]').forEach(b=>b.onclick=()=>openSettings());
+function goSub(id){ showScreen(id); }
+// Werkstatt schließt sich nach 10 Minuten ohne Tippen (und mit der App, über sessionStorage)
+let wsLast=Date.now();
+addEventListener('pointerdown',()=>{ wsLast=Date.now(); },{passive:true,capture:true});
+function wsIdleCheck(){ if(dayUnlocked&&Date.now()-wsLast>600000){ dayUnlocked=false; try{ sessionStorage.removeItem('ak-day-unlocked'); }catch(e){} if($('settings').style.display==='flex') wsRender(); } }
+setInterval(wsIdleCheck,15000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) wsIdleCheck(); });
+// Rückfrage als Karte im App-Stil
+function askConfirm(title,text,yes){ return new Promise(res=>{ $('askTitle').textContent=title; $('askText').textContent=text; $('askYes').textContent=yes; $('ask').hidden=false;
+  const done=v=>{ $('ask').hidden=true; $('askYes').onclick=null; $('askNo').onclick=null; res(v); }; $('askYes').onclick=()=>done(true); $('askNo').onclick=()=>done(false); $('askNo').focus(); }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.0','05.12.2026',['Neue Startseite mit Heute-Karte: Scannen · Bauen · Foto – der große Knopf zeigt den nächsten Schritt („Kiste scannen“, „Weiter bauen“, „Foto vom Tag“)','Vor dem Scan keine Anleitung mehr auf der Startseite, damit das Rätsel nicht verraten wird; „Baufortschritt“ heißt jetzt „Fotoalbum“','Einstellungen neu sortiert als gruppierte Liste; der Eltern-Bereich heißt Wichtelwerkstatt und liegt mit Schloss auf derselben Seite','„Nächsten Tag vorbereiten“ ist in die Wichtelwerkstatt umgezogen; sie schließt sich nach 10 Minuten ohne Tippen von selbst','„Zurück“ oben links auf jeder Seite, dazu Wischen vom linken Rand; Zurücksetzen und Löschen mit Rückfrage-Karte','Versionen und Requests im neuen Stil, Requests nach Status gruppiert; auf dem iPad stehen Listen mittig']],
  ['2.6.1','04.12.2026',['Kiste scannen: „Zurück“ oben links ist von Anfang an da – auch wenn noch nichts erkannt wurde','Nach 10 s ohne Erkennung ein Tipp, nach 20 s die Karte „Wo ist die Kiste?“ mit „Weiter suchen“ und „Beenden“','Bricht die Kamera ab, stoppt auch der Schnee: Karte „Die Kamera ist aus“ mit „Neu starten“ und „Zum Menü“']],
  ['2.6','04.12.2026',['„Nächsten Tag vorbereiten“: Vorbereitung bestätigen (mit Eltern-PIN) – im manuellen Modus ist die Kiste erst danach wieder voll','Eltern-Bereich: neuer Tag und volle Kiste automatisch zur Uhrzeit (Standard 00:00) oder manuell nach Bestätigung','Beutelzuordnung statt „Tüten je Beutel“: Tüten, Sticker mit Bogen bzw. Drucksteine je Beutel; Anzahl erst nach Freischalten mit PIN änderbar','KEEP OUT (Nr. 10) gibt es doch als bedruckten Stein – Hinweis an Tag 13 entfällt']],
  ['2.5.1','03.12.2026',['Sticker neu abgeglichen mit Anleitung und Stickerbögen: Tag 3 bekommt das Familienbild (Sticker 19), alle Beschreibungen korrigiert','Bogen 1 und Bogen 2 (Spiegelfolie) werden je Tag angezeigt, dazu das Bild des Stickers','Bedruckte Steine: Alle Sticker gibt es als Stein, nur „KEEP OUT“ (Nr. 10) bleibt ein Sticker','Tüten je Beutel nach deiner Liste vorbelegt (11 ×2, 18 ×3, 21 ×3, 24 ×2), Seite mit Summe, Markierung und Zurücksetzen']],
@@ -678,47 +853,51 @@ const VERSIONS=[
  ['1.1.1','30.11.2026',['iPhone: Melodie spielt zuverlässig','Kamerafreigabe wird nicht ständig neu abgefragt']],
  ['1.1','30.11.2026',['App-Icon, Installation auf dem Home-Bildschirm, Offline-Speicher','PIN-Sperre für den Tagessprung']],
  ['1.0','30.11.2026',['Kiste scannen mit Melodie, Lichteffekten und Tageskarte','Rätsel-Tipps an Tag 1–4, Filmabend an Tag 5','24 Bauanleitungen mit Titelseite']]];
-$('verBtn').textContent='Version '+VERSIONS[0][0]; if(!HAS_PDF) $('progBtn').style.display='none';
+$('verBtn').textContent='Version '+VERSIONS[0][0];
 $('verBtn').onclick=()=>{ const box=$('clogList'); box.innerHTML='';
-  VERSIONS.forEach(([v,d,items])=>{ const h=document.createElement('h3'); h.textContent='Version '+v; const sp=document.createElement('span'); sp.textContent=d; h.appendChild(sp); box.appendChild(h);
-    const ul=document.createElement('ul'); items.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ul.appendChild(li); }); box.appendChild(ul); });
-  box.scrollTop=0; showScreen('changelog'); };
-$('clogBack').onclick=()=>showScreen('start');
+  VERSIONS.forEach(([v,d,items],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='vrow'; b.setAttribute('aria-expanded',i===0?'true':'false');
+    const h=document.createElement('span'); h.className='vh'; const c=document.createElement('b'); c.className='vchip'+(i?'':' cur'); c.textContent=v; const dt=document.createElement('span'); dt.className='vd'; dt.textContent=d;
+    h.append(c,dt); h.insertAdjacentHTML('beforeend','<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>');
+    const t=document.createElement('span'); t.className='vt'; t.textContent=items[0]||''; const ul=document.createElement('ul'); ul.className='vl'; items.forEach(x=>{ const li=document.createElement('li'); li.textContent=x; ul.appendChild(li); });
+    b.append(h,t,ul); b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true'); box.appendChild(b); });
+  renderReqBtn(); showScreen('changelog'); };
+$('clogBack').onclick=()=>{ showScreen('start'); renderToday(); };
 $('setBack').onclick=()=>{ renderToday(); showScreen('start'); };
-$('dayBtn').onclick=()=>{ if(dayUnlocked){ openParents(); return; } $('dayBtn').style.display='none';
+$('dayBtn').onclick=()=>{ if(dayUnlocked){ wsRender(); return; } $('dayBtn').style.display='none';
   $('pinBox').style.display='flex'; $('pinIn').value=''; $('pinMsg').textContent=''; $('pinIn').focus(); };
 $('pinBox').addEventListener('submit',async ev=>{ ev.preventDefault();
-  if(await pinOk($('pinIn').value.trim())){ dayUnlocked=true; try{sessionStorage.setItem('ak-day-unlocked','1')}catch(e){} $('pinBox').style.display='none'; $('dayBtn').style.display=''; openParents(); }
+  if(await pinOk($('pinIn').value.trim())){ dayUnlocked=true; wsLast=Date.now(); try{sessionStorage.setItem('ak-day-unlocked','1')}catch(e){} wsRender(); }
   else { $('pinMsg').textContent='Falsche PIN'; $('pinIn').value=''; $('pinIn').focus(); } });
 // ---------- Eltern-Bereich: Tag wählen, Scan zurücksetzen, alle Anleitungen, PIN ändern ----------
-function refillInfo(){ const c=refillCfg(); $('refillMode').value=c.mode; $('refillTime').value=c.time;
+function refillInfo(){ const c=refillCfg(); $('refillMode').value=c.mode; $('refillTime').value=c.time; $('refillVal').textContent=c.time+(c.mode==='manual'?' · manuell':''); $('refillModeVal').textContent=c.mode==='auto'?'Automatisch':'Nach Bestätigung';
   $('refillInfo').textContent=c.mode==='auto'?`Um ${c.time} Uhr beginnt der neue Tag und die Kiste gilt wieder als voll.`:`Um ${c.time} Uhr beginnt der neue Tag. Voll ist die Kiste erst, wenn ihr in „Nächsten Tag vorbereiten“ die Vorbereitung bestätigt habt.`; }
 function saveRefill(){ if($('refillMode').value==='manual'&&refillCfg().mode!=='manual'&&chosenDay()) setPrepared(chosenDay(),true); // beim Umstellen gilt der laufende Tag als gepackt
   const t=/^\d\d:\d\d$/.test($('refillTime').value)?$('refillTime').value:'00:00'; try{ localStorage.setItem('ak-refill',JSON.stringify({mode:$('refillMode').value,time:t})); }catch(e){} sessionMood=null; refillInfo(); renderToday(); }
 $('refillMode').onchange=saveRefill; $('refillTime').onchange=saveRefill;
-function openParents(){ refillInfo(); $('scanResetMsg').textContent=''; $('ghBox').hidden=true; $('ghItem').style.display=HAS_PDF?'':'none'; $('pinChg').hidden=true; $('pdfGrid').hidden=true; $('allPdfBtn').setAttribute('aria-expanded','false');
-  $('allPdfItem').style.display=HAS_PDF?'':'none'; showScreen('parents'); $('parents').scrollTop=0; }
-$('parBack').onclick=()=>{ renderToday(); openSettings(); };
-$('ghBtn').onclick=()=>{ const b=$('ghBox'); b.hidden=!b.hidden; $('ghBtn').setAttribute('aria-expanded',String(!b.hidden)); renderSync(); };
-$('lockBtn').onclick=()=>{ dayUnlocked=false; try{ sessionStorage.removeItem('ak-day-unlocked'); }catch(e){} openSettings(); };
-$('scanResetBtn').onclick=()=>{ try{ localStorage.removeItem('ak-opened'); }catch(e){} sessionMood=null; const d=chosenDay(); if(d) setPrepared(d,true); $('scanResetMsg').textContent='Zurückgesetzt – der nächste Scan zeigt wieder die volle Kiste.'; };
-$('allPdfBtn').onclick=()=>{ const g=$('pdfGrid'), open=g.hidden; g.hidden=!open; $('allPdfBtn').setAttribute('aria-expanded',String(open)); if(!open) return; g.innerHTML='';
+function openParents(){ wsRender(); }
+$('ghBtn').onclick=()=>{ renderSync(); goSub('ghsync'); };
+$('refillRow').onclick=()=>{ refillInfo(); goSub('refillS'); };
+$('musItem').onclick=()=>goSub('music');
+sel.addEventListener('change',dayValText);
+$('lockBtn').onclick=()=>{ dayUnlocked=false; try{ sessionStorage.removeItem('ak-day-unlocked'); }catch(e){} wsRender(); };
+$('scanResetBtn').onclick=async()=>{ if(!(await askConfirm('Scan zurücksetzen?','Der nächste Scan zeigt wieder die volle Kiste mit Melodie.','Zurücksetzen'))) return; try{ localStorage.removeItem('ak-opened'); }catch(e){} sessionMood=null; const d=chosenDay(); if(d) setPrepared(d,true); $('scanResetMsg').textContent='Zurückgesetzt – der nächste Scan zeigt wieder die volle Kiste.'; renderToday(); };
+$('allPdfBtn').onclick=()=>{ const g=$('pdfGrid'); goSub('allpdf'); g.innerHTML='';
   const today=chosenDay(); for(let d=1;d<=24;d++){ const b=document.createElement('button'); b.type='button'; b.textContent=`Tag ${d}`; const sm=document.createElement('small'); sm.textContent=`Beutel ${bagFor(d)}`; b.appendChild(sm);
     if(d===today) b.classList.add('today'); b.onclick=()=>openViewer(pdfFor(d)); g.appendChild(b); } };
 async function setPin(a,b,msgEl){ a=a.trim(); b=b.trim(); msgEl.style.color=''; if(!/^\d{4,6}$/.test(a)){ msgEl.textContent='Bitte 4 bis 6 Ziffern.'; return false; } if(a!==b){ msgEl.textContent='Die beiden Eingaben sind verschieden.'; return false; }
   try{ localStorage.setItem('ak-pin',await pinHash(a)); }catch(e){ msgEl.textContent='Speichern nicht möglich.'; return false; } msgEl.textContent='PIN gespeichert – gilt auf diesem Gerät.'; msgEl.style.color='#B9F3CF'; return true; }
-$('pinChgBtn').onclick=()=>{ const f=$('pinChg'); f.hidden=!f.hidden; $('pinNew1').value=''; $('pinNew2').value=''; $('pinChgMsg').textContent=''; if(!f.hidden) $('pinNew1').focus(); };
+$('pinChgBtn').onclick=()=>{ $('pinNew1').value=''; $('pinNew2').value=''; $('pinChgMsg').textContent=''; goSub('pinchgS'); $('pinNew1').focus(); };
 $('pinChg').addEventListener('submit',async ev=>{ ev.preventDefault(); if(await setPin($('pinNew1').value,$('pinNew2').value,$('pinChgMsg'))){ $('pinNew1').value=''; $('pinNew2').value=''; } });
 // ---------- Einführung beim ersten Start (wieder aufrufbar in den Einstellungen) ----------
 const INTRO=[['🎄','Willkommen!','Eure Adventskiste: Jeden Tag ein Beutel – nach 24 Tagen steht euer Haus. Hier kurz, wie die App funktioniert.'],
  ['📦','Kiste scannen','„Kiste scannen“ tippen und die Kamera auf den QR-Aufkleber am Deckel halten. Der Schneemann zeigt euch, ob heute schon etwas in der Kiste ist.'],
- ['📖','Bauanleitung','Auf der Tageskarte öffnet „Bauanleitung“ genau die Seiten für heute – mit Zoom zum Heranholen.'],
- ['🎁','Nächsten Tag vorbereiten','Zeigt, welche Tüten und Sticker für morgen in die Kiste kommen.'],
- ['📸','Baufortschritt','Nach dem Bauen zwei Fotos machen – am Ende wird daraus ein Video vom ganzen Aufbau.'],
- ['🔒','Eltern-PIN','Mit der PIN kommt ihr in den Eltern-Bereich: Tag wählen, alle Anleitungen, Scan zurücksetzen. Die PIN gilt nur auf diesem Gerät.']];
+ ['📖','Weiter bauen','Nach dem Scan öffnet „Weiter bauen“ auf der Startseite genau die Seiten für heute – mit Zoom zum Heranholen.'],
+ ['🎁','Nächsten Tag vorbereiten','Zeigt, welche Tüten und Sticker für morgen in die Kiste kommen. Zu finden in den Einstellungen in der Wichtelwerkstatt.'],
+ ['📸','Foto vom Tag','Nach dem Bauen „Foto vom Tag“ tippen und zwei Fotos machen. Im Fotoalbum wird daraus am Ende ein Video vom ganzen Aufbau.'],
+ ['🔒','Wichtelwerkstatt','Mit der PIN öffnet ihr in den Einstellungen die Wichtelwerkstatt: Tag wählen, Vorbereitung, Einmessen, Zurücksetzen. Die PIN gilt nur auf diesem Gerät.']];
 let introI=0, introFirst=false;
 function renderIntro(){ const [ic,t,x]=INTRO[introI], last=introI===INTRO.length-1; $('introIcon').textContent=ic; $('introTitle').textContent=t; $('introText').textContent=x;
-  const pinStep=last&&!ownPin(); $('introPin').hidden=!pinStep; $('introPinMsg').textContent=''; if(last&&ownPin()) $('introText').textContent=x+' Eine eigene PIN ist schon eingerichtet – ändern könnt ihr sie im Eltern-Bereich.';
+  const pinStep=last&&!ownPin(); $('introPin').hidden=!pinStep; $('introPinMsg').textContent=''; if(last&&ownPin()) $('introText').textContent=x+' Eine eigene PIN ist schon eingerichtet – ändern könnt ihr sie in der Wichtelwerkstatt.';
   $('introPrev').style.visibility=introI?'visible':'hidden'; $('introNext').textContent=last?(pinStep?'Später':'Los geht’s'):'Weiter'; $('introSkip').style.visibility=last?'hidden':'visible';
   $('introDots').innerHTML=INTRO.map((_,i)=>`<i class="${i===introI?'on':''}"></i>`).join(''); }
 function openIntro(first){ introFirst=!!first; introI=0; renderIntro(); showScreen('intro'); }
@@ -731,8 +910,7 @@ $('introBtn').onclick=()=>openIntro(false);
 (()=>{ let x0=null; $('intro').addEventListener('pointerdown',e=>{ x0=e.clientX; }); $('intro').addEventListener('pointerup',e=>{ if(x0==null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)>60&&!e.target.closest('input,button')){ if(dx<0) $('introNext').onclick(); else $('introPrev').onclick(); } }); })();
 try{ if(!localStorage.getItem('ak-intro')) setTimeout(()=>{ if($('start').style.display!=='none') openIntro(true); },300); }catch(e){}
 let resetArm=false, resetT=0;
-$('resetBtn').onclick=()=>{ if(!resetArm){ resetArm=true; $('resetBtn').textContent='Wirklich zurücksetzen? Nochmal tippen'; clearTimeout(resetT); resetT=setTimeout(()=>{resetArm=false;$('resetBtn').textContent='Einmessung zurücksetzen';},4000); return; }
-  resetArm=false; setLidQ(null); $('resetBtn').textContent='Einmessung zurücksetzen'; calStatusText(); };
+$('resetBtn').onclick=async()=>{ if(!(await askConfirm('Einmessung löschen?','Der Deckel muss danach neu eingemessen werden, sonst sitzt der Schneemann nicht auf dem Deckel.','Löschen'))) return; setLidQ(null); calStatusText(); };
 
 // ---------- Musik (Web Audio, gemeinfreie Melodien) ----------
 const JINGLE="E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2";
@@ -1176,7 +1354,7 @@ async function startScan(){
   try{ if(!navigator.mediaDevices?.getUserMedia) throw 0; await startCam(); if(g!==scanGen){ stopAll(); return; } scanTimersStart(); }
   catch(e){ if(g!==scanGen) return; stopAll(); mode='box'; $('arLid').style.display=''; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
 }
-function goMenu(){ scanGen++; sessionMood=null; stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent=HINT0; }
+function goMenu(){ scanGen++; sessionMood=null; stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent=HINT0; renderToday(); }
 $('goBtn').onclick=startScan;
 $('camRe').onclick=startScan;
 $('helpGo').onclick=()=>{ if(mode==='cam') scanTimersStart(); else $('scanHelp').hidden=true; };
@@ -1376,7 +1554,7 @@ function renderSeq(){ const list=galList(), days=new Set(list.map(r=>r.day)).siz
 function dayLabel(r,n,big){ return r.kind==='rund'?`Tag 24 · Finale · Foto ${r.nr} von ${n}`:`Tag ${r.day} · Beutel ${bagFor(r.day)}`+(big?` · ${SIDE_WORD[r.kind]}`:''); }
 function renderDay(){ const list=galList(), r=list[gal.idx];
   setUrl('dayUrl',$('gDayImg'),r?r.blob:null);
-  $('gEmpty').textContent=r?'':chosenDay()?'Noch keine Fotos – los geht’s mit „Heute fotografieren“.':'Der Baufortschritt startet am 1. Dezember.';
+  $('gEmpty').textContent=r?'':chosenDay()?'Noch keine Fotos – los geht’s mit „Heute fotografieren“.':'Das Fotoalbum startet am 1. Dezember.';
   $('gLbl').textContent=gal.msg||(r?dayLabel(r,list.length):''); gal.msg='';
   $('gPrev').disabled=gal.idx<=0; $('gNext').disabled=gal.idx>=list.length-1; $('gPrev').style.visibility=$('gNext').style.visibility=list.length>1?'':'hidden'; }
 function renderShoot(){ const d=chosenDay(), b=$('gShoot'); if(!d){ b.style.display='none'; return; } b.style.display='';
@@ -1387,7 +1565,7 @@ $('gSide').onclick=()=>{ const sides=galSides(), cur=galList()[gal.idx]; gal.sid
   gal.idx=galPick(cur?cur.day:chosenDay()); renderSeq(); renderDay(); };
 $('gSeq').onclick=()=>{ unlockAudio(); if(galList().length) openPlayer('',gal.side); };
 $('gShoot').onclick=()=>{ const d=chosenDay(); if(!d) return; const miss=galMissing(d); startShots(d,miss.length?miss:(d===24?['vorne','hinten','rund']:['vorne','hinten'])); };
-$('gBack').onclick=()=>{ setUrl('seqUrl',$('gSeqImg'),null); setUrl('dayUrl',$('gDayImg'),null); showScreen('start'); };
+$('gBack').onclick=()=>{ setUrl('seqUrl',$('gSeqImg'),null); setUrl('dayUrl',$('gDayImg'),null); showScreen('start'); renderToday(); };
 (()=>{ const el=$('gDay'); let p=null;
   el.addEventListener('pointerdown',e=>{ p={x:e.clientX,y:e.clientY}; });
   el.addEventListener('pointerup',e=>{ if(!p) return; const dx=e.clientX-p.x, dy=e.clientY-p.y; p=null;
@@ -1401,6 +1579,9 @@ $('gBigRot').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; const
 $('gBigClose').onclick=()=>{ $('gBig').style.display='none'; };
 $('gBigRetake').onclick=()=>{ const r=galList()[gal.idx]; if(!r) return; $('gBig').style.display='none'; startShots(r.day,[r.kind]); };
 $('progBtn').onclick=()=>{ unlockAudio(); openGallery(); };
+$('albumBtn').onclick=()=>{ unlockAudio(); openGallery(); };
+$('buildBtn').onclick=()=>{ const d=chosenDay(); if(d&&HAS_PDF) openViewer(pdfFor(d)); };
+$('photoBtn').onclick=async()=>{ const d=chosenDay(); if(!d) return; unlockAudio(); try{ gal.all=await phAll(); }catch(e){ gal.all=[]; } const miss=galMissing(d); startShots(d,miss.length?miss:(d===24?['vorne','hinten','rund']:['vorne','hinten'])); };
 
 // --- Diashow ---
 let pv={frames:[],t0:0,raf:0,playing:false,rec:null,video:null,side:'vorne'};
@@ -1453,14 +1634,14 @@ $('pvShare').onclick=()=>{ const f=pv.video; if(!f) return;
 async function phStatusText(){ try{ const all=await phAll(), days=new Set(all.map(r=>r.day)).size; $('phStatus').textContent=all.length?`${all.length} Fotos von ${days} ${days===1?'Tag':'Tagen'} auf diesem Gerät.`:'Noch keine Fotos auf diesem Gerät.'; }catch(e){ $('phStatus').textContent=''; } }
 let bkFile=null;
 $('bkBtn').onclick=async()=>{ // 1. Tipp: Sicherung erstellen, 2. Tipp: teilen (iOS verlangt das Teilen direkt im Tipp)
-  if(bkFile){ const f=bkFile; bkFile=null; $('bkBtn').textContent='Fotos sichern';
+  if(bkFile){ const f=bkFile; bkFile=null; $('bkLb').textContent='Fotos sichern';
     if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:'Adventskiste Fotos'}).catch(()=>{}); return; }
     const u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); return; }
   const all=(await phAll()).sort((a,b)=>phName(a).localeCompare(phName(b))), reqs=getReqs(); if(!all.length&&!reqs.length){ $('phStatus').textContent='Noch keine Fotos zum Sichern.'; return; }
   $('phStatus').textContent='Sicherung wird erstellt …'; const files=[]; for(const r of all) files.push({name:phName(r),ts:r.ts,data:new Uint8Array(await r.blob.arrayBuffer())});
   if(reqs.length) files.push({name:'Adventskiste_Requests.json',ts:Date.now(),data:new TextEncoder().encode(JSON.stringify({app:'adventskiste',requests:reqs},null,1))});
   const d=new Date(); bkFile=new File([makeZip(files)],`Adventskiste_Fotos_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.zip`,{type:'application/zip'});
-  $('bkBtn').textContent='Sicherung teilen'; $('phStatus').textContent=`${all.length} Fotos${reqs.length?` und ${reqs.length} Requests`:''} bereit – jetzt „Sicherung teilen“ tippen (z. B. „In Dateien sichern“).`; };
+  $('bkLb').textContent='Sicherung teilen'; $('phStatus').textContent=`${all.length} Fotos${reqs.length?` und ${reqs.length} Requests`:''} bereit – jetzt „Sicherung teilen“ tippen (z. B. „In Dateien sichern“).`; };
 $('imBtn').onclick=()=>$('imFile').click();
 $('imFile').onchange=async()=>{ const fl=[...$('imFile').files]; $('imFile').value=''; if(!fl.length) return; $('phStatus').textContent='Importiere …'; let ok=0, skip=0, rq=0;
   const take=async(name,u8,ts)=>{ const id=parseId(readExifDesc(u8))||parseId(name); if(!id||id.day<1||id.day>24){ skip++; return; }
@@ -1488,35 +1669,37 @@ const fullDate=t=>{ const d=new Date(t); return isNaN(d)?'':pad(d.getDate())+'.'
 const ST={neu:'Neu',geplant:'Geplant',umgesetzt:'Umgesetzt',geparkt:'Geparkt'};
 const stLabel=r=>(ST[r.s]||'Neu')+(r.v&&(r.s==='geplant'||r.s==='umgesetzt')?' · '+r.v:'');
 const remoteIds=()=>new Set(lsJ.get('ak-req-remote')||[]);
-function renderReqBtn(){ const n=getReqs().length; $('reqBtn').textContent='Requests'+(n?' ('+n+')':''); }
+function renderReqBtn(){ const l=getReqs(), nn=l.filter(r=>!ST[r.s]||r.s==='neu').length; $('reqVal').textContent=l.length?(nn?nn+' neu · ':'')+l.length:''; }
 const RQ={edit:null,orig:''};
 function reqDirty(){ return RQ.edit&&$('reqTxt').value!==RQ.orig; }
 function showReqEdit(id,msg){ const r=id?getReqs().find(x=>x.id===id):null; RQ.edit=r?r.id:null;
-  $('reqEdit').hidden=false; $('reqList').hidden=true; $('reqTitle').textContent=r?'Request bearbeiten':'Neuer Request';
+  $('reqEdit').hidden=false; $('reqList').hidden=true; $('requests').scrollTop=0; $('reqTitle').textContent=r?'Request bearbeiten':'Neuer Request';
   $('reqMeta').hidden=!r; if(r) $('reqMeta').textContent='Angelegt am '+fullDate(r.c)+(r.u?' · geändert am '+fullDate(r.u):'')+' · '+stLabel(r)+(r.n?' – '+r.n:'');
   $('reqTxt').value=r?r.t:(lsJ.get('ak-reqDraft')||''); RQ.orig=$('reqTxt').value;
   $('reqEditMsg').textContent=msg||(r?'„Speichern“ überschreibt diesen Request.':'Der Entwurf bleibt erhalten, bis du ihn speicherst.');
   $('reqListBtn').textContent='Abgegebene Requests ('+getReqs().length+')'; }
 function showReqList(msg){ RQ.edit=null; $('reqEdit').hidden=true; $('reqList').hidden=false; const list=getReqs().slice().reverse(), rem=remoteIds();
-  $('reqItems').innerHTML=list.length?list.map(r=>'<div class="reqitem"><button class="reqtxt" data-req="'+escH(r.id)+'"><span class="tx">'+escH(r.t)+'</span>'+(r.n?'<span class="rn">'+escH(r.n)+'</span>':'')+
+  const item=r=>'<div class="reqitem"><button class="reqtxt" data-req="'+escH(r.id)+'"><span class="tx">'+escH(r.t)+'</span>'+(r.n?'<span class="rn">'+escH(r.n)+'</span>':'')+
     '<span class="dt"><b class="chip st-'+escH(r.s||'neu')+'">'+escH(stLabel(r))+'</b>'+(rem.has(r.id)?'':'<b class="chip local">Nur hier</b>')+fullDate(r.c)+(r.u?' · geändert '+fullDate(r.u):'')+'</span></button>'+
-    '<button class="del" data-reqdel="'+escH(r.id)+'" aria-label="Request löschen">×</button></div>').join(''):'<div class="reqempty">Noch keine Requests abgegeben.</div>';
+    '<button class="del" data-reqdel="'+escH(r.id)+'" aria-label="Request löschen">×</button></div>';
+  const groups=[['neu','NEU'],['geplant','GEPLANT'],['umgesetzt','UMGESETZT'],['geparkt','GEPARKT']];
+  $('reqItems').innerHTML=list.length?groups.map(([k,t])=>{ const g=list.filter(r=>(ST[r.s]?r.s:'neu')===k); return g.length?'<div class="grp"><div class="gh">'+t+' · '+g.length+'</div><div class="lcard">'+g.map(item).join('')+'</div></div>':''; }).join(''):'<div class="lcard"><div class="reqempty">Noch keine Requests abgegeben.</div></div>';
   $('reqMsg').textContent=msg||(list.length?'Antippen zum Bearbeiten.':''); renderSync(); }
-const leaveReq=()=>!reqDirty()||confirm('Änderungen an diesem Request verwerfen?');
-$('reqBtn').onclick=()=>{ showReqEdit(null); showScreen('requests'); syncReqs(); };
+const leaveReq=async()=>!reqDirty()||await askConfirm('Änderungen verwerfen?','Deine Änderungen an diesem Request gehen verloren.','Verwerfen');
+$('reqBtn').onclick=()=>{ showReqList(); showScreen('requests'); syncReqs(); };
 $('reqTxt').addEventListener('input',e=>{ if(!RQ.edit){ const v=e.target.value; if(v.trim()) lsJ.set('ak-reqDraft',v); else try{ localStorage.removeItem('ak-reqDraft'); }catch(err){} } });
 $('reqSave').onclick=()=>{ const t=$('reqTxt').value.replace(/\s+$/,'');
   if(!t.trim()){ $('reqEditMsg').textContent=RQ.edit?'Der Text ist leer. Zum Löschen in der Liste auf × tippen.':'Schreib zuerst deine Idee.'; return; }
   const list=allReqs(), now=new Date().toISOString();
   if(RQ.edit){ const r=list.find(x=>x.id===RQ.edit); if(r&&r.t!==t){ r.t=t; r.u=now; saveAll(list); syncSoon(); } showReqList('Änderung gespeichert.'); }
   else { list.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,c:now,s:'neu'}); saveAll(list); syncSoon(); try{ localStorage.removeItem('ak-reqDraft'); }catch(e){}
-    showReqEdit(null,'Request gespeichert. Das Feld ist frei für die nächste Idee.'); } };
-$('reqListBtn').onclick=()=>{ if(leaveReq()) showReqList(); };
+    showReqList('Request gespeichert.'); } };
+$('reqListBtn').onclick=async()=>{ if(await leaveReq()) showReqList(); };
 $('reqNew').onclick=()=>showReqEdit(null);
-$('reqDone').onclick=()=>{ if(leaveReq()) showScreen('changelog'); };
-$('reqClose').onclick=()=>showScreen('changelog');
-$('reqItems').addEventListener('click',e=>{ const d=e.target.closest('[data-reqdel]');
-  if(d){ if(!confirm('Diesen Request löschen? Das lässt sich nicht rückgängig machen.')) return; const list=allReqs(), r=list.find(x=>x.id===d.dataset.reqdel);
+$('reqDone').onclick=async()=>{ if(await leaveReq()) showReqList(); };
+$('reqClose').onclick=()=>{ renderReqBtn(); showScreen('changelog'); };
+$('reqItems').addEventListener('click',async e=>{ const d=e.target.closest('[data-reqdel]');
+  if(d){ if(!(await askConfirm('Request löschen?','Das lässt sich nicht rückgängig machen.','Löschen'))) return; const list=allReqs(), r=list.find(x=>x.id===d.dataset.reqdel);
     if(r){ r.d=new Date().toISOString(); saveAll(list); syncSoon(); } showReqList('Request gelöscht.'); return; }
   const r=e.target.closest('[data-req]'); if(r) showReqEdit(r.dataset.req); });
 function reqsText(){ return getReqs().map((r,i)=>'Request '+(i+1)+' ('+fullDate(r.c)+(r.u?', geändert '+fullDate(r.u):'')+') · '+stLabel(r)+'\n'+r.t+(r.n?'\n→ '+r.n:'')).join('\n\n'); }
@@ -1554,7 +1737,7 @@ async function syncReqs(){ if(!HAS_PDF) return; if(SY.busy){ SY.again=true; retu
   catch(e){ SY.err=e.message==='auth'?'auth':'net'; }
   SY.busy=false; if(!$('reqList').hidden&&$('requests').style.display!=='none') showReqList($('reqMsg').textContent); else renderSync();
   if(SY.again){ SY.again=false; syncReqs(); } }
-function syncText(){ if(SY.busy) return 'Synchronisiere …'; if(SY.err==='offline') return 'Offline – wird später synchronisiert.'; if(SY.err==='auth') return 'GitHub-Zugang abgelehnt – Schlüssel im Eltern-Bereich prüfen.';
+function syncText(){ if(SY.busy) return 'Synchronisiere …'; if(SY.err==='offline') return 'Offline – wird später synchronisiert.'; if(SY.err==='auth') return 'GitHub-Zugang abgelehnt – Schlüssel in der Wichtelwerkstatt prüfen.';
   if(SY.err) return 'Sync gerade nicht möglich – später nochmal.'; const t=SY.last?new Date(SY.last):null, ts=t?` · zuletzt ${fullDate(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:'';
   return (ghToken()?'Mit GitHub synchronisiert':'Nur lesen – Status kommt von GitHub, neue Requests bleiben auf diesem Gerät')+ts; }
 function renderSync(){ const e=$('reqSync'); if(e) e.textContent=HAS_PDF?syncText():''; const g=$('ghStatus'); if(g) g.textContent=ghToken()?'Schlüssel ist eingerichtet – dieses Gerät darf Requests nach GitHub schreiben.':'Kein Schlüssel – dieses Gerät liest nur.'; }
@@ -1624,15 +1807,15 @@ function openPrep(d,isToday){ showScreen('prep'); renderPrepDone(d,isToday); con
   list.appendChild(g); list.scrollTop=0; }
 $('prepBtn').onclick=()=>openPrep(nextDay(),false);
 let prepFromCard=false;
-$('prepBack').onclick=()=>{ if(prepFromCard){ prepFromCard=false; $('prep').style.display='none'; } else showScreen('start'); };
-$('cStk').onclick=e=>{ e.stopPropagation(); const d=chosenDay(); if(!d) return; prepFromCard=true; openPrep(d,true); };
-function updateCardStk(d){ const c=d?stkCount(d):0, b=$('cStk'); b.style.display=c&&HAS_PDF?'':'none'; b.textContent=printed()?`Steine (${c})`:`Sticker (${c})`; }
+$('prepBack').onclick=()=>{ if(prepFromCard){ prepFromCard=false; $('prep').style.display='none'; } else openSettings(); };
+function updateCardStk(){} // 3.0: Sticker-Ansicht wandert in den Request Beutelzuordnung
 // Einstellungen: bedruckte Steine, Tüten je Beutel
 $('printedChk').checked=printed();
 $('printedChk').onchange=()=>{ try{ localStorage.setItem('ak-printed',$('printedChk').checked?'1':'0'); }catch(e){} };
+$('printedRow').addEventListener('click',e=>{ if(e.target.id!=='printedChk'&&!$('printedChk').disabled){ e.preventDefault(); $('printedChk').click(); } });
 // PIN-Abfrage an Ort und Stelle (öffnet die Eltern-Sitzung wie im Eltern-Bereich)
 function needPin(slot,onOk){ if(dayUnlocked){ onOk(); return; } const box=$(slot); box.innerHTML='';
-  const f=document.createElement('form'); f.className='pinbox'; f.innerHTML='<input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="Eltern-PIN" autocomplete="off"><button class="ghost" type="submit">OK</button><div class="small" role="status"></div>';
+  const f=document.createElement('form'); f.className='pinbox'; f.innerHTML='<input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="PIN" autocomplete="off"><button class="ghost" type="submit">OK</button><div class="small" role="status"></div>';
   const inp=f.querySelector('input'), msg=f.querySelector('.small');
   f.addEventListener('submit',async ev=>{ ev.preventDefault(); if(await pinOk(inp.value.trim())){ dayUnlocked=true; try{ sessionStorage.setItem('ak-day-unlocked','1'); }catch(e){} box.innerHTML=''; onOk(); } else { msg.textContent='Falsche PIN'; inp.value=''; inp.focus(); } });
   box.appendChild(f); inp.focus(); }
@@ -1670,8 +1853,17 @@ function showTrack(){ return ownMusicUrl||tunes.carol; }
 $('musBtn').onclick=()=>$('musFile').click();
 $('musFile').onchange=async()=>{ const f=$('musFile').files[0]; $('musFile').value=''; if(!f) return; await miscPut('music',{blob:f,name:f.name}); await loadOwnMusic(); };
 $('musReset').onclick=async()=>{ await miscPut('music',null); await loadOwnMusic(); };
+function updMus(){ $('musVal').textContent=ownMusicUrl?'Eigene':'Standard'; $('musCkStd').style.visibility=ownMusicUrl?'hidden':'visible'; $('musCkOwn').style.visibility=ownMusicUrl?'visible':'hidden'; }
+{ const _lom=loadOwnMusic; loadOwnMusic=async()=>{ await _lom(); updMus(); }; }
 loadOwnMusic();
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&mode!=='cam'&&mode!=='photo'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } });
+// 3.0: Wischen vom linken Rand nach rechts wirkt wie „Zurück“ oben links
+function swipeBack(){ if(!$('ask').hidden){ $('askNo').click(); return; } if($('viewer').classList.contains('open')){ closeViewer(); return; }
+  const scr=[...document.querySelectorAll('.screen')].find(x=>x.style.display==='flex');
+  if(scr){ const b=[...scr.querySelectorAll('.navBack')].find(x=>x.offsetParent!==null); if(b){ b.click(); return; } }
+  if($('hud').style.display==='block'){ const x=$('scanX'); if(x&&x.offsetParent!==null) x.click(); } }
+{ let sx=null,sy=0,st=0; addEventListener('touchstart',e=>{ const t=e.touches[0]; if(e.touches.length===1&&t.clientX<=24){ sx=t.clientX; sy=t.clientY; st=Date.now(); } else sx=null; },{passive:true});
+  addEventListener('touchend',e=>{ if(sx==null) return; const t=e.changedTouches[0], dx=t.clientX-sx, dy=Math.abs(t.clientY-sy); sx=null; if(dx>=70&&dy<=60&&Date.now()-st<=800) swipeBack(); },{passive:true}); }
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(location.hash==='#adventskiste') $('camNote').textContent='Tippe auf „Kiste scannen“ – dann leuchtet eure Kiste.';
 }

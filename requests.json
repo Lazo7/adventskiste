@@ -83,9 +83,10 @@
    "id": "mx9k19r616a3",
    "t": "Menü bereinigen: Startseite, Einstellungen und Eltern-Bereich neu sortieren, teilweise sind die einzelnen Punkte nicht sauber zugeordnet. Abschließend optische Anordnung und Spacing überarbeiten. Vorher Vorschläge und Guidelines nach aktuellen App-Design-Richtlinien vorbereiten.",
    "c": "2026-12-04T22:27:54.402Z",
-   "s": "neu",
-   "n": "Entschieden: eine Einstellungsseite (B) mit gesperrtem Abschnitt „Wichtelwerkstatt“ (Werkstatt öffnen/abschließen; offen bis abschließen, App zu oder 10 Min. Ruhe); „Nächsten Tag vorbereiten“ dort hinein; Startseite mit Heute-Karte Scannen · Bauen · Foto, Bauen gilt mit dem Foto als fertig, ohne Foto bleibt der Schritt offen (Nachholen im Album); alles zusammen als 3.0; „Zurück“ oben links überall plus Wischen vom linken Rand, unten nur echte Aufgaben; Rückfragen als Karte im App-Stil; iPad mittig max. 560 px; Musik als Zeile mit Auswahlseite; Versionsverlauf und Requests bleiben über die Versionsnummer, im neuen Stil. Knopf „Sticker/Steine (n)“ entfällt auf Heute-Karte und Tageskarte; Sticker-Ansicht beim Bauen wandert in den Request Beutelzuordnung.",
-   "sm": "2026-12-05T00:02:10.000Z"
+   "s": "umgesetzt",
+   "n": "Heute-Karte (Scannen · Bauen · Foto), eine Einstellungsseite mit Wichtelwerkstatt, Zurück oben links plus Wischen, Rückfrage-Karten, Versionen und Requests im neuen Stil – nach Mockup. Sticker-Ansicht wandert in den Request Beutelzuordnung.",
+   "sm": "2026-12-05T00:18:16.000Z",
+   "v": "3.0"
   }
  ]
 }
