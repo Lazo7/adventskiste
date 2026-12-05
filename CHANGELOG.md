@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.1 | Einstellungen-Sync über GitHub, Kamera nach 15 s aus | – |
+| [3.1](https://github.com/Lazo7/adventskiste/tree/d18267acfdaff330bd311b32c1f077599e1388b8) | Einstellungen-Sync über GitHub, Kamera nach 15 s aus | [`d18267a`](https://github.com/Lazo7/adventskiste/commit/d18267acfdaff330bd311b32c1f077599e1388b8) |
 | [3.0](https://github.com/Lazo7/adventskiste/tree/d3c77045c0cf823197d0c819a129fe3c504256dc) | Heute-Karte, Einstellungen mit Wichtelwerkstatt, einheitliche Navigation | [`d3c7704`](https://github.com/Lazo7/adventskiste/commit/d3c77045c0cf823197d0c819a129fe3c504256dc) |
 | [2.6.1](https://github.com/Lazo7/adventskiste/tree/785c622694a459bc1f8c242a819672c7d699fde7) | Kiste scannen: Zurück, Hilfe nach 20 s, Kamera aus | [`785c622`](https://github.com/Lazo7/adventskiste/commit/785c622694a459bc1f8c242a819672c7d699fde7) |
 | [2.6](https://github.com/Lazo7/adventskiste/tree/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) | Vorbereitung bestätigen, Tageswechsel, Beutelzuordnung | [`f7a81d4`](https://github.com/Lazo7/adventskiste/commit/f7a81d4fc4c3a77e02f8cf41517f7a0069953ea5) |
@@ -52,7 +52,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-05
 
 ### Version 3.1 – Einstellungen auf allen Geräten gleich
-<sub>Commit folgt</sub>
+<sub>Commit [`d18267a`](https://github.com/Lazo7/adventskiste/commit/d18267acfdaff330bd311b32c1f077599e1388b8)</sub>
 
 Neue Funktion für die Wichtelwerkstatt, der Tagesablauf der Kinder bleibt gleich: Nebenversion. Umgesetzt nach den Requests „Settings Sync“ und „Kamera bleibt nach Nutzung aktiv“ und der Abstimmung vom 05.12.
 
