@@ -84,9 +84,15 @@
    "t": "Menü bereinigen: Startseite, Einstellungen und Eltern-Bereich neu sortieren, teilweise sind die einzelnen Punkte nicht sauber zugeordnet. Abschließend optische Anordnung und Spacing überarbeiten. Vorher Vorschläge und Guidelines nach aktuellen App-Design-Richtlinien vorbereiten.",
    "c": "2026-12-04T22:27:54.402Z",
    "s": "umgesetzt",
+   "v": "3.0",
    "n": "Heute-Karte (Scannen · Bauen · Foto), eine Einstellungsseite mit Wichtelwerkstatt, Zurück oben links plus Wischen, Rückfrage-Karten, Versionen und Requests im neuen Stil – nach Mockup. Sticker-Ansicht wandert in den Request Beutelzuordnung.",
-   "sm": "2026-12-05T00:18:16.000Z",
-   "v": "3.0"
+   "sm": "2026-12-05T00:18:16.000Z"
+  },
+  {
+   "id": "mx9olluobs4w",
+   "t": "Kamera modul bleibt nach Nutzung aktiv. Problematisch wegen Ressourcen und Energieverbrauch. Muss nach Aktion deaktiviert werden",
+   "c": "2026-12-05T00:35:41.664Z",
+   "s": "neu"
   }
  ]
 }
