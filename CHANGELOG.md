@@ -55,7 +55,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-06
 
 ### Version 3.5 – Fotofunktion
-<sub>Commit folgt</sub>
+<sub>Commit [`6d36b3c`](https://github.com/Lazo7/adventskiste/commit/6d36b3cfd82ac151f73455c376dab00730343352)</sub>
 
 Zweite Lieferung der Korrektur- und Bugfix-Runde: Request `mxb2eg5afbk2` (Feature-Korrektur, kein Bugfix) nach dem Review vom 06.12. Anlass: Tag 4 wurde nach Mitternacht fotografiert und als Tag 5 gespeichert. Dazu Nachbesserungen an der Galerie aus 3.4.
 
