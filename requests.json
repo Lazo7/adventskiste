@@ -79,9 +79,9 @@
    "t": "Seite „Beutelzuordnung“ wird überarbeitet. Gelb markierung von mehreren Beuteln unnötig. Highlighting des aktuellen Schritts, ausgrauen der abgeschlossenen Schritte. Bei antippen anzeige des Beutelsymbols aus der Anleitung mit Multiplikator nebendrann bei mehreren Beuteln und Anzeige der Drucksteine oder Sticker. Bei hochformat übereinander, querformat nebeneinander. Vor der Umsetzung wie immer besprechung und mockup zur abklärung. Wichtig, abklären der Bildquelle für beutel und steine/sticker. Steine Sticker können gleiche Bildquelle nutzen, aber unterschiedlich dargestellt werden",
    "c": "2026-12-04T21:46:24.288Z",
    "s": "umgesetzt",
+   "v": "3.2",
    "n": "Umgesetzt in 3.2: Liste mit Hervorhebung von heute und ausgegrauten erledigten Tagen; Antippen zeigt das Beutelsymbol aus der Anleitung (Vektorgrafik) mit ×n und die Sticker auf dem Bogen in 3D bzw. die bedruckten Steine in 3D. Hochformat untereinander, Querformat nebeneinander. Bildquelle: eingescannte Bögen und LDraw-Teile. Die Ansicht kommt außerdem vor jeder Anleitung und bei „Nächsten Tag vorbereiten“.",
-   "sm": "2026-12-05T18:30:00.000Z",
-   "v": "3.2"
+   "sm": "2026-12-05T18:30:00.000Z"
   },
   {
    "id": "mx9k19r616a3",
@@ -119,9 +119,15 @@
    "t": "Feature-Korrektur Fotozuordnung zum Bautag (kein Bugfix): Ein Foto wird dem Tag zugeordnet, den die App beim Fotografieren für „heute“ hält. Wird der Vortag erst nach dem Tageswechsel fotografiert (z. B. Tag 4 nach Mitternacht), landet das Foto beim nächsten Tag. Fotografiert man diesen Tag dann, kann man nur überschreiben – die Sequenz verliert einen Tag. Die App macht hier keinen Fehler, aber die Nutzung ist nicht eindeutig. Ziel: kein Datenverlust, die Sequenz ist wichtig. Vor der Umsetzung wie immer Review mit Besprechung und Mockup.",
    "c": "2026-12-05T23:49:48.000Z",
    "s": "umgesetzt",
+   "v": "3.5",
    "n": "Umgesetzt in 3.5: Foto gehört zum gescannten und gebauten Tag ohne Foto; Hinweis nach dem Scannen mit „Jetzt nachholen“ / „Ohne Foto weiter“; Rückfrage vor dem Ersetzen, eine Vorversion pro Tag und Ansicht; Wichtelwerkstatt → Fotos → „Fotos verwalten“ (Verschieben, Zurückholen); Import und ZIP-Sicherung mit Vorversionen.",
-   "sm": "2026-12-06T02:21:42.000Z",
-   "v": "3.5"
+   "sm": "2026-12-06T02:21:42.000Z"
+  },
+  {
+   "id": "mxc58rgc1hcb",
+   "t": "Anzeige Probleme nach Menüauswahl und Bildschirmtimeout bei Bauanleitung",
+   "c": "2026-12-06T17:57:08.220Z",
+   "s": "neu"
   }
  ]
 }
