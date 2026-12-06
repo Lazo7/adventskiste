@@ -128,6 +128,12 @@
    "t": "Anzeige Probleme nach Menüauswahl und Bildschirmtimeout bei Bauanleitung",
    "c": "2026-12-06T17:57:08.220Z",
    "s": "neu"
+  },
+  {
+   "id": "mxcb8zu0vtbj",
+   "t": "Entwicklungsrichtlinie: Request und Review System, Bugfixes und Feature Corrections, Versionierungsrichtlinie, Beta-Branch. Regeln und Beschreibungen für bisherige Entwicklungen werden festgelegt, Transfer zu anderen Projekten soll von den Erfahrungen hier Profitieren.",
+   "c": "2026-12-06T20:45:16.776Z",
+   "s": "neu"
   }
  ]
 }
