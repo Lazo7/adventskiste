@@ -118,9 +118,9 @@
    "id": "mxb2eg5afbk2",
    "t": "Feature-Korrektur Fotozuordnung zum Bautag (kein Bugfix): Ein Foto wird dem Tag zugeordnet, den die App beim Fotografieren für „heute“ hält. Wird der Vortag erst nach dem Tageswechsel fotografiert (z. B. Tag 4 nach Mitternacht), landet das Foto beim nächsten Tag. Fotografiert man diesen Tag dann, kann man nur überschreiben – die Sequenz verliert einen Tag. Die App macht hier keinen Fehler, aber die Nutzung ist nicht eindeutig. Ziel: kein Datenverlust, die Sequenz ist wichtig. Vor der Umsetzung wie immer Review mit Besprechung und Mockup.",
    "c": "2026-12-05T23:49:48.000Z",
-   "s": "geplant",
-   "n": "Review am 06.12. abgeschlossen: Foto gehört zum gescannten und gebauten Tag ohne Foto statt zur Uhrzeit; nach dem Scannen Hinweis „Von Tag N fehlt noch das Foto. Nachholen vor dem Weiterbauen?“ (Jetzt nachholen / Ohne Foto weiter); vor dem Überschreiben Rückfrage, eine Vorversion pro Tag, wiederherstellbar in der Wichtelwerkstatt → Fotos; dort auch „Fotos einem anderen Tag zuordnen“ (belegter Zieltag wandert in die Vorversion); Import sichert Ersetztes als Vorversion; ZIP-Sicherung mit Unterordner „Vorversionen“. Lieferung als 3.5 (nach 3.4 Design und Fehler).",
-   "sm": "2026-12-06T01:17:53.000Z",
+   "s": "umgesetzt",
+   "n": "Umgesetzt in 3.5: Foto gehört zum gescannten und gebauten Tag ohne Foto; Hinweis nach dem Scannen mit „Jetzt nachholen“ / „Ohne Foto weiter“; Rückfrage vor dem Ersetzen, eine Vorversion pro Tag und Ansicht; Wichtelwerkstatt → Fotos → „Fotos verwalten“ (Verschieben, Zurückholen); Import und ZIP-Sicherung mit Vorversionen.",
+   "sm": "2026-12-06T02:21:42.000Z",
    "v": "3.5"
   }
  ]

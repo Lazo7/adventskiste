@@ -54,6 +54,20 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 ## 2026-12-06
 
+### Version 3.5 – Fotofunktion
+<sub>Commit folgt</sub>
+
+Zweite Lieferung der Korrektur- und Bugfix-Runde: Request `mxb2eg5afbk2` (Feature-Korrektur, kein Bugfix) nach dem Review vom 06.12. Anlass: Tag 4 wurde nach Mitternacht fotografiert und als Tag 5 gespeichert. Dazu Nachbesserungen an der Galerie aus 3.4.
+
+- **Bautag statt Uhrzeit:** Ist der neue Tag noch nicht gescannt und fehlt beim zuletzt gescannten Tag das Foto, gehören „Foto vom Tag“ und der Galerie-Knopf zu diesem Tag (Knopf dann „Tag N fotografieren“). Gilt nur bei „Tag wählen: Heute“.
+- **Hinweis nach dem Scannen:** Fehlen Fotos vom Vortag, zeigt die Scan-Karte „Von Tag N fehlt noch das Foto. Nachholen vor dem Weiterbauen?“ mit „Jetzt nachholen“ (fotografiert für Tag N, danach zurück zur Startseite mit dem heutigen Tag) und „Ohne Foto weiter“ (für diese Sitzung ausgeblendet).
+- **Rückfrage vor dem Ersetzen:** bei „Neu fotografieren“, „Heute neu fotografieren“ und beim Nachholen, wenn schon Fotos da sind. Die alten Fotos werden Vorversion.
+- **Vorversionen:** eigener Speicher `vorversionen` in der Foto-Datenbank (Version 3), je Tag und Ansicht die zuletzt ersetzte Version (beim Finale alle Rundherum-Fotos). Galerie und Diashow sehen sie nicht.
+- **Fotos verwalten** (Wichtelwerkstatt → Fotos): Tage mit Fotos, „Verschieben“ zu einem anderen Tag (Dateiname und EXIF-Beschreibung werden angepasst, ein belegter Zieltag wird Vorversion); Vorversionen mit Datum, „Zurückholen“ tauscht mit den jetzigen Fotos.
+- **Import und Sicherung:** Ersetzt ein Import vorhandene Fotos (andere Datei), werden die alten Vorversion. Die ZIP-Sicherung enthält die Vorversionen im Ordner `Vorversionen/`, der Import stellt sie wieder her.
+- **Galerie:** eine gemeinsame Breite für Kopf, Sequenz, Tagesfoto, AR-Karte und Knopf, berechnet aus Bildschirmbreite und -höhe. Großansicht mit ‹ › und Wischen zwischen den Fotos. Großansicht und Sequenz-Vollbild schließen mit dem X oben rechts (statt „Schließen“ bzw. „Zurück zur Galerie“ unten).
+- Offline-Cache v29.
+
 ### Version 3.4 – Design und Fehler
 <sub>Commit [`ca06be9`](https://github.com/Lazo7/adventskiste/commit/ca06be92e883204ea645c7800c651423cd69ae29)</sub>
 

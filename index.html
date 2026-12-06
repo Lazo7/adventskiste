@@ -240,7 +240,7 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
 .pvPanel button{min-height:44px;font-size:15px;padding:0 16px}
 body.photo #fx{display:none}
 #prep{z-index:9;background:#0B1C36}
-#gallery{justify-content:flex-start;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));gap:12px;--w:min(calc(100vw - 32px),460px);--sqh:calc(var(--w)*.475);--sq:min(var(--w),calc(100dvh - var(--sqh) - 228px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+#gallery{justify-content:flex-start;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));gap:12px;--g:min(calc(100vw - 32px),460px,calc((100dvh - 236px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.475));--w:var(--g);--sq:var(--g);--sqh:calc(var(--g)*.475)}
 #gallery h2{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0}
 .gHead{width:var(--w);display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
 .gSeg{display:flex;padding:3px;border-radius:999px;background:#ffffff1a}
@@ -263,7 +263,7 @@ body.photo #fx{display:none}
 .gLbl{position:absolute;left:12px;top:12px;z-index:2;max-width:calc(100% - 24px);padding:6px 12px;border-radius:999px;background:#0B1C36cc;font-weight:800;font-size:14px;pointer-events:none}
 .gLbl:empty{display:none}
 .gBtns button{flex:1}
-#gallery.withAr{--sq:min(var(--w),calc(100dvh - var(--sqh) - 312px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+#gallery.withAr{--g:min(calc(100vw - 32px),460px,calc((100dvh - 320px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.475))}
 .arCard{position:relative;width:var(--w);min-height:72px;box-sizing:border-box;padding:8px 14px 8px 104px;border:1.5px solid #F6C3438c;border-radius:24px;background:#0B1C3699;display:flex;align-items:center;gap:12px;text-align:left;flex:none}
 .arCard[hidden]{display:none}
 .arCard a{position:absolute;inset:0;border-radius:24px;z-index:1}
@@ -273,10 +273,29 @@ body.photo #fx{display:none}
 .arTx b{font-weight:800;font-size:16px}.arTx small{font-size:13px;opacity:.8}
 .arCard .chev{width:18px;height:18px;flex:none;opacity:.6;pointer-events:none}
 .lrow .lb small{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:1px}
+.phmRow{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;min-height:64px;border-top:1px solid #ffffff1f;text-align:left}
+.phmRow:first-child{border-top:0}
+.phmRow img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none;background:#ffffff14}
+.phmRow .lb{flex:1;min-width:0;font-weight:700}
+.phmRow .lb small{display:block;font-weight:500;font-size:13px;opacity:.75}
+.phmRow button{min-height:40px;padding:0 14px;font-size:14px;flex:none}
+.phmMove{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 12px 12px 68px}
+.phmMove select{min-height:40px;padding:0 12px;font-size:15px}
+.phmMove button{min-height:40px;padding:0 14px;font-size:14px}
+.phmEmpty{padding:16px;font-size:15px;opacity:.8}
+.cMiss{margin:4px 0 12px;padding:12px 14px;border-radius:24px;background:#F6C3431f;border:1.5px solid #F6C34380}
+.cMiss[hidden]{display:none}
+.cMiss b{display:block;margin-bottom:10px;font-size:16px;line-height:1.35}
+.cMiss .row{flex-wrap:nowrap}.cMiss .row button{flex:1;padding:0 8px;font-size:15px;white-space:nowrap}
 .gBtns button{min-height:48px}.gBtns button.go{font-size:17px;padding:0 12px;min-height:52px}
 #gBig{position:absolute;inset:0;z-index:8;background:#000}
 #gBig img{position:absolute;left:50%;top:max(20px,calc(env(safe-area-inset-top) + 16px));transform:translateX(-50%);width:min(100vw,calc(100dvh - 290px));height:min(100vw,calc(100dvh - 290px));object-fit:cover}
 #gBigLbl{font-weight:800;margin-bottom:8px}
+.fsX{position:absolute;top:max(16px,calc(env(safe-area-inset-top) + 12px));right:16px;z-index:3;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:#0B1C36b3;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px #ffffff55}
+.fsX svg{width:20px;height:20px}
+.fsArr{position:absolute;z-index:3;top:calc(max(20px,calc(env(safe-area-inset-top) + 16px)) + min(100vw,calc(100dvh - 290px))/2 - 24px);margin:0}
+#gBigPrev{left:12px}#gBigNext{right:12px}
+.fsArr:disabled{opacity:.25}
 .pinSlot:empty{display:none}
 #refillMode{width:100%;max-width:340px;padding:0 16px;font-size:15px}
 #refillTime{font:700 16px Montserrat,sans-serif;min-height:40px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;padding:0 10px;color-scheme:dark;margin-left:6px}
@@ -462,6 +481,13 @@ button.wide{width:100%}
     </div>
     <div class="row gBtns"><button class="ghost" id="gShoot"></button></div>
   </div>
+  <div class="screen list" id="phm" style="display:none"><div class="page">
+    <button class="navBack" id="phmBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
+    <h2 class="ptitle">Fotos verwalten</h2>
+    <div class="psub">Fotos einem anderen Tag zuordnen oder eine Vorversion zurückholen. Es geht dabei nichts verloren: Ersetzte Fotos werden zur Vorversion.</div>
+    <div class="grp"><div class="gh">TAGE MIT FOTOS</div><div class="lcard" id="phmDays"></div></div>
+    <div class="grp"><div class="gh">VORVERSIONEN</div><div class="lcard" id="phmAlts"></div><div class="gnote">Pro Tag bleibt die zuletzt ersetzte Version erhalten, auch in der Sicherung (ZIP).</div></div>
+  </div></div>
   <div class="screen list" id="bags" style="display:none"><div class="page">
     <button class="navBack" id="bagsBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
     <h2 class="ptitle">Beutelzuordnung</h2>
@@ -603,6 +629,7 @@ button.wide{width:100%}
         <div class="lcard">
           <button class="lrow" id="bkBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span class="lb" id="bkLb">Fotos sichern</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
           <button class="lrow" id="imBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span class="lb">Fotos importieren</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+          <button class="lrow" id="phmBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h7M4 17h11M17 9l3 3-3 3"/></svg><span class="lb">Fotos verwalten<small>Anderem Tag zuordnen · Vorversionen</small></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
         </div>
         <input type="file" id="imFile" accept=".zip,application/zip,image/jpeg,.jpg,.jpeg" multiple hidden>
         <div class="gnote" id="phStatus"></div>
@@ -735,7 +762,9 @@ button.wide{width:100%}
   </div>
   <div id="gBig" style="display:none">
     <img id="gBigImg" alt="">
-    <div class="pvPanel"><div id="gBigLbl"></div><div class="row"><button class="ghost" id="gBigRot">↻ Drehen</button><button class="ghost" id="gBigRetake">Neu fotografieren</button></div><div class="row"><button class="ghost" id="gBigClose">Schließen</button></div></div>
+    <button class="fsX" id="gBigClose" type="button" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="gArrow fsArr" id="gBigPrev" type="button" aria-label="Vorheriges Foto">‹</button><button class="gArrow fsArr" id="gBigNext" type="button" aria-label="Nächstes Foto">›</button>
+    <div class="pvPanel"><div id="gBigLbl"></div><div class="row"><button class="ghost" id="gBigRot">↻ Drehen</button><button class="ghost" id="gBigRetake">Neu fotografieren</button></div></div>
   </div>
   <div id="player" style="display:none">
     <canvas id="pvCv"></canvas>
@@ -746,10 +775,8 @@ button.wide{width:100%}
         <button class="ghost" id="pvSave">Als Video speichern</button>
         <button class="go" id="pvShare" style="display:none">Video teilen</button>
       </div>
-      <div class="row">
-        <button class="ghost" id="pvBack">Zurück zur Galerie</button>
-      </div>
     </div>
+    <button class="fsX" id="pvBack" type="button" aria-label="Zurück zur Galerie"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div id="calUI" style="display:none">
     <div id="calText"></div>
@@ -783,6 +810,7 @@ button.wide{width:100%}
     <div id="card" role="status">
       <div class="day" id="cDay"></div>
       <div class="bag" id="cBag"></div>
+      <div class="cMiss" id="cMiss" hidden><b id="cMissTxt"></b><div class="row"><button class="gold" id="cMissGo" type="button">Jetzt nachholen</button><button class="ghost" id="cMissSkip" type="button">Ohne Foto weiter</button></div></div>
       <p id="cText"></p>
       <ul id="cList"></ul>
       <div class="row">
@@ -913,7 +941,7 @@ async function pinOk(v){ try{ return (await pinHash(v))===(ownPin()||PIN_HASH); 
 let dayUnlocked=false; try{ dayUnlocked=sessionStorage.getItem('ak-day-unlocked')==='1'; }catch(e){}
 let setScroll=0;
 function showScreen(id){ const se=$('settings'); if(se.style.display==='flex') setScroll=se.scrollTop;
-  ['start','settings','labelView','changelog','bags','bagv','gallery','requests','intro','music','refillS','allpdf','pinchgS','ghsync'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
+  ['start','settings','labelView','changelog','bags','bagv','gallery','requests','intro','music','refillS','allpdf','pinchgS','ghsync','phm'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
   if(id==='settings') se.scrollTop=setScroll; else if(id&&$(id)&&$(id).classList.contains('list')) $(id).scrollTop=0; }
 function calStatusText(){ $('calVal').textContent=lidQ?'Eingemessen':'Noch nicht'; $('calStatus').textContent=lidQ?'':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetBtn').hidden=!(HAS_PDF&&lidQ); }
 function dayValText(){ const o=sel.options[sel.selectedIndex]; $('dayVal').textContent=o?o.textContent:''; }
@@ -934,6 +962,7 @@ function askConfirm(title,text,yes,kind){ return new Promise(res=>{ $('askTitle'
   const done=v=>{ $('ask').hidden=true; $('askYes').onclick=null; $('askNo').onclick=null; res(v); }; $('askYes').onclick=()=>done(true); $('askNo').onclick=()=>done(false); $('askNo').focus(); }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.5','06.12.2026',['Fotos gehören zum gebauten Tag, nicht zur Uhrzeit: Wird nach Mitternacht noch fotografiert und ist der neue Tag noch nicht gescannt, landet das Foto beim Tag davor','Nach dem Scannen ein Hinweis, wenn vom Vortag noch das Foto fehlt – „Jetzt nachholen“ (das Haus sieht noch aus wie gestern) oder „Ohne Foto weiter“','Vor dem Ersetzen von Fotos eine Rückfrage; die alten Fotos bleiben als Vorversion erhalten','Wichtelwerkstatt → Fotos → „Fotos verwalten“: Fotos einem anderen Tag zuordnen und Vorversionen zurückholen – es geht nichts verloren','Import und Sicherung: ersetzte Fotos werden Vorversion, Vorversionen kommen mit in die ZIP-Sicherung (Ordner „Vorversionen“)','Galerie: alles gleich breit, in der Großansicht mit Pfeilen oder Wischen zwischen den Fotos wechseln, Schließen mit dem X oben rechts – auch beim Sequenz-Vollbild']],
  ['3.4','06.12.2026',['Fehler behoben: Ist alles erledigt, ist auf der Startseite jetzt auch „Foto“ abgehakt','Fehler behoben: Nach dem Neustart der App war „Bauen“ wieder offen, obwohl die Fotos schon gemacht waren','Die Heute-Karte bleibt immer gleich hoch und blendet weich über; „Galerie“ und „Einstellungen“ sind so breit wie die Karte','„Fotoalbum“ heißt jetzt „Galerie“: Umschalter Vorne/Hinten neben dem Titel, Sequenz als breites Bild mit weißem Play-Dreieck, größere Tagesfotos; Vollbild und Großansicht zoomen weich aus dem Bild auf','Nächsten Tag vorbereiten: ohne Plus/Minus; zum Zurücksetzen den Regler nach links schieben (Grün, Grau, Rot), am Anschlag kommt eine Rückfrage','Beutelzuordnung: die Tütenzahl nur bei offener Wichtelwerkstatt ändern – Zahl antippen, bestätigen, dann Plus/Minus','Querformat: Beutel und bedruckte Steine stehen auf einer Linie und sind gleich hoch; auf dem iPad mittig','Einheitliche Rundungen: Karten sind so rund wie ihre Knöpfe plus Innenabstand']],
  ['3.3','05.12.2026',['Das ganze Haus als 3D-Modell in Apple AR: im Fotoalbum die Karte „Das ganze Haus“ – antippen stellt das Modell in Originalgröße auf den Tisch','Mit fünf einfachen Figuren: Kevin, Harry, Marv, Kate und der alte Marley mit Schneeschaufel','In der Wichtelwerkstatt unter Fotos der Schalter „Ganzes Haus in AR“; nach Tag 24 schaltet er sich von selbst ein, sobald alle Fotos gemacht sind','Nur auf iPhone und iPad; das Modell lädt beim ersten Öffnen (etwa 18 MB)','Die Sticker am Modell folgen, sobald die Beutelabschnitte aus Studio da sind']],
  ['3.2','05.12.2026',['Neue Beutelansicht: das Beutelsymbol aus der Anleitung mit Nummer, bei mehreren Tüten „×2“ oder „×3“','Dazu die Sticker des Tages auf dem Bogen in 3D, rot markiert – oder mit „Bedruckte Steine“ die Teile selbst in 3D, wie in der Anleitung; die Tür mit Poster und „KEEP OUT“ dreht sich','Die Ansicht kommt jetzt immer vor der Anleitung, mit dem Knopf „Zur Anleitung“ – auch an Tagen ohne Sticker','Beutelzuordnung neu: heute gold hervorgehoben, erledigte Tage ausgegraut, Antippen öffnet den Beutel; die gelbe Markierung für mehrere Tüten entfällt','„Nächsten Tag vorbereiten“ zeigt dieselbe Ansicht für den nächsten Tag','Tüten je Beutel ändern: Minus und Plus direkt in der Beutelansicht, nur bei offener Wichtelwerkstatt','Sticker 32 heißt jetzt richtig „Makkaroni-Packung“','Querformat: Beutel und Teile nebeneinander','Die 3D-Bilder werden beim ersten Ansehen geladen und sind danach offline da']],
@@ -1276,9 +1305,17 @@ function showCard(){
   $('cBag').textContent=d?'Heute: Beutel '+bagFor(d):'Schon bereit!';
   const tx=d?textFor(d):{p:pre}; $('cText').textContent=tx.p;
   const ul=$('cList'); ul.innerHTML=''; (tx.list||[]).forEach(s=>{const li=document.createElement('li');li.textContent=s;ul.appendChild(li);});
-  setPdf($('cPdf'),d); updateCardStk(d);
-  const c=$('card'); c.classList.remove('mini'); c.classList.add('show'); clearTimeout(cardT); cardT=setTimeout(()=>c.classList.add('mini'),5000);
+  setPdf($('cPdf'),d); updateCardStk(d); $('cMiss').hidden=true;
+  const c=$('card'); c.classList.remove('mini'); c.classList.add('show'); clearTimeout(cardT); cardT=setTimeout(()=>{ if($('cMiss').hidden) c.classList.add('mini'); },5000);
+  checkMissing(d);
 }
+// 3.5: Fehlen beim Vortag noch Fotos, nach dem Scannen darauf hinweisen – vor dem Bauen sieht das Haus noch aus wie gestern
+let missDay=0;
+async function checkMissing(d){ missDay=0; if(!d||d<2||sel.value!=='auto') return; const p=d-1; let skip=false; try{ skip=sessionStorage.getItem('ak-miss-skip')===String(p); }catch(e){} if(skip) return;
+  try{ gal.all=await phAll(); }catch(e){ return; } const miss=galMissing(p); if(!miss.length||chosenDay()!==d) return;
+  missDay=p; $('cMissTxt').textContent=`Von Tag ${p} fehlt noch das Foto. Nachholen vor dem Weiterbauen?`; $('cMiss').hidden=false; $('card').classList.remove('mini'); clearTimeout(cardT); }
+$('cMissSkip').onclick=()=>{ try{ sessionStorage.setItem('ak-miss-skip',String(missDay)); }catch(e){} $('cMiss').hidden=true; };
+$('cMissGo').onclick=async()=>{ const p=missDay; if(!p) return; $('cMiss').hidden=true; goMenu(); try{ gal.all=await phAll(); }catch(e){} startShotsSafe(p,shotSteps(p,galMissing(p)),{ret:'start'}); };
 let cardT=0;
 $('card').addEventListener('click',e=>{ if(e.target.closest('button,a')) return; const c=$('card'); c.classList.toggle('mini'); clearTimeout(cardT); if(!c.classList.contains('mini')) cardT=setTimeout(()=>c.classList.add('mini'),8000); });
 function celebrate(){
@@ -1539,12 +1576,20 @@ $('againBtn').onclick=()=>{ unlockAudio(); celebrating=false; $('card').classLis
 $('backBtn').onclick=goMenu;
 // Direkt aus dem QR-Code geöffnet: Hinweis anzeigen
 // ---------- Baufortschritt: Fotos, Diashow, Video, Sicherung ----------
-const PH_DB='ak-fotos', PH_STORE='fotos', ROUND_N=12;
+const PH_DB='ak-fotos', PH_STORE='fotos', ALT_STORE='vorversionen', ROUND_N=12;
 let phDB=null;
-function phOpen(){ if(phDB) return Promise.resolve(phDB); return new Promise((res,rej)=>{ const r=indexedDB.open(PH_DB,2); r.onupgradeneeded=()=>{ const db=r.result; if(!db.objectStoreNames.contains(PH_STORE)) db.createObjectStore(PH_STORE,{keyPath:'key'}); if(!db.objectStoreNames.contains('misc')) db.createObjectStore('misc',{keyPath:'key'}); }; r.onsuccess=()=>{ phDB=r.result; res(phDB); }; r.onerror=()=>rej(r.error); }); }
+function phOpen(){ if(phDB) return Promise.resolve(phDB); return new Promise((res,rej)=>{ const r=indexedDB.open(PH_DB,3); r.onupgradeneeded=()=>{ const db=r.result; if(!db.objectStoreNames.contains(PH_STORE)) db.createObjectStore(PH_STORE,{keyPath:'key'}); if(!db.objectStoreNames.contains('misc')) db.createObjectStore('misc',{keyPath:'key'}); if(!db.objectStoreNames.contains(ALT_STORE)) db.createObjectStore(ALT_STORE,{keyPath:'key'}); }; r.onsuccess=()=>{ phDB=r.result; res(phDB); }; r.onerror=()=>rej(r.error); }); }
 async function phAll(){ const db=await phOpen(); return new Promise((res,rej)=>{ const q=db.transaction(PH_STORE).objectStore(PH_STORE).getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
 async function phPut(rec){ const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); t.objectStore(PH_STORE).put(rec); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
 async function phDel(keys){ if(!keys.length) return; const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); keys.forEach(k=>t.objectStore(PH_STORE).delete(k)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+// 3.5: Vorversionen – pro Foto-Schlüssel die zuletzt ersetzte Version (eigener Speicher, damit Galerie und Diashow sie nicht sehen)
+async function stAll(st){ const db=await phOpen(); return new Promise((res,rej)=>{ const q=db.transaction(st).objectStore(st).getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
+async function stPut(st,recs){ const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(st,'readwrite'); recs.forEach(r=>t.objectStore(st).put(r)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+async function stDel(st,keys){ if(!keys.length) return; const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(st,'readwrite'); keys.forEach(k=>t.objectStore(st).delete(k)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+const altAll=()=>stAll(ALT_STORE);
+async function keepAlt(recs){ if(!recs.length) return; const alts=await altAll(); // eine Vorversion pro Tag und Ansicht: ältere gleicher Art fallen weg
+  const drop=alts.filter(a=>recs.some(r=>a.day===r.day&&a.kind===r.kind)).map(a=>a.key);
+  await stDel(ALT_STORE,drop); await stPut(ALT_STORE,recs.map(r=>({...r,replacedAt:Date.now()}))); }
 const phKey=(d,kind,nr)=>`tag-${pad(d)}-${kind}${kind==='rund'?'-'+pad(nr):''}`;
 const phName=r=>`Adventskiste_Tag${pad(r.day)}_Beutel${pad(bagFor(r.day))}_${r.kind==='vorne'?'1-vorne':r.kind==='hinten'?'2-hinten':'3-rund-'+pad(r.nr)}.jpg`;
 const phDesc=r=>`Adventskiste;Tag=${pad(r.day)};Beutel=${pad(bagFor(r.day))};Ansicht=${r.kind};Nr=${pad(r.nr||0)}`;
@@ -1620,8 +1665,8 @@ function shotScreen(){ const kind=shot.steps[shot.i], d=shot.day, total=shot.ste
   else { $('shotTitle').textContent=`Tag ${d} · Foto ${shot.i+1} von ${total}: ${KIND_TXT[kind]}`;
     $('shotHint').textContent='Schön wird das Video, wenn ihr jeden Tag von derselben Stelle fotografiert – richtet das Bild am Geisterbild vom Vortag aus.'; $('roundRow').style.display='none'; }
   setGhost(kind); $('ghostBtn').textContent=shot.ghostOn?'Geisterbild aus':'Geisterbild an'; }
-async function startShots(d,steps){ motionOn(); document.body.classList.add('photo'); showScreen(''); $('hud').style.display='none';
-  shot={day:d,steps,i:0,nr:0,blob:null,ghostOn:shot.ghostOn!==false,roundCleared:false};
+async function startShots(d,steps,opt={}){ motionOn(); document.body.classList.add('photo'); showScreen(''); $('hud').style.display='none';
+  shot={day:d,steps,i:0,nr:0,blob:null,ghostOn:shot.ghostOn!==false,roundCleared:false,ret:opt.ret||''};
   $('shotUI').style.display='flex'; try{ await camOn(); mode='photo'; shotScreen(); layoutShot(); clearInterval(shotTick); shotTick=setInterval(layoutShot,200); }catch(e){ endShots(); $('camNote').textContent='Kamera nicht verfügbar – Fotos gehen nur mit Kamera.'; } }
 function endShots(){ clearInterval(shotTick); $('shotFrame').style.display='none'; $('cam').removeAttribute('style'); ['ghost','shotPrev'].forEach(id=>$(id).removeAttribute('style'));
   $('shotUI').style.display='none'; $('ghost').hidden=true; $('shotPrev').hidden=true; document.body.classList.remove('photo');
@@ -1630,10 +1675,11 @@ async function grabFrame(){ const v=$('cam'), k=Math.min(1,1600/Math.max(v.video
   c.getContext('2d').drawImage(v,0,0,c.width,c.height); const rot=devRot(); return {blob:await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),rot}; }
 async function saveShot(blob,kind,nr){ const rec={key:phKey(shot.day,kind,nr),day:shot.day,kind,nr:nr||0,ts:Date.now()};
   const u8=new Uint8Array(await blob.arrayBuffer()); rec.blob=new Blob([withExif(u8,phDesc(rec),exifDate(rec.ts))],{type:'image/jpeg'});
+  if(kind!=='rund'){ const old=(await phAll()).find(r=>r.key===rec.key); if(old) await keepAlt([old]); }
   await phPut(rec); try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} }
-async function nextStep(){ shot.i++; shot.nr=0; if(shot.i>=shot.steps.length){ endShots(); const st=shot.steps; openGallery({day:shot.day,side:st.includes('vorne')?'vorne':st[0],msg:`Gespeichert! Tag ${shot.day} ist im Baufortschritt.`}); return; } shotScreen(); }
+async function nextStep(){ shot.i++; shot.nr=0; if(shot.i>=shot.steps.length){ endShots(); const st=shot.steps; if(shot.ret==='start'){ showScreen('start'); renderToday(); return; } openGallery({day:shot.day,side:st.includes('vorne')?'vorne':st[0],msg:`Gespeichert! Tag ${shot.day} ist in der Galerie.`}); return; } shotScreen(); }
 $('shutBtn').onclick=async()=>{ const kind=shot.steps[shot.i]; const g=await grabFrame(), blob=g.blob; if(!blob) return;
-  if(kind==='rund'){ if(!shot.roundCleared){ const all=await phAll(); await phDel(all.filter(r=>r.day===shot.day&&r.kind==='rund').map(r=>r.key)); shot.roundCleared=true; }
+  if(kind==='rund'){ if(!shot.roundCleared){ const all=await phAll(), old=all.filter(r=>r.day===shot.day&&r.kind==='rund'); await keepAlt(old); await phDel(old.map(r=>r.key)); shot.roundCleared=true; }
     await saveShot(await rotBlob(blob,g.rot),'rund',shot.nr+1); shot.nr++; flash(); if(shot.nr>=ROUND_N) nextStep(); else shotScreen(); return; }
   shot.blob=blob; shot.rot=g.rot; const p=$('shotPrev'); if(p.dataset.url) URL.revokeObjectURL(p.dataset.url); p.dataset.url=URL.createObjectURL(blob); p.src=p.dataset.url; p.hidden=false; $('ghost').hidden=true;
   $('shotLive').style.display='none'; $('shotReview').style.display='flex'; $('shotHint').textContent='Gefällt euch das Foto? Sonst einfach wiederholen.'; };
@@ -1643,7 +1689,57 @@ $('shotRetake').onclick=()=>{ shot.blob=null; shotScreen(); };
 $('roundUndo').onclick=async()=>{ if(shot.nr>0){ await phDel([phKey(shot.day,'rund',shot.nr)]); shot.nr--; shotScreen(); } };
 $('roundDone').onclick=()=>nextStep();
 $('ghostBtn').onclick=()=>{ shot.ghostOn=!shot.ghostOn; setGhost(shot.steps[shot.i]); $('ghostBtn').textContent=shot.ghostOn?'Geisterbild aus':'Geisterbild an'; };
-$('shotCancel').onclick=()=>{ endShots(); openGallery({day:shot.day}); };
+$('shotCancel').onclick=()=>{ endShots(); if(shot.ret==='start'){ showScreen('start'); renderToday(); } else openGallery({day:shot.day}); };
+// 3.5: Rückfrage, bevor vorhandene Fotos ersetzt werden (die alten bleiben als Vorversion)
+async function startShotsSafe(d,steps,opt){ let all=[]; try{ all=await phAll(); }catch(e){}
+  const has=steps.some(k=>k==='rund'?all.some(r=>r.day===d&&r.kind==='rund'):all.some(r=>r.key===phKey(d,k)));
+  if(has&&!(await askConfirm(`Fotos von Tag ${d} ersetzen?`,'Die bisherigen Fotos bleiben als Vorversion erhalten. Zurückholen geht in der Wichtelwerkstatt unter Fotos → Fotos verwalten.','Ersetzen','gold'))) return false;
+  startShots(d,steps,opt); return true; }
+// 3.5: Ein Foto gehört zum gescannten und gebauten Tag ohne Foto – nicht zur Uhrzeit. Ist heute noch nicht gescannt und fehlt beim zuletzt gescannten Tag das Foto, gilt dieser Tag.
+function lastOpenedDay(){ try{ return +((localStorage.getItem('ak-opened')||'').split('|')[1])||0; }catch(e){ return 0; } }
+function photoTarget(){ const d=chosenDay(); if(!d||sel.value!=='auto') return d; let scanned=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); }catch(e){}
+  if(scanned) return d; const p=lastOpenedDay(); return p&&p<d&&galMissing(p).length?p:d; }
+const shotSteps=(d,miss)=>miss.length?miss:(d===24?['vorne','hinten','rund']:['vorne','hinten']);
+// --- 3.5: Fotos verwalten – anderem Tag zuordnen, Vorversionen zurückholen ---
+const fmtWhen=t=>{ const d=new Date(t); return isNaN(d)?'':`${pad(d.getDate())}.${pad(d.getMonth()+1)}., ${pad(d.getHours())}:${pad(d.getMinutes())} Uhr`; };
+const kindsTxt=L=>{ const k=['vorne','hinten','rund'].filter(x=>L.some(r=>r.kind===x)); return k.map(x=>SIDE_WORD[x]).join(', ')+(k.includes('rund')?` (${L.filter(r=>r.kind==='rund').length})`:''); };
+let phmUrls=[], phmOpen=0;
+function phmThumb(r){ const u=URL.createObjectURL(r.blob); phmUrls.push(u); return u; }
+async function openPhm(){ showScreen('phm'); await renderPhm(); }
+async function renderPhm(){ phmUrls.forEach(u=>URL.revokeObjectURL(u)); phmUrls=[]; let all=[], alts=[]; try{ all=await phAll(); alts=await altAll(); }catch(e){}
+  const byDay=L=>{ const m=new Map(); L.forEach(r=>{ if(!m.has(r.day)) m.set(r.day,[]); m.get(r.day).push(r); }); return [...m.entries()].sort((a,b)=>a[0]-b[0]); };
+  const pick=L=>L.find(r=>r.kind==='vorne')||L[0];
+  const days=$('phmDays'); days.innerHTML='';
+  const dl=byDay(all); if(!dl.length){ days.innerHTML='<div class="phmEmpty">Noch keine Fotos auf diesem Gerät.</div>'; }
+  dl.forEach(([d,L])=>{ const row=document.createElement('div'); row.className='phmRow'; row.innerHTML='<img alt=""><span class="lb"></span><button class="ghost" type="button">Verschieben</button>';
+    row.querySelector('img').src=phmThumb(pick(L)); row.querySelector('.lb').innerHTML=`Tag ${d} · Beutel ${bagFor(d)}<small>${kindsTxt(L)}</small>`;
+    const btn=row.querySelector('button'); btn.setAttribute('aria-expanded',phmOpen===d?'true':'false'); btn.setAttribute('aria-label',`Fotos von Tag ${d} einem anderen Tag zuordnen`); btn.onclick=()=>{ phmOpen=phmOpen===d?0:d; renderPhm(); }; days.appendChild(row);
+    if(phmOpen===d){ const mv=document.createElement('div'); mv.className='phmMove';
+      mv.innerHTML=`<label for="phmSel">Zu</label><select id="phmSel">${Array.from({length:24},(_,i)=>i+1).filter(x=>x!==d).map(x=>`<option value="${x}"${x===d-1?' selected':''}>Tag ${x}${all.some(r=>r.day===x)?' (belegt)':''}</option>`).join('')}</select><button class="gold" type="button">Verschieben</button>`;
+      mv.querySelector('button').onclick=async()=>{ const to=+mv.querySelector('select').value, busy=all.some(r=>r.day===to);
+        if(!(await askConfirm(`Fotos zu Tag ${to} verschieben?`,busy?`Die Fotos von Tag ${d} kommen zu Tag ${to}. Die bisherigen Fotos von Tag ${to} werden zur Vorversion.`:`Die Fotos von Tag ${d} kommen zu Tag ${to}.`,'Verschieben','gold'))) return;
+        await movePhotos(d,to); phmOpen=0; renderPhm(); };
+      days.appendChild(mv); } });
+  const box=$('phmAlts'); box.innerHTML='';
+  const al=byDay(alts); if(!al.length){ box.innerHTML='<div class="phmEmpty">Keine Vorversionen – es wurde noch nichts ersetzt.</div>'; }
+  al.forEach(([d,L])=>{ const row=document.createElement('div'); row.className='phmRow'; row.innerHTML='<img alt=""><span class="lb"></span><button class="ghost" type="button">Zurückholen</button>';
+    row.querySelector('img').src=phmThumb(pick(L)); const when=Math.max(...L.map(r=>r.replacedAt||0));
+    row.querySelector('.lb').innerHTML=`Tag ${d} · ${kindsTxt(L)}<small>ersetzt am ${fmtWhen(when)}</small>`;
+    row.querySelector('button').onclick=async()=>{ if(!(await askConfirm(`Vorversion von Tag ${d} zurückholen?`,'Die jetzigen Fotos dieses Tages werden dafür zur Vorversion – es geht nichts verloren.','Zurückholen','gold'))) return;
+      await restoreAlt(d); renderPhm(); };
+    box.appendChild(row); }); }
+async function retag(r,day){ const n={...r,day,key:phKey(day,r.kind,r.nr)}; try{ const u8=new Uint8Array(await r.blob.arrayBuffer()); n.blob=new Blob([withExif(u8,phDesc(n),exifDate(r.ts))],{type:'image/jpeg'}); }catch(e){} delete n.replacedAt; return n; }
+async function movePhotos(from,to){ const all=await phAll(), src=all.filter(r=>r.day===from); if(!src.length) return;
+  const kinds=new Set(src.map(r=>r.kind)), hit=all.filter(r=>r.day===to&&kinds.has(r.kind));
+  await keepAlt(hit); await phDel(hit.map(r=>r.key));
+  const moved=[]; for(const r of src) moved.push(await retag(r,to)); await stPut(PH_STORE,moved); await phDel(src.map(r=>r.key)); }
+async function restoreAlt(day){ const alts=(await altAll()).filter(r=>r.day===day); if(!alts.length) return; const kinds=new Set(alts.map(r=>r.kind));
+  const cur=(await phAll()).filter(r=>r.day===day&&kinds.has(r.kind));
+  await stDel(ALT_STORE,alts.map(r=>r.key)); await phDel(cur.map(r=>r.key));
+  if(cur.length) await stPut(ALT_STORE,cur.map(r=>({...r,replacedAt:Date.now()})));
+  await stPut(PH_STORE,alts.map(r=>{ const n={...r}; delete n.replacedAt; return n; })); }
+$('phmBtn').onclick=()=>openPhm();
+$('phmBack').onclick=()=>{ phmUrls.forEach(u=>URL.revokeObjectURL(u)); phmUrls=[]; openSettings(); };
 // --- Galerie ---
 const gal={side:'vorne',idx:0,all:[],seqUrl:null,dayUrl:null,msg:''};
 const SIDE_TXT={vorne:'von vorne',hinten:'von hinten',rund:'rundherum'}, SIDE_WORD={vorne:'Vorne',hinten:'Hinten',rund:'Rundherum'};
@@ -1667,8 +1763,8 @@ function renderDay(){ const list=galList(), r=list[gal.idx];
   $('gEmpty').textContent=r?'':chosenDay()?'Noch keine Fotos – los geht’s mit „Heute fotografieren“.':'Die Galerie startet am 1. Dezember.';
   $('gLbl').textContent=gal.msg||(r?dayLabel(r,list.length):''); gal.msg='';
   $('gPrev').disabled=gal.idx<=0; $('gNext').disabled=gal.idx>=list.length-1; $('gPrev').style.visibility=$('gNext').style.visibility=list.length>1?'':'hidden'; }
-function renderShoot(){ const d=chosenDay(), b=$('gShoot'); if(!d){ b.style.display='none'; return; } b.style.display='';
-  const miss=galMissing(d); b.className=miss.length?'go':'ghost'; b.textContent=miss.length?'Heute fotografieren':'Heute neu fotografieren'; }
+function renderShoot(){ const d=photoTarget(), b=$('gShoot'); if(!d){ b.style.display='none'; return; } b.style.display='';
+  const miss=galMissing(d), today=d===chosenDay(); b.className=miss.length?'go':'ghost'; b.textContent=today?(miss.length?'Heute fotografieren':'Heute neu fotografieren'):(miss.length?`Tag ${d} fotografieren`:`Tag ${d} neu fotografieren`); }
 function galStep(k){ const n=galList().length; const i=Math.max(0,Math.min(n-1,gal.idx+k)); if(i!==gal.idx){ gal.idx=i; renderDay(); } }
 $('gPrev').onclick=()=>galStep(-1); $('gNext').onclick=()=>galStep(1);
 function galSetSide(k){ if(k===gal.side) return; const cur=galList()[gal.idx]; gal.side=k; gal.idx=galPick(cur?cur.day:chosenDay()); renderSeq(); renderDay(); }
@@ -1682,24 +1778,33 @@ function zoomOpen(el,from){ el.style.display='block'; if(reduceMotion()||!el.ani
 function zoomClose(el,to){ const done=()=>{ el.style.display='none'; }; if(reduceMotion()||!el.animate||el.style.display==='none'){ done(); return Promise.resolve(); }
   return el.animate(zoomFrames(to).reverse(),{duration:260,easing:'cubic-bezier(.4,0,.6,1)'}).finished.catch(()=>{}).then(done); }
 $('gSeq').onclick=()=>{ unlockAudio(); if(galList().length) openPlayer('',gal.side,$('gSeq')); };
-$('gShoot').onclick=()=>{ const d=chosenDay(); if(!d) return; const miss=galMissing(d); startShots(d,miss.length?miss:(d===24?['vorne','hinten','rund']:['vorne','hinten'])); };
+$('gShoot').onclick=()=>{ const d=photoTarget(); if(!d) return; startShotsSafe(d,shotSteps(d,galMissing(d))); };
 $('gBack').onclick=()=>{ setUrl('seqUrl',$('gSeqImg'),null); setUrl('dayUrl',$('gDayImg'),null); showScreen('start'); renderToday(); };
 (()=>{ const el=$('gDay'); let p=null;
   el.addEventListener('pointerdown',e=>{ p={x:e.clientX,y:e.clientY}; });
   el.addEventListener('pointerup',e=>{ if(!p) return; const dx=e.clientX-p.x, dy=e.clientY-p.y; p=null;
     if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)) galStep(dx<0?1:-1); else if(Math.hypot(dx,dy)<12) openBig(); });
   el.addEventListener('pointercancel',()=>{ p=null; }); })();
-function openBig(){ const list=galList(), r=list[gal.idx]; if(!r) return; $('gBigImg').src=gal.dayUrl; $('gBigLbl').textContent=dayLabel(r,list.length,true);
-  $('gBigRetake').textContent=r.kind==='rund'?'Finale neu fotografieren':'Neu fotografieren'; zoomOpen($('gBig'),$('gDay')); }
+function bigFill(){ const list=galList(), r=list[gal.idx]; if(!r) return false; $('gBigImg').src=gal.dayUrl; $('gBigLbl').textContent=dayLabel(r,list.length,true);
+  $('gBigRetake').textContent=r.kind==='rund'?'Finale neu fotografieren':'Neu fotografieren'; $('gBigPrev').disabled=gal.idx<=0; $('gBigNext').disabled=gal.idx>=list.length-1;
+  $('gBigPrev').style.visibility=$('gBigNext').style.visibility=list.length>1?'':'hidden'; return true; }
+function openBig(){ if(bigFill()) zoomOpen($('gBig'),$('gDay')); }
+// 3.5: in der Großansicht mit Pfeilen oder Wischen zwischen den Fotos wechseln
+function bigStep(k){ const i=gal.idx; galStep(k); if(gal.idx===i) return; bigFill(); const im=$('gBigImg'); if(im.animate&&!reduceMotion()) im.animate([{opacity:.3,transform:`translateX(calc(-50% + ${k*40}px))`},{opacity:1,transform:'translateX(-50%)'}],{duration:260,easing:'ease-out'}); }
+$('gBigPrev').onclick=()=>bigStep(-1); $('gBigNext').onclick=()=>bigStep(1);
+(()=>{ const el=$('gBigImg'); let p=null; el.style.touchAction='pan-y';
+  el.addEventListener('pointerdown',e=>{ p={x:e.clientX,y:e.clientY}; });
+  el.addEventListener('pointerup',e=>{ if(!p) return; const dx=e.clientX-p.x, dy=e.clientY-p.y; p=null; if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)) bigStep(dx<0?1:-1); });
+  el.addEventListener('pointercancel',()=>{ p=null; }); })();
 $('gBigRot').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; const b=$('gBigRot'); b.disabled=true;
   try{ const nb=await rotBlob(r.blob,270), u8=new Uint8Array(await nb.arrayBuffer()); const rec={...r,blob:new Blob([withExif(u8,phDesc(r),exifDate(r.ts))],{type:'image/jpeg'})};
     await phPut(rec); gal.all=await phAll(); renderSeq(); renderDay(); $('gBigImg').src=gal.dayUrl; }catch(e){} b.disabled=false; };
 $('gBigClose').onclick=()=>{ zoomClose($('gBig'),$('gDay')); };
-$('gBigRetake').onclick=()=>{ const r=galList()[gal.idx]; if(!r) return; $('gBig').style.display='none'; startShots(r.day,[r.kind]); };
+$('gBigRetake').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; if(await startShotsSafe(r.day,[r.kind])) $('gBig').style.display='none'; };
 $('progBtn').onclick=()=>{ unlockAudio(); openGallery(); };
 $('albumBtn').onclick=()=>{ unlockAudio(); openGallery(); };
 $('buildBtn').onclick=()=>{ const d=chosenDay(); if(d&&HAS_PDF) openBag(d,'build'); };
-$('photoBtn').onclick=async()=>{ const d=chosenDay(); if(!d) return; unlockAudio(); try{ gal.all=await phAll(); }catch(e){ gal.all=[]; } const miss=galMissing(d); startShots(d,miss.length?miss:(d===24?['vorne','hinten','rund']:['vorne','hinten'])); };
+$('photoBtn').onclick=async()=>{ unlockAudio(); try{ gal.all=await phAll(); }catch(e){ gal.all=[]; } const d=photoTarget(); if(!d) return; startShotsSafe(d,shotSteps(d,galMissing(d))); };
 
 // --- Diashow ---
 let pv={frames:[],t0:0,raf:0,playing:false,rec:null,video:null,side:'vorne'};
@@ -1760,17 +1865,22 @@ $('bkBtn').onclick=async()=>{ // 1. Tipp: Sicherung erstellen, 2. Tipp: teilen (
     const u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); return; }
   const all=(await phAll()).sort((a,b)=>phName(a).localeCompare(phName(b))), reqs=getReqs(); if(!all.length&&!reqs.length){ $('phStatus').textContent='Noch keine Fotos zum Sichern.'; return; }
   $('phStatus').textContent='Sicherung wird erstellt …'; const files=[]; for(const r of all) files.push({name:phName(r),ts:r.ts,data:new Uint8Array(await r.blob.arrayBuffer())});
+  let alts=[]; try{ alts=await altAll(); }catch(e){} for(const r of alts) files.push({name:'Vorversionen/'+phName(r),ts:r.replacedAt||r.ts,data:new Uint8Array(await r.blob.arrayBuffer())}); // 3.5
   if(reqs.length) files.push({name:'Adventskiste_Requests.json',ts:Date.now(),data:new TextEncoder().encode(JSON.stringify({app:'adventskiste',requests:reqs},null,1))});
   const d=new Date(); bkFile=new File([makeZip(files)],`Adventskiste_Fotos_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.zip`,{type:'application/zip'});
-  $('bkLb').textContent='Sicherung teilen'; $('phStatus').textContent=`${all.length} Fotos${reqs.length?` und ${reqs.length} Requests`:''} bereit – jetzt „Sicherung teilen“ tippen (z. B. „In Dateien sichern“).`; };
+  $('bkLb').textContent='Sicherung teilen'; $('phStatus').textContent=`${all.length} Fotos${alts.length?` (+${alts.length} Vorversionen)`:''}${reqs.length?` und ${reqs.length} Requests`:''} bereit – jetzt „Sicherung teilen“ tippen (z. B. „In Dateien sichern“).`; };
 $('imBtn').onclick=()=>$('imFile').click();
 $('imFile').onchange=async()=>{ const fl=[...$('imFile').files]; $('imFile').value=''; if(!fl.length) return; $('phStatus').textContent='Importiere …'; let ok=0, skip=0, rq=0;
-  const take=async(name,u8,ts)=>{ const id=parseId(readExifDesc(u8))||parseId(name); if(!id||id.day<1||id.day>24){ skip++; return; }
-    const rec={key:phKey(id.day,id.kind,id.nr),day:id.day,kind:id.kind,nr:id.kind==='rund'?(id.nr||1):0,ts:ts||Date.now(),blob:new Blob([u8],{type:'image/jpeg'})}; await phPut(rec); ok++; };
+  let have=[]; try{ have=await phAll(); }catch(e){} let alt=0;
+  const take=async(name,u8,ts,isAlt)=>{ const id=parseId(readExifDesc(u8))||parseId(name); if(!id||id.day<1||id.day>24){ skip++; return; }
+    const rec={key:phKey(id.day,id.kind,id.nr),day:id.day,kind:id.kind,nr:id.kind==='rund'?(id.nr||1):0,ts:ts||Date.now(),blob:new Blob([u8],{type:'image/jpeg'})};
+    if(isAlt){ await stPut(ALT_STORE,[{...rec,replacedAt:ts||Date.now()}]); alt++; return; } // 3.5: Vorversionen aus der Sicherung
+    const old=have.find(r=>r.key===rec.key); if(old&&old.blob.size!==rec.blob.size) await keepAlt([old]); // 3.5: ersetzte Fotos werden Vorversion
+    await phPut(rec); ok++; };
   for(const f of fl){ const u8=new Uint8Array(await f.arrayBuffer());
-    if(u8[0]===0x50&&u8[1]===0x4B){ for(const e of await readZip(u8)){ if(/\.jpe?g$/i.test(e.name)) await take(e.name.split('/').pop(),e.data); else if(/Requests\.json$/i.test(e.name)){ try{ rq+=mergeReqs(JSON.parse(new TextDecoder().decode(e.data)).requests); }catch(err){} } } }
+    if(u8[0]===0x50&&u8[1]===0x4B){ for(const e of await readZip(u8)){ if(/\.jpe?g$/i.test(e.name)) await take(e.name.split('/').pop(),e.data,0,/(^|\/)Vorversionen\//i.test(e.name)); else if(/Requests\.json$/i.test(e.name)){ try{ rq+=mergeReqs(JSON.parse(new TextDecoder().decode(e.data)).requests); }catch(err){} } } }
     else if(u8[0]===0xFF&&u8[1]===0xD8) await take(f.name,u8,f.lastModified); else skip++; }
-  await phStatusText(); $('phStatus').textContent=`${ok} Fotos importiert${rq?`, ${rq} Requests übernommen`:''}${skip?`, ${skip} nicht erkannt`:''}. `+$('phStatus').textContent; };
+  await phStatusText(); $('phStatus').textContent=`${ok} Fotos importiert${alt?`, ${alt} Vorversionen`:''}${rq?`, ${rq} Requests übernommen`:''}${skip?`, ${skip} nicht erkannt`:''}. `+$('phStatus').textContent; };
 
 // ---------- Requests (wie in der Arbeitszeit-App) + Sync über GitHub ----------
 // ak-requests = [{ id, t:Text, c:angelegt, u:geändert, d:gelöscht (Löschmarke), s:Status neu|geplant|umgesetzt|geparkt, v:Version, n:Notiz, sm:Status geändert }]

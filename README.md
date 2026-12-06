@@ -69,13 +69,15 @@ In der Galerie die Karte „Das ganze Haus – In AR auf den Tisch stellen“: �
 
 ### Galerie (vorher Fotoalbum, davor Baufortschritt)
 
-- **Galerie:** Oben neben dem Titel der Umschalter „Vorne / Hinten“ (an Tag 24 auch „Rundherum“), darunter die Sequenz als breites Bild mit weißem Play-Dreieck (Tipp = Vollbild), dann das quadratische Tagesfoto mit dem Tag als Schild, ‹ › oder Wischen. Tipp aufs Tagesbild zeigt es groß mit „Drehen“ und „Neu fotografieren“. Vollbild und Großansicht zoomen weich aus dem angetippten Bild auf und beim Schließen wieder zurück.
+- **Galerie:** Oben neben dem Titel der Umschalter „Vorne / Hinten“ (an Tag 24 auch „Rundherum“), darunter die Sequenz als breites Bild mit weißem Play-Dreieck (Tipp = Vollbild), dann das quadratische Tagesfoto mit dem Tag als Schild, ‹ › oder Wischen. Tipp aufs Tagesbild zeigt es groß mit „Drehen“ und „Neu fotografieren“; dort mit ‹ › oder Wischen zum nächsten Foto (ab 3.5). Vollbild und Großansicht zoomen weich aus dem angetippten Bild auf, schließen mit dem X oben rechts und zoomen wieder zurück. Alle Elemente der Galerie sind gleich breit (ab 3.5).
 - **Format:** Angezeigt und ins Video übernommen wird die quadratische Bildmitte; das Original bleibt gespeichert. Quer fotografierte Bilder werden über den Lagesensor automatisch aufrecht gespeichert.
 - **Fotos:** Nach dem Bauen auf der Startseite „Foto vom Tag“ (oder in der Galerie „Heute fotografieren“) tippen → Foto schräg von vorne → Foto schräg von hinten (jeweils „Übernehmen“ oder „Wiederholen“). Das Geisterbild vom Vortag hilft, dieselbe Perspektive zu treffen.
 - **Tag 24:** danach 12 Fotos rundherum – das Modell bleibt stehen, nach jedem Foto ein Stück weitergehen.
-- **Ansehen:** Sequenz oben antippen. Im Vollbild: „Nochmal“, „Als Video speichern“ → „Video teilen“, „Zurück zur Galerie“.
-- **Verpasster Tag:** In der Wichtelwerkstatt per „Tag wählen“ auf den Tag springen und nachfotografieren.
-- **Sichern/Übertragen:** Einstellungen → „Fotos sichern“ (ZIP, z. B. „In Dateien sichern“) bzw. „Fotos importieren“ auf dem anderen Gerät. Dateinamen und EXIF-Beschreibung enthalten Tag, Beutel und Ansicht, damit die Reihenfolge immer rekonstruierbar ist.
+- **Ansehen:** Sequenz oben antippen. Im Vollbild: „Nochmal“, „Als Video speichern“ → „Video teilen“, zurück zur Galerie mit dem X oben rechts.
+- **Welcher Tag (ab 3.5):** Ein Foto gehört zum gescannten und gebauten Tag ohne Foto, nicht zur Uhrzeit. Ist der neue Tag noch nicht gescannt und fehlt beim zuletzt gescannten Tag das Foto, fotografiert die App für diesen Tag („Tag 4 fotografieren“).
+- **Verpasster Tag (ab 3.5):** Nach dem Scannen fragt die App, wenn vom Vortag das Foto fehlt: „Jetzt nachholen“ (vor dem Bauen sieht das Haus noch aus wie gestern; danach geht es normal weiter) oder „Ohne Foto weiter“. Sonst in der Wichtelwerkstatt per „Tag wählen“ nachfotografieren.
+- **Ersetzen und Vorversionen (ab 3.5):** Vor dem Ersetzen vorhandener Fotos kommt eine Rückfrage. Pro Tag und Ansicht bleibt die zuletzt ersetzte Version erhalten. Wichtelwerkstatt → Fotos → „Fotos verwalten“: Fotos einem anderen Tag zuordnen (ein belegter Zieltag wird zur Vorversion) und Vorversionen zurückholen (die jetzigen Fotos werden dafür zur Vorversion).
+- **Sichern/Übertragen:** Einstellungen → „Fotos sichern“ (ZIP, z. B. „In Dateien sichern“) bzw. „Fotos importieren“ auf dem anderen Gerät. Ab 3.5 enthält die Sicherung die Vorversionen im Ordner „Vorversionen“; beim Import werden ersetzte Fotos zur Vorversion. Dateinamen und EXIF-Beschreibung enthalten Tag, Beutel und Ansicht, damit die Reihenfolge immer rekonstruierbar ist.
 
 ### Deckel einmessen
 
@@ -122,7 +124,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.4**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.5**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 
