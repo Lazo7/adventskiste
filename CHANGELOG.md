@@ -55,7 +55,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-06
 
 ### Version 3.4 – Design und Fehler
-<sub>Commit folgt</sub>
+<sub>Commit [`ca06be9`](https://github.com/Lazo7/adventskiste/commit/ca06be92e883204ea645c7800c651423cd69ae29)</sub>
 
 Erste von zwei Lieferungen der Korrektur- und Bugfix-Runde (3.5 bringt die Fotofunktion). Gesammelt aus Lazos Screenshots „Bild 1–10“, Entwurf und Freigabe über das Mockup „Design und Fehler 3.4“.
 
