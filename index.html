@@ -45,7 +45,7 @@ select option{color:#000}
 #scanX{position:absolute;top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));z-index:6;display:flex;align-items:center;gap:8px;height:48px;padding:0 20px 0 14px;background:#0B1C36d1;color:#fff;font-size:16px}
 #scanX svg{width:20px;height:20px;flex:none}
 #hud.camoff #scanX,#hud.camoff #hint{display:none}
-.scanCard{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,460px);background:#0B1C36f0;border:1.5px solid var(--gold);border-radius:22px;padding:18px 20px 16px;text-align:center;z-index:7;animation:scanUp .5s cubic-bezier(.2,1.4,.4,1)}
+.scanCard{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,460px);background:#0B1C36f0;border:1.5px solid var(--gold);border-radius:42px;padding:20px 20px 18px;text-align:center;z-index:7;animation:scanUp .5s cubic-bezier(.2,1.4,.4,1)}
 .scanCard[hidden],#camOff[hidden]{display:none}
 .scanCard .day{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:13px}
 .scanCard .bag{font:400 28px/1.1 "Archivo Black",sans-serif;margin:4px 0 6px}
@@ -57,24 +57,27 @@ button.gold{background:var(--gold);color:#0B1C36}
 /* 3.0: Heute-Karte, gruppierte Listen, einheitliche Navigation */
 #start{gap:20px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 .startHead{display:flex;flex-direction:column;align-items:center;gap:6px}
-.todayCard{width:min(100%,460px);box-sizing:border-box;border-radius:22px;border:1.5px solid #F6C3438c;background:#0B1C368c;padding:20px;display:flex;flex-direction:column;gap:16px}
+.todayCard{width:min(100%,460px);box-sizing:border-box;border-radius:50px;border:1.5px solid #F6C3438c;background:#0B1C368c;padding:20px;display:flex;flex-direction:column;gap:16px}
 .tcTop{display:flex;flex-direction:column;gap:2px}
 .tcKick{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:13px}
 .tcHead{font:400 26px/1.15 "Archivo Black",sans-serif;text-wrap:balance}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .steps[hidden],.tcBtns [hidden],#progBtn[hidden]{display:none!important}
 .step{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.6;font-size:14px;font-weight:600}
-.step i{width:40px;height:40px;box-sizing:border-box;border-radius:50%;border:2px solid #ffffff59;display:flex;align-items:center;justify-content:center;font:800 16px Montserrat,sans-serif;font-style:normal}
+.step i{width:40px;height:40px;box-sizing:border-box;border-radius:50%;border:2px solid #ffffff59;transition:background .4s ease,border-color .4s ease,color .4s ease;display:flex;align-items:center;justify-content:center;font:800 16px Montserrat,sans-serif;font-style:normal}
 .step.now{opacity:1;font-weight:800}.step.now i{border-color:#fff;background:#ffffff1f}
 .step.done{opacity:1}.step.done i{background:var(--gold);border-color:var(--gold);color:#0B1C36}
-.tcBtns{display:flex;flex-direction:column;gap:8px}
-.tcBtns button{width:100%}
+.tcBtns{display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:124px}
+.tcBtns button{width:100%;min-height:56px}
 .tcBtns button.go{padding:0 20px}
-.tcDone{opacity:.9}
-#progBtn{min-width:0;display:inline-flex;align-items:center;gap:8px;background:#ffffff14;font-size:15px;padding:0 22px}
+.tcDone,.tcHint{opacity:.9;font-weight:500}
+.tcBtns.fade>*,.tcHead.fade{animation:tcFade .45s ease both}
+@keyframes tcFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#progBtn{width:min(100%,460px);min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#ffffff14;font-size:16px;padding:0 22px;transition:opacity .4s ease,visibility .4s}
+#progBtn.gone{opacity:0;visibility:hidden;pointer-events:none}
 #progBtn svg,#setBtn svg{width:18px;height:18px}
-.startFoot{position:absolute;left:16px;right:16px;bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px}
-#setBtn{width:100%;max-width:560px;min-height:48px;border-radius:14px;background:#ffffff14;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.startFoot{position:absolute;left:24px;right:24px;bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:2px}
+#setBtn{width:100%;max-width:460px;min-height:48px;border-radius:999px;background:#ffffff14;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
 .screen.list{justify-content:flex-start;align-items:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(16px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom));text-align:left;gap:0}
 .page{width:100%;max-width:560px;display:flex;flex-direction:column;gap:24px}
 .page[hidden]{display:none}
@@ -149,7 +152,7 @@ button.danger{background:var(--red);color:#fff}
 #gallery>.navBack,#labelView>.navBack{align-self:flex-start}
 #gallery>.navBack{margin-bottom:4px}
 @keyframes scanUp{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
-#card{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(92vw,460px);background:#0B1C36ee;border:1.5px solid var(--gold);border-radius:22px;padding:18px 20px 16px;text-align:center;transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
+#card{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(92vw,460px);background:#0B1C36ee;border:1.5px solid var(--gold);border-radius:42px;padding:20px 20px 18px;text-align:center;transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
 #card.show{transform:translate(-50%,0)}
 #card .day{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:13px}
 #card .bag{font:400 30px/1.1 "Archivo Black",sans-serif;margin:4px 0 6px}
@@ -172,7 +175,7 @@ button.danger{background:var(--red);color:#fff}
 #ar.vis{opacity:1}
 #ar svg{display:block;width:900px;height:1210px;overflow:visible}
 #ar #arCv{position:absolute;inset:auto;left:0;top:0;width:900px;height:1210px}
-#calUI{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,460px);background:#0B1C36ee;border:1.5px solid var(--gold);border-radius:22px;padding:16px 18px;text-align:center;z-index:5}
+#calUI{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,460px);background:#0B1C36ee;border:1.5px solid var(--gold);border-radius:42px;padding:18px 18px;text-align:center;z-index:5}
 #calText{font-weight:700;margin-bottom:12px}
 #calUI{pointer-events:none;background:#0B1C36d9;transition:opacity .2s}
 #calUI button{pointer-events:auto}
@@ -207,7 +210,7 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
 .pinchg input{width:9em}
 .pinchg input::placeholder{letter-spacing:0}
 #intro{gap:18px;padding:max(28px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
-.introCard{width:min(88vw,400px);background:#0B1C36cc;border:1.5px solid #F6C34388;border-radius:24px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.introCard{width:min(88vw,400px);background:#0B1C36cc;border:1.5px solid #F6C34388;border-radius:46px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .introIcon{font-size:64px;line-height:1}
 .introCard p{margin:0;font-size:17px;line-height:1.45}
 .introDots{display:flex;gap:8px}
@@ -218,7 +221,6 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
 .linkbtn{background:none;color:#ffffffbb;font-weight:700;min-height:44px;text-decoration:underline;text-underline-offset:4px;padding:0 16px}
 .bottomlinks{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:0}
 .verlink{background:none;color:#fff;opacity:.55;font:600 12px Montserrat,sans-serif;min-height:36px;padding:0 16px;letter-spacing:.04em}
-#progBtn{min-width:16em}
 #ghost,#shotPrev{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;pointer-events:none}
 #shotFrame{position:absolute;z-index:5;pointer-events:none;border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);display:none}
 #shotRot{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--gold);color:#0B1C36;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap;display:none}
@@ -233,41 +235,45 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
 #shutBtn:active{transform:scale(.94)}
 #player{position:absolute;inset:0;z-index:7;background:#0B1C36}
 #pvCv{position:absolute;inset:auto;left:50%;top:max(16px,env(safe-area-inset-top),calc((100dvh - 230px - min(100vw,calc(100dvh - 250px)))/2));transform:translateX(-50%);width:min(100vw,calc(100dvh - 250px));height:min(100vw,calc(100dvh - 250px));border-radius:10px}
-.pvPanel{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,480px);background:#0B1C36d9;border:1.5px solid var(--gold);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.pvPanel{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,480px);background:#0B1C36d9;border:1.5px solid var(--gold);border-radius:38px;padding:14px 14px;display:flex;flex-direction:column;gap:8px;text-align:center}
 #pvMsg{font-weight:700;font-size:15px;min-height:1.2em}
 .pvPanel button{min-height:44px;font-size:15px;padding:0 16px}
 body.photo #fx{display:none}
 #prep{z-index:9;background:#0B1C36}
-#gallery{justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));gap:8px;--sq:min(86vw,440px,calc((100dvh - 286px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/2))}
-#gallery h2{font:400 26px/1.1 "Archivo Black",sans-serif;margin:0}
-.gSeq{position:relative;width:var(--sq);height:var(--sq);flex:none;padding:0;border-radius:18px;overflow:hidden;background:#ffffff14;box-shadow:0 0 0 1.5px var(--gold)}
-.gSeq img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72)}
+#gallery{justify-content:flex-start;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));gap:12px;--w:min(calc(100vw - 32px),460px);--sqh:calc(var(--w)*.475);--sq:min(var(--w),calc(100dvh - var(--sqh) - 228px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+#gallery h2{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0}
+.gHead{width:var(--w);display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.gSeg{display:flex;padding:3px;border-radius:999px;background:#ffffff1a}
+.gSeg button{min-height:34px;padding:0 14px;font-size:14px;background:none;color:#fff}
+.gSeg button[aria-pressed="true"]{background:var(--gold);color:#0B1C36}
+.gSeq{position:relative;width:var(--w);height:var(--sqh);flex:none;padding:0;border-radius:20px;overflow:hidden;background:#ffffff14;box-shadow:0 0 0 1.5px var(--gold)}
+.gSeq img{width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block;filter:brightness(.62)}
 .gSeq img:not([src]){visibility:hidden}
-.gPlay{position:absolute;left:50%;top:44%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:#D6202Ce6;box-shadow:0 0 0 3px #fff}
-.gPlay::after{content:"";position:absolute;left:24px;top:18px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
-.gCap{position:absolute;left:0;right:0;bottom:10px;font-weight:800;color:#fff;text-shadow:0 1px 4px #000c}
-.gSide{background:none;color:var(--gold);font:400 24px/1.2 "Archivo Black",sans-serif;min-height:44px;padding:0 24px}
+.gPlay{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -28px;fill:#fff;stroke:#fff;stroke-width:10;stroke-linejoin:round;filter:drop-shadow(0 2px 6px #0007)}
+.gCap{position:absolute;left:16px;bottom:12px;font-weight:800;font-size:15px;color:#fff;text-shadow:0 1px 4px #000c}
 .gDayBox{position:relative;width:var(--sq);height:var(--sq);flex:none;display:flex;align-items:center}
-.gDay{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#ffffff10;touch-action:pan-y;cursor:pointer}
+.gBtns,.arCard{width:var(--w)!important}
+.gDay{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#ffffff10;touch-action:pan-y;cursor:pointer}
 .gDay img{width:100%;height:100%;object-fit:cover;display:block}
 .gDay img:not([src]){display:none}
 .gEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;font-weight:700;opacity:.8}
 .gArrow{position:relative;z-index:2;min-width:48px;min-height:48px;padding:0;border-radius:50%;background:#0B1C36cc;color:#fff;font:700 30px/1 Montserrat,sans-serif;box-shadow:0 0 0 1.5px #ffffff55;margin:0 6px}
 #gNext{margin-left:auto}
 .gArrow:disabled{opacity:.25}
-.gLbl{font-weight:800;min-height:1.3em}
+.gLbl{position:absolute;left:12px;top:12px;z-index:2;max-width:calc(100% - 24px);padding:6px 12px;border-radius:999px;background:#0B1C36cc;font-weight:800;font-size:14px;pointer-events:none}
+.gLbl:empty{display:none}
 .gBtns button{flex:1}
-#gallery.withAr{--sq:min(86vw,440px,calc((100dvh - 386px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/2))}
-.arCard{position:relative;width:min(92vw,460px);min-height:72px;box-sizing:border-box;padding:8px 14px 8px 104px;border:1.5px solid #F6C3438c;border-radius:18px;background:#0B1C3699;display:flex;align-items:center;gap:12px;text-align:left;flex:none}
+#gallery.withAr{--sq:min(var(--w),calc(100dvh - var(--sqh) - 312px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+.arCard{position:relative;width:var(--w);min-height:72px;box-sizing:border-box;padding:8px 14px 8px 104px;border:1.5px solid #F6C3438c;border-radius:24px;background:#0B1C3699;display:flex;align-items:center;gap:12px;text-align:left;flex:none}
 .arCard[hidden]{display:none}
-.arCard a{position:absolute;inset:0;border-radius:18px;z-index:1}
+.arCard a{position:absolute;inset:0;border-radius:24px;z-index:1}
 .arCard a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.arCard img{position:absolute;left:8px;top:8px;bottom:8px;width:84px;height:calc(100% - 16px);object-fit:contain;background:#E9EEF5;border-radius:12px}
+.arCard img{position:absolute;left:8px;top:8px;bottom:8px;width:84px;height:calc(100% - 16px);object-fit:contain;background:#E9EEF5;border-radius:16px}
 .arTx{flex:1;display:flex;flex-direction:column;gap:2px;pointer-events:none}
 .arTx b{font-weight:800;font-size:16px}.arTx small{font-size:13px;opacity:.8}
 .arCard .chev{width:18px;height:18px;flex:none;opacity:.6;pointer-events:none}
 .lrow .lb small{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:1px}
-.gBtns button.go{font-size:17px;padding:0 12px;min-height:52px}
+.gBtns button{min-height:48px}.gBtns button.go{font-size:17px;padding:0 12px;min-height:52px}
 #gBig{position:absolute;inset:0;z-index:8;background:#000}
 #gBig img{position:absolute;left:50%;top:max(20px,calc(env(safe-area-inset-top) + 16px));transform:translateX(-50%);width:min(100vw,calc(100dvh - 290px));height:min(100vw,calc(100dvh - 290px));object-fit:cover}
 #gBigLbl{font-weight:800;margin-bottom:8px}
@@ -277,6 +283,17 @@ body.photo #fx{display:none}
 .prepDone{width:min(92vw,460px);display:flex;flex-direction:column;align-items:center;gap:8px}
 .prepDone[hidden]{display:none}
 .prepDone button.done{background:#2FA36B;color:#fff}
+.prepSlide{position:relative;width:100%;height:64px;border-radius:999px;background:#2E9E5B;overflow:hidden;touch-action:none}
+.prepSlide[hidden],#prepConfirm[hidden]{display:none}
+.psDone{position:absolute;left:20px;top:0;bottom:0;display:flex;align-items:center;gap:10px;text-align:left;font:800 16px/1.15 Montserrat,sans-serif;pointer-events:none}
+.psDone svg{width:22px;height:22px;flex:none}
+.psUndo{position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:800 17px Montserrat,sans-serif;white-space:nowrap;overflow:hidden;opacity:0;pointer-events:none}
+.psKnob{position:absolute;top:4px;left:calc(100% - 60px);width:56px;height:56px;border-radius:50%;background:#fff;color:#2E9E5B;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0005;pointer-events:none}
+.psKnob svg{width:22px;height:22px}
+.prepSlide.snap .psKnob{transition:left .3s cubic-bezier(.2,.8,.2,1)}
+#psRange{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;-webkit-appearance:none;appearance:none}
+#psRange::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:64px}
+#psRange::-moz-range-thumb{width:64px;height:64px;border:0}
 /* 3.2 Beutelzuordnung und Beutelansicht */
 .lrow.bagRow{min-height:60px;padding:8px 14px}
 .bagRow small{display:block;font-size:13px;font-weight:500;opacity:.8;margin-top:1px}
@@ -291,32 +308,41 @@ body.photo #fx{display:none}
 .bvWrap{display:flex;flex-direction:column;gap:16px}
 .bvBag{display:flex;flex-direction:column;gap:12px}
 .bvBag .kicker{font-size:13px;letter-spacing:.1em;padding-left:4px}
-.bvCard{border-radius:22px;border:1.5px solid #F6C3438c;background:#0B1C368c;padding:14px 16px;display:flex;align-items:center;justify-content:center;gap:14px}
+.bvCard{border-radius:36px;border:1.5px solid #F6C3438c;background:#0B1C368c;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.bvRow{display:flex;align-items:center;justify-content:center;gap:12px}
+.bvCard.editing .bvRow{gap:8px}.bvCard.editing .bvSym{width:116px;height:116px}.bvCard.editing .bvSym span{font-size:46px}
+.bvHint{font-size:13px;opacity:.7;text-align:center}
+.bvHint[hidden],.bvDone[hidden],.bvStepBtn[hidden]{display:none}
+.bvDone{min-height:44px;font-size:15px;padding:0 24px}
 .bvSym{position:relative;width:150px;height:150px;flex:none}
 .bvSym img{width:100%;height:100%;display:block}
 .bvSym span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 58px Helvetica,Arial,sans-serif;color:#111;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff,0 0 10px #fff}
-.bvMul{font:400 46px/1 "Archivo Black",sans-serif;color:var(--gold)}
-.bvCard[hidden],.bvMul[hidden],.bvStep[hidden],.bvParts[hidden],#bvGo[hidden]{display:none}
-.bvStep{display:flex;flex-direction:column;gap:8px}
-.bvStep button{width:44px;height:44px;min-height:44px;padding:0;border-radius:999px;background:#ffffff22;color:#fff;font:700 24px Montserrat,sans-serif}
-.bvStep button:disabled{opacity:.35}
-.bvTxt{font-weight:600;font-size:15px;line-height:1.4;text-align:center}
+.bvMul{font:400 46px/1 "Archivo Black",sans-serif;color:var(--gold);background:none;min-height:64px;padding:0 10px;border-radius:999px;transition:background .3s ease}
+.bvMul:disabled{cursor:default;opacity:1}
+.bvMul.tap{background:#F6C34321}
+.bvMul.edit{background:#F6C34342}
+.bvCard[hidden],.bvMul[hidden],.bvParts[hidden],#bvGo[hidden]{display:none}
+.bvStepBtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:999px;background:#ffffff22;color:#fff;font:700 24px Montserrat,sans-serif}
+.bvStepBtn:disabled{opacity:.35}
+.bvTxt{font-weight:700;font-size:16px;line-height:1.35;text-align:center}
 .bvParts{display:flex;flex-direction:column;gap:10px;min-width:0}
 .bvParts .gh{padding-left:4px}
 .bvPanel{display:flex;flex-direction:column;gap:10px}
-.bvGrid{background:#E9EEF5;border-radius:18px;padding:14px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.bvGrid{background:#E9EEF5;border-radius:28px;padding:14px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
 .bvItem{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;color:#0B1C36}
 .bvPic{height:84px;width:100%;display:flex;align-items:center;justify-content:center}
 .bvPic img{max-width:100%;max-height:100%;object-fit:contain}
 .bvItem b{font-weight:800;font-size:15px}
 .bvItem span{color:#3B4A63;font-size:11px;line-height:1.25;text-align:center;overflow-wrap:anywhere}
-.bvSheet{flex:1;min-width:0;background:#E9EEF5;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;color:#0B1C36}
+.bvSheet{flex:1;min-width:0;background:#E9EEF5;border-radius:28px;padding:12px;display:flex;flex-direction:column;gap:6px;color:#0B1C36}
 .bvSheet img{width:100%;height:auto;max-height:440px;object-fit:contain}
 .bvSheet b{font-weight:800;font-size:14px}.bvSheet span{color:#3B4A63;font-size:13px}
 .bvNone{border-radius:16px;background:#ffffff1a;padding:16px;font-size:15px;line-height:1.4}
 .bvFoot{display:flex;flex-direction:column;align-items:center;gap:10px}
 .bvFoot.stick{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:2}
-@media (orientation:landscape) and (min-width:700px){#bagv .page{max-width:960px}.bvWrap{flex-direction:row;align-items:flex-start}.bvBag{flex:0 0 290px}.bvParts{flex:1}.bvGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.bvPanel.sheets{flex-direction:row;align-items:flex-start}}
+@media (orientation:landscape) and (min-width:700px){#bagv .page{max-width:960px}.bvWrap{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px;row-gap:8px;align-items:stretch}.bvBag,.bvParts{display:contents}.bvBag>div:first-child{grid-column:1;grid-row:1}.bvParts .gh{grid-column:2;grid-row:1;align-self:end;padding-bottom:6px}.bvCard{grid-column:1;grid-row:2}.bvPanel{grid-column:2;grid-row:2}.bvPanel>*{height:100%}.bvGrid{grid-template-columns:repeat(3,minmax(0,1fr));align-content:space-evenly}.bvPanel.sheets{flex-direction:row;align-items:stretch}}
+@media (orientation:landscape) and (max-height:520px){#bagv.screen.list{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}#bagv .page{gap:8px}#bagv .ptitle{font-size:24px}.bvCard{padding:12px}.bvSym{width:96px;height:96px}.bvSym span{font-size:42px}.bvMul{font-size:38px;min-height:52px}.bvTxt{font-size:14px}.bvGrid{padding:10px 12px;gap:4px 8px}.bvPic{height:46px}.bvItem b{font-size:13px}}
+@media (orientation:landscape) and (min-width:1000px) and (min-height:700px){#bagv{justify-content:center}#bagv .page{flex:none}.bvWrap{grid-template-columns:320px minmax(0,1fr);column-gap:24px;row-gap:12px;grid-template-rows:auto minmax(440px,auto)}.bvCard{padding:24px;border-radius:44px}.bvGrid{padding:24px;gap:16px;border-radius:40px}.bvSym{width:160px;height:160px}.bvSym span{font-size:68px}.bvPic{height:104px}.bvItem b{font-size:16px}.bvItem span{font-size:13px}.bvTxt{font-size:18px}}
 .switch{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;width:100%;justify-content:center;min-height:44px}
 .switch input{width:22px;height:22px;accent-color:#F6C343}
 #requests{justify-content:flex-start;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
@@ -404,15 +430,16 @@ button.wide{width:100%}
     <div class="todayCard" id="todayCard">
       <div class="tcTop"><div class="tcKick" id="tcKick"></div><div class="tcHead" id="todayText"></div></div>
       <div class="steps" id="tcSteps" role="list" aria-label="Schritte für heute"><div class="step" role="listitem"><i>1</i>Scannen</div><div class="step" role="listitem"><i>2</i>Bauen</div><div class="step" role="listitem"><i>3</i>Foto</div></div>
-      <div class="tcBtns">
+      <div class="tcBtns" id="tcBtns">
+        <div class="tcHint" id="tcHint" hidden>Zuerst die Kiste scannen.</div>
         <button class="go" id="goBtn">Kiste scannen</button>
         <button class="go" id="buildBtn" hidden>Weiter bauen</button>
         <button class="ghost" id="photoBtn" hidden>Foto vom Tag</button>
         <div class="tcDone" id="tcDone" hidden></div>
-        <button class="gold" id="albumBtn" hidden>Fotoalbum ansehen</button>
+        <button class="gold" id="albumBtn" hidden>Galerie ansehen</button>
       </div>
     </div>
-    <button class="ghost" id="progBtn"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM9 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM21 17l-5-5-7 7"/></svg>Fotoalbum</button>
+    <button class="ghost" id="progBtn"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM9 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM21 17l-5-5-7 7"/></svg>Galerie</button>
     <div class="small" id="camNote"></div>
     <div class="startFoot">
       <button id="setBtn"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4"/></svg>Einstellungen</button>
@@ -421,20 +448,19 @@ button.wide{width:100%}
   </div>
   <div class="screen" id="gallery" style="display:none">
     <button class="navBack" id="gBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button>
-    <h2>Fotoalbum</h2>
-    <button class="gSeq" id="gSeq" aria-label="Sequenz abspielen"><img id="gSeqImg" alt=""><span class="gPlay" aria-hidden="true"></span><span class="gCap" id="gSeqCap"></span></button>
-    <button class="gSide" id="gSide" aria-label="Ansicht wechseln"></button>
+    <div class="gHead"><h2>Galerie</h2><div class="gSeg" id="gSeg" role="group" aria-label="Ansicht"></div></div>
+    <button class="gSeq" id="gSeq" aria-label="Sequenz abspielen"><img id="gSeqImg" alt=""><svg class="gPlay" aria-hidden="true" viewBox="0 0 64 64"><path d="M16 9 L54 32 L16 55 Z"/></svg><span class="gCap" id="gSeqCap"></span></button>
     <div class="gDayBox">
       <button class="gArrow" id="gPrev" aria-label="Vorheriger Tag">‹</button>
       <div class="gDay" id="gDay"><img id="gDayImg" alt=""><div class="gEmpty" id="gEmpty"></div></div>
+      <div class="gLbl" id="gLbl" role="status"></div>
       <button class="gArrow" id="gNext" aria-label="Nächster Tag">›</button>
     </div>
-    <div class="gLbl" id="gLbl" role="status"></div>
     <div class="arCard" id="arCard" hidden>
       <a rel="ar" id="arLink" href="assets/3d/haus.usdz" aria-label="Das ganze Haus in AR auf den Tisch stellen"><img src="assets/3d/haus.webp" alt="Das ganze Haus als 3D-Modell"></a>
       <span class="arTx" aria-hidden="true"><b>Das ganze Haus</b><small>In AR auf den Tisch stellen</small></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
     </div>
-    <div class="row gBtns" style="width:var(--sq)"><button class="ghost" id="gShoot"></button></div>
+    <div class="row gBtns"><button class="ghost" id="gShoot"></button></div>
   </div>
   <div class="screen list" id="bags" style="display:none"><div class="page">
     <button class="navBack" id="bagsBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
@@ -448,11 +474,16 @@ button.wide{width:100%}
       <div class="bvBag">
         <div><div class="kicker" id="bvKick"></div><h2 class="ptitle" id="bvTitle"></h2></div>
         <div class="bvCard" id="bvCard">
-          <div class="bvSym"><img src="assets/3d/beutel.svg" alt="Beutelsymbol aus der Anleitung"><span id="bvNum"></span></div>
-          <div class="bvMul" id="bvMul"></div>
-          <div class="bvStep" id="bvStep" hidden><button type="button" id="bvPlus" aria-label="Eine Tüte mehr">+</button><button type="button" id="bvMinus" aria-label="Eine Tüte weniger">−</button></div>
+          <div class="bvRow">
+            <div class="bvSym"><img src="assets/3d/beutel.svg" alt="Beutelsymbol aus der Anleitung"><span id="bvNum"></span></div>
+            <button type="button" class="bvStepBtn" id="bvMinus" aria-label="Eine Tüte weniger" hidden>−</button>
+            <button type="button" class="bvMul" id="bvMul" disabled></button>
+            <button type="button" class="bvStepBtn" id="bvPlus" aria-label="Eine Tüte mehr" hidden>+</button>
+          </div>
+          <div class="bvTxt" id="bvTxt" role="status"></div>
+          <div class="bvHint" id="bvHint" hidden>Zahl antippen, um die Anzahl zu ändern</div>
+          <button type="button" class="gold bvDone" id="bvDone" hidden>Fertig</button>
         </div>
-        <div class="bvTxt" id="bvTxt" role="status"></div>
       </div>
       <div class="bvParts" id="bvParts">
         <div class="gh" id="bvPartsKick"></div>
@@ -463,6 +494,12 @@ button.wide{width:100%}
       <button class="go" id="bvGo" type="button" hidden>Zur Anleitung</button>
       <div class="prepDone" id="prepDone" hidden>
         <button class="ghost" id="prepConfirm">Vorbereitung abgeschlossen</button>
+        <div class="prepSlide" id="prepSlide" hidden>
+          <span class="psDone" id="psDone"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Vorbereitung<br>abgeschlossen</span></span>
+          <span class="psUndo" id="psUndo">rückgängig</span>
+          <span class="psKnob" id="psKnob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+          <input type="range" id="psRange" min="0" max="100" value="100" aria-label="Vorbereitung zurücksetzen: Regler nach links schieben">
+        </div>
         <div class="pinSlot" id="prepPin"></div>
         <div class="small" id="prepDoneMsg" role="status"></div>
       </div>
@@ -524,7 +561,7 @@ button.wide{width:100%}
     <h2 class="ptitle">Einstellungen</h2>
     <div class="grp"><div class="gh">KLANG UND HILFE</div>
       <div class="lcard">
-        <button class="lrow" id="musItem" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><span class="lb">Musik im Fotoalbum</span><span class="val" id="musVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="lrow" id="musItem" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><span class="lb">Musik in der Galerie</span><span class="val" id="musVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
         <button class="lrow" id="introBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="lb">Einführung ansehen</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
@@ -570,7 +607,7 @@ button.wide{width:100%}
         <input type="file" id="imFile" accept=".zip,application/zip,image/jpeg,.jpg,.jpeg" multiple hidden>
         <div class="gnote" id="phStatus"></div>
         <div class="lcard">
-          <label class="lrow" id="arRow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v10l-8 4.5-8-4.5V7z"/><path d="M4 7l8 4.5L20 7M12 11.5v10"/></svg><span class="lb">Ganzes Haus in AR<small>Im Fotoalbum zeigen</small></span><input type="checkbox" class="sw" id="arChk" role="switch" aria-label="Ganzes Haus in AR im Fotoalbum zeigen"><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
+          <label class="lrow" id="arRow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v10l-8 4.5-8-4.5V7z"/><path d="M4 7l8 4.5L20 7M12 11.5v10"/></svg><span class="lb">Ganzes Haus in AR<small>In der Galerie zeigen</small></span><input type="checkbox" class="sw" id="arChk" role="switch" aria-label="Ganzes Haus in AR in der Galerie zeigen"><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
         </div>
         <div class="gnote">Schaltet sich nach Tag 24 von selbst ein, sobald alle Fotos gemacht sind. Nur auf iPhone und iPad; beim ersten Öffnen lädt die App das Modell (etwa 18 MB).</div>
       </div>
@@ -800,6 +837,7 @@ sel.innerHTML='<option value="auto">Heute</option>'+Array.from({length:24},(_,i)
 function chosenDay(){return sel.value==='auto'?autoDay:+sel.value}
 function setPdf(a,d){ if(HAS_PDF&&d){a.href=pdfFor(d);a.style.display='';a.onclick=e=>{e.preventDefault();openBag(d,'card');};} else a.style.display='none'; }
 // 3.0: Heute-Karte – Scannen · Bauen · Foto; der Hauptknopf zeigt den nächsten Schritt
+let tcLastSt=null;
 async function renderToday(){ computeDay(); const d=chosenDay(); let st=0;
   if(d&&HAS_PDF){ let scanned=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); }catch(e){}
     if(scanned){ st=1; try{ const all=await phAll(), has=k=>all.some(r=>r.key===phKey(d,k)); if(has('vorne')&&has('hinten')&&(d!==24||all.some(r=>r.day===24&&r.kind==='rund'))) st=2; }catch(e){} } }
@@ -808,11 +846,15 @@ async function renderToday(){ computeDay(); const d=chosenDay(); let st=0;
   $('tcKick').textContent=d?`TAG ${d} · HEUTE`:'ADVENTSKISTE';
   $('todayText').textContent=!d?pre:(st===2?'Geschafft!':`Beutel ${bagFor(d)}`);
   $('tcSteps').hidden=!d||!HAS_PDF;
-  document.querySelectorAll('#tcSteps .step').forEach((el,i)=>{ el.classList.toggle('done',i<st); el.classList.toggle('now',i===st); el.querySelector('i').textContent=i<st?'✓':String(i+1); });
-  $('goBtn').hidden=st!==0; $('buildBtn').hidden=st!==1; $('photoBtn').hidden=st!==1;
+  // 3.4: st 2 = alles erledigt → alle drei Schritte abgehakt (vorher blieb „Foto“ als aktueller Schritt stehen)
+  const nDone=st===2?3:st, nowI=st===2?-1:st;
+  document.querySelectorAll('#tcSteps .step').forEach((el,i)=>{ el.classList.toggle('done',i<nDone); el.classList.toggle('now',i===nowI); el.querySelector('i').textContent=i<nDone?'✓':String(i+1); });
+  if(tcLastSt!==null&&tcLastSt!==st){ [$('tcBtns'),$('todayText')].forEach(el=>{ el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); }); }
+  tcLastSt=st;
+  $('tcHint').hidden=st!==0||!d||!HAS_PDF; $('goBtn').hidden=st!==0; $('buildBtn').hidden=st!==1; $('photoBtn').hidden=st!==1;
   const nd=d&&d<24?d+1:null; $('tcDone').hidden=st!==2; $('tcDone').textContent=nd?`Morgen geht es mit Beutel ${bagFor(nd)} weiter.`:'Alle 24 Tage gebaut – frohe Weihnachten!';
-  $('albumBtn').hidden=st!==2; $('progBtn').hidden=st===2||!HAS_PDF; }
-sel.onchange=renderToday; renderToday();
+  $('albumBtn').hidden=st!==2; $('progBtn').hidden=!HAS_PDF; $('progBtn').classList.toggle('gone',st===2); $('progBtn').setAttribute('aria-hidden',st===2?'true':'false'); $('progBtn').tabIndex=st===2?-1:0; }
+sel.onchange=renderToday; setTimeout(renderToday,0); // 3.4: nicht sofort – sonst fehlt der Fotospeicher noch und „Bauen“ wirkt offen
 setInterval(()=>{ const a=autoDay; computeDay(); if(a!==autoDay) renderToday(); },60000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) renderToday(); });
 
@@ -888,10 +930,11 @@ addEventListener('pointerdown',()=>{ wsLast=Date.now(); },{passive:true,capture:
 function wsIdleCheck(){ if(dayUnlocked&&Date.now()-wsLast>600000){ dayUnlocked=false; try{ sessionStorage.removeItem('ak-day-unlocked'); }catch(e){} if($('settings').style.display==='flex') wsRender(); } }
 setInterval(wsIdleCheck,15000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) wsIdleCheck(); });
 // Rückfrage als Karte im App-Stil
-function askConfirm(title,text,yes){ return new Promise(res=>{ $('askTitle').textContent=title; $('askText').textContent=text; $('askYes').textContent=yes; $('ask').hidden=false;
+function askConfirm(title,text,yes,kind){ return new Promise(res=>{ $('askTitle').textContent=title; $('askText').textContent=text; $('askYes').textContent=yes; $('askYes').className=kind||'danger'; $('ask').hidden=false;
   const done=v=>{ $('ask').hidden=true; $('askYes').onclick=null; $('askNo').onclick=null; res(v); }; $('askYes').onclick=()=>done(true); $('askNo').onclick=()=>done(false); $('askNo').focus(); }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.4','06.12.2026',['Fehler behoben: Ist alles erledigt, ist auf der Startseite jetzt auch „Foto“ abgehakt','Fehler behoben: Nach dem Neustart der App war „Bauen“ wieder offen, obwohl die Fotos schon gemacht waren','Die Heute-Karte bleibt immer gleich hoch und blendet weich über; „Galerie“ und „Einstellungen“ sind so breit wie die Karte','„Fotoalbum“ heißt jetzt „Galerie“: Umschalter Vorne/Hinten neben dem Titel, Sequenz als breites Bild mit weißem Play-Dreieck, größere Tagesfotos; Vollbild und Großansicht zoomen weich aus dem Bild auf','Nächsten Tag vorbereiten: ohne Plus/Minus; zum Zurücksetzen den Regler nach links schieben (Grün, Grau, Rot), am Anschlag kommt eine Rückfrage','Beutelzuordnung: die Tütenzahl nur bei offener Wichtelwerkstatt ändern – Zahl antippen, bestätigen, dann Plus/Minus','Querformat: Beutel und bedruckte Steine stehen auf einer Linie und sind gleich hoch; auf dem iPad mittig','Einheitliche Rundungen: Karten sind so rund wie ihre Knöpfe plus Innenabstand']],
  ['3.3','05.12.2026',['Das ganze Haus als 3D-Modell in Apple AR: im Fotoalbum die Karte „Das ganze Haus“ – antippen stellt das Modell in Originalgröße auf den Tisch','Mit fünf einfachen Figuren: Kevin, Harry, Marv, Kate und der alte Marley mit Schneeschaufel','In der Wichtelwerkstatt unter Fotos der Schalter „Ganzes Haus in AR“; nach Tag 24 schaltet er sich von selbst ein, sobald alle Fotos gemacht sind','Nur auf iPhone und iPad; das Modell lädt beim ersten Öffnen (etwa 18 MB)','Die Sticker am Modell folgen, sobald die Beutelabschnitte aus Studio da sind']],
  ['3.2','05.12.2026',['Neue Beutelansicht: das Beutelsymbol aus der Anleitung mit Nummer, bei mehreren Tüten „×2“ oder „×3“','Dazu die Sticker des Tages auf dem Bogen in 3D, rot markiert – oder mit „Bedruckte Steine“ die Teile selbst in 3D, wie in der Anleitung; die Tür mit Poster und „KEEP OUT“ dreht sich','Die Ansicht kommt jetzt immer vor der Anleitung, mit dem Knopf „Zur Anleitung“ – auch an Tagen ohne Sticker','Beutelzuordnung neu: heute gold hervorgehoben, erledigte Tage ausgegraut, Antippen öffnet den Beutel; die gelbe Markierung für mehrere Tüten entfällt','„Nächsten Tag vorbereiten“ zeigt dieselbe Ansicht für den nächsten Tag','Tüten je Beutel ändern: Minus und Plus direkt in der Beutelansicht, nur bei offener Wichtelwerkstatt','Sticker 32 heißt jetzt richtig „Makkaroni-Packung“','Querformat: Beutel und Teile nebeneinander','Die 3D-Bilder werden beim ersten Ansehen geladen und sind danach offline da']],
  ['3.1.1','05.12.2026',['Nächsten Tag vorbereiten, Tag 6: Beim Nummernschild „AEK37“ fehlten die Bilder aus der Anleitung – jetzt vorne (Seite 8) und hinten (Seite 13) je ein eigener Ausschnitt']],
@@ -959,7 +1002,7 @@ const INTRO=[['🎄','Willkommen!','Eure Adventskiste: Jeden Tag ein Beutel – 
  ['📦','Kiste scannen','„Kiste scannen“ tippen und die Kamera auf den QR-Aufkleber am Deckel halten. Der Schneemann zeigt euch, ob heute schon etwas in der Kiste ist.'],
  ['📖','Weiter bauen','Nach dem Scan öffnet „Weiter bauen“ auf der Startseite genau die Seiten für heute – mit Zoom zum Heranholen.'],
  ['🎁','Nächsten Tag vorbereiten','Zeigt, welche Tüten und Sticker für morgen in die Kiste kommen. Zu finden in den Einstellungen in der Wichtelwerkstatt.'],
- ['📸','Foto vom Tag','Nach dem Bauen „Foto vom Tag“ tippen und zwei Fotos machen. Im Fotoalbum wird daraus am Ende ein Video vom ganzen Aufbau.'],
+ ['📸','Foto vom Tag','Nach dem Bauen „Foto vom Tag“ tippen und zwei Fotos machen. In der Galerie wird daraus am Ende ein Video vom ganzen Aufbau.'],
  ['🔒','Wichtelwerkstatt','Mit der PIN öffnet ihr in den Einstellungen die Wichtelwerkstatt: Tag wählen, Vorbereitung, Einmessen, Zurücksetzen. Die PIN gilt nur auf diesem Gerät.']];
 let introI=0, introFirst=false;
 function renderIntro(){ const [ic,t,x]=INTRO[introI], last=introI===INTRO.length-1; $('introIcon').textContent=ic; $('introTitle').textContent=t; $('introText').textContent=x;
@@ -1610,26 +1653,35 @@ function galList(){ return gal.all.filter(r=>r.kind===gal.side).sort((a,b)=>a.da
 function galMissing(d){ const has=k=>gal.all.some(r=>r.key===k); const s=['vorne','hinten'].filter(k=>!has(phKey(d,k))); if(d===24&&!gal.all.some(r=>r.day===24&&r.kind==='rund')) s.push('rund'); return s; }
 function galPick(day){ const list=galList(); if(!list.length) return 0; if(gal.side==='rund') return 0; let i=day?list.findIndex(r=>r.day===day):-1;
   if(i<0&&day){ for(let k=0;k<list.length;k++) if(list[k].day<=day) i=k; } return i<0?list.length-1:i; }
-async function openGallery(opt={}){ $('player').style.display='none'; $('gBig').style.display='none'; document.body.classList.remove('photo'); showScreen('gallery'); updateArCard();
+async function openGallery(opt={}){ if(!opt.keepPlayer) $('player').style.display='none'; $('gBig').style.display='none'; document.body.classList.remove('photo'); showScreen('gallery'); updateArCard();
   try{ gal.all=await phAll(); }catch(e){ gal.all=[]; $('camNote').textContent='Fotos können auf diesem Gerät nicht gespeichert werden.'; }
   if(opt.side) gal.side=opt.side; if(!galSides().includes(gal.side)) gal.side='vorne';
   gal.idx=galPick(opt.day||chosenDay()); gal.msg=opt.msg||''; renderSeq(); renderDay(); renderShoot(); }
 function renderSeq(){ const list=galList(), days=new Set(list.map(r=>r.day)).size;
-  $('gSide').textContent=SIDE_WORD[gal.side]; setUrl('seqUrl',$('gSeqImg'),list.length?list[list.length-1].blob:null); $('gSeq').disabled=!list.length;
+  const seg=$('gSeg'); seg.replaceChildren(...galSides().map(k=>{ const b=document.createElement('button'); b.type='button'; b.textContent=SIDE_WORD[k]; b.setAttribute('aria-pressed',k===gal.side?'true':'false'); b.onclick=()=>galSetSide(k); return b; }));
+  setUrl('seqUrl',$('gSeqImg'),list.length?list[list.length-1].blob:null); $('gSeq').disabled=!list.length;
   $('gSeqCap').textContent=!list.length?'Noch keine Sequenz':gal.side==='rund'?`Finale rundherum · ${list.length} Fotos`:`Sequenz · ${days} ${days===1?'Tag':'Tage'}`; }
 function dayLabel(r,n,big){ return r.kind==='rund'?`Tag 24 · Finale · Foto ${r.nr} von ${n}`:`Tag ${r.day} · Beutel ${bagFor(r.day)}`+(big?` · ${SIDE_WORD[r.kind]}`:''); }
 function renderDay(){ const list=galList(), r=list[gal.idx];
   setUrl('dayUrl',$('gDayImg'),r?r.blob:null);
-  $('gEmpty').textContent=r?'':chosenDay()?'Noch keine Fotos – los geht’s mit „Heute fotografieren“.':'Das Fotoalbum startet am 1. Dezember.';
+  $('gEmpty').textContent=r?'':chosenDay()?'Noch keine Fotos – los geht’s mit „Heute fotografieren“.':'Die Galerie startet am 1. Dezember.';
   $('gLbl').textContent=gal.msg||(r?dayLabel(r,list.length):''); gal.msg='';
   $('gPrev').disabled=gal.idx<=0; $('gNext').disabled=gal.idx>=list.length-1; $('gPrev').style.visibility=$('gNext').style.visibility=list.length>1?'':'hidden'; }
 function renderShoot(){ const d=chosenDay(), b=$('gShoot'); if(!d){ b.style.display='none'; return; } b.style.display='';
   const miss=galMissing(d); b.className=miss.length?'go':'ghost'; b.textContent=miss.length?'Heute fotografieren':'Heute neu fotografieren'; }
 function galStep(k){ const n=galList().length; const i=Math.max(0,Math.min(n-1,gal.idx+k)); if(i!==gal.idx){ gal.idx=i; renderDay(); } }
 $('gPrev').onclick=()=>galStep(-1); $('gNext').onclick=()=>galStep(1);
-$('gSide').onclick=()=>{ const sides=galSides(), cur=galList()[gal.idx]; gal.side=sides[(sides.indexOf(gal.side)+1)%sides.length];
-  gal.idx=galPick(cur?cur.day:chosenDay()); renderSeq(); renderDay(); };
-$('gSeq').onclick=()=>{ unlockAudio(); if(galList().length) openPlayer('',gal.side); };
+function galSetSide(k){ if(k===gal.side) return; const cur=galList()[gal.idx]; gal.side=k; gal.idx=galPick(cur?cur.day:chosenDay()); renderSeq(); renderDay(); }
+// 3.4: Vollbild öffnet sich weich aus dem angetippten Bild heraus und schrumpft beim Schließen wieder dorthin
+const reduceMotion=()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+function zoomFrames(from){ const r=from&&from.getBoundingClientRect(); if(!r||!r.width) return [{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}];
+  const vw=innerWidth, vh=innerHeight, sc=Math.max(r.width/vw,r.height/vh), dx=r.left+r.width/2-vw/2, dy=r.top+r.height/2-vh/2;
+  return [{opacity:0,transform:`translate(${dx}px,${dy}px) scale(${sc})`,borderRadius:'40px'},{opacity:1,transform:'none',borderRadius:'0px'}]; }
+function zoomOpen(el,from){ el.style.display='block'; if(reduceMotion()||!el.animate) return Promise.resolve();
+  return el.animate(zoomFrames(from),{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'}).finished.catch(()=>{}); }
+function zoomClose(el,to){ const done=()=>{ el.style.display='none'; }; if(reduceMotion()||!el.animate||el.style.display==='none'){ done(); return Promise.resolve(); }
+  return el.animate(zoomFrames(to).reverse(),{duration:260,easing:'cubic-bezier(.4,0,.6,1)'}).finished.catch(()=>{}).then(done); }
+$('gSeq').onclick=()=>{ unlockAudio(); if(galList().length) openPlayer('',gal.side,$('gSeq')); };
 $('gShoot').onclick=()=>{ const d=chosenDay(); if(!d) return; const miss=galMissing(d); startShots(d,miss.length?miss:(d===24?['vorne','hinten','rund']:['vorne','hinten'])); };
 $('gBack').onclick=()=>{ setUrl('seqUrl',$('gSeqImg'),null); setUrl('dayUrl',$('gDayImg'),null); showScreen('start'); renderToday(); };
 (()=>{ const el=$('gDay'); let p=null;
@@ -1638,11 +1690,11 @@ $('gBack').onclick=()=>{ setUrl('seqUrl',$('gSeqImg'),null); setUrl('dayUrl',$('
     if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)) galStep(dx<0?1:-1); else if(Math.hypot(dx,dy)<12) openBig(); });
   el.addEventListener('pointercancel',()=>{ p=null; }); })();
 function openBig(){ const list=galList(), r=list[gal.idx]; if(!r) return; $('gBigImg').src=gal.dayUrl; $('gBigLbl').textContent=dayLabel(r,list.length,true);
-  $('gBigRetake').textContent=r.kind==='rund'?'Finale neu fotografieren':'Neu fotografieren'; $('gBig').style.display='block'; }
+  $('gBigRetake').textContent=r.kind==='rund'?'Finale neu fotografieren':'Neu fotografieren'; zoomOpen($('gBig'),$('gDay')); }
 $('gBigRot').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; const b=$('gBigRot'); b.disabled=true;
   try{ const nb=await rotBlob(r.blob,270), u8=new Uint8Array(await nb.arrayBuffer()); const rec={...r,blob:new Blob([withExif(u8,phDesc(r),exifDate(r.ts))],{type:'image/jpeg'})};
     await phPut(rec); gal.all=await phAll(); renderSeq(); renderDay(); $('gBigImg').src=gal.dayUrl; }catch(e){} b.disabled=false; };
-$('gBigClose').onclick=()=>{ $('gBig').style.display='none'; };
+$('gBigClose').onclick=()=>{ zoomClose($('gBig'),$('gDay')); };
 $('gBigRetake').onclick=()=>{ const r=galList()[gal.idx]; if(!r) return; $('gBig').style.display='none'; startShots(r.day,[r.kind]); };
 $('progBtn').onclick=()=>{ unlockAudio(); openGallery(); };
 $('albumBtn').onclick=()=>{ unlockAudio(); openGallery(); };
@@ -1675,12 +1727,15 @@ function playShow(withMusic){ cancelAnimationFrame(pv.raf); const tl=timeline();
   pv.t0=performance.now(); pv.playing=true; if(withMusic){ const u=showTrack(); if(u){ player.loop=true; playUrl(u); } }
   return new Promise(res=>{ const step=()=>{ const t=(performance.now()-pv.t0)/1000; renderAt(tl,Math.min(t,tl.total),$('pvCv'));
     if(t<tl.total&&pv.playing) pv.raf=requestAnimationFrame(step); else { pv.playing=false; if(withMusic){ player.loop=false; try{player.pause()}catch(e){} } res(); } }; step(); }); }
-async function openPlayer(msg,side){ pv.side=side||'vorne'; showScreen(''); $('hud').style.display='none'; document.body.classList.add('photo'); $('player').style.display='block'; sizePv();
+async function openPlayer(msg,side,from){ pv.side=side||'vorne'; $('hud').style.display='none'; sizePv();
+  if(from){ renderAt({seg:[],total:0,fade:.3},0,$('pvCv')); await zoomOpen($('player'),from); } else $('player').style.display='block';
+  showScreen(''); document.body.classList.add('photo');
   $('pvMsg').textContent='Lade Fotos …'; $('pvShare').style.display='none'; pv.video=null;
   pv.frames=await loadFrames(pv.side).catch(()=>[]); $('pvSave').style.display=pv.frames.length&&window.MediaRecorder?'':'none';
   const days=new Set(pv.frames.filter(f=>f.kind!=='rund').map(f=>f.day)).size; $('pvMsg').textContent=pv.frames.length?(msg||(pv.side==='rund'?'Finale rundherum':`Sequenz ${SIDE_WORD[pv.side]}: ${days} ${days===1?'Tag':'Tage'}`)):'Noch keine Fotos.';
   await playShow(true); }
-function closePlayer(){ pv.playing=false; cancelAnimationFrame(pv.raf); player.loop=false; try{player.pause()}catch(e){} $('player').style.display='none'; document.body.classList.remove('photo'); openGallery({side:pv.side}); }
+async function closePlayer(){ pv.playing=false; cancelAnimationFrame(pv.raf); player.loop=false; try{player.pause()}catch(e){} document.body.classList.remove('photo');
+  await openGallery({side:pv.side,keepPlayer:true}); await zoomClose($('player'),$('gSeq')); }
 $('pvAgain').onclick=()=>{ unlockAudio(); playShow(true); };
 $('pvBack').onclick=closePlayer;
 $('pvSave').onclick=async()=>{ if(!window.MediaRecorder||!pv.frames.length) return; const c=$('pvCv');
@@ -1904,12 +1959,26 @@ const bagN=b=>bagCounts()[b]||1;
 function nextDay(){ const d=chosenDay(); if(!d) return (m===11&&dd>24)?null:1; return d<24?d+1:null; }
 function renderPrepDone(d,isToday){ const box=$('prepDone'), b=$('prepConfirm'); $('prepPin').innerHTML='';
   box.hidden=!(d&&!isToday&&refillCfg().mode==='manual'); if(box.hidden) return; const done=preparedDays().includes(d), t=refillCfg().time;
-  b.classList.toggle('done',done); b.textContent=done?'✓ Vorbereitung abgeschlossen – rückgängig':'Vorbereitung abgeschlossen';
-  $('prepDoneMsg').textContent=done?`Die Kiste für Tag ${d} ist gepackt. Ab dem Tageswechsel um ${t} Uhr zeigt der Schneemann: Heute ist was drin.`:'Erst bestätigen, wenn die Tüten in der Kiste liegen.';
-  b.onclick=()=>needPin('prepPin',()=>{ setPrepared(d,!preparedDays().includes(d)); renderPrepDone(d,false); }); }
+  b.hidden=done; $('prepSlide').hidden=!done; b.textContent='Vorbereitung abgeschlossen'; psSet(100,true);
+  $('prepDoneMsg').textContent=done?`Die Kiste für Tag ${d} ist gepackt. Ab dem Tageswechsel um ${t} Uhr zeigt der Schneemann: Heute ist was drin. Zum Zurücksetzen den Regler nach links schieben.`:'Erst bestätigen, wenn die Tüten in der Kiste liegen.';
+  b.onclick=()=>needPin('prepPin',()=>{ setPrepared(d,true); renderPrepDone(d,false); });
+  psDay=d; }
+// 3.4: Schieberegler „Vorbereitung abgeschlossen“ – nach links schieben: Grün → Grau (bis 42 %), Grau hält bis 50 %, dann → Rot (bis 90 %); am Anschlag Rückfrage
+let psDay=null, psBusy=false;
+const PS_G=[46,158,91], PS_N=[112,120,132], PS_R=[179,38,30];
+const psSs=t=>{ t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); };
+const psLerp=(A,B,t)=>`rgb(${A.map((a,i)=>Math.round(a+(B[i]-a)*t)).join(',')})`;
+function psColor(v){ const w=100-v; if(w<=42) return psLerp(PS_G,PS_N,psSs(w/42)); if(w<=50) return psLerp(PS_N,PS_N,0); return psLerp(PS_N,PS_R,psSs((w-50)/40)); }
+function psSet(v,snap){ const el=$('prepSlide'), w=100-v, f=(v/100).toFixed(4);
+  el.classList.toggle('snap',!!snap); $('psKnob').style.left=`calc(4px + (100% - 64px) * ${f})`; el.style.background=psColor(v); $('psKnob').style.color=psColor(v);
+  $('psDone').style.opacity=1-psSs(w/38); $('psUndo').style.opacity=psSs((w-50)/25); $('psUndo').style.width=`calc((100% - 64px) * ${(1-v/100).toFixed(4)} + 4px)`; $('psRange').value=v; }
+$('psRange').addEventListener('input',async()=>{ const v=+$('psRange').value; psSet(v,false); if(v>2||psBusy||!psDay) return; psBusy=true;
+  const d=psDay, ok=await askConfirm('Vorbereitung zurücksetzen?',`Die Kiste für Tag ${d} gilt dann wieder als nicht gepackt. Der Schneemann zeigt keine volle Kiste.`,'Zurücksetzen');
+  psBusy=false; if(ok) needPin('prepPin',()=>{ setPrepared(d,false); renderPrepDone(d,false); }); psSet(100,true); });
+['pointerup','touchend','mouseup','pointercancel'].forEach(ev=>$('psRange').addEventListener(ev,()=>{ if(!psBusy) psSet(100,true); }));
 function updateCardStk(){} // 3.0: Sticker-Ansicht wandert in den Request Beutelzuordnung
 // Einstellungen: bedruckte Steine, Tüten je Beutel
-// 3.3 Ganzes Haus in AR (Apple Quick Look): Schalter in der Werkstatt, Karte im Fotoalbum
+// 3.3 Ganzes Haus in AR (Apple Quick Look): Schalter in der Werkstatt, Karte in der Galerie
 function arOn(){ try{ return localStorage.getItem('ak-ar')==='1'; }catch(e){ return false; } }
 function arSupported(){ try{ return document.createElement('a').relList.supports('ar'); }catch(e){ return false; } }
 function arAutoOn(){ try{ if(localStorage.getItem('ak-ar-auto')!=='1'){ localStorage.setItem('ak-ar','1'); localStorage.setItem('ak-ar-auto','1'); } }catch(e){} }
@@ -1943,7 +2012,8 @@ function renderBags(){ const box=$('bagList'); box.innerHTML=''; const cur=chose
     b.onclick=()=>openBag(d,'bags'); box.appendChild(b); } }
 // 3.2 Beutelansicht: vor der Anleitung, in der Beutelzuordnung und beim Vorbereiten
 let bvDay=null, bvFrom='bags';
-function openBag(d,from){ bvDay=d; bvFrom=from; showScreen('bagv'); renderBagView(); $('bagv').scrollTop=0; }
+let bvEdit=false;
+function openBag(d,from){ bvDay=d; bvFrom=from; bvEdit=false; showScreen('bagv'); renderBagView(); $('bagv').scrollTop=0; }
 function renderBagView(){ const d=bvDay, f=bvFrom, P=printed();
   $('bvBackLbl').textContent=f==='bags'?'Beutelzuordnung':f==='prep'?'Einstellungen':f==='card'?'Zurück':'Start';
   $('bvGo').hidden=!(d&&HAS_PDF&&(f==='build'||f==='card')); document.querySelector('#bagv .bvFoot').classList.toggle('stick',!$('bvGo').hidden);
@@ -1953,7 +2023,10 @@ function renderBagView(){ const d=bvDay, f=bvFrom, P=printed();
   const bag=bagFor(d), n=bagN(bag), edit=dayUnlocked, it=STK[d]||[], panel=$('bvPanel');
   $('bvCard').hidden=false; $('bvParts').hidden=false;
   $('bvTitle').textContent=`Beutel ${bag}`; $('bvNum').textContent=bag;
-  $('bvMul').textContent=`×${n}`; $('bvMul').hidden=!(n>1||edit); $('bvStep').hidden=!edit; $('bvMinus').disabled=n<=1; $('bvPlus').disabled=n>=9;
+  const canEdit=edit&&f==='bags', on=canEdit&&bvEdit;
+  $('bvMul').textContent=`×${n}`; $('bvMul').hidden=!(n>1||canEdit); $('bvMul').disabled=!canEdit||on; $('bvMul').classList.toggle('tap',canEdit&&!on); $('bvMul').classList.toggle('edit',on);
+  $('bvMul').setAttribute('aria-label',canEdit&&!on?`${n} ${n===1?'Tüte':'Tüten'} – antippen zum Ändern`:`${n} ${n===1?'Tüte':'Tüten'}`);
+  $('bvCard').classList.toggle('editing',on); $('bvMinus').hidden=$('bvPlus').hidden=$('bvDone').hidden=!on; $('bvHint').hidden=!(canEdit&&!on); $('bvMinus').disabled=n<=1; $('bvPlus').disabled=n>=9;
   $('bvTxt').textContent=`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} bereitlegen`;
   panel.innerHTML=''; panel.className='bvPanel';
   if(!it.length){ $('bvPartsKick').textContent=''; const x=document.createElement('div'); x.className='bvNone'; x.textContent='An diesem Tag gibt es keine Sticker und keine bedruckten Steine.'; panel.appendChild(x); return; }
@@ -1969,6 +2042,9 @@ function renderBagView(){ const d=bvDay, f=bvFrom, P=printed();
     c.querySelector('b').textContent=b===1?'Bogen 1':'Bogen 2 (Spiegelfolie)'; c.querySelector('span').textContent='Sticker '+nrs.join(', '); panel.appendChild(c); }); }
 $('bvMinus').onclick=()=>{ const b=bagFor(bvDay); setBagCount(b,bagN(b)-1); renderBagView(); };
 $('bvPlus').onclick=()=>{ const b=bagFor(bvDay); setBagCount(b,bagN(b)+1); renderBagView(); };
+$('bvMul').onclick=async()=>{ if(!dayUnlocked||bvFrom!=='bags'||bvEdit) return; const b=bagFor(bvDay);
+  if(await askConfirm('Anzahl anpassen?',`Die Tüten sind normalerweise für den ganzen Advent richtig hinterlegt. Nur ändern, wenn für Beutel ${b} mehr oder weniger Tüten im Karton sind.`,'Anpassen','gold')){ bvEdit=true; renderBagView(); } };
+$('bvDone').onclick=()=>{ bvEdit=false; renderBagView(); };
 $('bvGo').onclick=()=>{ if(bvDay&&HAS_PDF) openViewer(pdfFor(bvDay)); };
 $('bvBack').onclick=()=>{ const f=bvFrom; if(f==='bags'){ renderBags(); showScreen('bags'); } else if(f==='prep') openSettings(); else if(f==='card') $('bagv').style.display='none'; else { showScreen('start'); renderToday(); } };
 $('bagsBtn').onclick=()=>{ renderBags(); showScreen('bags'); $('bags').scrollTop=0; };

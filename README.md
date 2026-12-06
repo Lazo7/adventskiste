@@ -18,9 +18,9 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | Ohne Kamera | Zeigt den Schneemann-Deckel als Bild; Antippen startet Animation und Melodie. |
 | Melodie | „Jingle Bells“ an allen Tagen, „Stille Nacht“ an Heiligabend (gemeinfrei, im Browser erzeugt). |
 | Fotoalbum | Galerie: oben die Sequenz, darunter der Schalter vorne/hinten, unten die einzelnen Tage zum Durchblättern. Fotos: zwei pro Tag (schräg vorne/hinten) mit Geisterbild vom Vortag; an Tag 24 zusätzlich 12 Fotos rundherum. Diashow aller Tage mit „Carol of the Bells“ (Glocken-Motiv aus „Schtschedryk“, gemeinfrei) oder eigener Musik, als Video speicherbar. |
-| Nächsten Tag vorbereiten | Tag und Beutelnummer von morgen, Anzahl der Tüten mit dieser Nummer und die benötigten Sticker bzw. bedruckten Steine mit Bild. |
+| Nächsten Tag vorbereiten | Tag und Beutelnummer von morgen, Anzahl der Tüten mit dieser Nummer und die benötigten Sticker bzw. bedruckten Steine mit Bild. Bei „Nach Bestätigung“: Knopf „Vorbereitung abgeschlossen“; ab 3.4 wird das Zurücksetzen per Schieberegler (nach links, Grün → Grau → Rot) mit Rückfrage gemacht. |
 | Requests | Über die Versionsnummer → Versionen → Requests: nach Status gruppiert (Neu, Geplant, Umgesetzt, Geparkt), „Neuer Request“, bearbeiten, löschen mit Rückfrage, kopieren oder als .txt teilen; Sync mit `requests.json` im Repo. |
-| Einstellungen und Wichtelwerkstatt | Eine Seite mit gruppierten Listen. Frei: Musik im Fotoalbum, Einführung. Hinter der PIN die **Wichtelwerkstatt**: Heute und morgen (Tag wählen, Nächsten Tag vorbereiten, neuer Tag und volle Kiste), Kiste einrichten (Deckel einmessen, QR-Aufkleber), Bauen (bedruckte Steine, Beutelzuordnung, alle Anleitungen), Fotos, Werkstatt (PIN, Requests-Sync), Zurücksetzen mit Rückfrage. Offen bis „Werkstatt abschließen“, App zu oder 10 Minuten ohne Tippen. |
+| Einstellungen und Wichtelwerkstatt | Eine Seite mit gruppierten Listen. Frei: Musik in der Galerie, Einführung. Hinter der PIN die **Wichtelwerkstatt**: Heute und morgen (Tag wählen, Nächsten Tag vorbereiten, neuer Tag und volle Kiste), Kiste einrichten (Deckel einmessen, QR-Aufkleber), Bauen (bedruckte Steine, Beutelzuordnung, alle Anleitungen), Fotos, Werkstatt (PIN, Requests-Sync), Zurücksetzen mit Rückfrage. Offen bis „Werkstatt abschließen“, App zu oder 10 Minuten ohne Tippen. |
 | Einführung | Beim ersten Start sechs Karten mit Einrichtung der PIN; wieder aufrufbar in den Einstellungen. |
 | Sync mit GitHub | Ein Schlüssel für Requests und Einstellungen (Wichtelwerkstatt → „Sync mit GitHub“). Abgeglichen werden Tageswechsel, bedruckte Steine, Beutelanzahl, QR-Format, „Vorbereitung bestätigt“, Einmessung, „heute schon gescannt“ und die PIN über [`settings.json`](settings.json); die neueste Änderung gewinnt. Geräte ohne Schlüssel lesen nur und zeigen „Nur hier“ für lokale Änderungen. Abgleich beim Start, beim Zurückkehren in die App, beim Öffnen der Einstellungen, nach jeder Änderung, vor dem Scan und mit „Jetzt abgleichen“. Einführung, eigene Musik und Fotos bleiben auf dem Gerät. |
 | Navigation | „Zurück“ oben links auf jeder Unterseite, dazu Wischen vom linken Rand nach rechts (in der installierten App). Auf dem iPad stehen Listen mittig mit höchstens 560 px Breite. |
@@ -55,21 +55,21 @@ Alles außer Musik und Einführung liegt in der **Wichtelwerkstatt** und braucht
 
 ### Beutelansicht (ab 3.2)
 
-Erscheint vor jeder Anleitung („Weiter bauen“ bzw. „Bauanleitung“ nach dem Scan, dann „Zur Anleitung“), in der Beutelzuordnung beim Antippen eines Tages und bei „Nächsten Tag vorbereiten“ für den nächsten Tag. Oben das Beutelsymbol aus der Anleitung mit Nummer, bei mehreren Tüten „×n“; bei offener Wichtelwerkstatt Minus/Plus für die Tütenzahl. Darunter je nach Einstellung „Bedruckte Steine statt Sticker“:
+Erscheint vor jeder Anleitung („Weiter bauen“ bzw. „Bauanleitung“ nach dem Scan, dann „Zur Anleitung“), in der Beutelzuordnung beim Antippen eines Tages und bei „Nächsten Tag vorbereiten“ für den nächsten Tag. Oben das Beutelsymbol aus der Anleitung mit Nummer, bei mehreren Tüten „×n“, darunter in derselben Box der Hinweis, wie viele Tüten bereitliegen. Die Tütenzahl lässt sich ab 3.4 nur noch in der Beutelzuordnung und bei offener Wichtelwerkstatt ändern: „×n“ antippen, Rückfrage bestätigen, dann Minus/Plus und „Fertig“. Darunter je nach Einstellung „Bedruckte Steine statt Sticker“:
 - **Sticker:** der Bogen in 3D, die Sticker des Tages rot markiert (`assets/3d/boegen/`).
 - **Bedruckte Steine:** die Teile in 3D in Anleitungsperspektive mit Anzahl (`assets/3d/teile/`); die Tür mit Sticker 8 und 10 als Drehanimation.
 
-Hochformat untereinander, Querformat nebeneinander. Die Bilder lädt die App beim ersten Ansehen und hält sie dann offline vor.
+Hochformat untereinander. Querformat (ab 3.4): Überschriften in einer Zeile, Beutelbox und Steine auf einer Linie und gleich hoch, die Beutelbox schmal; auf dem iPad mit festen Maßen mittig. Die Bilder lädt die App beim ersten Ansehen und hält sie dann offline vor.
 
 Sticker-Tage: 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK` in `index.html`). Bogen 1 = Sticker 1–25, Bogen 2 (Spiegelfolie) = 26–34. Die 3D-Bilder entstehen aus der LDraw™-Teilebibliothek (ldraw.org, CC BY 4.0) und den eingescannten Bögen.
 
 ### Ganzes Haus in AR (ab 3.3)
 
-Im Fotoalbum die Karte „Das ganze Haus – In AR auf den Tisch stellen“: öffnet `assets/3d/haus.usdz` in Apple AR Quick Look, in Originalgröße, mit fünf einfachen Figuren (Kevin, Harry, Marv, Kate, Marley). Sichtbar nur, wenn in der Wichtelwerkstatt unter Fotos „Ganzes Haus in AR“ eingeschaltet ist und das Gerät Apple AR kann (iPhone, iPad). Nach Tag 24 schaltet sich der Schalter einmalig von selbst ein, sobald alle Fotos gemacht sind. Sticker am Modell folgen mit den Beutelabschnitten aus Studio.
+In der Galerie die Karte „Das ganze Haus – In AR auf den Tisch stellen“: öffnet `assets/3d/haus.usdz` in Apple AR Quick Look, in Originalgröße, mit fünf einfachen Figuren (Kevin, Harry, Marv, Kate, Marley). Sichtbar nur, wenn in der Wichtelwerkstatt unter Fotos „Ganzes Haus in AR“ eingeschaltet ist und das Gerät Apple AR kann (iPhone, iPad). Nach Tag 24 schaltet sich der Schalter einmalig von selbst ein, sobald alle Fotos gemacht sind. Sticker am Modell folgen mit den Beutelabschnitten aus Studio.
 
-### Fotoalbum (vorher Baufortschritt)
+### Galerie (vorher Fotoalbum, davor Baufortschritt)
 
-- **Galerie:** „Fotoalbum“ öffnet die Galerie. Oben die Sequenz (Tipp = Vollbild), in der Mitte das antippbare Wort „Vorne / Hinten / Rundherum“, unten die Tage mit ‹ › oder Wischen – beide Vorschauen quadratisch und gleich groß. Tipp aufs Tagesbild zeigt es groß mit „Drehen“ und „Neu fotografieren“.
+- **Galerie:** Oben neben dem Titel der Umschalter „Vorne / Hinten“ (an Tag 24 auch „Rundherum“), darunter die Sequenz als breites Bild mit weißem Play-Dreieck (Tipp = Vollbild), dann das quadratische Tagesfoto mit dem Tag als Schild, ‹ › oder Wischen. Tipp aufs Tagesbild zeigt es groß mit „Drehen“ und „Neu fotografieren“. Vollbild und Großansicht zoomen weich aus dem angetippten Bild auf und beim Schließen wieder zurück.
 - **Format:** Angezeigt und ins Video übernommen wird die quadratische Bildmitte; das Original bleibt gespeichert. Quer fotografierte Bilder werden über den Lagesensor automatisch aufrecht gespeichert.
 - **Fotos:** Nach dem Bauen auf der Startseite „Foto vom Tag“ (oder in der Galerie „Heute fotografieren“) tippen → Foto schräg von vorne → Foto schräg von hinten (jeweils „Übernehmen“ oder „Wiederholen“). Das Geisterbild vom Vortag hilft, dieselbe Perspektive zu treffen.
 - **Tag 24:** danach 12 Fotos rundherum – das Modell bleibt stehen, nach jedem Foto ein Stück weitergehen.
@@ -122,7 +122,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.3**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.4**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 

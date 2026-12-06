@@ -52,6 +52,23 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
+## 2026-12-06
+
+### Version 3.4 – Design und Fehler
+<sub>Commit folgt</sub>
+
+Erste von zwei Lieferungen der Korrektur- und Bugfix-Runde (3.5 bringt die Fotofunktion). Gesammelt aus Lazos Screenshots „Bild 1–10“, Entwurf und Freigabe über das Mockup „Design und Fehler 3.4“.
+
+- **Fehler Heute-Karte:** Waren Scannen, Bauen und Fotos erledigt, blieb „Foto“ als aktueller Schritt stehen. Jetzt sind alle drei abgehakt.
+- **Fehler nach dem Neustart:** Die Startseite fragte die Fotos ab, bevor der Fotospeicher geladen war; die Abfrage scheiterte still und „Bauen“ wirkte wieder offen. Die erste Darstellung wartet jetzt, bis das ganze Skript geladen ist.
+- **Startseite:** Heute-Karte mit 50 px Radius und fester Höhe für die Knöpfe (beim Scannen mit dem Hinweis „Zuerst die Kiste scannen.“), weiches Überblenden zwischen den Zuständen. „Galerie“ und „Einstellungen“ als Kapseln, so breit wie die Heute-Karte und 48 px hoch; „Galerie“ blendet nach dem Foto aus, ohne dass die Seite springt.
+- **Galerie (vorher Fotoalbum):** Umschalter Vorne/Hinten neben dem Titel, Sequenz als breites Bild mit weißem, weich gerundetem Play-Dreieck, größeres Tagesfoto mit Tag als Schild. Sequenz-Vollbild und Großansicht zoomen weich aus dem angetippten Bild auf und beim Schließen zurück (ohne Animation bei „Bewegung reduzieren“).
+- **Nächsten Tag vorbereiten:** keine Plus/Minus mehr. „Vorbereitung abgeschlossen“ zweizeilig im Schieberegler; nach links schieben: Grün → Grau (bis 42 % des Wegs), Grau bis 50 %, dann → Rot (bis 90 %), „rückgängig“ blendet ein; am Anschlag Rückfrage, danach PIN wie bisher.
+- **Beutelzuordnung:** Tütenzahl nur noch hier und nur bei offener Wichtelwerkstatt: „×n“ (leicht gold unterlegt) antippen → Rückfrage „Anzahl anpassen?“ → Minus/Plus und „Fertig“. Der Hinweis „n Tüte(n) … bereitlegen“ steht jetzt in der Beutelbox.
+- **Querformat:** Überschriften in einer Zeile, Beutelbox und Box der Steine auf einer Linie und gleich hoch; Beutelbox schmal, die Steine nutzen den Rest und die Höhe. Auf dem iPad feste Maße, mittig.
+- **Rundungen:** Knöpfe bleiben Kapseln; Kartenradius = Knopfradius + Innenabstand (Heute-Karte 50, Scan- und Rückfrage-Karten 42, Einführung 46, Vollbild-Leiste 38, Beutelbox 36). Neu in den Design-Guidelines.
+- Offline-Cache v28.
+
 ## 2026-12-05
 
 ### Version 3.3 – Das ganze Haus in AR
