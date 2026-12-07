@@ -55,7 +55,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-07
 
 ### Version 3.6 – Bauen abgeschlossen, Fotoliste, Scan-Karte
-<sub>Commit folgt</sub>
+<sub>Commit [`d61f1fe`](https://github.com/Lazo7/adventskiste/commit/d61f1feddf9dd25075b074cb89694f8085e08464)</sub>
 
 Aus Lazos Beobachtungen vom 06./07.12. (zwei Bildschirmvideos, zwei iPad-Fotos) und Request `mxc58rgc1hcb`. Mockup „Adventskiste – Scan-Karte 3.6 (Entwurf)“, Variante B.
 
