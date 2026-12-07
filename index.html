@@ -53,6 +53,10 @@ select option{color:#000}
 .scanCard .row{flex-wrap:nowrap}.scanCard .row button{flex:1;padding:0 8px;font-size:16px;white-space:nowrap}
 button.gold{background:var(--gold);color:#0B1C36}
 #camOff{position:absolute;inset:0;z-index:7;background:#05070C;display:flex;justify-content:center;align-items:flex-start;padding-top:28vh}
+#camFail{position:absolute;inset:0;z-index:7;background:#05070Ccc;display:flex;justify-content:center;align-items:center;padding:24px}
+#camFail[hidden]{display:none}
+#camFail p{font-size:15px;line-height:1.4}
+#camFail .row{flex-direction:column}#camFail .row button{width:100%}
 #camOff>svg{width:72px;height:72px}
 /* 3.0: Heute-Karte, gruppierte Listen, einheitliche Navigation */
 #start{gap:20px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
@@ -158,11 +162,28 @@ button.danger{background:var(--red);color:#fff}
 #card .bag{font:400 30px/1.1 "Archivo Black",sans-serif;margin:4px 0 6px}
 #card p{margin:0 0 12px;font-size:16px}
 #card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* 3.6: kompakte Karte – Tag und Beutel in einer Zeile, Knöpfe in einer Reihe; Radius = Knopf 24 + Innenabstand 16 */
+#card{padding:16px;border-radius:40px}
+#card .cHead{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
+#card .cHead .day::after{content:" ·"}
+#card .cHead .bag{font-size:22px;margin:0}
+#card p{margin:6px 0 10px;font-size:14px;line-height:1.35;opacity:.92}
+#card ul{font-size:14px;margin:0 0 10px}
+#card .row{flex-wrap:nowrap}#card .row>*{flex:1;min-height:48px;padding:0 12px}
+.missBar{position:absolute;z-index:6;left:16px;right:16px;top:calc(max(16px,env(safe-area-inset-top)) + 58px);box-sizing:border-box;padding:10px 10px 10px 16px;border-radius:30px;background:#0B1C36e6;border:1.5px solid #F6C343bf;text-align:left;animation:mbIn .4s cubic-bezier(.2,.8,.2,1) both}
+.missBar[hidden]{display:none}
+.missBar b{display:block;font-size:14px;line-height:1.3;margin:0 6px 8px 0}
+.missBar .row{display:flex;gap:8px}.missBar .row button{flex:1;min-height:40px;padding:0 10px;font-size:14px;white-space:nowrap}
+@media (min-width:700px){.missBar{left:max(190px,calc(50% - 360px));right:max(190px,calc(50% - 360px));top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px}.missBar b{flex:1;margin:0;font-size:15px}.missBar .row button{flex:none;padding:0 16px}}
+@keyframes mbIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 
 #viewer{position:fixed;inset:0;z-index:50;background:#E6E8EC;display:none}
 #viewer.open{display:block}
 #vScroll{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:max(12px,env(safe-area-inset-top)) 8px 40px}
 #vScroll .pw{margin:0 auto 10px;background:#fff;box-shadow:0 2px 10px #0003;border-radius:4px;overflow:hidden}
+.vDone{margin:24px auto 32px;max-width:460px;text-align:center;color:#0B1C36}
+.vDone p{margin:0 0 12px;font-weight:800;font-size:18px}
+.vDone button{width:100%;min-height:60px;font-size:20px}
 #vScroll canvas{position:static;inset:auto;display:block;width:100%;height:100%}
 #vLoad{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0B1C36;font-weight:700}
 #vBar{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:6px;align-items:center;background:#0B1C36e8;border-radius:999px;padding:5px 5px 5px 14px;transition:opacity .25s}
@@ -283,10 +304,6 @@ body.photo #fx{display:none}
 .phmMove select{min-height:40px;padding:0 12px;font-size:15px}
 .phmMove button{min-height:40px;padding:0 14px;font-size:14px}
 .phmEmpty{padding:16px;font-size:15px;opacity:.8}
-.cMiss{margin:4px 0 12px;padding:12px 14px;border-radius:24px;background:#F6C3431f;border:1.5px solid #F6C34380}
-.cMiss[hidden]{display:none}
-.cMiss b{display:block;margin-bottom:10px;font-size:16px;line-height:1.35}
-.cMiss .row{flex-wrap:nowrap}.cMiss .row button{flex:1;padding:0 8px;font-size:15px;white-space:nowrap}
 .gBtns button{min-height:48px}.gBtns button.go{font-size:17px;padding:0 12px;min-height:52px}
 #gBig{position:absolute;inset:0;z-index:8;background:#000}
 #gBig img{position:absolute;left:50%;top:max(20px,calc(env(safe-area-inset-top) + 16px));transform:translateX(-50%);width:min(100vw,calc(100dvh - 290px));height:min(100vw,calc(100dvh - 290px));object-fit:cover}
@@ -348,6 +365,8 @@ body.photo #fx{display:none}
 .bvParts .gh{padding-left:4px}
 .bvPanel{display:flex;flex-direction:column;gap:10px}
 .bvGrid{background:#E9EEF5;border-radius:28px;padding:14px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.bvGrid.few{display:flex!important;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center}
+.bvGrid.few .bvItem{width:calc((100% - 16px)/3)}
 .bvItem{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;color:#0B1C36}
 .bvPic{height:84px;width:100%;display:flex;align-items:center;justify-content:center}
 .bvPic img{max-width:100%;max-height:100%;object-fit:contain}
@@ -807,16 +826,23 @@ button.wide{width:100%}
         <div class="row"><button class="gold" id="camRe">Neu starten</button><button class="ghost" id="camMenu">Zum Menü</button></div>
       </div>
     </div>
+    <div id="camFail" hidden>
+      <div class="scanCard" role="dialog" aria-label="Kamera nicht verfügbar">
+        <div class="day">KAMERA</div>
+        <div class="bag" id="cfTitle">Die Kamera startet nicht</div>
+        <p id="cfText"></p>
+        <div class="row"><button class="gold" id="cfRetry" type="button">Nochmal versuchen</button><button class="ghost" id="cfBox" type="button">Ohne Kamera weiter</button></div>
+        <div class="row" style="margin-top:8px"><button class="ghost" id="cfMenu" type="button">Zum Menü</button></div>
+      </div>
+    </div>
+    <div class="missBar" id="missBar" role="status" hidden><b id="cMissTxt"></b><div class="row"><button class="gold" id="cMissGo" type="button">Jetzt nachholen</button><button class="ghost" id="cMissSkip" type="button">Ohne Foto weiter</button></div></div>
     <div id="card" role="status">
-      <div class="day" id="cDay"></div>
-      <div class="bag" id="cBag"></div>
-      <div class="cMiss" id="cMiss" hidden><b id="cMissTxt"></b><div class="row"><button class="gold" id="cMissGo" type="button">Jetzt nachholen</button><button class="ghost" id="cMissSkip" type="button">Ohne Foto weiter</button></div></div>
+      <div class="cHead"><span class="day" id="cDay"></span><span class="bag" id="cBag"></span></div>
       <p id="cText"></p>
       <ul id="cList"></ul>
       <div class="row">
         <a class="btn gold" id="cPdf">Bauanleitung</a>
         <button class="ghost" id="againBtn">Nochmal</button>
-        <button class="ghost" id="backBtn">Zurück</button>
       </div>
     </div>
   </div>
@@ -866,28 +892,56 @@ function chosenDay(){return sel.value==='auto'?autoDay:+sel.value}
 function setPdf(a,d){ if(HAS_PDF&&d){a.href=pdfFor(d);a.style.display='';a.onclick=e=>{e.preventDefault();openBag(d,'card');};} else a.style.display='none'; }
 // 3.0: Heute-Karte – Scannen · Bauen · Foto; der Hauptknopf zeigt den nächsten Schritt
 let tcLastSt=null;
-async function renderToday(){ computeDay(); const d=chosenDay(); let st=0;
-  if(d&&HAS_PDF){ let scanned=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); }catch(e){}
-    if(scanned){ st=1; try{ const all=await phAll(), has=k=>all.some(r=>r.key===phKey(d,k)); if(has('vorne')&&has('hinten')&&(d!==24||all.some(r=>r.day===24&&r.kind==='rund'))) st=2; }catch(e){} } }
+async function renderToday(){ computeDay(); const d=chosenDay(); let st=0, other='';
+  if(d&&HAS_PDF){ let scanned=false, built=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); built=localStorage.getItem('ak-built')===dayKey(); }catch(e){}
+    let all=[]; try{ all=await phAll(); notePhotos(all); }catch(e){}
+    const has=k=>all.some(r=>r.key===phKey(d,k)), rund=()=>all.some(r=>r.day===24&&r.kind==='rund');
+    const localDone=has('vorne')&&has('hinten')&&(d!==24||rund()), syncDone=plComplete(d);
+    if(scanned) st=built?2:1;
+    if(scanned||built||localDone||syncDone){ if(localDone||syncDone){ st=3; if(!localDone) other=plWho(d); } } }
   if(d!==chosenDay()) return;
-  if(d===24&&st===2) arAutoOn();
+  if(d===24&&st===3) arAutoOn();
   $('tcKick').textContent=d?`TAG ${d} · HEUTE`:'ADVENTSKISTE';
-  $('todayText').textContent=!d?pre:(st===2?'Geschafft!':`Beutel ${bagFor(d)}`);
+  $('todayText').textContent=!d?pre:(st===3?'Geschafft!':`Beutel ${bagFor(d)}`);
   $('tcSteps').hidden=!d||!HAS_PDF;
-  // 3.4: st 2 = alles erledigt → alle drei Schritte abgehakt (vorher blieb „Foto“ als aktueller Schritt stehen)
-  const nDone=st===2?3:st, nowI=st===2?-1:st;
+  // 3.6: eigener Zustand für „Bauen abgeschlossen“ – 0 Scannen · 1 Bauen · 2 Foto · 3 alles erledigt
+  const nDone=st===3?3:st, nowI=st===3?-1:st;
   document.querySelectorAll('#tcSteps .step').forEach((el,i)=>{ el.classList.toggle('done',i<nDone); el.classList.toggle('now',i===nowI); el.querySelector('i').textContent=i<nDone?'✓':String(i+1); });
   if(tcLastSt!==null&&tcLastSt!==st){ [$('tcBtns'),$('todayText')].forEach(el=>{ el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); }); }
   tcLastSt=st;
-  $('tcHint').hidden=st!==0||!d||!HAS_PDF; $('goBtn').hidden=st!==0; $('buildBtn').hidden=st!==1; $('photoBtn').hidden=st!==1;
-  const nd=d&&d<24?d+1:null; $('tcDone').hidden=st!==2; $('tcDone').textContent=nd?`Morgen geht es mit Beutel ${bagFor(nd)} weiter.`:'Alle 24 Tage gebaut – frohe Weihnachten!';
-  $('albumBtn').hidden=st!==2; $('progBtn').hidden=!HAS_PDF; $('progBtn').classList.toggle('gone',st===2); $('progBtn').setAttribute('aria-hidden',st===2?'true':'false'); $('progBtn').tabIndex=st===2?-1:0; }
+  const tcB=$('tcBtns'), bb=$('buildBtn'), pb=$('photoBtn');
+  $('tcHint').hidden=st!==0||!d||!HAS_PDF; $('goBtn').hidden=st!==0; bb.hidden=pb.hidden=!(st===1||st===2);
+  bb.className=st===1?'go':'ghost'; pb.className=st===2?'go':'ghost'; if(st===2) tcB.insertBefore(pb,bb); else tcB.insertBefore(bb,pb);
+  const nd=d&&d<24?d+1:null; $('tcDone').hidden=st!==3;
+  $('tcDone').textContent=(other?`Foto auf dem ${other} gemacht. `:'')+(nd?`Morgen geht es mit Beutel ${bagFor(nd)} weiter.`:'Alle 24 Tage gebaut – frohe Weihnachten!');
+  $('albumBtn').hidden=st!==3; $('progBtn').hidden=!HAS_PDF; $('progBtn').classList.toggle('gone',st===3); $('progBtn').setAttribute('aria-hidden',st===3?'true':'false'); $('progBtn').tabIndex=st===3?-1:0; }
+// 3.6: „Bauen abgeschlossen“ (unter der letzten Seite der Anleitung), wird über GitHub abgeglichen
+function markBuilt(d){ if(!d) return; try{ localStorage.setItem('ak-built',d===chosenDay()?dayKey():`x|${d}`); }catch(e){} setSyncSoon(); }
+// 3.6: Fotoliste – jedes Gerät trägt ein, welche Fotos es für welchen Tag hat (Abgleich über settings.json)
+function myDev(){ let v=lsJ.get('ak-dev'); if(!v||!v.id){ const ua=navigator.userAgent||'', ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+    v={id:Math.random().toString(36).slice(2,10),name:ipad?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android-Gerät':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows-PC':'anderen Gerät'}; lsJ.set('ak-dev',v); } return v; }
+const plGet=()=>{ try{ return JSON.parse(localStorage.getItem('ak-photos')||'{}')||{}; }catch(e){ return {}; } };
+function plMerge(A,B,me){ const out={}, days=new Set([...Object.keys(A||{}),...Object.keys(B||{})]);
+  days.forEach(d=>{ const a=(A||{})[d]||{}, b=(B||{})[d]||{}, o={}; new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{ const x=a[k], y=b[k];
+      // A = lokale Sicht: für Einträge dieses Geräts gilt A, sonst der neuere Eintrag
+      if(x&&x.id===me){ o[k]=x; return; } if(y&&y.id===me){ return; } const w=!x?y:!y?x:((y.t||0)>(x.t||0)?y:x); if(w) o[k]=w; });
+    if(Object.keys(o).length) out[d]=o; });
+  return out; }
+function notePhotos(all){ const me=myDev(), cur=plGet(), mine={};
+  all.forEach(r=>{ const d=String(r.day), k=r.kind; mine[d]=mine[d]||{}; const e=mine[d][k]; if(!e||r.ts>e.t) mine[d][k]={id:me.id,d:me.name,t:r.ts}; });
+  const others={}; Object.entries(cur).forEach(([d,o])=>Object.entries(o||{}).forEach(([k,e])=>{ if(e&&e.id!==me.id){ others[d]=others[d]||{}; others[d][k]=e; } }));
+  const next=plMerge(mine,others,me.id), sNext=JSON.stringify(next);
+  if(sNext!==JSON.stringify(cur)){ try{ localStorage.setItem('ak-photos',sNext); }catch(e){} setSyncSoon(); } }
+const plHas=(d,k)=>{ const o=plGet()[String(d)]; return !!(o&&o[k]); };
+const plComplete=d=>plHas(d,'vorne')&&plHas(d,'hinten')&&(d!==24||plHas(d,'rund'));
+function plWho(d){ const me=myDev().id, o=plGet()[String(d)]||{}; const n=[...new Set(Object.values(o).filter(e=>e&&e.id!==me).map(e=>e.d))]; return n.join(' und ')||'anderen Gerät'; }
+const missingKnown=d=>galMissing(d).filter(k=>!plHas(d,k));
 sel.onchange=renderToday; setTimeout(renderToday,0); // 3.4: nicht sofort – sonst fehlt der Fotospeicher noch und „Bauen“ wirkt offen
 setInterval(()=>{ const a=autoDay; computeDay(); if(a!==autoDay) renderToday(); },60000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) renderToday(); });
 
 // ---------- Bauanleitung im eigenen Betrachter (PDF.js) ----------
-let vDoc=null, vZoom=1, vRatio=.711, vObs=null, vBarT=0, vToken=0;
+let vDoc=null, vZoom=1, vRatio=.711, vObs=null, vBarT=0, vToken=0, vBuildDay=0;
 const ZOOMS=[1,1.5,2,3];
 function showBar(){ const b=$('vBar'); b.classList.remove('hide'); clearTimeout(vBarT); vBarT=setTimeout(()=>b.classList.add('hide'),3500); }
 function toggleBar(){ const b=$('vBar'); if(b.classList.contains('hide')) showBar(); else { b.classList.add('hide'); clearTimeout(vBarT); } }
@@ -904,9 +958,9 @@ async function renderPage(p){
   }catch(e){} finally{ p.dataset.busy=''; }
 }
 function freePage(p){ const c=p.querySelector('canvas'); if(c){ c.width=0; c.height=0; c.remove(); } p.dataset.done=''; }
-function updatePageNo(){ const sc=$('vScroll'), ps=[...sc.querySelectorAll('.pw')]; if(!ps.length) return; const mid=sc.scrollTop+60; let i=ps.findIndex(p=>p.offsetTop+p.offsetHeight>mid); if(i<0)i=ps.length-1; $('vPage').textContent=(i+1)+'/'+ps.length; }
-async function openViewer(url){
-  const V=$('viewer'), S=$('vScroll'); V.classList.add('open'); $('vLoad').style.display='flex'; S.innerHTML=''; vZoom=1; vToken++; showBar();
+function updatePageNo(){ const sc=$('vScroll'), ps=[...sc.querySelectorAll('.pw')]; if(!ps.length) return; const mid=sc.scrollTop+60; let i=ps.findIndex(p=>p.offsetTop+p.offsetHeight>mid); if(i<0||sc.scrollTop+sc.clientHeight>=sc.scrollHeight-8) i=ps.length-1; /* 3.6: am Ende zählt die letzte Seite */ $('vPage').textContent=(i+1)+'/'+ps.length; }
+async function openViewer(url,opt={}){
+  const V=$('viewer'), S=$('vScroll'); V.classList.add('open'); wakeOn(); vBuildDay=opt.buildDay||0; $('vLoad').style.display='flex'; S.innerHTML=''; vZoom=1; vToken++; showBar();
   try{ history.pushState({akViewer:1},''); }catch(e){}
   try{
     if(!window.pdfjsLib){ await loadScript([LIB_DIR+'pdf.min.js']); pdfjsLib.GlobalWorkerOptions.workerSrc=LIB_DIR+'pdf.worker.min.js'; }
@@ -914,12 +968,19 @@ async function openViewer(url){
     if(!V.classList.contains('open')){ vDoc.destroy(); vDoc=null; return; }
     const first=await vDoc.getPage(1), b=first.getViewport({scale:1}); vRatio=b.height/b.width;
     for(let n=1;n<=vDoc.numPages;n++){ const p=document.createElement('div'); p.className='pw'; p.dataset.n=n; S.appendChild(p); }
+    if(vBuildDay){ const f=document.createElement('div'); f.className='vDone'; f.innerHTML='<p>Alles gebaut?</p><button class="go" type="button">Bauen abgeschlossen</button>'; // 3.6
+      f.querySelector('button').onclick=e=>{ e.stopPropagation(); const d=vBuildDay; markBuilt(d); closeViewer(); if(bvFrom==='card') goMenu(); else { showScreen('start'); renderToday(); } }; S.appendChild(f); }
     layoutPages(); $('vLoad').style.display='none'; updatePageNo();
     vObs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) renderPage(e.target); else freePage(e.target); }),{root:S,rootMargin:'120% 0px'});
     S.querySelectorAll('.pw').forEach(p=>vObs.observe(p));
   }catch(e){ $('vLoad').textContent='Anleitung konnte nicht geladen werden.'; }
 }
-function doCloseViewer(){ const V=$('viewer'); if(!V.classList.contains('open')) return; V.classList.remove('open'); if(mode==='cam'){ const cv0=$('cam'); if(cv0.paused) cv0.play().catch(()=>{}); } vToken++; if(vObs){vObs.disconnect();vObs=null;} $('vScroll').innerHTML=''; if(vDoc){ try{vDoc.destroy()}catch(e){} vDoc=null; } }
+// 3.6: Bildschirm bleibt an, solange die Anleitung offen ist (iOS 18.4+, auch als Home-Bildschirm-App)
+let wakeL=null;
+async function wakeOn(){ try{ if('wakeLock' in navigator&&!document.hidden&&!wakeL){ wakeL=await navigator.wakeLock.request('screen'); wakeL.addEventListener('release',()=>{ wakeL=null; }); } }catch(e){ wakeL=null; } }
+function wakeOff(){ try{ if(wakeL) wakeL.release(); }catch(e){} wakeL=null; }
+addEventListener('visibilitychange',()=>{ if(!document.hidden&&$('viewer').classList.contains('open')) wakeOn(); });
+function doCloseViewer(){ const V=$('viewer'); if(!V.classList.contains('open')) return; V.classList.remove('open'); wakeOff(); if(mode==='cam'){ const cv0=$('cam'); if(cv0.paused) cv0.play().catch(()=>{}); } vToken++; if(vObs){vObs.disconnect();vObs=null;} $('vScroll').innerHTML=''; if(vDoc){ try{vDoc.destroy()}catch(e){} vDoc=null; } }
 function closeViewer(){ if(history.state&&history.state.akViewer){ history.back(); } else doCloseViewer(); }
 addEventListener('popstate',()=>doCloseViewer());
 $('vClose').onclick=e=>{ e.stopPropagation(); closeViewer(); };
@@ -941,6 +1002,7 @@ async function pinOk(v){ try{ return (await pinHash(v))===(ownPin()||PIN_HASH); 
 let dayUnlocked=false; try{ dayUnlocked=sessionStorage.getItem('ak-day-unlocked')==='1'; }catch(e){}
 let setScroll=0;
 function showScreen(id){ const se=$('settings'); if(se.style.display==='flex') setScroll=se.scrollTop;
+  if(id==='start'&&(mode!=='idle'&&mode!=='photo'||$('hud').style.display==='block')){ scanGen++; clearTimeout(window._camWait); stopAll(); $('hud').style.display='none'; $('camFail').hidden=true; $('missBar').hidden=true; } // 3.6
   ['start','settings','labelView','changelog','bags','bagv','gallery','requests','intro','music','refillS','allpdf','pinchgS','ghsync','phm'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
   if(id==='settings') se.scrollTop=setScroll; else if(id&&$(id)&&$(id).classList.contains('list')) $(id).scrollTop=0; }
 function calStatusText(){ $('calVal').textContent=lidQ?'Eingemessen':'Noch nicht'; $('calStatus').textContent=lidQ?'':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetBtn').hidden=!(HAS_PDF&&lidQ); }
@@ -958,10 +1020,12 @@ addEventListener('pointerdown',()=>{ wsLast=Date.now(); },{passive:true,capture:
 function wsIdleCheck(){ if(dayUnlocked&&Date.now()-wsLast>600000){ dayUnlocked=false; try{ sessionStorage.removeItem('ak-day-unlocked'); }catch(e){} if($('settings').style.display==='flex') wsRender(); } }
 setInterval(wsIdleCheck,15000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) wsIdleCheck(); });
 // Rückfrage als Karte im App-Stil
+function askInfo(title,text){ const h=document.querySelector('#ask .day'); $('askNo').hidden=true; h.textContent='HINWEIS'; return askConfirm(title,text,'OK','gold').then(v=>{ $('askNo').hidden=false; h.textContent='SICHER?'; return v; }); }
 function askConfirm(title,text,yes,kind){ return new Promise(res=>{ $('askTitle').textContent=title; $('askText').textContent=text; $('askYes').textContent=yes; $('askYes').className=kind||'danger'; $('ask').hidden=false;
   const done=v=>{ $('ask').hidden=true; $('askYes').onclick=null; $('askNo').onclick=null; res(v); }; $('askYes').onclick=()=>done(true); $('askNo').onclick=()=>done(false); $('askNo').focus(); }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.6','07.12.2026',['„Bauen abgeschlossen“ unter der letzten Seite der Anleitung: danach ist „Bauen“ auf der Startseite abgehakt und der rote Knopf zeigt „Foto vom Tag“','iPhone und iPad gleichen jetzt auch „Bauen abgeschlossen“ ab und tragen in eine gemeinsame Liste ein, welche Fotos sie gemacht haben – Foto auf dem iPhone, dann zeigt das iPad „Geschafft!“ und fragt nicht mehr nach','Nach dem Scannen: kompakte Karte unten, der Hinweis auf ein fehlendes Foto steht als Leiste oben – der Schneemann bleibt frei','Fehler behoben: „Bauanleitung“ auf der Scan-Karte legte die Beutelansicht über die Scan-Ansicht','Startet die Kamera nicht, sagt die App jetzt warum (z. B. nicht erlaubt) – mit „Nochmal versuchen“, „Ohne Kamera weiter“ und „Zum Menü“','Fehler behoben: Kamera beim Foto abgelehnt – die App bleibt nicht mehr im Schnee hängen','Der Bildschirm bleibt an, solange die Anleitung offen ist; der Seitenzähler zählt bis zur letzten Seite','Wenige bedruckte Steine stehen mittig in der Box']],
  ['3.5','06.12.2026',['Fotos gehören zum gebauten Tag, nicht zur Uhrzeit: Wird nach Mitternacht noch fotografiert und ist der neue Tag noch nicht gescannt, landet das Foto beim Tag davor','Nach dem Scannen ein Hinweis, wenn vom Vortag noch das Foto fehlt – „Jetzt nachholen“ (das Haus sieht noch aus wie gestern) oder „Ohne Foto weiter“','Vor dem Ersetzen von Fotos eine Rückfrage; die alten Fotos bleiben als Vorversion erhalten','Wichtelwerkstatt → Fotos → „Fotos verwalten“: Fotos einem anderen Tag zuordnen und Vorversionen zurückholen – es geht nichts verloren','Import und Sicherung: ersetzte Fotos werden Vorversion, Vorversionen kommen mit in die ZIP-Sicherung (Ordner „Vorversionen“)','Galerie: alles gleich breit, in der Großansicht mit Pfeilen oder Wischen zwischen den Fotos wechseln, Schließen mit dem X oben rechts – auch beim Sequenz-Vollbild']],
  ['3.4','06.12.2026',['Fehler behoben: Ist alles erledigt, ist auf der Startseite jetzt auch „Foto“ abgehakt','Fehler behoben: Nach dem Neustart der App war „Bauen“ wieder offen, obwohl die Fotos schon gemacht waren','Die Heute-Karte bleibt immer gleich hoch und blendet weich über; „Galerie“ und „Einstellungen“ sind so breit wie die Karte','„Fotoalbum“ heißt jetzt „Galerie“: Umschalter Vorne/Hinten neben dem Titel, Sequenz als breites Bild mit weißem Play-Dreieck, größere Tagesfotos; Vollbild und Großansicht zoomen weich aus dem Bild auf','Nächsten Tag vorbereiten: ohne Plus/Minus; zum Zurücksetzen den Regler nach links schieben (Grün, Grau, Rot), am Anschlag kommt eine Rückfrage','Beutelzuordnung: die Tütenzahl nur bei offener Wichtelwerkstatt ändern – Zahl antippen, bestätigen, dann Plus/Minus','Querformat: Beutel und bedruckte Steine stehen auf einer Linie und sind gleich hoch; auf dem iPad mittig','Einheitliche Rundungen: Karten sind so rund wie ihre Knöpfe plus Innenabstand']],
  ['3.3','05.12.2026',['Das ganze Haus als 3D-Modell in Apple AR: im Fotoalbum die Karte „Das ganze Haus“ – antippen stellt das Modell in Originalgröße auf den Tisch','Mit fünf einfachen Figuren: Kevin, Harry, Marv, Kate und der alte Marley mit Schneeschaufel','In der Wichtelwerkstatt unter Fotos der Schalter „Ganzes Haus in AR“; nach Tag 24 schaltet er sich von selbst ein, sobald alle Fotos gemacht sind','Nur auf iPhone und iPad; das Modell lädt beim ersten Öffnen (etwa 18 MB)','Die Sticker am Modell folgen, sobald die Beutelabschnitte aus Studio da sind']],
@@ -1018,7 +1082,7 @@ $('refillRow').onclick=()=>{ refillInfo(); goSub('refillS'); };
 $('musItem').onclick=()=>goSub('music');
 sel.addEventListener('change',dayValText);
 $('lockBtn').onclick=()=>{ dayUnlocked=false; try{ sessionStorage.removeItem('ak-day-unlocked'); }catch(e){} wsRender(); };
-$('scanResetBtn').onclick=async()=>{ if(!(await askConfirm('Scan zurücksetzen?','Der nächste Scan zeigt wieder die volle Kiste mit Melodie.','Zurücksetzen'))) return; try{ localStorage.removeItem('ak-opened'); }catch(e){} sessionMood=null; const d=chosenDay(); if(d) setPrepared(d,true); $('scanResetMsg').textContent='Zurückgesetzt – der nächste Scan zeigt wieder die volle Kiste.'; renderToday(); };
+$('scanResetBtn').onclick=async()=>{ if(!(await askConfirm('Scan zurücksetzen?','Der nächste Scan zeigt wieder die volle Kiste mit Melodie.','Zurücksetzen'))) return; try{ localStorage.removeItem('ak-opened'); localStorage.removeItem('ak-built'); }catch(e){} sessionMood=null; const d=chosenDay(); if(d) setPrepared(d,true); $('scanResetMsg').textContent='Zurückgesetzt – der nächste Scan zeigt wieder die volle Kiste.'; renderToday(); };
 $('allPdfBtn').onclick=()=>{ const g=$('pdfGrid'); goSub('allpdf'); g.innerHTML='';
   const today=chosenDay(); for(let d=1;d<=24;d++){ const b=document.createElement('button'); b.type='button'; b.textContent=`Tag ${d}`; const sm=document.createElement('small'); sm.textContent=`Beutel ${bagFor(d)}`; b.appendChild(sm);
     if(d===today) b.classList.add('today'); b.onclick=()=>openViewer(pdfFor(d)); g.appendChild(b); } };
@@ -1305,17 +1369,17 @@ function showCard(){
   $('cBag').textContent=d?'Heute: Beutel '+bagFor(d):'Schon bereit!';
   const tx=d?textFor(d):{p:pre}; $('cText').textContent=tx.p;
   const ul=$('cList'); ul.innerHTML=''; (tx.list||[]).forEach(s=>{const li=document.createElement('li');li.textContent=s;ul.appendChild(li);});
-  setPdf($('cPdf'),d); updateCardStk(d); $('cMiss').hidden=true;
-  const c=$('card'); c.classList.remove('mini'); c.classList.add('show'); clearTimeout(cardT); cardT=setTimeout(()=>{ if($('cMiss').hidden) c.classList.add('mini'); },5000);
+  setPdf($('cPdf'),d); updateCardStk(d); $('missBar').hidden=true;
+  const c=$('card'); c.classList.remove('mini'); c.classList.add('show'); clearTimeout(cardT); cardT=setTimeout(()=>c.classList.add('mini'),5000);
   checkMissing(d);
 }
 // 3.5: Fehlen beim Vortag noch Fotos, nach dem Scannen darauf hinweisen – vor dem Bauen sieht das Haus noch aus wie gestern
 let missDay=0;
 async function checkMissing(d){ missDay=0; if(!d||d<2||sel.value!=='auto') return; const p=d-1; let skip=false; try{ skip=sessionStorage.getItem('ak-miss-skip')===String(p); }catch(e){} if(skip) return;
-  try{ gal.all=await phAll(); }catch(e){ return; } const miss=galMissing(p); if(!miss.length||chosenDay()!==d) return;
-  missDay=p; $('cMissTxt').textContent=`Von Tag ${p} fehlt noch das Foto. Nachholen vor dem Weiterbauen?`; $('cMiss').hidden=false; $('card').classList.remove('mini'); clearTimeout(cardT); }
-$('cMissSkip').onclick=()=>{ try{ sessionStorage.setItem('ak-miss-skip',String(missDay)); }catch(e){} $('cMiss').hidden=true; };
-$('cMissGo').onclick=async()=>{ const p=missDay; if(!p) return; $('cMiss').hidden=true; goMenu(); try{ gal.all=await phAll(); }catch(e){} startShotsSafe(p,shotSteps(p,galMissing(p)),{ret:'start'}); };
+  try{ gal.all=await phAll(); }catch(e){ return; } const miss=missingKnown(p); if(!miss.length||chosenDay()!==d) return;
+  missDay=p; $('cMissTxt').textContent=`Von Tag ${p} fehlt noch das Foto. Nachholen vor dem Weiterbauen?`; $('missBar').hidden=false; } // 3.6: als Leiste oben, die Karte bleibt kompakt
+$('cMissSkip').onclick=()=>{ try{ sessionStorage.setItem('ak-miss-skip',String(missDay)); }catch(e){} $('missBar').hidden=true; };
+$('cMissGo').onclick=async()=>{ const p=missDay; if(!p) return; $('missBar').hidden=true; goMenu(); try{ gal.all=await phAll(); }catch(e){} startShotsSafe(p,shotSteps(p,galMissing(p)),{ret:'start'}); };
 let cardT=0;
 $('card').addEventListener('click',e=>{ if(e.target.closest('button,a')) return; const c=$('card'); c.classList.toggle('mini'); clearTimeout(cardT); if(!c.classList.contains('mini')) cardT=setTimeout(()=>c.classList.add('mini'),8000); });
 function celebrate(){
@@ -1478,7 +1542,7 @@ async function startCam(purpose){
   stream.getVideoTracks().forEach(t=>{ if(t._ak) return; t._ak=1; t.addEventListener('ended',()=>{ if(mode==='cam'&&!celebrating&&$('hud').style.display==='block') camLost(); }); });
   const v=$('cam'); if(v.srcObject!==stream) v.srcObject=stream; v.classList.add('on'); if(v.paused) await v.play();
   await loadJsQR(); mode=purpose||'cam'; trk.qr=null; trk.H=null; trk.lbl=null; scanTok++; scanLoop(scanTok); }
-function stopAll(){ scanUiReset(); scanTok++; /* Kamera-Stream bleibt 15 s offen, damit ein erneuter Scan sofort startet und iOS nicht erneut fragt */ clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },15000); $('cam').classList.remove('on'); mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); arStop(); lidCur=null; lidTarget=null; $('arLid').style.display='none'; setBright(1); $('calUI').style.display='none'; drag=null; }
+function stopAll(){ scanUiReset(); scanTok++; /* Kamera-Stream bleibt 15 s offen, damit ein erneuter Scan sofort startet und iOS nicht erneut fragt */ clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },15000); $('cam').classList.remove('on'); mode='idle'; target=null; celebrating=false; $('card').classList.remove('show'); $('missBar').hidden=true; arStop(); lidCur=null; lidTarget=null; $('arLid').style.display='none'; setBright(1); $('calUI').style.display='none'; drag=null; }
 // ---------- Scannen: Zurück, Tipp nach 10 s, Hilfe nach 20 s, Kamera-Wächter (2.6.1) ----------
 const SCAN_TIP=10000, SCAN_HELP=20000, HINT0='Kamera auf den Aufkleber der Kiste halten', HINT_TIP='Näher ran – der Aufkleber muss ganz ins Bild';
 const scanT={tip:0,help:0,dog:0,bad:0,ct:-1}; let scanGen=0;
@@ -1495,14 +1559,24 @@ function camWatch(){ if(mode!=='cam'||celebrating) return; const v=$('cam'), tr=
 function camLost(){ scanTimersStop(); scanTok++; mode='camoff'; target=null; lidTarget=null; lidCur=null; arStop(); $('ar').classList.remove('vis'); $('arLid').style.display='none';
   $('cam').classList.remove('on'); if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } $('cam').srcObject=null;
   $('scanHelp').hidden=true; $('hint').style.display='none'; $('hud').classList.add('camoff'); $('camOff').hidden=false; snowA=0; }
+// 3.6: Grund, warum die Kamera nicht startet – verständlich für Eltern
+function camReason(e,photo){ const again=photo?'Dann nochmal „Foto vom Tag“ tippen.':'Dann „Nochmal versuchen“.', n=(e&&e.name)||'', pwa=(()=>{ try{ return matchMedia('(display-mode: standalone)').matches||navigator.standalone; }catch(x){ return false; } })();
+  if(n==='NotAllowedError'||n==='SecurityError') return {t:'Die Kamera ist nicht erlaubt',p:pwa?'Auf iPhone/iPad: Einstellungen → Apps → Safari → Kamera auf „Fragen“ oder „Erlauben“ stellen, dann die App neu öffnen.':'Im Browser links in der Adresszeile auf „aA“ (bzw. das Schloss) tippen → Website-Einstellungen → Kamera → Erlauben. '+again};
+  if(n==='NotReadableError'||n==='AbortError') return {t:'Die Kamera ist gerade belegt',p:'Vielleicht nutzt eine andere App sie. Diese App schließen. '+again};
+  if(n==='NotFoundError'||n==='OverconstrainedError') return {t:'Keine passende Kamera gefunden',p:'Dieses Gerät hat keine Kamera, die die App nutzen kann.'};
+  if(n==='Timeout') return {t:'Die Kamera antwortet nicht',p:'Falls oben eine Frage nach der Kamera steht: „Erlauben“ tippen. Sonst „Nochmal versuchen“.'};
+  return {t:'Die Kamera startet nicht',p:again+' Fehler: '+(n||String(e||'unbekannt'))}; }
+function showCamFail(e){ const r=camReason(e); $('cfTitle').textContent=r.t; $('cfText').textContent=r.p; $('hint').style.display='none'; $('camFail').hidden=false; }
 async function startScan(){
   const g=++scanGen; sessionMood=null; unlockAudio(); scanUiReset(); syncSettings(); /* 3.1: parallel zum Kamerastart nachsehen, ob heute schon auf einem anderen Gerät gescannt wurde */ $('start').style.display='none'; $('hud').style.display='block'; $('hint').textContent=HINT0; $('hint').style.display='block';
-  try{ if(!navigator.mediaDevices?.getUserMedia) throw 0; await startCam(); if(g!==scanGen){ stopAll(); return; } scanTimersStart(); }
-  catch(e){ if(g!==scanGen) return; stopAll(); mode='box'; $('arLid').style.display=''; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
+  $('camFail').hidden=true; clearTimeout(window._camWait); window._camWait=setTimeout(()=>{ if(g===scanGen&&mode!=='cam') showCamFail({name:'Timeout'}); },15000);
+  try{ if(!navigator.mediaDevices?.getUserMedia) throw {name:'NotFoundError'}; await startCam(); clearTimeout(window._camWait); if(g!==scanGen){ stopAll(); return; } $('camFail').hidden=true; scanTimersStart(); }
+  catch(e){ clearTimeout(window._camWait); if(g!==scanGen) return; stopAll(); $('hud').style.display='block'; showCamFail(e); } // 3.6: Grund zeigen statt stiller Ersatzanimation
 }
-function goMenu(){ scanGen++; sessionMood=null; stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent=HINT0; renderToday(); }
+function scanBoxMode(){ $('camFail').hidden=true; scanGen++; stopAll(); mode='box'; $('arLid').style.display=''; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
+function goMenu(){ scanGen++; sessionMood=null; clearTimeout(window._camWait); $('camFail').hidden=true; $('missBar').hidden=true; stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent=HINT0; renderToday(); }
 $('goBtn').onclick=startScan;
-$('camRe').onclick=startScan;
+$('camRe').onclick=startScan; $('cfRetry').onclick=startScan; $('cfBox').onclick=scanBoxMode; $('cfMenu').onclick=goMenu;
 $('helpGo').onclick=()=>{ if(mode==='cam') scanTimersStart(); else $('scanHelp').hidden=true; };
 $('scanX').onclick=goMenu; $('helpEnd').onclick=goMenu; $('camMenu').onclick=goMenu;
 cv.addEventListener('click',()=>{ if(mode==='calib') return; unlockAudio(); if(mode==='box'&&!celebrating) celebrate(); });
@@ -1573,7 +1647,6 @@ $('calSave').onclick=()=>{ const m=vmap(), inv=hInv(homog(QU,calFrozen)), lv=cal
   stopAll(); openSettings(); $('calStatus').textContent='Gespeichert – der Deckel ist eingemessen.'; };
 $('calCancel').onclick=()=>{ setLabelCover(lidQ); stopAll(); openSettings(); };
 $('againBtn').onclick=()=>{ unlockAudio(); celebrating=false; $('card').classList.remove('show'); celebrate(); };
-$('backBtn').onclick=goMenu;
 // Direkt aus dem QR-Code geöffnet: Hinweis anzeigen
 // ---------- Baufortschritt: Fotos, Diashow, Video, Sicherung ----------
 const PH_DB='ak-fotos', PH_STORE='fotos', ALT_STORE='vorversionen', ROUND_N=12;
@@ -1667,7 +1740,9 @@ function shotScreen(){ const kind=shot.steps[shot.i], d=shot.day, total=shot.ste
   setGhost(kind); $('ghostBtn').textContent=shot.ghostOn?'Geisterbild aus':'Geisterbild an'; }
 async function startShots(d,steps,opt={}){ motionOn(); document.body.classList.add('photo'); showScreen(''); $('hud').style.display='none';
   shot={day:d,steps,i:0,nr:0,blob:null,ghostOn:shot.ghostOn!==false,roundCleared:false,ret:opt.ret||''};
-  $('shotUI').style.display='flex'; try{ await camOn(); mode='photo'; shotScreen(); layoutShot(); clearInterval(shotTick); shotTick=setInterval(layoutShot,200); }catch(e){ endShots(); $('camNote').textContent='Kamera nicht verfügbar – Fotos gehen nur mit Kamera.'; } }
+  $('shotUI').style.display='flex'; try{ await camOn(); mode='photo'; shotScreen(); layoutShot(); clearInterval(shotTick); shotTick=setInterval(layoutShot,200); }
+  catch(e){ endShots(); mode='idle'; if(shot.ret==='start'){ showScreen('start'); renderToday(); } else openGallery({day:d}); // 3.6: nicht im Schnee stecken bleiben
+    const r=camReason(e,true); askInfo(r.t,r.p+' Fotos gehen nur mit Kamera.'); } }
 function endShots(){ clearInterval(shotTick); $('shotFrame').style.display='none'; $('cam').removeAttribute('style'); ['ghost','shotPrev'].forEach(id=>$(id).removeAttribute('style'));
   $('shotUI').style.display='none'; $('ghost').hidden=true; $('shotPrev').hidden=true; document.body.classList.remove('photo');
   $('cam').classList.remove('on'); if(mode==='photo') mode='idle'; }
@@ -1676,7 +1751,7 @@ async function grabFrame(){ const v=$('cam'), k=Math.min(1,1600/Math.max(v.video
 async function saveShot(blob,kind,nr){ const rec={key:phKey(shot.day,kind,nr),day:shot.day,kind,nr:nr||0,ts:Date.now()};
   const u8=new Uint8Array(await blob.arrayBuffer()); rec.blob=new Blob([withExif(u8,phDesc(rec),exifDate(rec.ts))],{type:'image/jpeg'});
   if(kind!=='rund'){ const old=(await phAll()).find(r=>r.key===rec.key); if(old) await keepAlt([old]); }
-  await phPut(rec); try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} }
+  await phPut(rec); phAll().then(notePhotos).catch(()=>{}); try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} }
 async function nextStep(){ shot.i++; shot.nr=0; if(shot.i>=shot.steps.length){ endShots(); const st=shot.steps; if(shot.ret==='start'){ showScreen('start'); renderToday(); return; } openGallery({day:shot.day,side:st.includes('vorne')?'vorne':st[0],msg:`Gespeichert! Tag ${shot.day} ist in der Galerie.`}); return; } shotScreen(); }
 $('shutBtn').onclick=async()=>{ const kind=shot.steps[shot.i]; const g=await grabFrame(), blob=g.blob; if(!blob) return;
   if(kind==='rund'){ if(!shot.roundCleared){ const all=await phAll(), old=all.filter(r=>r.day===shot.day&&r.kind==='rund'); await keepAlt(old); await phDel(old.map(r=>r.key)); shot.roundCleared=true; }
@@ -1698,7 +1773,7 @@ async function startShotsSafe(d,steps,opt){ let all=[]; try{ all=await phAll(); 
 // 3.5: Ein Foto gehört zum gescannten und gebauten Tag ohne Foto – nicht zur Uhrzeit. Ist heute noch nicht gescannt und fehlt beim zuletzt gescannten Tag das Foto, gilt dieser Tag.
 function lastOpenedDay(){ try{ return +((localStorage.getItem('ak-opened')||'').split('|')[1])||0; }catch(e){ return 0; } }
 function photoTarget(){ const d=chosenDay(); if(!d||sel.value!=='auto') return d; let scanned=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); }catch(e){}
-  if(scanned) return d; const p=lastOpenedDay(); return p&&p<d&&galMissing(p).length?p:d; }
+  if(scanned) return d; const p=lastOpenedDay(); return p&&p<d&&missingKnown(p).length?p:d; }
 const shotSteps=(d,miss)=>miss.length?miss:(d===24?['vorne','hinten','rund']:['vorne','hinten']);
 // --- 3.5: Fotos verwalten – anderem Tag zuordnen, Vorversionen zurückholen ---
 const fmtWhen=t=>{ const d=new Date(t); return isNaN(d)?'':`${pad(d.getDate())}.${pad(d.getMonth()+1)}., ${pad(d.getHours())}:${pad(d.getMinutes())} Uhr`; };
@@ -1732,12 +1807,12 @@ async function retag(r,day){ const n={...r,day,key:phKey(day,r.kind,r.nr)}; try{
 async function movePhotos(from,to){ const all=await phAll(), src=all.filter(r=>r.day===from); if(!src.length) return;
   const kinds=new Set(src.map(r=>r.kind)), hit=all.filter(r=>r.day===to&&kinds.has(r.kind));
   await keepAlt(hit); await phDel(hit.map(r=>r.key));
-  const moved=[]; for(const r of src) moved.push(await retag(r,to)); await stPut(PH_STORE,moved); await phDel(src.map(r=>r.key)); }
+  const moved=[]; for(const r of src) moved.push(await retag(r,to)); await stPut(PH_STORE,moved); await phDel(src.map(r=>r.key)); phAll().then(notePhotos).catch(()=>{}); }
 async function restoreAlt(day){ const alts=(await altAll()).filter(r=>r.day===day); if(!alts.length) return; const kinds=new Set(alts.map(r=>r.kind));
   const cur=(await phAll()).filter(r=>r.day===day&&kinds.has(r.kind));
   await stDel(ALT_STORE,alts.map(r=>r.key)); await phDel(cur.map(r=>r.key));
   if(cur.length) await stPut(ALT_STORE,cur.map(r=>({...r,replacedAt:Date.now()})));
-  await stPut(PH_STORE,alts.map(r=>{ const n={...r}; delete n.replacedAt; return n; })); }
+  await stPut(PH_STORE,alts.map(r=>{ const n={...r}; delete n.replacedAt; return n; })); phAll().then(notePhotos).catch(()=>{}); }
 $('phmBtn').onclick=()=>openPhm();
 $('phmBack').onclick=()=>{ phmUrls.forEach(u=>URL.revokeObjectURL(u)); phmUrls=[]; openSettings(); };
 // --- Galerie ---
@@ -1804,7 +1879,7 @@ $('gBigRetake').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; if
 $('progBtn').onclick=()=>{ unlockAudio(); openGallery(); };
 $('albumBtn').onclick=()=>{ unlockAudio(); openGallery(); };
 $('buildBtn').onclick=()=>{ const d=chosenDay(); if(d&&HAS_PDF) openBag(d,'build'); };
-$('photoBtn').onclick=async()=>{ unlockAudio(); try{ gal.all=await phAll(); }catch(e){ gal.all=[]; } const d=photoTarget(); if(!d) return; startShotsSafe(d,shotSteps(d,galMissing(d))); };
+$('photoBtn').onclick=async()=>{ unlockAudio(); try{ gal.all=await phAll(); }catch(e){ gal.all=[]; } const d=photoTarget(); if(!d) return; startShotsSafe(d,shotSteps(d,galMissing(d)),{ret:'start'}); };
 
 // --- Diashow ---
 let pv={frames:[],t0:0,raf:0,playing:false,rec:null,video:null,side:'vorne'};
@@ -1880,7 +1955,7 @@ $('imFile').onchange=async()=>{ const fl=[...$('imFile').files]; $('imFile').val
   for(const f of fl){ const u8=new Uint8Array(await f.arrayBuffer());
     if(u8[0]===0x50&&u8[1]===0x4B){ for(const e of await readZip(u8)){ if(/\.jpe?g$/i.test(e.name)) await take(e.name.split('/').pop(),e.data,0,/(^|\/)Vorversionen\//i.test(e.name)); else if(/Requests\.json$/i.test(e.name)){ try{ rq+=mergeReqs(JSON.parse(new TextDecoder().decode(e.data)).requests); }catch(err){} } } }
     else if(u8[0]===0xFF&&u8[1]===0xD8) await take(f.name,u8,f.lastModified); else skip++; }
-  await phStatusText(); $('phStatus').textContent=`${ok} Fotos importiert${alt?`, ${alt} Vorversionen`:''}${rq?`, ${rq} Requests übernommen`:''}${skip?`, ${skip} nicht erkannt`:''}. `+$('phStatus').textContent; };
+  phAll().then(notePhotos).catch(()=>{}); await phStatusText(); $('phStatus').textContent=`${ok} Fotos importiert${alt?`, ${alt} Vorversionen`:''}${rq?`, ${rq} Requests übernommen`:''}${skip?`, ${skip} nicht erkannt`:''}. `+$('phStatus').textContent; };
 
 // ---------- Requests (wie in der Arbeitszeit-App) + Sync über GitHub ----------
 // ak-requests = [{ id, t:Text, c:angelegt, u:geändert, d:gelöscht (Löschmarke), s:Status neu|geplant|umgesetzt|geparkt, v:Version, n:Notiz, sm:Status geändert }]
@@ -1985,7 +2060,7 @@ renderReqBtn(); setTimeout(syncReqs,1500);
 // ---------- 3.1: Einstellungen-Sync über settings.json (gleicher Schlüssel wie bei den Requests) ----------
 // Je Einstellung Wert (Text wie im Gerät gespeichert) und Zeitpunkt der letzten Änderung; die neueste Änderung gewinnt.
 const SET_API='https://api.github.com/repos/Lazo7/adventskiste/contents/settings.json';
-const SKEYS={refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin'};
+const SKEYS={refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',photos:'ak-photos'};
 const lsRaw=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 // Meta: t = Zeitpunkt der letzten lokalen Änderung, v = zuletzt gesehener Wert (zum Erkennen von Änderungen)
 function setNote(){ const m=lsJ.get('ak-set-meta')||{}; m.t=m.t||{}; m.v=m.v||{}; let ch=false;
@@ -2017,6 +2092,12 @@ function syncSettings(){ if(!HAS_PDF) return Promise.resolve(); if(SS.busy){ SS.
   SS.busy=true; renderSync();
   SS.p=(async()=>{ try{ for(let i=0;i<4;i++){ const {sha,s:remote}=await setGet(), m=setNote(), out=Object.assign({},remote), applied=[]; let pend=0;
         for(const n of Object.keys(SKEYS)){ const r=remote[n]&&typeof remote[n].t==='number'?remote[n]:null, lt=m.t[n]||0, lv=m.v[n]==null?null:m.v[n];
+          if(n==='photos'){ // 3.6: Fotoliste zusammenführen statt überschreiben – Einträge mehrerer Geräte gehen nicht verloren
+            let L={}, R={}; try{ L=JSON.parse(lv||'{}')||{}; }catch(e){} try{ R=JSON.parse((r&&r.v)||'{}')||{}; }catch(e){}
+            const mv=JSON.stringify(plMerge(L,R,myDev().id)), rv=r?r.v:null;
+            if(mv!==lv){ setApplyRaw(n,mv); applied.push(n); } m.v[n]=mv;
+            if(mv!==rv&&mv!=='{}'){ const t=Math.max(Date.now(),(r&&r.t||0)+1); out[n]={v:mv,t}; m.t[n]=t; pend++; } else m.t[n]=r?r.t:m.t[n];
+            continue; }
           if(r&&(r.t>lt||(r.t===lt&&r.v!==lv))){ if(r.v!==lv){ setApplyRaw(n,r.v); applied.push(n); } m.v[n]=r.v==null?null:r.v; m.t[n]=r.t; }
           else if((!r&&(lv!==null||lt>0))||(r&&lt>r.t)){ out[n]={v:lv,t:lt}; pend++; } }
         m.dirty=false; lsJ.set('ak-set-meta',m); if(applied.length) setAfterApply(applied);
@@ -2123,7 +2204,7 @@ function renderBags(){ const box=$('bagList'); box.innerHTML=''; const cur=chose
 // 3.2 Beutelansicht: vor der Anleitung, in der Beutelzuordnung und beim Vorbereiten
 let bvDay=null, bvFrom='bags';
 let bvEdit=false;
-function openBag(d,from){ bvDay=d; bvFrom=from; bvEdit=false; showScreen('bagv'); renderBagView(); $('bagv').scrollTop=0; }
+function openBag(d,from){ bvDay=d; bvFrom=from; bvEdit=false; if(from==='card') $('hud').style.display='none'; /* 3.6: keine Überlagerung mit der Scan-Ansicht */ showScreen('bagv'); renderBagView(); $('bagv').scrollTop=0; }
 function renderBagView(){ const d=bvDay, f=bvFrom, P=printed();
   $('bvBackLbl').textContent=f==='bags'?'Beutelzuordnung':f==='prep'?'Einstellungen':f==='card'?'Zurück':'Start';
   $('bvGo').hidden=!(d&&HAS_PDF&&(f==='build'||f==='card')); document.querySelector('#bagv .bvFoot').classList.toggle('stick',!$('bvGo').hidden);
@@ -2140,7 +2221,7 @@ function renderBagView(){ const d=bvDay, f=bvFrom, P=printed();
   $('bvTxt').textContent=`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} bereitlegen`;
   panel.innerHTML=''; panel.className='bvPanel';
   if(!it.length){ $('bvPartsKick').textContent=''; const x=document.createElement('div'); x.className='bvNone'; x.textContent='An diesem Tag gibt es keine Sticker und keine bedruckten Steine.'; panel.appendChild(x); return; }
-  if(P){ const L=bagParts(d), g=document.createElement('div'); g.className='bvGrid';
+  if(P){ const L=bagParts(d), g=document.createElement('div'); g.className='bvGrid'+(L.length<=2?' few':''); /* 3.6: wenige Steine mittig */
     $('bvPartsKick').textContent=`BEDRUCKTE STEINE · ${L.reduce((s,x)=>s+x.cnt,0)}`;
     L.forEach(x=>{ const c=document.createElement('div'); c.className='bvItem'; c.innerHTML='<div class="bvPic"><img alt=""></div><b></b><span></span>';
       const im=c.querySelector('img'); im.src=x.src; im.alt=x.txt; c.querySelector('b').textContent=`${x.cnt}x`; c.querySelector('span').textContent=x.txt; g.appendChild(c); });
@@ -2155,8 +2236,8 @@ $('bvPlus').onclick=()=>{ const b=bagFor(bvDay); setBagCount(b,bagN(b)+1); rende
 $('bvMul').onclick=async()=>{ if(!dayUnlocked||bvFrom!=='bags'||bvEdit) return; const b=bagFor(bvDay);
   if(await askConfirm('Anzahl anpassen?',`Die Tüten sind normalerweise für den ganzen Advent richtig hinterlegt. Nur ändern, wenn für Beutel ${b} mehr oder weniger Tüten im Karton sind.`,'Anpassen','gold')){ bvEdit=true; renderBagView(); } };
 $('bvDone').onclick=()=>{ bvEdit=false; renderBagView(); };
-$('bvGo').onclick=()=>{ if(bvDay&&HAS_PDF) openViewer(pdfFor(bvDay)); };
-$('bvBack').onclick=()=>{ const f=bvFrom; if(f==='bags'){ renderBags(); showScreen('bags'); } else if(f==='prep') openSettings(); else if(f==='card') $('bagv').style.display='none'; else { showScreen('start'); renderToday(); } };
+$('bvGo').onclick=()=>{ if(bvDay&&HAS_PDF) openViewer(pdfFor(bvDay),{buildDay:bvDay}); };
+$('bvBack').onclick=()=>{ const f=bvFrom; if(f==='bags'){ renderBags(); showScreen('bags'); } else if(f==='prep') openSettings(); else if(f==='card'){ $('bagv').style.display='none'; $('hud').style.display='block'; } else { showScreen('start'); renderToday(); } };
 $('bagsBtn').onclick=()=>{ renderBags(); showScreen('bags'); $('bags').scrollTop=0; };
 $('bagsBack').onclick=()=>openSettings();
 $('prepBtn').onclick=()=>openBag(nextDay(),'prep');

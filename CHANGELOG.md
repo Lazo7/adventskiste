@@ -52,6 +52,23 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
+## 2026-12-07
+
+### Version 3.6 – Bauen abgeschlossen, Fotoliste, Scan-Karte
+<sub>Commit folgt</sub>
+
+Aus Lazos Beobachtungen vom 06./07.12. (zwei Bildschirmvideos, zwei iPad-Fotos) und Request `mxc58rgc1hcb`. Mockup „Adventskiste – Scan-Karte 3.6 (Entwurf)“, Variante B.
+
+- **Bauen abgeschlossen:** Knopf unter der letzten Seite der Anleitung (nur wenn sie über „Weiter bauen“ oder die Scan-Karte geöffnet wurde). Neuer Zustand der Heute-Karte: Scannen → Bauen → Foto → Geschafft; nach dem Bauen wird „Foto vom Tag“ der rote Knopf, „Weiter bauen“ bleibt als zweiter Knopf. Abgleich über `settings.json` (`built`), „Scan zurücksetzen“ setzt es mit zurück.
+- **Fotoliste je Gerät:** `ak-photos` / `photos` in `settings.json`, je Tag und Ansicht Gerät, Gerätename und Zeitpunkt. Zusammenführen statt Überschreiben, für eigene Einträge gilt das eigene Gerät. Heute-Karte, Hinweis nach dem Scannen und „Bautag statt Uhrzeit“ berücksichtigen Fotos anderer Geräte („Foto auf dem iPhone gemacht“).
+- **Scan-Karte kompakt (Variante B):** Tag und Beutel in einer Zeile, Satz zum Tag klein, „Bauanleitung“ und „Nochmal“ in einer Reihe, das doppelte „Zurück“ entfällt (oben links bleibt „✕ Zurück“). Der Foto-Hinweis ist eine Leiste oben: auf dem iPhone unter „Zurück“, auf dem iPad daneben.
+- **Fehler Überlagerung:** „Bauanleitung“ auf der Scan-Karte öffnete die Beutelansicht über der weiterlaufenden Scan-Ansicht (Seiten sind durchsichtig). Die Scan-Ansicht wird jetzt so lange ausgeblendet; wer zur Startseite geht, beendet den Scan sauber.
+- **Kamera startet nicht (Scan):** statt stiller Ersatzanimation eine Karte mit Grund (nicht erlaubt mit Weg zur Freigabe, belegt, keine Kamera, antwortet nicht nach 15 s) und „Nochmal versuchen“, „Ohne Kamera weiter“ (bisherige Kiste zum Antippen), „Zum Menü“.
+- **Fehler Foto ohne Kamera:** Nach abgelehnter Kamera beim „Foto vom Tag“ blieb nur der Schnee. Jetzt zurück zur Startseite bzw. Galerie mit Hinweis.
+- **Anleitung:** Bildschirm bleibt an, solange sie offen ist (Screen Wake Lock, iOS 18.4+ auch als Home-Bildschirm-App). Der Seitenzähler zeigt am Ende die letzte Seite (vorher z. B. 14/16).
+- **Beutelansicht:** Bei einem oder zwei bedruckten Steinen stehen sie mittig in gewohnter Größe.
+- Offline-Cache v30.
+
 ## 2026-12-06
 
 ### Version 3.5 – Fotofunktion

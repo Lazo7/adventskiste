@@ -74,6 +74,8 @@ In der Galerie die Karte „Das ganze Haus – In AR auf den Tisch stellen“: �
 - **Fotos:** Nach dem Bauen auf der Startseite „Foto vom Tag“ (oder in der Galerie „Heute fotografieren“) tippen → Foto schräg von vorne → Foto schräg von hinten (jeweils „Übernehmen“ oder „Wiederholen“). Das Geisterbild vom Vortag hilft, dieselbe Perspektive zu treffen.
 - **Tag 24:** danach 12 Fotos rundherum – das Modell bleibt stehen, nach jedem Foto ein Stück weitergehen.
 - **Ansehen:** Sequenz oben antippen. Im Vollbild: „Nochmal“, „Als Video speichern“ → „Video teilen“, zurück zur Galerie mit dem X oben rechts.
+- **Bauen abgeschlossen (ab 3.6):** Unter der letzten Seite der Anleitung (geöffnet über „Weiter bauen“ bzw. die Scan-Karte) steht „Bauen abgeschlossen“. Danach ist „Bauen“ auf der Heute-Karte abgehakt und der rote Knopf zeigt „Foto vom Tag“. Wird über GitHub abgeglichen (`built`) und mit „Scan zurücksetzen“ zurückgesetzt.
+- **Fotoliste (ab 3.6):** Jedes Gerät trägt in `settings.json` (`photos`) ein, welche Fotos es für welchen Tag hat (Gerätename automatisch: iPhone, iPad …). Die Listen werden zusammengeführt; für die eigenen Einträge gilt das eigene Gerät. Hat ein anderes Gerät die Fotos des Tages, zeigt die Heute-Karte „Geschafft!“ mit „Foto auf dem iPhone gemacht“, und der Hinweis auf ein fehlendes Foto entfällt. Schreiben können nur Geräte mit GitHub-Schlüssel.
 - **Welcher Tag (ab 3.5):** Ein Foto gehört zum gescannten und gebauten Tag ohne Foto, nicht zur Uhrzeit. Ist der neue Tag noch nicht gescannt und fehlt beim zuletzt gescannten Tag das Foto, fotografiert die App für diesen Tag („Tag 4 fotografieren“).
 - **Verpasster Tag (ab 3.5):** Nach dem Scannen fragt die App, wenn vom Vortag das Foto fehlt: „Jetzt nachholen“ (vor dem Bauen sieht das Haus noch aus wie gestern; danach geht es normal weiter) oder „Ohne Foto weiter“. Sonst in der Wichtelwerkstatt per „Tag wählen“ nachfotografieren.
 - **Ersetzen und Vorversionen (ab 3.5):** Vor dem Ersetzen vorhandener Fotos kommt eine Rückfrage. Pro Tag und Ansicht bleibt die zuletzt ersetzte Version erhalten. Wichtelwerkstatt → Fotos → „Fotos verwalten“: Fotos einem anderen Tag zuordnen (ein belegter Zieltag wird zur Vorversion) und Vorversionen zurückholen (die jetzigen Fotos werden dafür zur Vorversion).
@@ -124,7 +126,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.5**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.6**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 
