@@ -54,6 +54,15 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 ## 2026-12-08
 
+### Version 3.7.1 – Beutelansicht nach „Bauen abgeschlossen“
+<sub>Commit folgt</sub>
+
+Aus Lazos Screenshot vom 08.12. (iPad).
+
+- **Fehler:** Über die Scan-Karte geöffnet („Bauanleitung“ → „Zur Anleitung“), blieb die Beutelansicht nach „Bauen abgeschlossen“ über dem Menü stehen – `goMenu()` blendete sie nicht aus.
+- **Lösung:** Die Beutelansicht wird schon beim Öffnen der Anleitung ausgeblendet. Nur „X“ in der Anleitung (ohne „Bauen abgeschlossen“) bringt sie zurück. `goMenu()` blendet sie zusätzlich aus.
+- Getestet lokal in Chrome (iPad quer), beide Wege (Scan-Karte und „Weiter bauen“). Offline-Cache v32.
+
 ### Version 3.7 – Führendes Foto-Gerät
 <sub>Commit [`026e8db`](https://github.com/Lazo7/adventskiste/commit/026e8dba92d495c1a2a5a584f1ecc4ea0ab7f412)</sub>
 

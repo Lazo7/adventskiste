@@ -1057,7 +1057,7 @@ async function openViewer(url,opt={}){
     const first=await vDoc.getPage(1), b=first.getViewport({scale:1}); vRatio=b.height/b.width;
     for(let n=1;n<=vDoc.numPages;n++){ const p=document.createElement('div'); p.className='pw'; p.dataset.n=n; S.appendChild(p); }
     if(vBuildDay){ const f=document.createElement('div'); f.className='vDone'; f.innerHTML='<p>Alles gebaut?</p><button class="go" type="button">Bauen abgeschlossen</button>'; // 3.6
-      f.querySelector('button').onclick=e=>{ e.stopPropagation(); const d=vBuildDay; markBuilt(d); closeViewer(); if(bvFrom==='card') goMenu(); else { showScreen('start'); renderToday(); } }; S.appendChild(f); }
+      f.querySelector('button').onclick=e=>{ e.stopPropagation(); const d=vBuildDay; markBuilt(d); vRet=null; $('bagv').style.display='none'; closeViewer(); if(bvFrom==='card') goMenu(); else { showScreen('start'); renderToday(); } }; S.appendChild(f); }
     layoutPages(); $('vLoad').style.display='none'; updatePageNo();
     vObs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) renderPage(e.target); else freePage(e.target); }),{root:S,rootMargin:'120% 0px'});
     S.querySelectorAll('.pw').forEach(p=>vObs.observe(p));
@@ -1068,7 +1068,7 @@ let wakeL=null;
 async function wakeOn(){ try{ if('wakeLock' in navigator&&!document.hidden&&!wakeL){ wakeL=await navigator.wakeLock.request('screen'); wakeL.addEventListener('release',()=>{ wakeL=null; }); } }catch(e){ wakeL=null; } }
 function wakeOff(){ try{ if(wakeL) wakeL.release(); }catch(e){} wakeL=null; }
 addEventListener('visibilitychange',()=>{ if(!document.hidden&&$('viewer').classList.contains('open')) wakeOn(); });
-function doCloseViewer(){ const V=$('viewer'); if(!V.classList.contains('open')) return; V.classList.remove('open'); wakeOff(); if(mode==='cam'){ const cv0=$('cam'); if(cv0.paused) cv0.play().catch(()=>{}); } vToken++; if(vObs){vObs.disconnect();vObs=null;} $('vScroll').innerHTML=''; if(vDoc){ try{vDoc.destroy()}catch(e){} vDoc=null; } }
+function doCloseViewer(){ const V=$('viewer'); if(!V.classList.contains('open')) return; V.classList.remove('open'); wakeOff(); if(mode==='cam'){ const cv0=$('cam'); if(cv0.paused) cv0.play().catch(()=>{}); } vToken++; if(vObs){vObs.disconnect();vObs=null;} $('vScroll').innerHTML=''; if(vDoc){ try{vDoc.destroy()}catch(e){} vDoc=null; } if(vRet==='bagv'){ vRet=null; $('bagv').style.display='flex'; } }
 function closeViewer(){ if(history.state&&history.state.akViewer){ history.back(); } else doCloseViewer(); }
 addEventListener('popstate',()=>doCloseViewer());
 $('vClose').onclick=e=>{ e.stopPropagation(); closeViewer(); };
@@ -1121,6 +1121,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.7.1','08.12.2026',['Fehler behoben: Nach „Bauen abgeschlossen“ blieb die Beutelansicht über dem Menü stehen – sie wird jetzt schon beim Öffnen der Anleitung ausgeblendet']],
  ['3.7','08.12.2026',['Führendes Foto-Gerät: Das Gerät, das als erstes selbst fotografiert, ist führend; wechseln geht in der Wichtelwerkstatt','Beim ersten eigenen Foto bekommt das Gerät einen Namen, z. B. „Papas iPhone“ – änderbar in der Wichtelwerkstatt','Auf den anderen Geräten wird „Foto vom Tag“ ein Schieberegler mit Schloss: nach rechts schieben öffnet die Kamera, die Farbe geht von Rot über Grau zu Grün','Galerie: Ein kleines Kamera-Symbol zeigt Fotos von einem anderen Gerät – antippen sagt, welches','Neu in der Wichtelwerkstatt: „Geräte und Fotos“ – welches Gerät welches Foto gemacht hat und wo es liegt, mit Umschalter auf das eigene Foto („lokal“)','Sicherung teilen per AirDrop: Die Sicherung weiß jetzt, von welchem Gerät jedes Foto stammt; beim Import vom führenden Gerät bleibt das eigene Foto erhalten','Importierte Fotos zählen nicht mehr als eigene Fotos des Geräts']],
  ['3.6','07.12.2026',['„Bauen abgeschlossen“ unter der letzten Seite der Anleitung: danach ist „Bauen“ auf der Startseite abgehakt und der rote Knopf zeigt „Foto vom Tag“','iPhone und iPad gleichen jetzt auch „Bauen abgeschlossen“ ab und tragen in eine gemeinsame Liste ein, welche Fotos sie gemacht haben – Foto auf dem iPhone, dann zeigt das iPad „Geschafft!“ und fragt nicht mehr nach','Nach dem Scannen: kompakte Karte unten, der Hinweis auf ein fehlendes Foto steht als Leiste oben – der Schneemann bleibt frei','Fehler behoben: „Bauanleitung“ auf der Scan-Karte legte die Beutelansicht über die Scan-Ansicht','Startet die Kamera nicht, sagt die App jetzt warum (z. B. nicht erlaubt) – mit „Nochmal versuchen“, „Ohne Kamera weiter“ und „Zum Menü“','Fehler behoben: Kamera beim Foto abgelehnt – die App bleibt nicht mehr im Schnee hängen','Der Bildschirm bleibt an, solange die Anleitung offen ist; der Seitenzähler zählt bis zur letzten Seite','Wenige bedruckte Steine stehen mittig in der Box']],
  ['3.5','06.12.2026',['Fotos gehören zum gebauten Tag, nicht zur Uhrzeit: Wird nach Mitternacht noch fotografiert und ist der neue Tag noch nicht gescannt, landet das Foto beim Tag davor','Nach dem Scannen ein Hinweis, wenn vom Vortag noch das Foto fehlt – „Jetzt nachholen“ (das Haus sieht noch aus wie gestern) oder „Ohne Foto weiter“','Vor dem Ersetzen von Fotos eine Rückfrage; die alten Fotos bleiben als Vorversion erhalten','Wichtelwerkstatt → Fotos → „Fotos verwalten“: Fotos einem anderen Tag zuordnen und Vorversionen zurückholen – es geht nichts verloren','Import und Sicherung: ersetzte Fotos werden Vorversion, Vorversionen kommen mit in die ZIP-Sicherung (Ordner „Vorversionen“)','Galerie: alles gleich breit, in der Großansicht mit Pfeilen oder Wischen zwischen den Fotos wechseln, Schließen mit dem X oben rechts – auch beim Sequenz-Vollbild']],
@@ -1671,7 +1672,7 @@ async function startScan(){
   catch(e){ clearTimeout(window._camWait); if(g!==scanGen) return; stopAll(); $('hud').style.display='block'; showCamFail(e); } // 3.6: Grund zeigen statt stiller Ersatzanimation
 }
 function scanBoxMode(){ $('camFail').hidden=true; scanGen++; stopAll(); mode='box'; $('arLid').style.display=''; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
-function goMenu(){ scanGen++; sessionMood=null; clearTimeout(window._camWait); $('camFail').hidden=true; $('missBar').hidden=true; stopAll(); $('hud').style.display='none'; $('start').style.display='flex'; $('hint').textContent=HINT0; renderToday(); }
+function goMenu(){ scanGen++; sessionMood=null; clearTimeout(window._camWait); $('camFail').hidden=true; $('missBar').hidden=true; stopAll(); $('hud').style.display='none'; $('bagv').style.display='none'; /* 3.7.1 */ $('start').style.display='flex'; $('hint').textContent=HINT0; renderToday(); }
 $('goBtn').onclick=startScan;
 $('camRe').onclick=startScan; $('cfRetry').onclick=startScan; $('cfBox').onclick=scanBoxMode; $('cfMenu').onclick=goMenu;
 $('helpGo').onclick=()=>{ if(mode==='cam') scanTimersStart(); else $('scanHelp').hidden=true; };
@@ -2428,7 +2429,8 @@ $('bvPlus').onclick=()=>{ const b=bagFor(bvDay); setBagCount(b,bagN(b)+1); rende
 $('bvMul').onclick=async()=>{ if(!dayUnlocked||bvFrom!=='bags'||bvEdit) return; const b=bagFor(bvDay);
   if(await askConfirm('Anzahl anpassen?',`Die Tüten sind normalerweise für den ganzen Advent richtig hinterlegt. Nur ändern, wenn für Beutel ${b} mehr oder weniger Tüten im Karton sind.`,'Anpassen','gold')){ bvEdit=true; renderBagView(); } };
 $('bvDone').onclick=()=>{ bvEdit=false; renderBagView(); };
-$('bvGo').onclick=()=>{ if(bvDay&&HAS_PDF) openViewer(pdfFor(bvDay),{buildDay:bvDay}); };
+let vRet=null; // 3.7.1: Beutelansicht beim Öffnen der Anleitung ausblenden; nur „X“ (ohne „Bauen abgeschlossen“) bringt sie zurück
+$('bvGo').onclick=()=>{ if(bvDay&&HAS_PDF){ vRet='bagv'; $('bagv').style.display='none'; openViewer(pdfFor(bvDay),{buildDay:bvDay}); } };
 $('bvBack').onclick=()=>{ const f=bvFrom; if(f==='bags'){ renderBags(); showScreen('bags'); } else if(f==='prep') openSettings(); else if(f==='card'){ $('bagv').style.display='none'; $('hud').style.display='block'; } else { showScreen('start'); renderToday(); } };
 $('bagsBtn').onclick=()=>{ renderBags(); showScreen('bags'); $('bags').scrollTop=0; };
 $('bagsBack').onclick=()=>openSettings();
