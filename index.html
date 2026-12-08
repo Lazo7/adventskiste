@@ -434,6 +434,46 @@ button.wide{width:100%}
 #card.mini a.btn,#card.mini button{min-height:40px;font-size:15px;padding:0 18px}
 #fx{touch-action:none}
 @media (prefers-reduced-motion:reduce){#card{transition:none}.scanCard{animation:none}}
+
+/* 3.7 Führendes Foto-Gerät: Foto-Regler, Kamera-Symbol in der Galerie, Geräte und Fotos, Namensdialog */
+.phSlide{position:relative;width:100%;height:64px;border-radius:999px;background:#D7263D;overflow:hidden;touch-action:none;box-shadow:0 0 0 3px #fff,0 0 40px #F6C34388;flex:none}
+.phSlide[hidden]{display:none}
+.phsTx{position:absolute;left:74px;right:14px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;text-align:left;pointer-events:none;line-height:1.2}
+.phsTx b{font:800 17px Montserrat,sans-serif}.phsTx small{font-size:12px;font-weight:600;opacity:.92;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.phsEnd{position:absolute;left:0;top:0;bottom:0;width:4px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;opacity:0;pointer-events:none;font:800 17px Montserrat,sans-serif}
+.phsKnob{position:absolute;top:4px;left:4px;width:56px;height:56px;border-radius:50%;background:#fff;color:#D7263D;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0005;pointer-events:none}
+.phsKnob svg{width:24px;height:24px}
+.phSlide.snap .phsKnob{transition:left .3s cubic-bezier(.2,.8,.2,1)}
+#phsRange{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;-webkit-appearance:none;appearance:none}
+#phsRange::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:64px}
+#phsRange::-moz-range-thumb{width:64px;height:64px;border:0}
+.gSrc{position:absolute;left:6px;bottom:6px;z-index:3;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:none;display:flex;align-items:center;justify-content:center}
+.gSrc[hidden],.gSrcTip[hidden]{display:none}
+.gSrc span{width:32px;height:32px;border-radius:50%;background:#0B1C36cc;display:flex;align-items:center;justify-content:center}
+.gSrc svg{width:16px;height:16px}
+.gSrcTip{position:absolute;left:12px;bottom:56px;z-index:3;max-width:calc(100% - 24px);padding:10px 14px;border-radius:18px;background:#0B1C36;border:1.5px solid #F6C343bf;font-size:14px;font-weight:600;line-height:1.35;text-align:left}
+.gSrcTip b{color:var(--gold)}
+.dvRow{position:relative;padding:12px 16px;display:flex;flex-direction:column;gap:3px;text-align:left}
+.lcard>.dvRow::before{left:16px}
+.dvTop{display:flex;align-items:center;gap:8px;min-height:36px}
+.dvTop b{flex:1;font-size:16px}
+.dvRow small{font-size:13px;opacity:.85;line-height:1.4}
+.dvRow small.dvMiss{color:var(--gold);opacity:1;font-weight:600}
+.dvChip{padding:6px 12px;border-radius:15px;background:#F6C34333;color:var(--gold);font-size:12px;font-weight:700;flex:none}
+.dvSeg{display:flex;padding:3px;border-radius:19px;background:#ffffff1f;flex:none}
+.dvSeg button{min-height:32px;height:32px;padding:0 10px;font-size:12px;background:none;color:#fff;border-radius:16px}
+.dvSeg button[aria-pressed="true"]{background:var(--gold);color:#0B1C36}
+.dvMerge{border-radius:30px;border:1.5px solid #F6C34399;background:#F6C34314;padding:16px;display:flex;flex-direction:column;gap:12px}
+.dvMerge p{margin:0;font-size:15px;line-height:1.4;text-align:left}
+.dvMerge button{min-height:52px}
+.lrow.dvInfo{cursor:default}
+#nameDlg{position:fixed;inset:0;z-index:60}
+#nameDlg[hidden]{display:none}
+#nameDlg .scanCard{top:max(60px,calc(env(safe-area-inset-top) + 40px));bottom:auto}
+#nameIn{width:100%;height:52px;box-sizing:border-box;padding:0 20px;border-radius:26px;border:1.5px solid #ffffff59;background:#ffffff1a;color:#fff;font:700 17px Montserrat,sans-serif}
+.nameLbl{display:block;text-align:left;padding-left:18px;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.1em;margin-bottom:6px}
+.nameHint{display:block;text-align:left;padding-left:18px;font-size:13px;opacity:.8;margin:6px 0 14px}
+#nameDlg .row button[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -473,6 +513,7 @@ button.wide{width:100%}
         <button class="go" id="goBtn">Kiste scannen</button>
         <button class="go" id="buildBtn" hidden>Weiter bauen</button>
         <button class="ghost" id="photoBtn" hidden>Foto vom Tag</button>
+        <div class="phSlide" id="phSlide" hidden><span class="phsTx"><b>Foto vom Tag</b><small id="phsWho"></small></span><span class="phsEnd" id="phsEnd">Kamera</span><span class="phsKnob" id="phsKnob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><input type="range" id="phsRange" min="0" max="100" value="0" aria-label="Foto vom Tag: Regler nach rechts schieben, um die Kamera zu öffnen"></div>
         <div class="tcDone" id="tcDone" hidden></div>
         <button class="gold" id="albumBtn" hidden>Galerie ansehen</button>
       </div>
@@ -492,6 +533,8 @@ button.wide{width:100%}
       <button class="gArrow" id="gPrev" aria-label="Vorheriger Tag">‹</button>
       <div class="gDay" id="gDay"><img id="gDayImg" alt=""><div class="gEmpty" id="gEmpty"></div></div>
       <div class="gLbl" id="gLbl" role="status"></div>
+      <button class="gSrc" id="gSrc" type="button" hidden aria-label="Von welchem Gerät ist dieses Foto?" aria-expanded="false"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#F6C343" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button>
+      <div class="gSrcTip" id="gSrcTip" role="status" hidden></div>
       <button class="gArrow" id="gNext" aria-label="Nächster Tag">›</button>
     </div>
     <div class="arCard" id="arCard" hidden>
@@ -506,6 +549,15 @@ button.wide{width:100%}
     <div class="psub">Fotos einem anderen Tag zuordnen oder eine Vorversion zurückholen. Es geht dabei nichts verloren: Ersetzte Fotos werden zur Vorversion.</div>
     <div class="grp"><div class="gh">TAGE MIT FOTOS</div><div class="lcard" id="phmDays"></div></div>
     <div class="grp"><div class="gh">VORVERSIONEN</div><div class="lcard" id="phmAlts"></div><div class="gnote">Pro Tag bleibt die zuletzt ersetzte Version erhalten, auch in der Sicherung (ZIP).</div></div>
+  </div></div>
+  <div class="screen list" id="devs" style="display:none"><div class="page">
+    <button class="navBack" id="devsBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
+    <h2 class="ptitle">Geräte und Fotos</h2>
+    <div class="psub">Welches Gerät welches Foto gemacht hat und auf welchen Geräten es liegt.</div>
+    <div class="grp"><div class="gh">DIESES GERÄT</div><div class="lcard"><button class="lrow" id="dvNameBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span class="lb">Name</span><span class="val" id="dvNameVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <div class="grp"><div class="gh">FÜHREND FÜR FOTOS</div><div class="lcard"><div class="lrow dvInfo"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="lb" id="dvLeadLb"></span><span class="val" id="dvLeadVal"></span></div><button class="lrow" id="dvLeadBtn" type="button"><span class="ic"></span><span class="lb">Dieses Gerät führend machen</span></button></div><div class="gnote">Fotos machen geht auf jedem Gerät. Das führende Gerät ist nur der Hinweis, wo sie meist entstehen.</div></div>
+    <div class="grp"><div class="gh">FOTOS</div><div class="lcard" id="dvList"></div><div class="gnote">Gibt es auf diesem Gerät ein eigenes Foto, lässt sich im Chip auf „lokal“ umschalten. Beide Fotos bleiben erhalten.</div></div>
+    <div class="grp"><div class="gh">ZUSAMMENFÜHREN</div><div class="dvMerge"><p id="dvMergeTx"></p><button class="gold" id="dvImBtn" type="button">Sicherung importieren</button><button class="ghost" id="dvShareBtn" type="button"><span id="dvShareLb">Sicherung teilen</span></button><div class="small" id="dvStatus" role="status"></div></div></div>
   </div></div>
   <div class="screen list" id="bags" style="display:none"><div class="page">
     <button class="navBack" id="bagsBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
@@ -648,6 +700,7 @@ button.wide{width:100%}
         <div class="lcard">
           <button class="lrow" id="bkBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span class="lb" id="bkLb">Fotos sichern</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
           <button class="lrow" id="imBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span class="lb">Fotos importieren</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+          <button class="lrow" id="devsBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span class="lb">Geräte und Fotos<small>Welches Gerät welches Foto hat</small></span><span class="val" id="devsVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
           <button class="lrow" id="phmBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h7M4 17h11M17 9l3 3-3 3"/></svg><span class="lb">Fotos verwalten<small>Anderem Tag zuordnen · Vorversionen</small></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
         </div>
         <input type="file" id="imFile" accept=".zip,application/zip,image/jpeg,.jpg,.jpeg" multiple hidden>
@@ -848,6 +901,7 @@ button.wide{width:100%}
   </div>
 </div>
 
+<div id="nameDlg" hidden><div class="askBg"></div><div class="scanCard" role="dialog" aria-modal="true" aria-labelledby="nameTitle"><div class="day" id="nameKick">ERSTES FOTO</div><div class="bag" id="nameTitle">Wie heißt dieses Gerät?</div><p id="nameText"></p><label class="nameLbl" for="nameIn">GERÄTENAME</label><input id="nameIn" type="text" maxlength="30" autocomplete="off" enterkeyhint="done"><span class="nameHint" id="nameHint"></span><div class="row"><button class="ghost" id="nameNo">Abbrechen</button><button class="go" id="nameYes">Weiter zum Foto</button></div></div></div>
 <div id="ask" hidden><div class="askBg"></div><div class="scanCard" role="dialog" aria-modal="true" aria-labelledby="askTitle"><div class="day">SICHER?</div><div class="bag" id="askTitle"></div><p id="askText"></p><div class="row"><button class="ghost" id="askNo">Abbrechen</button><button class="danger" id="askYes"></button></div></div></div>
 
 <div id="viewer" aria-modal="true" role="dialog" aria-label="Bauanleitung">
@@ -894,7 +948,7 @@ function setPdf(a,d){ if(HAS_PDF&&d){a.href=pdfFor(d);a.style.display='';a.oncli
 let tcLastSt=null;
 async function renderToday(){ computeDay(); const d=chosenDay(); let st=0, other='';
   if(d&&HAS_PDF){ let scanned=false, built=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); built=localStorage.getItem('ak-built')===dayKey(); }catch(e){}
-    let all=[]; try{ all=await phAll(); notePhotos(all); }catch(e){}
+    let all=[]; try{ all=await phAll(); await notePhotos(all); }catch(e){}
     const has=k=>all.some(r=>r.key===phKey(d,k)), rund=()=>all.some(r=>r.day===24&&r.kind==='rund');
     const localDone=has('vorne')&&has('hinten')&&(d!==24||rund()), syncDone=plComplete(d);
     if(scanned) st=built?2:1;
@@ -912,29 +966,63 @@ async function renderToday(){ computeDay(); const d=chosenDay(); let st=0, other
   const tcB=$('tcBtns'), bb=$('buildBtn'), pb=$('photoBtn');
   $('tcHint').hidden=st!==0||!d||!HAS_PDF; $('goBtn').hidden=st!==0; bb.hidden=pb.hidden=!(st===1||st===2);
   bb.className=st===1?'go':'ghost'; pb.className=st===2?'go':'ghost'; if(st===2) tcB.insertBefore(pb,bb); else tcB.insertBefore(bb,pb);
+  // 3.7: Macht meist ein anderes Gerät die Fotos, wird „Foto vom Tag“ zum Schieberegler mit Schloss
+  const lead=leadId(), slide=st===2&&!!lead&&lead!==myDev().id, phs=$('phSlide'); phs.hidden=!slide;
+  if(slide){ pb.hidden=true; $('phsWho').textContent=`Fotos macht meist ${devName(lead)}`; tcB.insertBefore(phs,bb); if(!phsBusy) phsSet(0,false); }
   const nd=d&&d<24?d+1:null; $('tcDone').hidden=st!==3;
   $('tcDone').textContent=(other?`Foto auf dem ${other} gemacht. `:'')+(nd?`Morgen geht es mit Beutel ${bagFor(nd)} weiter.`:'Alle 24 Tage gebaut – frohe Weihnachten!');
   $('albumBtn').hidden=st!==3; $('progBtn').hidden=!HAS_PDF; $('progBtn').classList.toggle('gone',st===3); $('progBtn').setAttribute('aria-hidden',st===3?'true':'false'); $('progBtn').tabIndex=st===3?-1:0; }
 // 3.6: „Bauen abgeschlossen“ (unter der letzten Seite der Anleitung), wird über GitHub abgeglichen
 function markBuilt(d){ if(!d) return; try{ localStorage.setItem('ak-built',d===chosenDay()?dayKey():`x|${d}`); }catch(e){} setSyncSoon(); }
-// 3.6: Fotoliste – jedes Gerät trägt ein, welche Fotos es für welchen Tag hat (Abgleich über settings.json)
+// 3.6: Fotoliste – jedes Gerät trägt ein, welche Fotos es hat (Abgleich über settings.json)
+// 3.7: Liste je Foto mit Hersteller (welches Gerät hat es gemacht) und den Geräten, auf denen es liegt:
+//      ak-plist = {Tag: {vorne|hinten|rund: {Hersteller-ID: {t: Aufnahmezeit, on: {Geräte-ID: 1}}}}}
+//      Jedes Gerät ist nur für seine eigenen Häkchen zuständig. ak-devs = {ID: Name}, ak-lead = führendes Gerät.
 function myDev(){ let v=lsJ.get('ak-dev'); if(!v||!v.id){ const ua=navigator.userAgent||'', ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
     v={id:Math.random().toString(36).slice(2,10),name:ipad?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android-Gerät':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows-PC':'anderen Gerät'}; lsJ.set('ak-dev',v); } return v; }
-const plGet=()=>{ try{ return JSON.parse(localStorage.getItem('ak-photos')||'{}')||{}; }catch(e){ return {}; } };
-function plMerge(A,B,me){ const out={}, days=new Set([...Object.keys(A||{}),...Object.keys(B||{})]);
-  days.forEach(d=>{ const a=(A||{})[d]||{}, b=(B||{})[d]||{}, o={}; new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{ const x=a[k], y=b[k];
-      // A = lokale Sicht: für Einträge dieses Geräts gilt A, sonst der neuere Eintrag
-      if(x&&x.id===me){ o[k]=x; return; } if(y&&y.id===me){ return; } const w=!x?y:!y?x:((y.t||0)>(x.t||0)?y:x); if(w) o[k]=w; });
-    if(Object.keys(o).length) out[d]=o; });
-  return out; }
-function notePhotos(all){ const me=myDev(), cur=plGet(), mine={};
-  all.forEach(r=>{ const d=String(r.day), k=r.kind; mine[d]=mine[d]||{}; const e=mine[d][k]; if(!e||r.ts>e.t) mine[d][k]={id:me.id,d:me.name,t:r.ts}; });
-  const others={}; Object.entries(cur).forEach(([d,o])=>Object.entries(o||{}).forEach(([k,e])=>{ if(e&&e.id!==me.id){ others[d]=others[d]||{}; others[d][k]=e; } }));
-  const next=plMerge(mine,others,me.id), sNext=JSON.stringify(next);
-  if(sNext!==JSON.stringify(cur)){ try{ localStorage.setItem('ak-photos',sNext); }catch(e){} setSyncSoon(); } }
-const plHas=(d,k)=>{ const o=plGet()[String(d)]; return !!(o&&o[k]); };
+const devsGet=()=>{ try{ return JSON.parse(localStorage.getItem('ak-devs')||'{}')||{}; }catch(e){ return {}; } };
+const devsSet=d=>{ try{ localStorage.setItem('ak-devs',JSON.stringify(d)); }catch(e){} };
+function devName(id){ const me=myDev(); if(!id||id===me.id) return me.name; return devsGet()[id]||'anderen Gerät'; }
+function devsEnsure(){ const v=myDev(), d=devsGet(); if(d[v.id]!==v.name){ d[v.id]=v.name; devsSet(d); } }
+function devMerge(L,R,me){ const o={...(R||{})}; if(L&&L[me]) o[me]=L[me]; return o; }
+const leadId=()=>{ try{ return localStorage.getItem('ak-lead')||''; }catch(e){ return ''; } };
+function setLead(id){ try{ localStorage.setItem('ak-lead',id); }catch(e){} setSyncSoon(); }
+function setMyName(n){ const v=myDev(); v.name=n; v.named=true; lsJ.set('ak-dev',v); const d=devsGet(); d[v.id]=n; devsSet(d); setSyncSoon(); }
+const PL_KEY='ak-plist', SAME_MS=3000;
+const plGet=()=>{ try{ return JSON.parse(localStorage.getItem(PL_KEY)||'{}')||{}; }catch(e){ return {}; } };
+// Gleiche Aufnahmezeit (± 3 s) heißt: dasselbe Foto. Es bleibt ein Eintrag; Hersteller ist das führende Gerät, sonst das frühere.
+function plCanon(L,lead){ for(const d of Object.keys(L)){ const o=L[d]; if(!o||typeof o!=='object'){ delete L[d]; continue; }
+    for(const k of Object.keys(o)){ const S=o[k]; if(!S||typeof S!=='object'){ delete o[k]; continue; }
+      for(const m of Object.keys(S)){ const e=S[m]; if(!e||typeof e!=='object'||!e.on||!Object.keys(e.on).length) delete S[m]; }
+      const ms=Object.keys(S).sort((a,b)=>(a===lead?-1:b===lead?1:0)||(S[a].t||0)-(S[b].t||0)||(a<b?-1:1));
+      for(let x=0;x<ms.length;x++){ const A=S[ms[x]]; if(!A) continue;
+        for(let y=x+1;y<ms.length;y++){ const B=S[ms[y]]; if(B&&Math.abs((A.t||0)-(B.t||0))<=SAME_MS){ Object.assign(A.on,B.on); delete S[ms[y]]; } } }
+      if(!Object.keys(S).length) delete o[k]; }
+    if(!Object.keys(o).length) delete L[d]; }
+  return L; }
+function plMerge(L,R,me,lead){ const out=JSON.parse(JSON.stringify(R||{}));
+  Object.values(out).forEach(o=>Object.values(o||{}).forEach(S=>Object.values(S||{}).forEach(e=>{ if(e&&e.on) delete e.on[me]; })));
+  for(const [d,o] of Object.entries(L||{})) for(const [k,S] of Object.entries(o||{})) for(const [m,e] of Object.entries(S||{})){ if(!e||!e.on||!e.on[me]) continue;
+    const T=((out[d]=out[d]||{})[k]=out[d][k]||{}), x=T[m]||(T[m]={t:e.t,on:{}}); if(m===me||!x.t) x.t=e.t; if(!x.on) x.on={}; x.on[me]=1; }
+  return plCanon(out,lead); }
+// 3.6 → 3.7: alte Liste ({id, d, t} je Foto) einmal übernehmen
+(()=>{ try{ if(localStorage.getItem(PL_KEY)!=null) return; const old=JSON.parse(localStorage.getItem('ak-photos')||'null'); if(!old) return; const out={}, d0=devsGet();
+  Object.entries(old).forEach(([d,o])=>Object.entries(o||{}).forEach(([k,e])=>{ if(!e||!e.id) return; ((out[d]=out[d]||{})[k]=out[d][k]||{})[e.id]={t:e.t||0,on:{[e.id]:1}}; if(e.d&&!d0[e.id]) d0[e.id]=e.d; }));
+  devsSet(d0); localStorage.setItem(PL_KEY,JSON.stringify(plCanon(out,leadId()))); }catch(e){} })();
+async function notePhotos(all){ let loc=[]; try{ loc=await locAll(); }catch(e){} const me=myDev().id, lead=leadId(); devsEnsure();
+  const mine={}; [...(all||[]),...loc].forEach(r=>{ const m=r.by||me, S=((mine[r.day]=mine[r.day]||{})[r.kind]=mine[r.day][r.kind]||{}), e=S[m]; if(!e||r.ts>e.t) S[m]={t:r.ts,on:{[me]:1}}; });
+  const cur=plGet(), next=plMerge(mine,cur,me,lead), sNext=JSON.stringify(next);
+  // eigene Fotos, die als dasselbe Foto eines anderen Geräts erkannt wurden, bekommen dessen Hersteller
+  for(const [st,L] of [[PH_STORE,all||[]],[LOC_STORE,loc]]){ const fix=[];
+    L.forEach(r=>{ if(r.kind==='rund'||(r.by&&r.by!==me)) return; const S=(next[r.day]||{})[r.kind]||{}; if(S[me]) return;
+      const m=Object.keys(S).find(x=>x!==me&&Math.abs((S[x].t||0)-r.ts)<=SAME_MS); if(m){ r.by=m; fix.push(r); } });
+    if(fix.length){ try{ await stPut(st,fix); }catch(e){} } }
+  if(sNext!==JSON.stringify(cur)){ try{ localStorage.setItem(PL_KEY,sNext); }catch(e){} setSyncSoon(); } }
+const plSlot=(d,k)=>(plGet()[String(d)]||{})[k]||null;
+const plHas=(d,k)=>{ const S=plSlot(d,k); return !!(S&&Object.keys(S).length); };
 const plComplete=d=>plHas(d,'vorne')&&plHas(d,'hinten')&&(d!==24||plHas(d,'rund'));
-function plWho(d){ const me=myDev().id, o=plGet()[String(d)]||{}; const n=[...new Set(Object.values(o).filter(e=>e&&e.id!==me).map(e=>e.d))]; return n.join(' und ')||'anderen Gerät'; }
+function plWho(d){ const me=myDev().id, o=plGet()[String(d)]||{}, ids=new Set(); Object.values(o).forEach(S=>Object.keys(S||{}).forEach(m=>{ if(m!==me) ids.add(m); }));
+  return [...ids].map(devName).join(' und ')||'anderen Gerät'; }
 const missingKnown=d=>galMissing(d).filter(k=>!plHas(d,k));
 sel.onchange=renderToday; setTimeout(renderToday,0); // 3.4: nicht sofort – sonst fehlt der Fotospeicher noch und „Bauen“ wirkt offen
 setInterval(()=>{ const a=autoDay; computeDay(); if(a!==autoDay) renderToday(); },60000);
@@ -1003,13 +1091,13 @@ let dayUnlocked=false; try{ dayUnlocked=sessionStorage.getItem('ak-day-unlocked'
 let setScroll=0;
 function showScreen(id){ const se=$('settings'); if(se.style.display==='flex') setScroll=se.scrollTop;
   if(id==='start'&&(mode!=='idle'&&mode!=='photo'||$('hud').style.display==='block')){ scanGen++; clearTimeout(window._camWait); stopAll(); $('hud').style.display='none'; $('camFail').hidden=true; $('missBar').hidden=true; } // 3.6
-  ['start','settings','labelView','changelog','bags','bagv','gallery','requests','intro','music','refillS','allpdf','pinchgS','ghsync','phm'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
+  ['start','settings','labelView','changelog','bags','bagv','gallery','requests','intro','music','refillS','allpdf','pinchgS','ghsync','phm','devs'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
   if(id==='settings') se.scrollTop=setScroll; else if(id&&$(id)&&$(id).classList.contains('list')) $(id).scrollTop=0; }
 function calStatusText(){ $('calVal').textContent=lidQ?'Eingemessen':'Noch nicht'; $('calStatus').textContent=lidQ?'':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetBtn').hidden=!(HAS_PDF&&lidQ); }
 function dayValText(){ const o=sel.options[sel.selectedIndex]; $('dayVal').textContent=o?o.textContent:''; }
 function wsRender(){ const open=dayUnlocked; $('ws').classList.toggle('locked',!open); $('wsCard').hidden=open; $('wsOpen').hidden=!open; $('lockBtn').hidden=!open;
   $('ws').querySelectorAll('button.lrow,select,input').forEach(el=>{ el.disabled=!open; }); $('pinBox').style.display='none'; $('dayBtn').style.display=''; }
-function openSettings(){ ['grpKiste','phItem','musItem','ghBtn','allPdfBtn'].forEach(k=>$(k).hidden=!HAS_PDF); $('printedChk').checked=printed(); $('arChk').checked=arOn(); phStatusText(); bkFile=null; $('bkLb').textContent='Fotos sichern';
+function openSettings(){ ['grpKiste','phItem','musItem','ghBtn','allPdfBtn'].forEach(k=>$(k).hidden=!HAS_PDF); $('printedChk').checked=printed(); $('arChk').checked=arOn(); phStatusText(); bkFile=null; $('bkLb').textContent='Fotos sichern'; $('devsVal').textContent=myDev().name;
   calStatusText(); refillInfo(); dayValText(); $('scanResetMsg').textContent=''; $('allPdfVal').textContent='24'; wsRender(); showScreen('settings'); syncSettings(); }
 $('setBtn').onclick=()=>{ setScroll=0; openSettings(); };
 document.querySelectorAll('.navBack[data-to="settings"]').forEach(b=>b.onclick=()=>openSettings());
@@ -1023,8 +1111,17 @@ setInterval(wsIdleCheck,15000); document.addEventListener('visibilitychange',()=
 function askInfo(title,text){ const h=document.querySelector('#ask .day'); $('askNo').hidden=true; h.textContent='HINWEIS'; return askConfirm(title,text,'OK','gold').then(v=>{ $('askNo').hidden=false; h.textContent='SICHER?'; return v; }); }
 function askConfirm(title,text,yes,kind){ return new Promise(res=>{ $('askTitle').textContent=title; $('askText').textContent=text; $('askYes').textContent=yes; $('askYes').className=kind||'danger'; $('ask').hidden=false;
   const done=v=>{ $('ask').hidden=true; $('askYes').onclick=null; $('askNo').onclick=null; res(v); }; $('askYes').onclick=()=>done(true); $('askNo').onclick=()=>done(false); $('askNo').focus(); }); }
+// 3.7: Gerätename – beim ersten eigenen Foto und in der Wichtelwerkstatt (Geräte und Fotos)
+function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId(), dlg=$('nameDlg'), inp=$('nameIn');
+  $('nameKick').textContent=first?'ERSTES FOTO':'DIESES GERÄT'; $('nameHint').textContent=first?'Zum Beispiel „Papas iPhone“. Änderbar in der Wichtelwerkstatt.':'Zum Beispiel „Papas iPhone“.'; $('nameTitle').textContent=first?'Wie heißt dieses Gerät?':'Name ändern';
+  $('nameText').textContent=!first?'So heißt dieses Gerät bei den anderen Geräten.':lead&&lead!==me.id?'Die anderen Geräte sehen bei deinen Fotos diesen Namen.':'Dieses Gerät macht ab jetzt meist die Fotos. Die anderen Geräte sehen den Namen.';
+  $('nameYes').textContent=first?'Weiter zum Foto':'Speichern'; $('nameYes').className=first?'go':'gold'; $('nameNo').hidden=first;
+  inp.value=me.name; dlg.hidden=false; setTimeout(()=>{ try{ inp.focus(); inp.select(); }catch(e){} },60);
+  const done=ok=>{ dlg.hidden=true; $('nameYes').onclick=$('nameNo').onclick=inp.onkeydown=null; if(ok||first) setMyName(ok?(inp.value.trim().slice(0,30)||me.name):me.name); res(ok); };
+  $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.7','08.12.2026',['Führendes Foto-Gerät: Das Gerät, das als erstes selbst fotografiert, ist führend; wechseln geht in der Wichtelwerkstatt','Beim ersten eigenen Foto bekommt das Gerät einen Namen, z. B. „Papas iPhone“ – änderbar in der Wichtelwerkstatt','Auf den anderen Geräten wird „Foto vom Tag“ ein Schieberegler mit Schloss: nach rechts schieben öffnet die Kamera, die Farbe geht von Rot über Grau zu Grün','Galerie: Ein kleines Kamera-Symbol zeigt Fotos von einem anderen Gerät – antippen sagt, welches','Neu in der Wichtelwerkstatt: „Geräte und Fotos“ – welches Gerät welches Foto gemacht hat und wo es liegt, mit Umschalter auf das eigene Foto („lokal“)','Sicherung teilen per AirDrop: Die Sicherung weiß jetzt, von welchem Gerät jedes Foto stammt; beim Import vom führenden Gerät bleibt das eigene Foto erhalten','Importierte Fotos zählen nicht mehr als eigene Fotos des Geräts']],
  ['3.6','07.12.2026',['„Bauen abgeschlossen“ unter der letzten Seite der Anleitung: danach ist „Bauen“ auf der Startseite abgehakt und der rote Knopf zeigt „Foto vom Tag“','iPhone und iPad gleichen jetzt auch „Bauen abgeschlossen“ ab und tragen in eine gemeinsame Liste ein, welche Fotos sie gemacht haben – Foto auf dem iPhone, dann zeigt das iPad „Geschafft!“ und fragt nicht mehr nach','Nach dem Scannen: kompakte Karte unten, der Hinweis auf ein fehlendes Foto steht als Leiste oben – der Schneemann bleibt frei','Fehler behoben: „Bauanleitung“ auf der Scan-Karte legte die Beutelansicht über die Scan-Ansicht','Startet die Kamera nicht, sagt die App jetzt warum (z. B. nicht erlaubt) – mit „Nochmal versuchen“, „Ohne Kamera weiter“ und „Zum Menü“','Fehler behoben: Kamera beim Foto abgelehnt – die App bleibt nicht mehr im Schnee hängen','Der Bildschirm bleibt an, solange die Anleitung offen ist; der Seitenzähler zählt bis zur letzten Seite','Wenige bedruckte Steine stehen mittig in der Box']],
  ['3.5','06.12.2026',['Fotos gehören zum gebauten Tag, nicht zur Uhrzeit: Wird nach Mitternacht noch fotografiert und ist der neue Tag noch nicht gescannt, landet das Foto beim Tag davor','Nach dem Scannen ein Hinweis, wenn vom Vortag noch das Foto fehlt – „Jetzt nachholen“ (das Haus sieht noch aus wie gestern) oder „Ohne Foto weiter“','Vor dem Ersetzen von Fotos eine Rückfrage; die alten Fotos bleiben als Vorversion erhalten','Wichtelwerkstatt → Fotos → „Fotos verwalten“: Fotos einem anderen Tag zuordnen und Vorversionen zurückholen – es geht nichts verloren','Import und Sicherung: ersetzte Fotos werden Vorversion, Vorversionen kommen mit in die ZIP-Sicherung (Ordner „Vorversionen“)','Galerie: alles gleich breit, in der Großansicht mit Pfeilen oder Wischen zwischen den Fotos wechseln, Schließen mit dem X oben rechts – auch beim Sequenz-Vollbild']],
  ['3.4','06.12.2026',['Fehler behoben: Ist alles erledigt, ist auf der Startseite jetzt auch „Foto“ abgehakt','Fehler behoben: Nach dem Neustart der App war „Bauen“ wieder offen, obwohl die Fotos schon gemacht waren','Die Heute-Karte bleibt immer gleich hoch und blendet weich über; „Galerie“ und „Einstellungen“ sind so breit wie die Karte','„Fotoalbum“ heißt jetzt „Galerie“: Umschalter Vorne/Hinten neben dem Titel, Sequenz als breites Bild mit weißem Play-Dreieck, größere Tagesfotos; Vollbild und Großansicht zoomen weich aus dem Bild auf','Nächsten Tag vorbereiten: ohne Plus/Minus; zum Zurücksetzen den Regler nach links schieben (Grün, Grau, Rot), am Anschlag kommt eine Rückfrage','Beutelzuordnung: die Tütenzahl nur bei offener Wichtelwerkstatt ändern – Zahl antippen, bestätigen, dann Plus/Minus','Querformat: Beutel und bedruckte Steine stehen auf einer Linie und sind gleich hoch; auf dem iPad mittig','Einheitliche Rundungen: Karten sind so rund wie ihre Knöpfe plus Innenabstand']],
@@ -1649,9 +1746,9 @@ $('calCancel').onclick=()=>{ setLabelCover(lidQ); stopAll(); openSettings(); };
 $('againBtn').onclick=()=>{ unlockAudio(); celebrating=false; $('card').classList.remove('show'); celebrate(); };
 // Direkt aus dem QR-Code geöffnet: Hinweis anzeigen
 // ---------- Baufortschritt: Fotos, Diashow, Video, Sicherung ----------
-const PH_DB='ak-fotos', PH_STORE='fotos', ALT_STORE='vorversionen', ROUND_N=12;
+const PH_DB='ak-fotos', PH_STORE='fotos', ALT_STORE='vorversionen', LOC_STORE='lokal', ROUND_N=12; // 3.7: lokal = zweites Foto desselben Tags (eigenes oder vom führenden Gerät)
 let phDB=null;
-function phOpen(){ if(phDB) return Promise.resolve(phDB); return new Promise((res,rej)=>{ const r=indexedDB.open(PH_DB,3); r.onupgradeneeded=()=>{ const db=r.result; if(!db.objectStoreNames.contains(PH_STORE)) db.createObjectStore(PH_STORE,{keyPath:'key'}); if(!db.objectStoreNames.contains('misc')) db.createObjectStore('misc',{keyPath:'key'}); if(!db.objectStoreNames.contains(ALT_STORE)) db.createObjectStore(ALT_STORE,{keyPath:'key'}); }; r.onsuccess=()=>{ phDB=r.result; res(phDB); }; r.onerror=()=>rej(r.error); }); }
+function phOpen(){ if(phDB) return Promise.resolve(phDB); return new Promise((res,rej)=>{ const r=indexedDB.open(PH_DB,4); r.onupgradeneeded=()=>{ const db=r.result; if(!db.objectStoreNames.contains(LOC_STORE)) db.createObjectStore(LOC_STORE,{keyPath:'key'}); if(!db.objectStoreNames.contains(PH_STORE)) db.createObjectStore(PH_STORE,{keyPath:'key'}); if(!db.objectStoreNames.contains('misc')) db.createObjectStore('misc',{keyPath:'key'}); if(!db.objectStoreNames.contains(ALT_STORE)) db.createObjectStore(ALT_STORE,{keyPath:'key'}); }; r.onsuccess=()=>{ phDB=r.result; res(phDB); }; r.onerror=()=>rej(r.error); }); }
 async function phAll(){ const db=await phOpen(); return new Promise((res,rej)=>{ const q=db.transaction(PH_STORE).objectStore(PH_STORE).getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
 async function phPut(rec){ const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); t.objectStore(PH_STORE).put(rec); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
 async function phDel(keys){ if(!keys.length) return; const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); keys.forEach(k=>t.objectStore(PH_STORE).delete(k)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
@@ -1660,6 +1757,7 @@ async function stAll(st){ const db=await phOpen(); return new Promise((res,rej)=
 async function stPut(st,recs){ const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(st,'readwrite'); recs.forEach(r=>t.objectStore(st).put(r)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
 async function stDel(st,keys){ if(!keys.length) return; const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(st,'readwrite'); keys.forEach(k=>t.objectStore(st).delete(k)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
 const altAll=()=>stAll(ALT_STORE);
+const locAll=()=>stAll(LOC_STORE);
 async function keepAlt(recs){ if(!recs.length) return; const alts=await altAll(); // eine Vorversion pro Tag und Ansicht: ältere gleicher Art fallen weg
   const drop=alts.filter(a=>recs.some(r=>a.day===r.day&&a.kind===r.kind)).map(a=>a.key);
   await stDel(ALT_STORE,drop); await stPut(ALT_STORE,recs.map(r=>({...r,replacedAt:Date.now()}))); }
@@ -1697,9 +1795,10 @@ function makeZip(files){ const parts=[], cd=[]; let off=0; const enc=new TextEnc
 async function readZip(u8){ const v=new DataView(u8.buffer,u8.byteOffset,u8.byteLength); let e=-1; for(let i=u8.length-22;i>=Math.max(0,u8.length-66000);i--){ if(v.getUint32(i,true)===0x06054b50){ e=i; break; } } if(e<0) return [];
   const n=v.getUint16(e+10,true); let p=v.getUint32(e+16,true); const out=[], dec=new TextDecoder();
   for(let i=0;i<n;i++){ if(v.getUint32(p,true)!==0x02014b50) break; const meth=v.getUint16(p+10,true), csz=v.getUint32(p+20,true), nl=v.getUint16(p+28,true), xl=v.getUint16(p+30,true), cl=v.getUint16(p+32,true), lo=v.getUint32(p+42,true);
+    const tm=v.getUint16(p+12,true), dt=v.getUint16(p+14,true), ts=new Date((dt>>9)+1980,((dt>>5)&15)-1,dt&31,tm>>11,(tm>>5)&63,(tm&31)*2).getTime();
     const name=dec.decode(u8.subarray(p+46,p+46+nl)); p+=46+nl+xl+cl; const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true); let data=u8.subarray(ds,ds+csz);
     if(meth===8){ try{ data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); }catch(err){ continue; } } else if(meth!==0) continue;
-    out.push({name,data}); } return out; }
+    out.push({name,data,ts}); } return out; }
 
 // --- Aufnahme ---
 // Lage des Geräts (Lagesensor): Wird quer fotografiert, das Foto aufrecht drehen. iOS meldet die Schwerkraft mit umgekehrtem Vorzeichen.
@@ -1738,7 +1837,8 @@ function shotScreen(){ const kind=shot.steps[shot.i], d=shot.day, total=shot.ste
   else { $('shotTitle').textContent=`Tag ${d} · Foto ${shot.i+1} von ${total}: ${KIND_TXT[kind]}`;
     $('shotHint').textContent='Schön wird das Video, wenn ihr jeden Tag von derselben Stelle fotografiert – richtet das Bild am Geisterbild vom Vortag aus.'; $('roundRow').style.display='none'; }
   setGhost(kind); $('ghostBtn').textContent=shot.ghostOn?'Geisterbild aus':'Geisterbild an'; }
-async function startShots(d,steps,opt={}){ motionOn(); document.body.classList.add('photo'); showScreen(''); $('hud').style.display='none';
+async function startShots(d,steps,opt={}){ motionOn(); if(!myDev().named) await askName(true); // 3.7: Gerät beim ersten eigenen Foto benennen
+  document.body.classList.add('photo'); showScreen(''); $('hud').style.display='none';
   shot={day:d,steps,i:0,nr:0,blob:null,ghostOn:shot.ghostOn!==false,roundCleared:false,ret:opt.ret||''};
   $('shotUI').style.display='flex'; try{ await camOn(); mode='photo'; shotScreen(); layoutShot(); clearInterval(shotTick); shotTick=setInterval(layoutShot,200); }
   catch(e){ endShots(); mode='idle'; if(shot.ret==='start'){ showScreen('start'); renderToday(); } else openGallery({day:d}); // 3.6: nicht im Schnee stecken bleiben
@@ -1748,10 +1848,14 @@ function endShots(){ clearInterval(shotTick); $('shotFrame').style.display='none
   $('cam').classList.remove('on'); if(mode==='photo') mode='idle'; }
 async function grabFrame(){ const v=$('cam'), k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight)), c=document.createElement('canvas'); c.width=Math.round(v.videoWidth*k); c.height=Math.round(v.videoHeight*k);
   c.getContext('2d').drawImage(v,0,0,c.width,c.height); const rot=devRot(); return {blob:await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),rot}; }
-async function saveShot(blob,kind,nr){ const rec={key:phKey(shot.day,kind,nr),day:shot.day,kind,nr:nr||0,ts:Date.now()};
+async function saveShot(blob,kind,nr){ const me=myDev().id, rec={key:phKey(shot.day,kind,nr),day:shot.day,kind,nr:nr||0,ts:Date.now(),by:me};
   const u8=new Uint8Array(await blob.arrayBuffer()); rec.blob=new Blob([withExif(u8,phDesc(rec),exifDate(rec.ts))],{type:'image/jpeg'});
-  if(kind!=='rund'){ const old=(await phAll()).find(r=>r.key===rec.key); if(old) await keepAlt([old]); }
-  await phPut(rec); phAll().then(notePhotos).catch(()=>{}); try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} }
+  if(kind!=='rund'){ const old=(await phAll()).find(r=>r.key===rec.key);
+    if(old&&old.by&&old.by!==me){ const lo=(await locAll()).find(r=>r.key===rec.key); if(lo) await keepAlt([lo]); await stPut(LOC_STORE,[old]); } // 3.7: Foto eines anderen Geräts bleibt als Zweitfoto
+    else if(old) await keepAlt([old]); }
+  await phPut(rec); phAll().then(notePhotos).catch(()=>{});
+  if(!leadId()) (async()=>{ try{ await syncSettings(); }catch(e){} if(!leadId()) setLead(me); })(); // 3.7: erstes Gerät mit eigenem Foto wird führend – vorher abgleichen, ob schon eines führt
+  try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} }
 async function nextStep(){ shot.i++; shot.nr=0; if(shot.i>=shot.steps.length){ endShots(); const st=shot.steps; if(shot.ret==='start'){ showScreen('start'); renderToday(); return; } openGallery({day:shot.day,side:st.includes('vorne')?'vorne':st[0],msg:`Gespeichert! Tag ${shot.day} ist in der Galerie.`}); return; } shotScreen(); }
 $('shutBtn').onclick=async()=>{ const kind=shot.steps[shot.i]; const g=await grabFrame(), blob=g.blob; if(!blob) return;
   if(kind==='rund'){ if(!shot.roundCleared){ const all=await phAll(), old=all.filter(r=>r.day===shot.day&&r.kind==='rund'); await keepAlt(old); await phDel(old.map(r=>r.key)); shot.roundCleared=true; }
@@ -1837,10 +1941,14 @@ function renderDay(){ const list=galList(), r=list[gal.idx];
   setUrl('dayUrl',$('gDayImg'),r?r.blob:null);
   $('gEmpty').textContent=r?'':chosenDay()?'Noch keine Fotos – los geht’s mit „Heute fotografieren“.':'Die Galerie startet am 1. Dezember.';
   $('gLbl').textContent=gal.msg||(r?dayLabel(r,list.length):''); gal.msg='';
+  const by=r&&r.by, other=!!(by&&by!==myDev().id); $('gSrc').hidden=!other; $('gSrcTip').hidden=true; $('gSrc').setAttribute('aria-expanded','false'); clearTimeout(gSrcT);
+  if(other){ const b=document.createElement('b'); b.textContent=devName(by); $('gSrcTip').replaceChildren('Dieses Foto hat ',b,' gemacht.'); }
   $('gPrev').disabled=gal.idx<=0; $('gNext').disabled=gal.idx>=list.length-1; $('gPrev').style.visibility=$('gNext').style.visibility=list.length>1?'':'hidden'; }
 function renderShoot(){ const d=photoTarget(), b=$('gShoot'); if(!d){ b.style.display='none'; return; } b.style.display='';
   const miss=galMissing(d), today=d===chosenDay(); b.className=miss.length?'go':'ghost'; b.textContent=today?(miss.length?'Heute fotografieren':'Heute neu fotografieren'):(miss.length?`Tag ${d} fotografieren`:`Tag ${d} neu fotografieren`); }
 function galStep(k){ const n=galList().length; const i=Math.max(0,Math.min(n-1,gal.idx+k)); if(i!==gal.idx){ gal.idx=i; renderDay(); } }
+let gSrcT=0; // 3.7: Kamera-Symbol antippen → kurz zeigen, welches Gerät das Foto gemacht hat
+$('gSrc').onclick=()=>{ const t=$('gSrcTip'), on=t.hidden; t.hidden=!on; $('gSrc').setAttribute('aria-expanded',on?'true':'false'); clearTimeout(gSrcT); if(on) gSrcT=setTimeout(()=>{ t.hidden=true; $('gSrc').setAttribute('aria-expanded','false'); },3000); };
 $('gPrev').onclick=()=>galStep(-1); $('gNext').onclick=()=>galStep(1);
 function galSetSide(k){ if(k===gal.side) return; const cur=galList()[gal.idx]; gal.side=k; gal.idx=galPick(cur?cur.day:chosenDay()); renderSeq(); renderDay(); }
 // 3.4: Vollbild öffnet sich weich aus dem angetippten Bild heraus und schrumpft beim Schließen wieder dorthin
@@ -1934,28 +2042,95 @@ $('pvShare').onclick=()=>{ const f=pv.video; if(!f) return;
 // --- Sichern & Importieren ---
 async function phStatusText(){ try{ const all=await phAll(), days=new Set(all.map(r=>r.day)).size; $('phStatus').textContent=all.length?`${all.length} Fotos von ${days} ${days===1?'Tag':'Tagen'} auf diesem Gerät.`:'Noch keine Fotos auf diesem Gerät.'; }catch(e){ $('phStatus').textContent=''; } }
 let bkFile=null;
-$('bkBtn').onclick=async()=>{ // 1. Tipp: Sicherung erstellen, 2. Tipp: teilen (iOS verlangt das Teilen direkt im Tipp)
-  if(bkFile){ const f=bkFile; bkFile=null; $('bkLb').textContent='Fotos sichern';
+async function bkRun(lb,st,idle){ // 1. Tipp: Sicherung erstellen, 2. Tipp: teilen (iOS verlangt das Teilen direkt im Tipp)
+  if(bkFile){ const f=bkFile; bkFile=null; lb.textContent=idle;
     if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:'Adventskiste Fotos'}).catch(()=>{}); return; }
     const u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); return; }
-  const all=(await phAll()).sort((a,b)=>phName(a).localeCompare(phName(b))), reqs=getReqs(); if(!all.length&&!reqs.length){ $('phStatus').textContent='Noch keine Fotos zum Sichern.'; return; }
-  $('phStatus').textContent='Sicherung wird erstellt …'; const files=[]; for(const r of all) files.push({name:phName(r),ts:r.ts,data:new Uint8Array(await r.blob.arrayBuffer())});
-  let alts=[]; try{ alts=await altAll(); }catch(e){} for(const r of alts) files.push({name:'Vorversionen/'+phName(r),ts:r.replacedAt||r.ts,data:new Uint8Array(await r.blob.arrayBuffer())}); // 3.5
+  const all=(await phAll()).sort((a,b)=>phName(a).localeCompare(phName(b))), reqs=getReqs(); if(!all.length&&!reqs.length){ st.textContent='Noch keine Fotos zum Sichern.'; return; }
+  st.textContent='Sicherung wird erstellt …'; const me=myDev(), files=[], man={app:'adventskiste',v:1,device:{id:me.id,name:me.name},lead:leadId(),devs:devsGet(),photos:{}};
+  for(const r of all){ files.push({name:phName(r),ts:r.ts,data:new Uint8Array(await r.blob.arrayBuffer())}); man.photos[phName(r)]={by:r.by||me.id,ts:r.ts}; }
+  let alts=[]; try{ alts=await altAll(); }catch(e){} for(const r of alts){ const n='Vorversionen/'+phName(r); files.push({name:n,ts:r.replacedAt||r.ts,data:new Uint8Array(await r.blob.arrayBuffer())}); man.photos[n]={by:r.by||me.id,ts:r.ts}; } // 3.5
+  let loc=[]; try{ loc=await locAll(); }catch(e){} for(const r of loc){ const n='Zweitfotos/'+phName(r); files.push({name:n,ts:r.ts,data:new Uint8Array(await r.blob.arrayBuffer())}); man.photos[n]={by:r.by||me.id,ts:r.ts}; } // 3.7
+  files.push({name:'Adventskiste_Geraete.json',ts:Date.now(),data:new TextEncoder().encode(JSON.stringify(man,null,1))}); // 3.7: wer hat welches Foto gemacht
   if(reqs.length) files.push({name:'Adventskiste_Requests.json',ts:Date.now(),data:new TextEncoder().encode(JSON.stringify({app:'adventskiste',requests:reqs},null,1))});
   const d=new Date(); bkFile=new File([makeZip(files)],`Adventskiste_Fotos_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.zip`,{type:'application/zip'});
-  $('bkLb').textContent='Sicherung teilen'; $('phStatus').textContent=`${all.length} Fotos${alts.length?` (+${alts.length} Vorversionen)`:''}${reqs.length?` und ${reqs.length} Requests`:''} bereit – jetzt „Sicherung teilen“ tippen (z. B. „In Dateien sichern“).`; };
+  lb.textContent='Jetzt teilen'; st.textContent=`${all.length} Fotos${alts.length?` (+${alts.length} Vorversionen)`:''}${loc.length?` (+${loc.length} Zweitfotos)`:''}${reqs.length?` und ${reqs.length} Requests`:''} bereit – jetzt „Jetzt teilen“ tippen, z. B. AirDrop oder „In Dateien sichern“.`; }
+$('bkBtn').onclick=()=>bkRun($('bkLb'),$('phStatus'),'Fotos sichern');
 $('imBtn').onclick=()=>$('imFile').click();
-$('imFile').onchange=async()=>{ const fl=[...$('imFile').files]; $('imFile').value=''; if(!fl.length) return; $('phStatus').textContent='Importiere …'; let ok=0, skip=0, rq=0;
-  let have=[]; try{ have=await phAll(); }catch(e){} let alt=0;
-  const take=async(name,u8,ts,isAlt)=>{ const id=parseId(readExifDesc(u8))||parseId(name); if(!id||id.day<1||id.day>24){ skip++; return; }
-    const rec={key:phKey(id.day,id.kind,id.nr),day:id.day,kind:id.kind,nr:id.kind==='rund'?(id.nr||1):0,ts:ts||Date.now(),blob:new Blob([u8],{type:'image/jpeg'})};
-    if(isAlt){ await stPut(ALT_STORE,[{...rec,replacedAt:ts||Date.now()}]); alt++; return; } // 3.5: Vorversionen aus der Sicherung
-    const old=have.find(r=>r.key===rec.key); if(old&&old.blob.size!==rec.blob.size) await keepAlt([old]); // 3.5: ersetzte Fotos werden Vorversion
-    await phPut(rec); ok++; };
+$('imFile').onchange=async()=>{ const fl=[...$('imFile').files]; $('imFile').value=''; if(!fl.length) return; const inDevs=$('devs').style.display==='flex';
+  await importFiles(fl,inDevs?$('dvStatus'):$('phStatus')); if(inDevs) renderDevs(); };
+async function importFiles(fl,st){ st.textContent='Importiere …'; const me=myDev().id, lead=leadId(); let skip=0, rq=0, alt=0, ok=0, dup=0, man=null; const items=[];
   for(const f of fl){ const u8=new Uint8Array(await f.arrayBuffer());
-    if(u8[0]===0x50&&u8[1]===0x4B){ for(const e of await readZip(u8)){ if(/\.jpe?g$/i.test(e.name)) await take(e.name.split('/').pop(),e.data,0,/(^|\/)Vorversionen\//i.test(e.name)); else if(/Requests\.json$/i.test(e.name)){ try{ rq+=mergeReqs(JSON.parse(new TextDecoder().decode(e.data)).requests); }catch(err){} } } }
-    else if(u8[0]===0xFF&&u8[1]===0xD8) await take(f.name,u8,f.lastModified); else skip++; }
-  phAll().then(notePhotos).catch(()=>{}); await phStatusText(); $('phStatus').textContent=`${ok} Fotos importiert${alt?`, ${alt} Vorversionen`:''}${rq?`, ${rq} Requests übernommen`:''}${skip?`, ${skip} nicht erkannt`:''}. `+$('phStatus').textContent; };
+    if(u8[0]===0x50&&u8[1]===0x4B){ for(const e of await readZip(u8)){
+        if(/\.jpe?g$/i.test(e.name)) items.push({path:e.name,name:e.name.split('/').pop(),u8:e.data,ts:e.ts,isAlt:/(^|\/)Vorversionen\//i.test(e.name),isLoc:/(^|\/)Zweitfotos\//i.test(e.name)});
+        else if(/Requests\.json$/i.test(e.name)){ try{ rq+=mergeReqs(JSON.parse(new TextDecoder().decode(e.data)).requests); }catch(err){} }
+        else if(/Geraete\.json$/i.test(e.name)){ try{ man=JSON.parse(new TextDecoder().decode(e.data)); }catch(err){} } } }
+    else if(u8[0]===0xFF&&u8[1]===0xD8) items.push({path:f.name,name:f.name,u8,ts:f.lastModified}); else skip++; }
+  const pl=plGet(), recs=[];
+  for(const it of items){ const id=parseId(readExifDesc(it.u8))||parseId(it.name); if(!id||id.day<1||id.day>24){ skip++; continue; }
+    const mi=man&&man.photos&&man.photos[it.path], ts=(mi&&mi.ts)||it.ts||Date.now(); let by=mi&&mi.by;
+    if(!by){ const S=(pl[String(id.day)]||{})[id.kind]||{}; by=Object.keys(S).find(m=>Math.abs((S[m].t||0)-ts)<=SAME_MS)||(lead&&lead!==me?lead:me); } // ältere Sicherungen: über die Aufnahmezeit
+    recs.push({key:phKey(id.day,id.kind,id.nr),day:id.day,kind:id.kind,nr:id.kind==='rund'?(id.nr||1):0,ts,by,blob:new Blob([it.u8],{type:'image/jpeg'}),isAlt:!!it.isAlt,isLoc:!!it.isLoc}); }
+  let have=[], locs=[]; try{ have=await phAll(); locs=await locAll(); }catch(e){}
+  const src=man&&man.device&&man.device.id;
+  if(src&&src!==me){ const main=recs.filter(r=>!r.isAlt&&!r.isLoc), neu=main.filter(r=>!have.some(x=>x.key===r.key)).length;
+    const own=main.filter(r=>{ if(r.kind==='rund') return false; const c=have.find(x=>x.key===r.key); return c&&(c.by||me)===me&&r.by!==me&&c.blob.size!==r.blob.size; });
+    const nm=man.device.name||'anderem Gerät', ownTx=own.length?` Bei ${own.slice(0,3).map(r=>`Tag ${r.day} ${SIDE_WORD[r.kind]}`).join(', ')}${own.length>3?' und weiteren':''} gibt es ein eigenes Foto. Es bleibt erhalten und lässt sich in „Geräte und Fotos“ im Chip auf „lokal“ umschalten.`:'';
+    const hd=document.querySelector('#ask .day'); hd.textContent='SICHERUNG IMPORTIEREN';
+    const yes=await askConfirm(`Fotos von ${nm} übernehmen?`,`Die Sicherung kommt ${src===lead?'vom führenden Gerät':`von ${nm}`}: ${main.length} Fotos, davon ${neu} neu für dieses Gerät.${ownTx}`,'Übernehmen','gold'); hd.textContent='SICHER?'; if(!yes){ st.textContent='Import abgebrochen.'; return; } }
+  if(man&&man.devs){ const d0=devsGet(); Object.entries(man.devs).forEach(([i,n])=>{ if(i!==me&&n&&!d0[i]) d0[i]=n; }); devsSet(d0); }
+  const up=(L,r)=>{ const i=L.findIndex(x=>x.key===r.key); if(i>=0) L[i]=r; else L.push(r); }, rm=(L,k)=>{ const i=L.findIndex(x=>x.key===k); if(i>=0) L.splice(i,1); };
+  recs.sort((a,b)=>(a.isAlt-b.isAlt)||(a.isLoc-b.isLoc));
+  for(const r of recs){ const {isAlt,isLoc,...rec}=r;
+    if(isAlt){ await stPut(ALT_STORE,[{...rec,replacedAt:rec.ts}]); alt++; continue; } // 3.5: Vorversionen aus der Sicherung
+    const cur=have.find(x=>x.key===rec.key), lo=locs.find(x=>x.key===rec.key), same=x=>x&&x.blob.size===rec.blob.size;
+    if(same(cur)){ if((cur.by||me)!==rec.by&&rec.by!==me){ const n={...cur,by:rec.by,ts:rec.ts}; await phPut(n); up(have,n); } dup++; continue; } // dasselbe Foto: Hersteller übernehmen
+    if(same(lo)){ dup++; continue; }
+    if(!cur){ if(isLoc&&rec.kind!=='rund'){ await stPut(LOC_STORE,[rec]); up(locs,rec); } else { await phPut(rec); up(have,rec); } ok++; continue; }
+    const curBy=cur.by||me;
+    if(rec.kind==='rund'||curBy===rec.by){ await keepAlt([cur]); await phPut(rec); up(have,rec); ok++; continue; } // gleiches Gerät, neueres Foto: das alte wird Vorversion
+    // 3.7: zwei Geräte, zwei Fotos – das Foto des führenden Geräts wird gezeigt, das andere bleibt als Zweitfoto
+    if(lo){ await keepAlt([lo]); rm(locs,lo.key); }
+    if(!isLoc&&rec.by===lead&&curBy!==lead){ await stPut(LOC_STORE,[cur]); up(locs,cur); await phPut(rec); up(have,rec); }
+    else { await stPut(LOC_STORE,[rec]); up(locs,rec); }
+    ok++; }
+  if(src&&src!==me){ const L=plGet(); recs.forEach(r=>{ if(r.isAlt) return; const S=((L[r.day]=L[r.day]||{})[r.kind]=L[r.day][r.kind]||{}), e=S[r.by]||(S[r.by]={t:r.ts,on:{}}); e.on=e.on||{}; e.on[src]=1; }); // das Quellgerät hat diese Fotos auch
+    try{ localStorage.setItem(PL_KEY,JSON.stringify(plCanon(L,lead))); }catch(e){} }
+  await notePhotos(await phAll()); await phStatusText();
+  const msg=`${ok} Fotos importiert${dup?`, ${dup} schon vorhanden`:''}${alt?`, ${alt} Vorversionen`:''}${rq?`, ${rq} Requests übernommen`:''}${skip?`, ${skip} nicht erkannt`:''}.`;
+  st.textContent=st===$('phStatus')?msg+' '+$('phStatus').textContent:msg; }
+
+// 3.7: Geräte und Fotos (Wichtelwerkstatt)
+async function swapLoc(key){ let cur=null, lo=null; try{ cur=(await phAll()).find(r=>r.key===key); lo=(await locAll()).find(r=>r.key===key); }catch(e){} if(!cur||!lo) return;
+  await stPut(PH_STORE,[lo]); await stPut(LOC_STORE,[cur]); await notePhotos(await phAll()); }
+async function renderDevs(){ const me=myDev(), lead=leadId(); $('dvNameVal').textContent=me.name;
+  $('dvLeadLb').textContent=lead?devName(lead):'Noch keins'; $('dvLeadVal').textContent=lead===me.id?'dieses Gerät':lead?'':'das erste Gerät mit Foto'; $('dvLeadBtn').hidden=lead===me.id;
+  let all=[], loc=[]; try{ all=await phAll(); loc=await locAll(); await notePhotos(all); }catch(e){}
+  const pl=plGet(), box=$('dvList'); box.replaceChildren(); let miss=0;
+  Object.keys(pl).map(Number).sort((a,b)=>b-a).forEach(d=>['vorne','hinten','rund'].forEach(k=>{ const S=(pl[d]||{})[k]; if(!S||!Object.keys(S).length) return;
+    const cur=k==='rund'?all.find(r=>r.day===d&&r.kind==='rund'):all.find(r=>r.key===phKey(d,k)), lo=k==='rund'?null:loc.find(r=>r.key===phKey(d,k));
+    const shown=cur?(cur.by||me.id):'', mk=S[shown]?shown:S[lead]?lead:Object.keys(S)[0], on=Object.keys((S[mk]||{}).on||{});
+    const row=document.createElement('div'); row.className='dvRow'; const top=document.createElement('div'); top.className='dvTop';
+    const t=document.createElement('b'); t.textContent=`Tag ${d} · ${SIDE_WORD[k]}`; top.appendChild(t);
+    if(!cur){ miss++; const c=document.createElement('span'); c.className='dvChip'; c.textContent='fehlt hier'; top.appendChild(c); }
+    else if(lo){ const g=document.createElement('div'); g.className='dvSeg'; g.setAttribute('role','group'); g.setAttribute('aria-label',`Welches Foto zeigen, Tag ${d} ${SIDE_WORD[k]}`);
+      [cur,lo].sort((a,b)=>((a.by||me.id)===me.id)-((b.by||me.id)===me.id)).forEach(r=>{ const by=r.by||me.id, b=document.createElement('button'); b.type='button';
+        b.textContent=by===me.id?'lokal':devName(by); b.setAttribute('aria-pressed',r===cur?'true':'false'); if(r!==cur) b.onclick=async()=>{ await swapLoc(r.key); renderDevs(); }; g.appendChild(b); });
+      top.appendChild(g); }
+    const s1=document.createElement('small'); s1.textContent=`gemacht auf ${devName(mk)}`; const s2=document.createElement('small'); s2.textContent=`liegt auf ${on.map(devName).join(', ')||'–'}`;
+    row.append(top,s1,s2);
+    if(cur&&!lo&&lead&&lead!==me.id&&mk!==lead&&S[lead]&&!(S[lead].on||{})[me.id]){ miss++; const s3=document.createElement('small'); s3.className='dvMiss'; s3.textContent=`Das Foto von ${devName(lead)} fehlt hier.`; row.appendChild(s3); }
+    box.appendChild(row); }));
+  if(!box.children.length) box.innerHTML='<div class="phmEmpty">Noch keine Fotos in der Liste.</div>';
+  $('dvMergeTx').textContent=lead===me.id?'Dieses Gerät ist führend. Teile die Sicherung per AirDrop, damit die anderen Geräte alle Fotos haben.'
+    :miss?`${miss} ${miss===1?'Foto fehlt':'Fotos fehlen'} auf diesem Gerät. Hol die Sicherung von ${lead?devName(lead):'dem Gerät mit den Fotos'}: dort „Sicherung teilen“ → AirDrop, dann hier importieren.`
+    :'Auf diesem Gerät sind alle Fotos aus der Liste.'; }
+$('devsBtn').onclick=()=>{ bkFile=null; $('dvShareLb').textContent='Sicherung teilen'; $('dvStatus').textContent=''; showScreen('devs'); renderDevs(); };
+$('devsBack').onclick=()=>openSettings();
+$('dvNameBtn').onclick=async()=>{ if(await askName(false)) renderDevs(); };
+$('dvLeadBtn').onclick=async()=>{ if(!(await askConfirm('Dieses Gerät führend machen?',`Die anderen Geräte zeigen dann „Fotos macht meist ${myDev().name}“.`,'Führend machen','gold'))) return; setLead(myDev().id); renderDevs(); renderToday(); };
+$('dvImBtn').onclick=()=>$('imFile').click();
+$('dvShareBtn').onclick=()=>bkRun($('dvShareLb'),$('dvStatus'),'Sicherung teilen');
 
 // ---------- Requests (wie in der Arbeitszeit-App) + Sync über GitHub ----------
 // ak-requests = [{ id, t:Text, c:angelegt, u:geändert, d:gelöscht (Löschmarke), s:Status neu|geplant|umgesetzt|geparkt, v:Version, n:Notiz, sm:Status geändert }]
@@ -2060,7 +2235,7 @@ renderReqBtn(); setTimeout(syncReqs,1500);
 // ---------- 3.1: Einstellungen-Sync über settings.json (gleicher Schlüssel wie bei den Requests) ----------
 // Je Einstellung Wert (Text wie im Gerät gespeichert) und Zeitpunkt der letzten Änderung; die neueste Änderung gewinnt.
 const SET_API='https://api.github.com/repos/Lazo7/adventskiste/contents/settings.json';
-const SKEYS={refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',photos:'ak-photos'};
+const SKEYS={refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',lead:'ak-lead',devs:'ak-devs',plist:'ak-plist'}; // 3.7: alte Fotoliste photos (3.6) wird nicht mehr geschrieben
 const lsRaw=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 // Meta: t = Zeitpunkt der letzten lokalen Änderung, v = zuletzt gesehener Wert (zum Erkennen von Änderungen)
 function setNote(){ const m=lsJ.get('ak-set-meta')||{}; m.t=m.t||{}; m.v=m.v||{}; let ch=false;
@@ -2084,7 +2259,9 @@ function setAfterApply(list){
   if($('settings').style.display==='flex'){ $('printedChk').checked=printed(); $('arChk').checked=arOn(); calStatusText(); refillInfo(); }
   if($('gallery').style.display==='flex') updateArCard();
   if($('bags').style.display==='flex') renderBags();
-  if($('bagv').style.display==='flex') renderBagView(); }
+  if($('bagv').style.display==='flex') renderBagView();
+  if($('gallery').style.display==='flex'&&(list.includes('plist')||list.includes('devs'))) renderDay();
+  if($('devs').style.display==='flex') renderDevs(); }
 const SS={busy:false,again:false,err:null,last:lsJ.get('ak-set-last'),local:lsJ.get('ak-set-local')||0,t:0,p:null};
 function setSyncSoon(){ clearTimeout(SS.t); SS.t=setTimeout(syncSettings,1200); }
 function syncSettings(){ if(!HAS_PDF) return Promise.resolve(); if(SS.busy){ SS.again=true; return SS.p; }
@@ -2092,9 +2269,9 @@ function syncSettings(){ if(!HAS_PDF) return Promise.resolve(); if(SS.busy){ SS.
   SS.busy=true; renderSync();
   SS.p=(async()=>{ try{ for(let i=0;i<4;i++){ const {sha,s:remote}=await setGet(), m=setNote(), out=Object.assign({},remote), applied=[]; let pend=0;
         for(const n of Object.keys(SKEYS)){ const r=remote[n]&&typeof remote[n].t==='number'?remote[n]:null, lt=m.t[n]||0, lv=m.v[n]==null?null:m.v[n];
-          if(n==='photos'){ // 3.6: Fotoliste zusammenführen statt überschreiben – Einträge mehrerer Geräte gehen nicht verloren
+          if(n==='plist'||n==='devs'){ // 3.6/3.7: Fotoliste und Gerätenamen zusammenführen statt überschreiben – Einträge mehrerer Geräte gehen nicht verloren
             let L={}, R={}; try{ L=JSON.parse(lv||'{}')||{}; }catch(e){} try{ R=JSON.parse((r&&r.v)||'{}')||{}; }catch(e){}
-            const mv=JSON.stringify(plMerge(L,R,myDev().id)), rv=r?r.v:null;
+            const me=myDev().id, mv=JSON.stringify(n==='plist'?plMerge(L,R,me,leadId()):devMerge(L,R,me)), rv=r?r.v:null;
             if(mv!==lv){ setApplyRaw(n,mv); applied.push(n); } m.v[n]=mv;
             if(mv!==rv&&mv!=='{}'){ const t=Math.max(Date.now(),(r&&r.t||0)+1); out[n]={v:mv,t}; m.t[n]=t; pend++; } else m.t[n]=r?r.t:m.t[n];
             continue; }
@@ -2167,6 +2344,21 @@ $('psRange').addEventListener('input',async()=>{ const v=+$('psRange').value; ps
   const d=psDay, ok=await askConfirm('Vorbereitung zurücksetzen?',`Die Kiste für Tag ${d} gilt dann wieder als nicht gepackt. Der Schneemann zeigt keine volle Kiste.`,'Zurücksetzen');
   psBusy=false; if(ok) needPin('prepPin',()=>{ setPrepared(d,false); renderPrepDone(d,false); }); psSet(100,true); });
 ['pointerup','touchend','mouseup','pointercancel'].forEach(ev=>$('psRange').addEventListener(ev,()=>{ if(!psBusy) psSet(100,true); }));
+// 3.7: Foto-Regler – Schloss → offen → Kamera; Farbe Rot (nächster Schritt, gesperrt) → Grau → Grün (freigegeben)
+const PH_RED=[215,38,61];
+function phsColor(v){ if(v<=42) return psLerp(PH_RED,PS_N,psSs(v/42)); if(v<=50) return psLerp(PS_N,PS_N,0); return psLerp(PS_N,PS_G,psSs((v-50)/40)); }
+let phsBusy=false;
+function phsSet(v,snap){ const el=$('phSlide'), f=(v/100).toFixed(4), c=phsColor(v); el.classList.toggle('snap',!!snap); el.style.background=c; $('phsKnob').style.color=c;
+  $('phsKnob').style.left=`calc(4px + (100% - 64px) * ${f})`; el.querySelector('.phsTx').style.opacity=1-psSs(v/38);
+  $('phsEnd').style.opacity=psSs((v-50)/25); $('phsEnd').style.width=`calc((100% - 64px) * ${f} + 4px)`;
+  const ic=v<45?0:v<85?1:2; el.querySelectorAll('.phsKnob svg').forEach((g,i)=>{ g.style.display=i===ic?'':'none'; }); $('phsRange').value=v; }
+$('phsRange').addEventListener('input',()=>{ if(!phsBusy) phsSet(+$('phsRange').value,false); });
+function phsRelease(force){ if(phsBusy) return; const v=+$('phsRange').value;
+  if(v>=95){ phsBusy=true; phsSet(100,true); $('phsEnd').textContent='Kamera öffnet …'; $('photoBtn').onclick(); // direkt im Tipp: iOS fragt den Lagesensor nur so ab
+    setTimeout(()=>{ phsBusy=false; $('phsEnd').textContent='Kamera'; phsSet(0,false); },1500); }
+  else if(!force) phsSet(0,true); }
+['pointerup','touchend','mouseup','pointercancel','change'].forEach(ev=>$('phsRange').addEventListener(ev,()=>phsRelease(false)));
+$('phsRange').addEventListener('keyup',()=>phsRelease(true));
 function updateCardStk(){} // 3.0: Sticker-Ansicht wandert in den Request Beutelzuordnung
 // Einstellungen: bedruckte Steine, Tüten je Beutel
 // 3.3 Ganzes Haus in AR (Apple Quick Look): Schalter in der Werkstatt, Karte in der Galerie

@@ -143,8 +143,8 @@
    "t": "Gemeinsame Sitzung für alle Geräte: Sobald ein Gerät am ersten Tag startet, beginnt eine Sitzung, an der die anderen Geräte teilnehmen – entweder gleichberechtigt oder mit einem Hauptgerät (Mastersystem). Zu klären: Rollen, wie ein Gerät beitritt, was abgeglichen wird (Scannen, Bauen, Fotos, Einstellungen). Eventuell dabei auch den Austausch der Fotos zwischen den Geräten angehen. Anlass: Das iPad meldete ein fehlendes Foto vom Vortag, obwohl alle Fotos auf dem iPhone aufgenommen wurden.",
    "c": "2026-12-07T20:13:23.000Z",
    "s": "neu",
-   "n": "Vorgemerkt am 07.12. für eines der nächsten Releases. Zwischenlösung in 3.6: Fotoliste je Gerät und „Bauen abgeschlossen“ im Abgleich über settings.json. Ergänzt am 08.12.: Automatischer Fotoaustausch direkt von Gerät zu Gerät (WebRTC, beide Geräte gleichzeitig offen, kurzer Vermittler zum Finden, z. B. über das GitHub-Repo; die Fotos selbst laufen nicht darüber). Die einfache Variante (Sicherung per AirDrop über das Teilen-Menü) kommt vorher mit dem Plan „führendes Foto-Gerät“ (3.7).",
-   "sm": "2026-12-08T15:00:00.000Z"
+   "n": "Vorgemerkt am 07.12. für eines der nächsten Releases. Zwischenlösung in 3.6: Fotoliste je Gerät und „Bauen abgeschlossen“ im Abgleich über settings.json. Ergänzt am 08.12.: Automatischer Fotoaustausch direkt von Gerät zu Gerät (WebRTC, beide Geräte gleichzeitig offen, kurzer Vermittler zum Finden, z. B. über das GitHub-Repo; die Fotos selbst laufen nicht darüber). Die einfache Variante (Sicherung per AirDrop über das Teilen-Menü) kommt vorher mit dem Plan „führendes Foto-Gerät“ (3.7). 08.12.: In 3.7 umgesetzt: führendes Foto-Gerät, Gerätenamen, Fotoliste mit Hersteller, Bildaustausch über Sicherung per AirDrop. Offen bleiben die gemeinsame Sitzung und der automatische Austausch (WebRTC).",
+   "sm": "2026-12-08T19:45:00.000Z"
   }
  ]
 }

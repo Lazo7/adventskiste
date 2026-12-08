@@ -52,6 +52,24 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
+## 2026-12-08
+
+### Version 3.7 – Führendes Foto-Gerät
+<sub>Commit folgt</sub>
+
+Aus Lazos Frage vom 07.12., was das iPad meldet, wenn es iPhone-Fotos per Import aufnimmt: In 3.6 trug ein Gerät auch importierte Fotos als eigene ein, iPhone und iPad schrieben dann bei jedem Öffnen ihren Eintrag neu. Plan per Sprache und im Chat am 08.12. abgestimmt, Mockup „Adventskiste – Führendes Foto-Gerät 3.7 (Entwurf)“.
+
+- **Fotoliste neu (`ak-plist` / `plist` in `settings.json`):** je Tag und Ansicht der Hersteller (welches Gerät das Foto gemacht hat) mit Aufnahmezeit und den Geräten, auf denen es liegt. Jedes Gerät setzt nur seine eigenen Häkchen. Gleiche Aufnahmezeit (± 3 s) gilt als dasselbe Foto. Die 3.6-Liste (`photos`) wird einmal übernommen und nicht mehr geschrieben.
+- **Führendes Gerät (`lead`):** Das erste Gerät, das selbst fotografiert, wird führend (vorher wird abgeglichen). Wechsel in der Wichtelwerkstatt mit „Dieses Gerät führend machen“.
+- **Gerätename (`devs`):** Abfrage beim ersten eigenen Foto (vorbelegt mit iPhone/iPad), änderbar in „Geräte und Fotos“. Eine Web-App bekommt den Namen aus iOS nicht.
+- **Foto-Regler:** Auf nicht führenden Geräten ist „Foto vom Tag“ ein Schieberegler mit Schloss und dem Hinweis „Fotos macht meist …“. Nach rechts: Schloss öffnet sich, wird zur Kamera; Farbe Rot (mit weißem Ring) → Grau → Grün, gespiegelt zum Vorbereiten-Regler. Loslassen vor dem Anschlag springt zurück. Auf dem führenden Gerät bleibt der rote Knopf.
+- **Galerie:** Kamera-Symbol unten links bei Fotos eines anderen Geräts; antippen zeigt drei Sekunden „Dieses Foto hat … gemacht.“
+- **Geräte und Fotos (Wichtelwerkstatt → Fotos):** Name, führendes Gerät, Liste je Foto (gemacht auf · liegt auf). Chip „fehlt hier“ bzw. Umschalter zwischen dem Foto des anderen Geräts und „lokal“. Hinweis, wenn das Foto des führenden Geräts fehlt. Zusammenführen: Sicherung importieren oder teilen (AirDrop).
+- **Zweitfotos (IndexedDB `ak-fotos` Version 4, Speicher `lokal`):** Haben zwei Geräte für denselben Tag je ein Foto, wird das des führenden Geräts gezeigt, das andere bleibt als Zweitfoto erhalten.
+- **Sicherung:** enthält `Adventskiste_Geraete.json` (Gerät, Hersteller und Aufnahmezeit je Foto) und den Ordner `Zweitfotos/`. Import vom anderen Gerät mit Rückfrage („Sicherung importieren“); gleiche Fotos werden erkannt und übernehmen den Hersteller. Ältere Sicherungen: Hersteller über die Aufnahmezeit in der Liste. Der Import liest jetzt auch die Zeit aus der ZIP.
+- Design-Guidelines um Farben und ihre Bedeutung sowie „Hinweise sparsam“ ergänzt (Projektdatei).
+- Getestet lokal in Chrome mit zwei simulierten Geräten (iPhone hoch): Regler, Namensdialog, Galerie-Symbol, Geräte und Fotos, Umschalten, Import mit Rückfrage, Sicherung, Übernahme der 3.6-Liste. Offline-Cache v31.
+
 ## 2026-12-07
 
 ### Version 3.6 – Bauen abgeschlossen, Fotoliste, Scan-Karte
