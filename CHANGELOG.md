@@ -55,7 +55,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-08
 
 ### Version 3.7 – Führendes Foto-Gerät
-<sub>Commit folgt</sub>
+<sub>Commit [`026e8db`](https://github.com/Lazo7/adventskiste/commit/026e8dba92d495c1a2a5a584f1ecc4ea0ab7f412)</sub>
 
 Aus Lazos Frage vom 07.12., was das iPad meldet, wenn es iPhone-Fotos per Import aufnimmt: In 3.6 trug ein Gerät auch importierte Fotos als eigene ein, iPhone und iPad schrieben dann bei jedem Öffnen ihren Eintrag neu. Plan per Sprache und im Chat am 08.12. abgestimmt, Mockup „Adventskiste – Führendes Foto-Gerät 3.7 (Entwurf)“.
 
