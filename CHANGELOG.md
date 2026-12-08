@@ -55,7 +55,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-08
 
 ### Version 3.7.1 – Beutelansicht nach „Bauen abgeschlossen“
-<sub>Commit folgt</sub>
+<sub>Commit [`17819ef`](https://github.com/Lazo7/adventskiste/commit/17819ef92ced02081f341593db8e26056201f885)</sub>
 
 Aus Lazos Screenshot vom 08.12. (iPad).
 
