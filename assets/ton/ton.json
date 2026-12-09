@@ -1,0 +1,55 @@
+{
+  "full": [
+    {
+      "datei": "voll_1.m4a",
+      "text": "Heute ist was drin! Schau in die Kiste!"
+    },
+    {
+      "datei": "voll_2.m4a",
+      "text": "Juhu! Heute wartet ein neuer Beutel auf euch!"
+    }
+  ],
+  "empty": [
+    {
+      "datei": "leer_1.m4a",
+      "text": "Heute ist die Kiste leer … Morgen wieder!"
+    },
+    {
+      "datei": "leer_2.m4a",
+      "text": "Hier war heute schon jemand … Ich mache ein Nickerchen bis morgen."
+    }
+  ],
+  "unpacked": [
+    {
+      "datei": "ungepackt_1.m4a",
+      "text": "Die Kiste ist noch nicht gepackt. Gleich geht's los!"
+    },
+    {
+      "datei": "ungepackt_2.m4a",
+      "text": "Psst, die Wichtel packen noch. Schaut gleich noch mal vorbei!"
+    }
+  ],
+  "tag24": [
+    {
+      "nr": 1,
+      "datei": "tag24_1.m4a",
+      "text": "Frohe Weihnachten, du widerliches Stinktier!"
+    },
+    {
+      "nr": 2,
+      "datei": "tag24_2.m4a",
+      "text": "Das ist mein Haus und ich werde es verteidigen!"
+    },
+    {
+      "nr": 3,
+      "datei": "tag24_3.m4a",
+      "text": "Frohe Weihnachten! Und zur Belohnung gibt es Mikrowellen-Makkaroni!"
+    },
+    {
+      "nr": 4,
+      "datei": "tag24_4.m4a",
+      "text": "Frohe Weihnachten! Heute baut ihr das Finale!"
+    }
+  ],
+  "klick": ""
+}

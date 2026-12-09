@@ -12,7 +12,7 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | --- | --- |
 | Startseite mit Heute-Karte | Tag, Beutel und die Schritte Scannen · Bauen · Foto. Der große Knopf zeigt den nächsten Schritt: „Kiste scannen“, nach dem Scan „Weiter bauen“ (öffnet die Anleitung des Tages) und „Foto vom Tag“, nach dem Foto „Geschafft!“ mit Blick auf morgen. Vor dem Scan gibt es keine Anleitung, damit das Rätsel nicht verraten wird. Bauen gilt mit dem Foto als fertig; ohne Foto bleibt der Schritt offen. |
 | Kiste scannen | Kamera erkennt den QR-Aufkleber, legt Schneemann-Animation, Leuchtrahmen und Lichterkette perspektivisch auf den Deckel, spielt eine Melodie und zeigt die Tageskarte. „Zurück“ ist immer da; nach 10 s ohne Erkennung ein Tipp, nach 20 s Hilfe mit „Beenden“; bricht die Kamera ab, gibt es „Neu starten“ oder „Zum Menü“. |
-| Schneemann-Animation | Der Schneemann löst sich vom Deckel und rollt sich nach oben dem Betrachter entgegen; dahinter bleibt der Deckel in Deckelfarbe mit Schnee abgedeckt, der Aufkleber ebenso. Erster Scan des Tages: aufgeregt, Hut fliegt, „Heute ist was drin! Schau in die Kiste!“. Jeder weitere Scan am selben Tag: traurig, „Heute ist die Kiste leer … Morgen wieder!“, schläft ein. Neuer Tag ab Mitternacht. |
+| Schneemann-Animation | Seit 3.8 in 3D (`lib/snowman3d.js`, three.js): Auf dem Deckel entsteht eine Schneefläche, darauf baut sich ein Schneemann aus 348 Steinen auf (erster Scan des Tages ca. 17 s, weitere Scans 3 s, Antippen überspringt). Danach bewegt er Kopf, Arme, Mund und Hut und spricht seinen Satz (`assets/ton/`, austauschbar über `ton.json`): erster Scan freudig, weitere Scans traurig und müde, noch nicht gepackte Kiste verschmitzt, an Heiligabend der in der Wichtelwerkstatt gewählte Satz. Ohne WebGL 2 läuft die bisherige 2D-Animation (Schneemann rollt sich vom Deckel hoch). |
 | Tageskarte | Tag, Beutelnummer und Text des Tages. Klappt nach 5 Sekunden zu einer schmalen Leiste zusammen, Tipp klappt sie wieder auf. |
 | Bauanleitung | Öffnet die PDF des Tages im eigenen Betrachter (PDF.js) mit Seitenzahl, Zoom (+/−) und Schließen-Kreuz. Bereits geöffnete Anleitungen sind offline verfügbar. |
 | Ohne Kamera | Zeigt den Schneemann-Deckel als Bild; Antippen startet Animation und Melodie. |
@@ -113,8 +113,9 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 | --- | --- |
 | `index.html` | App |
 | `sw.js`, `manifest.webmanifest`, `icons/` | PWA (Offline-Cache, Installation, App-Icon) |
-| `assets/` | Texturen für die Schneemann-Animation |
-| `lib/` | jsQR, qrcode-generator, PDF.js |
+| `assets/` | Texturen für die Schneemann-Animation, `assets/ton/` Stimme des 3D-Schneemanns (`ton.json`, `LIESMICH.md`) |
+| `lib/` | jsQR, qrcode-generator, PDF.js, three.js r170 (`three.module.min.js`, MIT), 3D-Schneemann (`snowman3d.js`) und sein Bauplan (`schneemann_modell.js`) |
+| `modell/` | Bauplan des 3D-Schneemanns als LDraw-Datei, Stückliste, Drehpunkte, Prüfskript |
 | `anleitungen/` | 24 Bauanleitungen als PDF (`Tag_XX_Beutel_Y.pdf`), jeweils mit Titelseite |
 
 ### Hinweise
@@ -127,7 +128,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.7.1**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.8**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 

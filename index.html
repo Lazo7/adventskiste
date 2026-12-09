@@ -196,6 +196,7 @@ button.danger{background:var(--red);color:#fff}
 #ar.vis{opacity:1}
 #ar svg{display:block;width:900px;height:1210px;overflow:visible}
 #ar #arCv{position:absolute;inset:auto;left:0;top:0;width:900px;height:1210px}
+#ar3d,#ar3dHud{pointer-events:none;display:none} /* 3.8: 3D-Schneemann (lib/snowman3d.js), über #ar und unter #fx */
 #calUI{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,460px);background:#0B1C36ee;border:1.5px solid var(--gold);border-radius:42px;padding:18px 18px;text-align:center;z-index:5}
 #calText{font-weight:700;margin-bottom:12px}
 #calUI{pointer-events:none;background:#0B1C36d9;transition:opacity .2s}
@@ -497,6 +498,7 @@ button.wide{width:100%}
     <g id="arLights"></g>
    </g>
   </svg><canvas id="arCv" width="900" height="1210"></canvas></div>
+  <canvas id="ar3d" aria-hidden="true"></canvas><canvas id="ar3dHud" aria-hidden="true"></canvas>
   <canvas id="fx"></canvas>
 
   <div class="screen" id="start">
@@ -629,7 +631,7 @@ button.wide{width:100%}
       <div class="gnote">Antippen zeigt alle Änderungen einer Version.</div>
     </div>
     <div class="grp"><div class="gh">QUELLEN</div>
-      <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
+      <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). 3D-Schneemann (seit 3.8): Modell und Animation mit Gemini erstellt, Darstellung mit three.js (threejs.org, MIT-Lizenz), Maße der Steine nach LDraw, Stimme mit der Gemini-Sprachausgabe (Google AI Studio). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
     </div>
   </div></div>
   <!-- Requests: Ideen und Wünsche für die App sammeln -->
@@ -688,6 +690,12 @@ button.wide{width:100%}
           <button class="lrow" id="labelBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg><span class="lb">QR-Aufkleber</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
         </div>
         <div class="gnote" id="calStatus"></div>
+      </div>
+      <div class="grp"><div class="gh">SCHNEEMANN</div>
+        <div class="lcard">
+          <label class="lrow" id="eveRow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/><path d="M12 17v4"/></svg><span class="lb">Heiligabend-Satz<small>Was der Schneemann an Tag 24 sagt</small></span><span class="val" id="eveVal"></span><select id="eveSel" aria-label="Heiligabend-Satz auswählen"><option value="1">1 – Frohe Weihnachten, du widerliches Stinktier!</option><option value="2">2 – Das ist mein Haus und ich werde es verteidigen!</option><option value="3">3 – Frohe Weihnachten! Und zur Belohnung gibt es Mikrowellen-Makkaroni!</option><option value="4">4 – Frohe Weihnachten! Heute baut ihr das Finale!</option></select><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
+        </div>
+        <div class="gnote">Nach der Auswahl spricht der Schneemann den Satz zur Probe.</div>
       </div>
       <div class="grp"><div class="gh">BAUEN</div>
         <div class="lcard">
@@ -914,6 +922,8 @@ button.wide{width:100%}
     <button id="vClose" aria-label="Anleitung schließen">×</button>
   </div>
 </div>
+<script src="lib/schneemann_modell.js"></script>
+<script src="lib/snowman3d.js"></script>
 <script>
 {
 const MOMENTS=["Die Großfamilie packt für Weihnachten in Paris.","Streit beim Abendessen – Kevin muss zur Strafe auf den Dachboden.","Stromausfall! Alle verschlafen und hetzen zum Flughafen.","Kevin wacht auf – das Haus ist leer.","Kevin feiert seine Freiheit.","Nikolaus! Die Banditen kundschaften das Viertel aus – heute baut ihr ihren Van.","Die vorgetäuschte Weihnachtsparty.","Kevins erstes Abendessen ganz allein.","Kevin bereitet sich vor.","Das Haus im Weihnachtsschmuck.","Kevin erkundet das Haus.","Die schwingenden Farbeimer.","Kevin hüpft aufs Elternbett.","Der berühmte Rasierwasser-Schrei.","Kevin stöbert in Buzz' Zimmer.","Kate merkt im Flugzeug, dass Kevin fehlt.","Kevin zeichnet seinen Schlachtplan.","Kate kämpft sich nach Hause durch.","Kevin traut sich in den Keller.","Der unheimliche Heizkessel.","Der Gangsterfilm gegen den Pizzaboten.","Heiligabend naht: Die Banditen tappen in die Fallen.","Der Nachbar Marley eilt zu Hilfe.","Heiligabend! Kevins Flucht über die Seilrutsche – und die Familie kommt heim."];
@@ -1098,7 +1108,7 @@ function dayValText(){ const o=sel.options[sel.selectedIndex]; $('dayVal').textC
 function wsRender(){ const open=dayUnlocked; $('ws').classList.toggle('locked',!open); $('wsCard').hidden=open; $('wsOpen').hidden=!open; $('lockBtn').hidden=!open;
   $('ws').querySelectorAll('button.lrow,select,input').forEach(el=>{ el.disabled=!open; }); $('pinBox').style.display='none'; $('dayBtn').style.display=''; }
 function openSettings(){ ['grpKiste','phItem','musItem','ghBtn','allPdfBtn'].forEach(k=>$(k).hidden=!HAS_PDF); $('printedChk').checked=printed(); $('arChk').checked=arOn(); phStatusText(); bkFile=null; $('bkLb').textContent='Fotos sichern'; $('devsVal').textContent=myDev().name;
-  calStatusText(); refillInfo(); dayValText(); $('scanResetMsg').textContent=''; $('allPdfVal').textContent='24'; wsRender(); showScreen('settings'); syncSettings(); }
+  calStatusText(); refillInfo(); dayValText(); eveShow(); $('scanResetMsg').textContent=''; $('allPdfVal').textContent='24'; wsRender(); showScreen('settings'); syncSettings(); }
 $('setBtn').onclick=()=>{ setScroll=0; openSettings(); };
 document.querySelectorAll('.navBack[data-to="settings"]').forEach(b=>b.onclick=()=>openSettings());
 function goSub(id){ showScreen(id); }
@@ -1121,6 +1131,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.8','09.12.2026',['3D-Schneemann aus Steinen: Er baut sich nach dem Scan Stein für Stein auf dem Deckel auf (erster Scan des Tages ca. 17 Sekunden, danach 3 Sekunden, Antippen überspringt)','Er bewegt Kopf, Arme, Mund und Hut und spricht seinen Satz mit eigener Stimme','Wichtelwerkstatt → Schneemann: Heiligabend-Satz auswählen, mit Hörprobe','Ohne Kamera liegt der Deckel jetzt schräg von vorn, passend zum 3D-Schneemann','Geräte ohne 3D zeigen weiter die bisherige Animation']],
  ['3.7.1','08.12.2026',['Fehler behoben: Nach „Bauen abgeschlossen“ blieb die Beutelansicht über dem Menü stehen – sie wird jetzt schon beim Öffnen der Anleitung ausgeblendet']],
  ['3.7','08.12.2026',['Führendes Foto-Gerät: Das Gerät, das als erstes selbst fotografiert, ist führend; wechseln geht in der Wichtelwerkstatt','Beim ersten eigenen Foto bekommt das Gerät einen Namen, z. B. „Papas iPhone“ – änderbar in der Wichtelwerkstatt','Auf den anderen Geräten wird „Foto vom Tag“ ein Schieberegler mit Schloss: nach rechts schieben öffnet die Kamera, die Farbe geht von Rot über Grau zu Grün','Galerie: Ein kleines Kamera-Symbol zeigt Fotos von einem anderen Gerät – antippen sagt, welches','Neu in der Wichtelwerkstatt: „Geräte und Fotos“ – welches Gerät welches Foto gemacht hat und wo es liegt, mit Umschalter auf das eigene Foto („lokal“)','Sicherung teilen per AirDrop: Die Sicherung weiß jetzt, von welchem Gerät jedes Foto stammt; beim Import vom führenden Gerät bleibt das eigene Foto erhalten','Importierte Fotos zählen nicht mehr als eigene Fotos des Geräts']],
  ['3.6','07.12.2026',['„Bauen abgeschlossen“ unter der letzten Seite der Anleitung: danach ist „Bauen“ auf der Startseite abgehakt und der rote Knopf zeigt „Foto vom Tag“','iPhone und iPad gleichen jetzt auch „Bauen abgeschlossen“ ab und tragen in eine gemeinsame Liste ein, welche Fotos sie gemacht haben – Foto auf dem iPhone, dann zeigt das iPad „Geschafft!“ und fragt nicht mehr nach','Nach dem Scannen: kompakte Karte unten, der Hinweis auf ein fehlendes Foto steht als Leiste oben – der Schneemann bleibt frei','Fehler behoben: „Bauanleitung“ auf der Scan-Karte legte die Beutelansicht über die Scan-Ansicht','Startet die Kamera nicht, sagt die App jetzt warum (z. B. nicht erlaubt) – mit „Nochmal versuchen“, „Ohne Kamera weiter“ und „Zum Menü“','Fehler behoben: Kamera beim Foto abgelehnt – die App bleibt nicht mehr im Schnee hängen','Der Bildschirm bleibt an, solange die Anleitung offen ist; der Seitenzähler zählt bis zur letzten Seite','Wenige bedruckte Steine stehen mittig in der Box']],
@@ -1242,6 +1253,7 @@ const tunes={}; const tunesReady=Promise.all(['jingle','silent','carol','sleep']
 const player=new Audio(); player.setAttribute('playsinline',''); player.preload='auto';
 let unlocked=false; window.__ak={tunes,player};
 function unlockAudio(){ // muss direkt im Tipp-Ereignis laufen
+  try{ if(window.SM3D){ SM3D.unlockAudio(); SM3D.ready.catch(()=>{}); } }catch(e){} /* 3.8: Web Audio für die Stimme des Schneemanns entsperren, 3D vorladen */
   if(unlocked||!player.paused) return; unlocked=true; player.src=SILENCE_URL; const p=player.play(); if(p) p.catch(()=>{unlocked=false;});
 }
 function playMelody(day){ playUrl(day===24?tunes.silent:tunes.jingle); }
@@ -1320,7 +1332,7 @@ function hApply(h,[x,y]){ const w=h[6]*x+h[7]*y+h[8]; return [(h[0]*x+h[1]*y+h[2
 function hInv(m){ const [a,b,c,d,e,f,g,h,i]=m, A=e*i-f*h, B=-(d*i-f*g), C=d*h-e*g, det=a*A+b*B+c*C;
   return [A,-(b*i-c*h),b*f-c*e, B,a*i-c*g,-(a*f-c*d), C,-(a*h-b*g),a*e-b*d].map(v=>v/det); }
 let arH=null;
-function setAR(quad){ const h=homog(TEX,quad); arH=h; $('ar').style.transform=`matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,${h[8]})`; }
+function setAR(quad){ const h=homog(TEX,quad); arH=h; $('ar').style.transform=`matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,${h[8]})`;  if(window.SM3D&&SM3D.available) SM3D.setPose(h,innerWidth,innerHeight); }
 // Einmessung: Deckelecken + Wangenmitten, gespeichert im Koordinatensystem des QR-Codes (0..1)
 let lidQ=null, cheekQ=null, lidA=null;
 function setLidQ(cal,store=true){ lidQ=cal?cal.lid:null; calLbl=cal&&cal.lbl==='q'?'q':'p'; cheekQ=null; lidA=null; trk.H=null; lidTarget=null; lidCur=null;
@@ -1447,9 +1459,20 @@ function scanMood(){ if(sessionMood) return sessionMood; let last=null; try{ las
   else if(refillCfg().mode==='manual'&&d&&!preparedDays().includes(d)) sessionMood='unpacked'; // noch nicht gepackt: kein Scan-Ereignis verbrauchen
   else { sessionMood='full'; try{ localStorage.setItem('ak-opened',key); }catch(e){} }
   return sessionMood; }
-function arPlay(mood){ try{ arSvg.setCurrentTime(0); arSvg.unpauseAnimations(); }catch(e){} smStart(mood); }
-function arStop(){ try{ arSvg.pauseAnimations(); arSvg.setCurrentTime(0); }catch(e){} smStop(); $('ar').classList.remove('vis'); }
-function setBright(k){ ['fR','fG','fB'].forEach(id=>$(id).setAttribute('slope',k.toFixed(3))); SM.cv.style.filter=Math.abs(k-1)>.01?`brightness(${k.toFixed(3)})`:''; }
+// 3.8: 3D-Schneemann aus Steinen (lib/snowman3d.js); ohne WebGL 2 oder bei einem Fehler still die 2D-Animation
+let arUse3D=false;
+function musicDuck(f){ try{ player.volume=Math.max(0,Math.min(1,f)); }catch(e){} } /* Melodie leiser, solange der Schneemann spricht (iOS ignoriert volume) */
+function arPlay(mood){ try{ arSvg.setCurrentTime(0); arSvg.unpauseAnimations(); }catch(e){}
+  if(!window.SM3D){ smStart(mood); return; }
+  arUse3D=true; SM.cv.style.visibility='hidden'; smStop();
+  const d=chosenDay()||1;
+  SM3D.start(mood,{day:d,reduce:!!reduce,fast:mood!=='full',eveLine:eveLine(),onDuck:musicDuck}).then(()=>{
+    if(!arUse3D) return; SM3D.setPose(arH||null,innerWidth,innerHeight); SM3D.setLight({r:arBright*arTint[0],g:arBright*arTint[1],b:arBright*arTint[2]});
+  }).catch(()=>{ arUse3D=false; SM.cv.style.visibility=''; smStart(mood); }); }
+function arStop(){ try{ arSvg.pauseAnimations(); arSvg.setCurrentTime(0); }catch(e){} if(window.SM3D) SM3D.stop(); arUse3D=false; musicDuck(1); SM.cv.style.visibility=''; smStop(); $('ar').classList.remove('vis'); }
+function setBright(k){ ['fR','fG','fB'].forEach(id=>$(id).setAttribute('slope',k.toFixed(3))); SM.cv.style.filter=Math.abs(k-1)>.01?`brightness(${k.toFixed(3)})`:'';
+  if(window.SM3D&&SM3D.available) SM3D.setLight({r:k*arTint[0],g:k*arTint[1],b:k*arTint[2]}); } /* 3.8: 3D-Licht folgt Helligkeit und Farbstich */
+let arTint=[1,1,1];
 { // Lichterkette rund um den Deckel
   const P=[[0,0],[900,0],[900,1210],[0,1210],[0,0]], cols=['#D7263D','#F6C343','#5BC07F','#7FD1FF']; let out='', k=0;
   for(let e=0;e<4;e++){ const [x0,y0]=P[e],[x1,y1]=P[e+1], L=Math.hypot(x1-x0,y1-y0), n=Math.round(L/100);
@@ -1459,7 +1482,16 @@ function setBright(k){ ['fR','fG','fB'].forEach(id=>$(id).setAttribute('slope',k
 window.__lbl={mood:()=>sessionMood,calOk:()=>calOk(),cal:()=>calLbl,set:v=>{trk.lbl=v;}};
 window.__ar={homog,hApply,hInv,homogLS:(a,b,c)=>homogLS(a,b,c),isPink:(r,g,b)=>isPink(r,g,b)};
 function lidCenter(q){ return {x:(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4, y:(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4}; }
-function boxQuad(){ const h=Math.min(H*.5,W*.78*1210/900), w=h*900/1210, x=(W-w)/2, y=Math.max(64,H*.09); return [[x,y],[x+w,y],[x+w,y+h],[x,y+h]]; }
+/* 3.8: Ohne Kamera liegt der Deckel schräg von vorn (ca. 35°), wie durch eine Handykamera gesehen – so passt der 3D-Schneemann perspektivisch darauf.
+   Echte Lochkamera mit Bildmitte als Hauptpunkt; Abstand und Blickpunkt so gewählt, dass der Deckel im bisherigen Bereich oben liegt. */
+let boxQ={k:'',q:null};
+function boxQuad(){ const key=W+'x'+H; if(boxQ.k===key) return boxQ.q;
+  const f=1.05*Math.max(W,H), th=35*Math.PI/180, sn=Math.sin(th), cs=Math.cos(th), LW=.295, LH=.385;
+  const top=Math.max(64,H*.09), bot=top+Math.min(H*.5,W*.78*1210/900);
+  const proj=(d,v0)=>[[-LW/2,-LH/2],[LW/2,-LH/2],[LW/2,LH/2],[-LW/2,LH/2]].map(([x,v])=>{ const rv=v-v0-d*sn, rh=-d*cs, z=-sn*rv-cs*rh, u=-cs*rv+sn*rh; return [W/2+f*x/z, H/2-f*u/z]; });
+  let best=null, be=1e18;
+  for(let d=.25;d<=2.5;d+=.01) for(let v0=-.1;v0<=.8;v0+=.01){ const q=proj(d,v0), e=(q[0][1]-top)**2+(q[2][1]-bot)**2+(q[2][0]-q[3][0]>W*.92?1e6:0); if(e<be){ be=e; best=q; } }
+  boxQ={k:key,q:best}; return best; }
 // ---------- Ablauf ----------
 function showCard(){
   const d=chosenDay(); special=d===6||d===24;
@@ -1615,7 +1647,8 @@ function sane(c,m){ if(c.some(p=>!isFinite(p[0])||!isFinite(p[1]))) return false
 async function scanStep(){
   const v=$('cam'); if(!v.videoWidth||v.paused) return; scanN++;
   const m=vmap(), now=performance.now();
-  if(mode==='cam'&&lidQ&&scanN%6===0){ chx.drawImage(v,0,0,64,64); const d=chx.getImageData(0,0,64,64).data; let sum=0; for(let i=0;i<d.length;i+=4) sum+=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+  if(mode==='cam'&&lidQ&&scanN%6===0){ chx.drawImage(v,0,0,64,64); const d=chx.getImageData(0,0,64,64).data; let sum=0,sr=0,sg=0,sb=0; for(let i=0;i<d.length;i+=4){ sum+=.299*d[i]+.587*d[i+1]+.114*d[i+2]; sr+=d[i]; sg+=d[i+1]; sb+=d[i+2]; }
+    if(sum>0){ const tc=c=>Math.max(.88,Math.min(1.12,c/sum)); const t=[tc(sr),tc(sg),tc(sb)]; arTint=arTint.map((a,i)=>a+(t[i]-a)*.3); }
     const k=Math.max(.55,Math.min(1.15,(sum/4096)/124)); arBright+=(k-arBright)*.4; setBright(arBright); }
   const qr=await findQR(v,m,now); if(tokNow!==scanTok) return;
   if(mode==='calib'){ if(qr){ calQR=qr; calQRt=now; } return; }
@@ -1677,7 +1710,7 @@ $('goBtn').onclick=startScan;
 $('camRe').onclick=startScan; $('cfRetry').onclick=startScan; $('cfBox').onclick=scanBoxMode; $('cfMenu').onclick=goMenu;
 $('helpGo').onclick=()=>{ if(mode==='cam') scanTimersStart(); else $('scanHelp').hidden=true; };
 $('scanX').onclick=goMenu; $('helpEnd').onclick=goMenu; $('camMenu').onclick=goMenu;
-cv.addEventListener('click',()=>{ if(mode==='calib') return; unlockAudio(); if(mode==='box'&&!celebrating) celebrate(); });
+cv.addEventListener('click',()=>{ if(mode==='calib') return; unlockAudio(); if(arUse3D&&window.SM3D&&SM3D.skipBuild()) return; /* 3.8: Antippen überspringt den Aufbau */ if(mode==='box'&&!celebrating) celebrate(); });
 
 // ---------- Deckel einmessen: Ecken antippen, Kreise verschieben, Lupe, Fertig ----------
 let calQR=null, calQRt=0, calFrozen=null, calPts=[null,null,null,null], calPhase='aim', drag=null, tapStart=null;
@@ -2236,7 +2269,7 @@ renderReqBtn(); setTimeout(syncReqs,1500);
 // ---------- 3.1: Einstellungen-Sync über settings.json (gleicher Schlüssel wie bei den Requests) ----------
 // Je Einstellung Wert (Text wie im Gerät gespeichert) und Zeitpunkt der letzten Änderung; die neueste Änderung gewinnt.
 const SET_API='https://api.github.com/repos/Lazo7/adventskiste/contents/settings.json';
-const SKEYS={refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',lead:'ak-lead',devs:'ak-devs',plist:'ak-plist'}; // 3.7: alte Fotoliste photos (3.6) wird nicht mehr geschrieben
+const SKEYS={eve:'ak-eve',refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',lead:'ak-lead',devs:'ak-devs',plist:'ak-plist'}; // 3.7: alte Fotoliste photos (3.6) wird nicht mehr geschrieben
 const lsRaw=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 // Meta: t = Zeitpunkt der letzten lokalen Änderung, v = zuletzt gesehener Wert (zum Erkennen von Änderungen)
 function setNote(){ const m=lsJ.get('ak-set-meta')||{}; m.t=m.t||{}; m.v=m.v||{}; let ch=false;
@@ -2255,6 +2288,7 @@ function setApplyRaw(n,v){ const k=SKEYS[n]; try{ if(v==null){ localStorage.remo
 function setAfterApply(list){
   if(list.includes('lid')){ try{ const j=JSON.parse(lsRaw('ak-lid-v2')||'null'); setLidQ(j&&Array.isArray(j.lid)&&j.lid.length===4?j:null,false); }catch(e){} }
   if(list.includes('lblFmt')) labelFmt=lsRaw('ak-lbl-fmt')==='p'?'p':'q';
+  if(list.includes('eve')) eveShow();
   if(list.includes('opened')&&mode!=='cam') sessionMood=null;
   renderToday();
   if($('settings').style.display==='flex'){ $('printedChk').checked=printed(); $('arChk').checked=arOn(); calStatusText(); refillInfo(); }
@@ -2362,6 +2396,12 @@ function phsRelease(force){ if(phsBusy) return; const v=+$('phsRange').value;
 $('phsRange').addEventListener('keyup',()=>phsRelease(true));
 function updateCardStk(){} // 3.0: Sticker-Ansicht wandert in den Request Beutelzuordnung
 // Einstellungen: bedruckte Steine, Tüten je Beutel
+// 3.8 Heiligabend-Satz des 3D-Schneemanns (1–4, Standard 1), mit GitHub abgeglichen (SKEYS.eve)
+function eveLine(){ let n=1; try{ n=parseInt(localStorage.getItem('ak-eve')||'1',10); }catch(e){} return n>=1&&n<=4?n:1; }
+function eveShow(){ const n=eveLine(); $('eveSel').value=String(n); $('eveVal').textContent='Satz '+n; }
+$('eveRow').addEventListener('pointerdown',()=>unlockAudio());
+$('eveSel').onchange=()=>{ const n=parseInt($('eveSel').value,10)||1; try{ localStorage.setItem('ak-eve',String(n)); }catch(e){} eveShow(); unlockAudio(); if(window.SM3D) SM3D.ready.then(()=>SM3D.previewTag24(n)).catch(()=>{}); };
+eveShow();
 // 3.3 Ganzes Haus in AR (Apple Quick Look): Schalter in der Werkstatt, Karte in der Galerie
 function arOn(){ try{ return localStorage.getItem('ak-ar')==='1'; }catch(e){ return false; } }
 function arSupported(){ try{ return document.createElement('a').relList.supports('ar'); }catch(e){ return false; } }

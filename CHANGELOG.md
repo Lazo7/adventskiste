@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.8 | 3D-Schneemann aus Steinen mit Stimme, Heiligabend-Satz | – |
 | [3.3](https://github.com/Lazo7/adventskiste/tree/d8f601a0cd7006cc16596d3dd267efdd58eab024) | Das ganze Haus in AR (Apple), Figuren, Schalter in der Werkstatt | [`d8f601a`](https://github.com/Lazo7/adventskiste/commit/d8f601a0cd7006cc16596d3dd267efdd58eab024) |
 | [3.2](https://github.com/Lazo7/adventskiste/tree/5d425127fea7ae093c141b04509c0277fe32a8a0) | Beutelansicht mit 3D-Teilen, vor der Anleitung | [`5d42512`](https://github.com/Lazo7/adventskiste/commit/5d425127fea7ae093c141b04509c0277fe32a8a0) |
 | [3.1.1](https://github.com/Lazo7/adventskiste/tree/33f47799e337248eca5e15e58cbb0c94cf7c8d8b) | Tag 6: Bilder zum Nummernschild | [`33f4779`](https://github.com/Lazo7/adventskiste/commit/33f47799e337248eca5e15e58cbb0c94cf7c8d8b) |
@@ -51,6 +52,21 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-09
+
+### Version 3.8 – 3D-Schneemann aus Steinen
+<sub>Commit folgt</sub>
+
+Modell, Animation und Testseite von Gemini nach dem Auftrag vom 06.–09.12. (Projektdokument „Auftrag an Gemini: 3D-Schneemann aus Klemmbausteinen“), Stimme in Google AI Studio erzeugt, Einbau und Test durch Claude.
+
+- **Aufbau:** Nach dem Scan entsteht auf dem Deckel eine Schneefläche mit Hügeln, Spuren und Tannenbäumchen, darauf baut sich der Schneemann Stein für Stein auf (348 Teile, 18,6 cm, Maße wie echte Steine). Erster Scan des Tages ca. 17 s, weitere Scans 3 s, Antippen überspringt.
+- **Animation:** Kopf drehen und nicken, Arme, Klappmaul beim Sprechen; Oberkörper wippt mit leichter Biegung. Erster Scan: Hut fliegt mit Salto. Leere Kiste: traurig, schläft ein. Nicht gepackt: winkt. Heiligabend: Hut lüften und gewählter Satz.
+- **Stimme:** zehn Sätze als `assets/ton/*.m4a` (Stimme Jett, AI Studio), Liste und Sprechblasentext in `assets/ton/ton.json`, austauschbar ohne Code. Melodie wird beim Sprechen leiser (nicht auf iOS, dort ist die Lautstärke fest).
+- **Wichtelwerkstatt → Schneemann → Heiligabend-Satz:** vier Sätze, Standard 1, Hörprobe nach der Auswahl, Abgleich über `settings.json` (`eve`).
+- **Technik:** `lib/snowman3d.js` (Gemini, mit Korrektur: three.js-Objekte wurden vor dem Laden der Bibliothek angelegt, das Modul startete nicht), Bauplan und Drehpunkte in `lib/schneemann_modell.js`, three.js r170 lokal. Pose aus der Deckel-Homographie, Licht folgt Helligkeit und Farbstich der Kamera. Ohne WebGL 2 oder bei einem Fehler die 2D-Animation.
+- **Ohne Kamera:** Der Deckel liegt jetzt schräg von vorn (ca. 35°, echte Perspektive), damit der 3D-Schneemann darauf steht.
+- Getestet lokal in Chrome (iPhone hoch, ohne Kamera): Aufbau, Stimmungen, Antippen, „Nochmal“, Werkstatt-Zeile, Rückfall ohne WebGL; keine Skriptfehler. Nicht prüfbar: Kamerabild auf dem echten Deckel. Offline-Cache v33.
 
 ## 2026-12-08
 
