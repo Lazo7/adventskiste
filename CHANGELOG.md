@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.8 | 3D-Schneemann aus Steinen mit Stimme, Heiligabend-Satz | – |
+| [3.8](https://github.com/Lazo7/adventskiste/tree/b31c777b5ccf3cd9c1ee693273afb3a51120165c) | 3D-Schneemann aus Steinen mit Stimme, Heiligabend-Satz | [`b31c777`](https://github.com/Lazo7/adventskiste/commit/b31c777b5ccf3cd9c1ee693273afb3a51120165c) |
 | [3.3](https://github.com/Lazo7/adventskiste/tree/d8f601a0cd7006cc16596d3dd267efdd58eab024) | Das ganze Haus in AR (Apple), Figuren, Schalter in der Werkstatt | [`d8f601a`](https://github.com/Lazo7/adventskiste/commit/d8f601a0cd7006cc16596d3dd267efdd58eab024) |
 | [3.2](https://github.com/Lazo7/adventskiste/tree/5d425127fea7ae093c141b04509c0277fe32a8a0) | Beutelansicht mit 3D-Teilen, vor der Anleitung | [`5d42512`](https://github.com/Lazo7/adventskiste/commit/5d425127fea7ae093c141b04509c0277fe32a8a0) |
 | [3.1.1](https://github.com/Lazo7/adventskiste/tree/33f47799e337248eca5e15e58cbb0c94cf7c8d8b) | Tag 6: Bilder zum Nummernschild | [`33f4779`](https://github.com/Lazo7/adventskiste/commit/33f47799e337248eca5e15e58cbb0c94cf7c8d8b) |
@@ -56,7 +56,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-09
 
 ### Version 3.8 – 3D-Schneemann aus Steinen
-<sub>Commit folgt</sub>
+<sub>Commit [`b31c777`](https://github.com/Lazo7/adventskiste/commit/b31c777b5ccf3cd9c1ee693273afb3a51120165c)</sub>
 
 Modell, Animation und Testseite von Gemini nach dem Auftrag vom 06.–09.12. (Projektdokument „Auftrag an Gemini: 3D-Schneemann aus Klemmbausteinen“), Stimme in Google AI Studio erzeugt, Einbau und Test durch Claude.
 
