@@ -56,7 +56,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-12
 
 ### Version 3.8.1 – Scan endet beim Öffnen der Beutelansicht, 3D-Schneemann blendet aus
-<sub>Commit folgt</sub>
+<sub>Commit [`a49f274`](https://github.com/Lazo7/adventskiste/commit/a49f274c08c1b588e9f127d0dae35190c234c2a4)</sub>
 
 Aus Lazos Beobachtung vom 12.12.: Nach „Bauanleitung“ auf der Scan-Karte liefen hinter Beutel und Teilen Kamerabild und Schneemann weiter; beim Wegschwenken hing der Schneemann in der Luft.
 
