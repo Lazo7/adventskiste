@@ -53,6 +53,17 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
+## 2026-12-12
+
+### Version 3.8.1 – Scan endet beim Öffnen der Beutelansicht, 3D-Schneemann blendet aus
+<sub>Commit folgt</sub>
+
+Aus Lazos Beobachtung vom 12.12.: Nach „Bauanleitung“ auf der Scan-Karte liefen hinter Beutel und Teilen Kamerabild und Schneemann weiter; beim Wegschwenken hing der Schneemann in der Luft.
+
+- **Fehler Beutelansicht:** `openBag(d,'card')` blendete nur `#hud` aus, der Scan lief weiter (Kamera, Deckelerkennung, Lichterkette, 3D-Schneemann mit Stimme), auch unsichtbar hinter der Anleitung. **Lösung:** neue Funktion `scanEnd()` (der Teil von `goMenu()` ohne Startseite) beendet den Scan beim Öffnen; der Schnee läuft weiter. „Zurück“ in der Beutelansicht führt zur Startseite (Heute-Karte zeigt „Weiter bauen“), „Bauen abgeschlossen“ wie bisher.
+- **Fehler Scan-Ansicht (seit 3.8):** Die 2D-Animation blendete 1,2 s nach Verlust des Aufklebers aus, die eigene Ebene des 3D-Schneemanns (`#ar3d`, `#ar3dHud`) nicht. **Lösung:** `ar3dVis()` blendet sie mit dem Deckel weich aus und wieder ein; Animation und Stimme laufen weiter. `arStop()` setzt die Sichtbarkeit zurück.
+- Getestet lokal in Chrome (iPhone hoch) mit simuliertem Scan. Offline-Cache v34.
+
 ## 2026-12-09
 
 ### Version 3.8 – 3D-Schneemann aus Steinen

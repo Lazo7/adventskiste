@@ -145,6 +145,13 @@
    "s": "neu",
    "n": "Vorgemerkt am 07.12. für eines der nächsten Releases. Zwischenlösung in 3.6: Fotoliste je Gerät und „Bauen abgeschlossen“ im Abgleich über settings.json. Ergänzt am 08.12.: Automatischer Fotoaustausch direkt von Gerät zu Gerät (WebRTC, beide Geräte gleichzeitig offen, kurzer Vermittler zum Finden, z. B. über das GitHub-Repo; die Fotos selbst laufen nicht darüber). Die einfache Variante (Sicherung per AirDrop über das Teilen-Menü) kommt vorher mit dem Plan „führendes Foto-Gerät“ (3.7). 08.12.: In 3.7 umgesetzt: führendes Foto-Gerät, Gerätenamen, Fotoliste mit Hersteller, Bildaustausch über Sicherung per AirDrop. Offen bleiben die gemeinsame Sitzung und der automatische Austausch (WebRTC).",
    "sm": "2026-12-08T19:45:00.000Z"
+  },
+  {
+   "id": "mxkdsxjkar3d",
+   "t": "AR-Ansicht für alle 3D-Modelle: In der Galerie bei „Das ganze Haus – In AR auf den Tisch stellen“ (Apple AR Quick Look) auswählen können, dass man auch den 3D-Schneemann einzeln auf dem Tisch ansieht. Grundsatz für die Zukunft: Jedes 3D-Modell, das in die App kommt, lässt sich über Apple AR einfach auf den Tisch stellen.",
+   "c": "2026-12-12T12:18:00.000Z",
+   "s": "neu",
+   "n": "Angelegt am 12.12. bei 3.8.1. Zusammenhang mit mxars718vk07 (AR auf Android und Windows)."
   }
  ]
 }

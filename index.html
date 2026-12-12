@@ -1131,6 +1131,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.8.1','12.12.2026',['Fehler behoben: Nach „Bauanleitung“ auf der Scan-Karte liefen Kamerabild und Schneemann hinter Beutel und Teilen weiter – jetzt endet der Scan, der Schnee bleibt','„Zurück“ in der Beutelansicht führt dann zur Startseite, dort geht es mit „Weiter bauen“ weiter','Fehler behoben: Verliert die Kamera den Aufkleber, hing der 3D-Schneemann in der Luft – jetzt blendet er aus und kommt zurück, sobald der Aufkleber wieder im Bild ist']],
  ['3.8','09.12.2026',['3D-Schneemann aus Steinen: Er baut sich nach dem Scan Stein für Stein auf dem Deckel auf (erster Scan des Tages ca. 17 Sekunden, danach 3 Sekunden, Antippen überspringt)','Er bewegt Kopf, Arme, Mund und Hut und spricht seinen Satz mit eigener Stimme','Wichtelwerkstatt → Schneemann: Heiligabend-Satz auswählen, mit Hörprobe','Ohne Kamera liegt der Deckel jetzt schräg von vorn, passend zum 3D-Schneemann','Geräte ohne 3D zeigen weiter die bisherige Animation']],
  ['3.7.1','08.12.2026',['Fehler behoben: Nach „Bauen abgeschlossen“ blieb die Beutelansicht über dem Menü stehen – sie wird jetzt schon beim Öffnen der Anleitung ausgeblendet']],
  ['3.7','08.12.2026',['Führendes Foto-Gerät: Das Gerät, das als erstes selbst fotografiert, ist führend; wechseln geht in der Wichtelwerkstatt','Beim ersten eigenen Foto bekommt das Gerät einen Namen, z. B. „Papas iPhone“ – änderbar in der Wichtelwerkstatt','Auf den anderen Geräten wird „Foto vom Tag“ ein Schieberegler mit Schloss: nach rechts schieben öffnet die Kamera, die Farbe geht von Rot über Grau zu Grün','Galerie: Ein kleines Kamera-Symbol zeigt Fotos von einem anderen Gerät – antippen sagt, welches','Neu in der Wichtelwerkstatt: „Geräte und Fotos“ – welches Gerät welches Foto gemacht hat und wo es liegt, mit Umschalter auf das eigene Foto („lokal“)','Sicherung teilen per AirDrop: Die Sicherung weiß jetzt, von welchem Gerät jedes Foto stammt; beim Import vom führenden Gerät bleibt das eigene Foto erhalten','Importierte Fotos zählen nicht mehr als eigene Fotos des Geräts']],
@@ -1306,7 +1307,7 @@ function loop(ts){
     if(!lidCur) lidCur=lidTarget.map(p=>p.slice());
     else { const d=Math.max(...lidCur.map((p,i)=>Math.hypot(lidTarget[i][0]-p[0],lidTarget[i][1]-p[1]))), a=Math.min(.6,Math.max(.1,d/70));
       lidCur=lidCur.map((p,i)=>[p[0]+(lidTarget[i][0]-p[0])*a,p[1]+(lidTarget[i][1]-p[1])*a]); }
-    setAR(lidCur); $('ar').classList.toggle('vis',age<1.2);
+    setAR(lidCur); $('ar').classList.toggle('vis',age<1.2); ar3dVis(age<1.2); /* 3.8.1: 3D-Schneemann blendet wie der Deckel aus, wenn der QR-Code fehlt */
     if(celebrating&&age<1.2&&Math.random()<(reduce?.08:.35)){ const c=lidCenter(lidCur); burst(c.x,c.y,3); } }
   if(mode==='calib') drawCalib();
   if(mode==='cam' && target && !calOk()){ const age=(performance.now()-lastSeen)/1000, a=Math.max(0,1-Math.max(0,age-.4)/1.2);
@@ -1469,7 +1470,8 @@ function arPlay(mood){ try{ arSvg.setCurrentTime(0); arSvg.unpauseAnimations(); 
   SM3D.start(mood,{day:d,reduce:!!reduce,fast:mood!=='full',eveLine:eveLine(),onDuck:musicDuck}).then(()=>{
     if(!arUse3D) return; SM3D.setPose(arH||null,innerWidth,innerHeight); SM3D.setLight({r:arBright*arTint[0],g:arBright*arTint[1],b:arBright*arTint[2]});
   }).catch(()=>{ arUse3D=false; SM.cv.style.visibility=''; smStart(mood); }); }
-function arStop(){ try{ arSvg.pauseAnimations(); arSvg.setCurrentTime(0); }catch(e){} if(window.SM3D) SM3D.stop(); arUse3D=false; musicDuck(1); SM.cv.style.visibility=''; smStop(); $('ar').classList.remove('vis'); }
+function ar3dVis(on){ const o=on?'1':'0'; ['ar3d','ar3dHud'].forEach(id=>{ const e=document.getElementById(id); if(e&&e.style.opacity!==o){ e.style.transition='opacity .35s'; e.style.opacity=o; } }); } /* 3.8.1: Animation und Stimme laufen weiter, nur die Ebene blendet aus */
+function arStop(){ try{ arSvg.pauseAnimations(); arSvg.setCurrentTime(0); }catch(e){} if(window.SM3D) SM3D.stop(); ar3dVis(true); arUse3D=false; musicDuck(1); SM.cv.style.visibility=''; smStop(); $('ar').classList.remove('vis'); }
 function setBright(k){ ['fR','fG','fB'].forEach(id=>$(id).setAttribute('slope',k.toFixed(3))); SM.cv.style.filter=Math.abs(k-1)>.01?`brightness(${k.toFixed(3)})`:'';
   if(window.SM3D&&SM3D.available) SM3D.setLight({r:k*arTint[0],g:k*arTint[1],b:k*arTint[2]}); } /* 3.8: 3D-Licht folgt Helligkeit und Farbstich */
 let arTint=[1,1,1];
@@ -1705,7 +1707,8 @@ async function startScan(){
   catch(e){ clearTimeout(window._camWait); if(g!==scanGen) return; stopAll(); $('hud').style.display='block'; showCamFail(e); } // 3.6: Grund zeigen statt stiller Ersatzanimation
 }
 function scanBoxMode(){ $('camFail').hidden=true; scanGen++; stopAll(); mode='box'; $('arLid').style.display=''; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
-function goMenu(){ scanGen++; sessionMood=null; clearTimeout(window._camWait); $('camFail').hidden=true; $('missBar').hidden=true; stopAll(); $('hud').style.display='none'; $('bagv').style.display='none'; /* 3.7.1 */ $('start').style.display='flex'; $('hint').textContent=HINT0; renderToday(); }
+function scanEnd(){ scanGen++; sessionMood=null; clearTimeout(window._camWait); $('camFail').hidden=true; $('missBar').hidden=true; stopAll(); $('hud').style.display='none'; $('hint').textContent=HINT0; } /* 3.8.1: Scan vollständig beenden (Kamera, Schneemann, Deckel, Karte); Schnee läuft weiter */
+function goMenu(){ scanEnd(); $('bagv').style.display='none'; /* 3.7.1 */ $('start').style.display='flex'; renderToday(); }
 $('goBtn').onclick=startScan;
 $('camRe').onclick=startScan; $('cfRetry').onclick=startScan; $('cfBox').onclick=scanBoxMode; $('cfMenu').onclick=goMenu;
 $('helpGo').onclick=()=>{ if(mode==='cam') scanTimersStart(); else $('scanHelp').hidden=true; };
@@ -2437,7 +2440,7 @@ function renderBags(){ const box=$('bagList'); box.innerHTML=''; const cur=chose
 // 3.2 Beutelansicht: vor der Anleitung, in der Beutelzuordnung und beim Vorbereiten
 let bvDay=null, bvFrom='bags';
 let bvEdit=false;
-function openBag(d,from){ bvDay=d; bvFrom=from; bvEdit=false; if(from==='card') $('hud').style.display='none'; /* 3.6: keine Überlagerung mit der Scan-Ansicht */ showScreen('bagv'); renderBagView(); $('bagv').scrollTop=0; }
+function openBag(d,from){ bvDay=d; bvFrom=from; bvEdit=false; if(from==='card') scanEnd(); /* 3.8.1: Scan beenden statt nur ausblenden – kein Kamerabild und kein Schneemann mehr hinter der Beutelansicht, der Schnee läuft weiter */ showScreen('bagv'); renderBagView(); $('bagv').scrollTop=0; }
 function renderBagView(){ const d=bvDay, f=bvFrom, P=printed();
   $('bvBackLbl').textContent=f==='bags'?'Beutelzuordnung':f==='prep'?'Einstellungen':f==='card'?'Zurück':'Start';
   $('bvGo').hidden=!(d&&HAS_PDF&&(f==='build'||f==='card')); document.querySelector('#bagv .bvFoot').classList.toggle('stick',!$('bvGo').hidden);
@@ -2471,7 +2474,7 @@ $('bvMul').onclick=async()=>{ if(!dayUnlocked||bvFrom!=='bags'||bvEdit) return; 
 $('bvDone').onclick=()=>{ bvEdit=false; renderBagView(); };
 let vRet=null; // 3.7.1: Beutelansicht beim Öffnen der Anleitung ausblenden; nur „X“ (ohne „Bauen abgeschlossen“) bringt sie zurück
 $('bvGo').onclick=()=>{ if(bvDay&&HAS_PDF){ vRet='bagv'; $('bagv').style.display='none'; openViewer(pdfFor(bvDay),{buildDay:bvDay}); } };
-$('bvBack').onclick=()=>{ const f=bvFrom; if(f==='bags'){ renderBags(); showScreen('bags'); } else if(f==='prep') openSettings(); else if(f==='card'){ $('bagv').style.display='none'; $('hud').style.display='block'; } else { showScreen('start'); renderToday(); } };
+$('bvBack').onclick=()=>{ const f=bvFrom; if(f==='bags'){ renderBags(); showScreen('bags'); } else if(f==='prep') openSettings(); else if(f==='card'){ showScreen('start'); renderToday(); } /* 3.8.1: Scan ist beendet, Heute-Karte zeigt „Weiter bauen“ */ else { showScreen('start'); renderToday(); } };
 $('bagsBtn').onclick=()=>{ renderBags(); showScreen('bags'); $('bags').scrollTop=0; };
 $('bagsBack').onclick=()=>openSettings();
 $('prepBtn').onclick=()=>openBag(nextDay(),'prep');
