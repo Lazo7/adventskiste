@@ -168,6 +168,13 @@
    "v": "3.9",
    "n": "Umgesetzt in 3.9: „Auf morgen verschieben“ in „Nächsten Tag vorbereiten“, Vorbereitung mit beiden Beuteln, Doppeltag mit einem Scan und fester Reihenfolge Bauen → Foto je Tag; beliebig viele Tage der Reihe nach. Neuer Schneemann-Satz für den Doppeltag ist für die Überarbeitung des Schneemanns vermerkt.",
    "sm": "2026-12-17T00:00:00.000Z"
+  },
+  {
+   "id": "mxpb1chip917",
+   "t": "Feature-Korrektur Vorbereitung mit verschobenem Tag: Nach „Vorbereitung abgeschlossen“ zeigt der Chip unter Tüte 17 weiter „dazulegen“. Da die Vorbereitung bestätigt ist, müsste dort ebenfalls „liegt schon drin“ stehen – die Ansicht unter der Tüte soll in dem Moment wechseln, in dem man bestätigt.",
+   "c": "2026-12-16T23:11:00.000Z",
+   "s": "neu",
+   "n": "Angelegt am 17.12. zu 3.9 (Screenshot iPhone 00:10). Befund: Der Chip richtet sich nur danach, ob der Tag verschoben ist (x<d), nicht nach „Vorbereitung bestätigt“; außerdem zeichnet „Vorbereitung abgeschlossen“ nur den Fußbereich neu, nicht die Beutelansicht. Vorschlag: bestätigt → alle Chips „✓ liegt schon drin“, Satz „Alle Tüten liegen in der Kiste“; Zurücksetzen per Regler stellt „dazulegen“ wieder her. Zum Abstimmen: Hinweistext „Die Kiste für Tag 17 ist gepackt“ bei verschobenen Tagen als „Tag 16 + 17“. Versionsvorschlag 3.9.1 (Anpassung an Bestehendem)."
   }
  ]
 }
