@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.9 | Tag nicht geschafft: auf morgen verschieben, Doppeltag | – |
 | [3.8](https://github.com/Lazo7/adventskiste/tree/b31c777b5ccf3cd9c1ee693273afb3a51120165c) | 3D-Schneemann aus Steinen mit Stimme, Heiligabend-Satz | [`b31c777`](https://github.com/Lazo7/adventskiste/commit/b31c777b5ccf3cd9c1ee693273afb3a51120165c) |
 | [3.3](https://github.com/Lazo7/adventskiste/tree/d8f601a0cd7006cc16596d3dd267efdd58eab024) | Das ganze Haus in AR (Apple), Figuren, Schalter in der Werkstatt | [`d8f601a`](https://github.com/Lazo7/adventskiste/commit/d8f601a0cd7006cc16596d3dd267efdd58eab024) |
 | [3.2](https://github.com/Lazo7/adventskiste/tree/5d425127fea7ae093c141b04509c0277fe32a8a0) | Beutelansicht mit 3D-Teilen, vor der Anleitung | [`5d42512`](https://github.com/Lazo7/adventskiste/commit/5d425127fea7ae093c141b04509c0277fe32a8a0) |
@@ -52,6 +53,19 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-17
+
+### Version 3.9 – Tag nicht geschafft
+
+Aus Lazos Wunsch vom 16.12. (Tag 16 wurde nicht gebaut). Mockup „Adventskiste – Tag nicht geschafft 3.9 (Entwurf)“ freigegeben am 16.12.
+
+- **Befund:** Die App kannte pro Kalendertag genau einen Bautag (`computeDay()`: Tag = Datum). Ein nicht gebauter Tag fiel am nächsten Morgen still heraus; der Foto-Nachholhinweis greift nur für gescannte Tage.
+- **Verschieben:** „Nächsten Tag vorbereiten“ zeigt oben die Karte „Noch nicht gebaut“ (bzw. „Noch nicht fertig“, wenn schon gebaut) mit „Auf morgen verschieben“ (PIN wie die Werkstatt). Danach: grüner Regler „Tag 16 auf morgen verschoben“, zurücknehmen nach links mit Rückfrage; die Beutelansicht zeigt den verschobenen Beutel („liegt schon drin“) und den neuen („dazulegen“). Wird der Tag doch noch fertig, löst sich das Verschieben von selbst.
+- **Doppeltag:** ein Scan, der Schneemann zeigt einmal die volle Kiste. Heute-Karte „TAG 16 + 17 · HEUTE“ mit Tagespillen, Reihenfolge fest Bauen 16 → Foto 16 → Bauen 17 → Foto 17; danach „TAG 17 · HEUTE · 2 VON 2“. Scan-Karte: „Heute zwei Beutel …“, beide Filmmomente, „Bauanleitung 16“. Der Hinweis „Von Tag N fehlt noch das Foto“ entfällt für verschobene Tage.
+- **Kette:** Bleibt wieder ein Tag liegen, werden alle offenen Tage verschoben (16 + 17 + 18 …), immer der älteste zuerst. Nach dem 24. bleibt ein verschobener Tag 24 dran.
+- **Technik:** `ak-late` = {Tag: {due, prev}} (logischer Tag, an dem er dran ist), Sync-Schlüssel `late`; `dueDays()`, `workDay()`, `builtDay()`, `postponeOpen()`, `undoPostpone()`, `lateClean()`. Fertig = Fotos da (`plComplete`); „Bauen abgeschlossen“ für einen verschobenen Tag als `x|Tag`.
+- Getestet lokal in Chrome (iPhone hoch, iPad quer) mit festgestellter Uhrzeit: Verschieben, Rücknahme per Regler, Vorbereitung, Doppeltag mit Scan-Karte, Bauen und Fotos der Reihe nach, Folgetag normal, Kette über drei und vier Tage; keine Skriptfehler. Nicht prüfbar: echte Kamera, echter Abgleich zweier Geräte. Offline-Cache v35.
 
 ## 2026-12-12
 

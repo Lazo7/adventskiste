@@ -63,6 +63,10 @@ button.gold{background:var(--gold);color:#0B1C36}
 .startHead{display:flex;flex-direction:column;align-items:center;gap:6px}
 .todayCard{width:min(100%,460px);box-sizing:border-box;border-radius:50px;border:1.5px solid #F6C3438c;background:#0B1C368c;padding:20px;display:flex;flex-direction:column;gap:16px}
 .tcTop{display:flex;flex-direction:column;gap:2px}
+.tcDays{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.tcDays[hidden]{display:none}
+.tcDays span{padding:5px 14px;border-radius:16px;border:2px solid #ffffff59;font-weight:600;font-size:14px;opacity:.75}
+.tcDays span.now{border-color:#fff;background:#ffffff1f;font-weight:800;opacity:1}
+.tcDays span.done{border-color:var(--gold);background:var(--gold);color:#0B1C36;font-weight:800;opacity:1}
 .tcKick{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:13px}
 .tcHead{font:400 26px/1.15 "Archivo Black",sans-serif;text-wrap:balance}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -331,6 +335,27 @@ body.photo #fx{display:none}
 #psRange{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;-webkit-appearance:none;appearance:none}
 #psRange::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:64px}
 #psRange::-moz-range-thumb{width:64px;height:64px;border:0}
+/* 3.9: Tag nicht geschafft – Verschieben-Karte, Regler, mehrere Beutel */
+#lsRange{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;-webkit-appearance:none;appearance:none}
+#lsRange::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:64px}
+#lsRange::-moz-range-thumb{width:64px;height:64px;border:0}
+.lateBox{width:100%;display:flex;flex-direction:column;gap:8px}.lateBox[hidden],.lateCard[hidden]{display:none}
+.lateCard{box-sizing:border-box;border-radius:44px;border:1.5px solid var(--gold);background:#0B1C36;padding:16px;display:flex;flex-direction:column;gap:10px;text-align:center}
+.lateCard .kicker{font-size:13px;letter-spacing:.1em}
+.lateCard h3{margin:0;font:400 24px/1.15 "Archivo Black",sans-serif}
+.lateCard p{margin:0;font-weight:500;font-size:15px;line-height:1.4;opacity:.92}
+.lateCard button{min-height:56px;font-size:18px}
+#bagv.lateOpen .bvWrap,#bagv.lateOpen .bvFoot{opacity:.55}
+.bvRow[hidden],.bvMulti[hidden]{display:none}
+.bvMulti{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.bvMulti.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lsDone{right:68px}
+#card a.btn.multi{white-space:nowrap;padding:0 8px}
+.bvMi{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.bvMi .bvSym{width:96px;height:96px}.bvMi .bvSym span{font-size:38px}
+.bvMi.in .bvSym{opacity:.7}
+.bvChip{padding:4px 12px;border-radius:14px;background:#ffffff24;font-weight:700;font-size:13px;text-align:center}
+.bvMi.in .bvChip{background:#F6C3432e;color:var(--gold)}
 /* 3.2 Beutelzuordnung und Beutelansicht */
 .lrow.bagRow{min-height:60px;padding:8px 14px}
 .bagRow small{display:block;font-size:13px;font-weight:500;opacity:.8;margin-top:1px}
@@ -509,6 +534,7 @@ button.wide{width:100%}
     </div>
     <div class="todayCard" id="todayCard">
       <div class="tcTop"><div class="tcKick" id="tcKick"></div><div class="tcHead" id="todayText"></div></div>
+      <div class="tcDays" id="tcDays" role="list" aria-label="Tage heute" hidden></div>
       <div class="steps" id="tcSteps" role="list" aria-label="Schritte für heute"><div class="step" role="listitem"><i>1</i>Scannen</div><div class="step" role="listitem"><i>2</i>Bauen</div><div class="step" role="listitem"><i>3</i>Foto</div></div>
       <div class="tcBtns" id="tcBtns">
         <div class="tcHint" id="tcHint" hidden>Zuerst die Kiste scannen.</div>
@@ -569,16 +595,27 @@ button.wide{width:100%}
   </div></div>
   <div class="screen list" id="bagv" style="display:none"><div class="page">
     <button class="navBack" id="bvBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="bvBackLbl">Beutelzuordnung</span></button>
+    <div class="lateBox" id="lateBox" hidden>
+      <div class="lateCard" id="lateCard"><div class="kicker" id="lateKick"></div><h3 id="lateTitle"></h3><p id="lateTxt"></p><button class="gold" id="lateBtn" type="button">Auf morgen verschieben</button></div>
+      <div class="prepSlide" id="lateSlide" hidden>
+        <span class="psDone" id="lsDone"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span id="lsTxt"></span></span>
+        <span class="psUndo" id="lsUndo">rückgängig</span>
+        <span class="psKnob" id="lsKnob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+        <input type="range" id="lsRange" min="0" max="100" value="100" aria-label="Verschieben zurücknehmen: Regler nach links schieben">
+      </div>
+      <div class="pinSlot" id="latePin"></div>
+    </div>
     <div class="bvWrap">
       <div class="bvBag">
         <div><div class="kicker" id="bvKick"></div><h2 class="ptitle" id="bvTitle"></h2></div>
         <div class="bvCard" id="bvCard">
-          <div class="bvRow">
+          <div class="bvRow" id="bvRow">
             <div class="bvSym"><img src="assets/3d/beutel.svg" alt="Beutelsymbol aus der Anleitung"><span id="bvNum"></span></div>
             <button type="button" class="bvStepBtn" id="bvMinus" aria-label="Eine Tüte weniger" hidden>−</button>
             <button type="button" class="bvMul" id="bvMul" disabled></button>
             <button type="button" class="bvStepBtn" id="bvPlus" aria-label="Eine Tüte mehr" hidden>+</button>
           </div>
+          <div class="bvMulti" id="bvMulti" role="list" hidden></div>
           <div class="bvTxt" id="bvTxt" role="status"></div>
           <div class="bvHint" id="bvHint" hidden>Zahl antippen, um die Anzahl zu ändern</div>
           <button type="button" class="gold bvDone" id="bvDone" hidden>Fertig</button>
@@ -947,27 +984,52 @@ function logicalDate(){ const n=new Date(), [h,mi]=refillCfg().time.split(':').m
 let m=0, dd=0, autoDay=null, pre="";
 function computeDay(){ const now=logicalDate(); m=now.getMonth(); dd=now.getDate(); autoDay=null; pre="";
   if(m===11&&dd<=24) autoDay=dd;
-  else if(m===11) pre="Frohe Weihnachten! Der Kalender ist geschafft.";
+  else if(m===11){ let L=[]; try{ L=lateAfter(); }catch(e){} if(L.length) autoDay=Math.max(...L); else pre="Frohe Weihnachten! Der Kalender ist geschafft."; } /* 3.9: verschobene Tage nach dem 24. */
   else { const first=new Date(now.getFullYear(),11,1); const n=Math.ceil((first-now)/864e5); pre=n<=1?"Morgen geht's los!":"Noch "+n+" Tage bis zum ersten Türchen."; } }
 computeDay();
 const sel=$('daySel');
 sel.innerHTML='<option value="auto">Heute</option>'+Array.from({length:24},(_,i)=>`<option value="${i+1}">Tag ${i+1}</option>`).join('');
 function chosenDay(){return sel.value==='auto'?autoDay:+sel.value}
+// 3.9: Tag nicht geschafft – verschobene Tage (ak-late, Sync late) sind am nächsten Tag vor dem heutigen dran.
+//      ak-late = {Tag: {due: 'JJJJ-MM-TT' (logischer Tag, an dem er dran ist), prev: früheres due oder null}}
+//      Reihenfolge fest: Bauen 16 → Foto 16 → Bauen 17 → Foto 17. Ein Tag ist fertig, wenn seine Fotos da sind (plComplete).
+const isoDay=n=>`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;
+function todayIso(){ return isoDay(logicalDate()); }
+function tomorrowIso(){ const n=logicalDate(); n.setDate(n.getDate()+1); return isoDay(n); }
+function lateMap(){ try{ const o=JSON.parse(localStorage.getItem('ak-late')||'{}'); return o&&typeof o==='object'&&!Array.isArray(o)?o:{}; }catch(e){ return {}; } }
+function lateSet(o){ try{ localStorage.setItem('ak-late',JSON.stringify(o)); }catch(e){} setSyncSoon(); }
+const lateKeys=o=>Object.keys(o).map(Number).filter(x=>x>=1&&x<=24&&o[x]&&typeof o[x].due==='string').sort((a,b)=>a-b);
+function lateAfter(){ const o=lateMap(), k=todayIso(); return lateKeys(o).filter(x=>o[x].due===k||(o[x].due<k&&!plComplete(x))); }
+function dueDays(){ const T=chosenDay(); if(sel.value!=='auto') return T?[T]:[]; const o=lateMap(), k=todayIso();
+  const B=lateKeys(o).filter(x=>x!==T&&(!T||x<T)&&(o[x].due===k||(o[x].due<k&&!plComplete(x)))); return T?[...B,T]:B; }
+function workDay(){ const q=dueDays(); return q.find(x=>!plComplete(x))||q[q.length-1]||null; }
+function builtDay(d){ let b=null; try{ b=localStorage.getItem('ak-built'); }catch(e){} return !!d&&(d===chosenDay()?b===dayKey():b===`x|${d}`); }
+function postponedTonight(){ const o=lateMap(), k=tomorrowIso(); return lateKeys(o).filter(x=>o[x].due===k); }
+function lateOpenToday(){ return dueDays().filter(x=>!plComplete(x)); }
+function postponeOpen(){ const o=lateMap(), k=tomorrowIso(); lateOpenToday().forEach(x=>{ o[x]={due:k,prev:(o[x]&&o[x].due!==k&&o[x].due)||null}; }); lateSet(o); }
+function undoPostpone(){ const o=lateMap(), k=tomorrowIso(); Object.keys(o).forEach(x=>{ if(o[x]&&o[x].due===k){ if(o[x].prev) o[x]={due:o[x].prev,prev:null}; else delete o[x]; } }); lateSet(o); }
+function lateClean(){ const o=lateMap(), k=todayIso(); let ch=false; Object.keys(o).forEach(x=>{ if(o[x]&&o[x].due>k&&plComplete(+x)){ delete o[x]; ch=true; } }); if(ch) lateSet(o); } /* doch noch fertig geworden */
+const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1];
+const dayWord=a=>`Tag ${andList(a)}`;
 function setPdf(a,d){ if(HAS_PDF&&d){a.href=pdfFor(d);a.style.display='';a.onclick=e=>{e.preventDefault();openBag(d,'card');};} else a.style.display='none'; }
 // 3.0: Heute-Karte – Scannen · Bauen · Foto; der Hauptknopf zeigt den nächsten Schritt
 let tcLastSt=null;
-async function renderToday(){ computeDay(); const d=chosenDay(); let st=0, other='';
-  if(d&&HAS_PDF){ let scanned=false, built=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); built=localStorage.getItem('ak-built')===dayKey(); }catch(e){}
-    let all=[]; try{ all=await phAll(); await notePhotos(all); }catch(e){}
+async function renderToday(){ computeDay(); const T=chosenDay(); let st=0, other='', q=T?[T]:[], d=T;
+  if(T&&HAS_PDF){ let all=[]; try{ all=await phAll(); await notePhotos(all); }catch(e){}
+    lateClean(); q=dueDays(); d=workDay()||T; // 3.9: an Doppeltagen erst der verschobene Tag
+    let scanned=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); }catch(e){} const built=builtDay(d);
     const has=k=>all.some(r=>r.key===phKey(d,k)), rund=()=>all.some(r=>r.day===24&&r.kind==='rund');
     const localDone=has('vorne')&&has('hinten')&&(d!==24||rund()), syncDone=plComplete(d);
     if(scanned) st=built?2:1;
     if(scanned||built||localDone||syncDone){ if(localDone||syncDone){ st=3; if(!localDone) other=plWho(d); } } }
-  if(d!==chosenDay()) return;
-  if(d===24&&st===3) arAutoOn();
-  $('tcKick').textContent=d?`TAG ${d} · HEUTE`:'ADVENTSKISTE';
-  $('todayText').textContent=!d?pre:(st===3?'Geschafft!':`Beutel ${bagFor(d)}`);
-  $('tcSteps').hidden=!d||!HAS_PDF;
+  if(T!==chosenDay()) return;
+  if(T===24&&st===3) arAutoOn();
+  const multi=q.length>1, idx=multi?Math.max(0,q.indexOf(d)):0;
+  $('tcKick').textContent=!T?'ADVENTSKISTE':(multi&&idx>0&&st!==3?`TAG ${d} · HEUTE · ${idx+1} VON ${q.length}`:`TAG ${multi?q.join(' + '):T} · HEUTE`);
+  $('todayText').textContent=!T?pre:(st===3?'Geschafft!':multi?(idx>0?`Tag ${q[idx-1]} ist fertig! Weiter mit Beutel ${bagFor(d)}`:`Beutel ${andList(q.map(bagFor))}`):`Beutel ${bagFor(T)}`);
+  const td=$('tcDays'); td.hidden=!multi;
+  td.replaceChildren(...(multi?q.map((x,i)=>{ const sp=document.createElement('span'), done=st===3||i<idx; sp.setAttribute('role','listitem'); sp.className=done?'done':i===idx?'now':''; sp.textContent=(done?'✓ ':'')+`Tag ${x}`; return sp; }):[]));
+  $('tcSteps').hidden=!T||!HAS_PDF;
   // 3.6: eigener Zustand für „Bauen abgeschlossen“ – 0 Scannen · 1 Bauen · 2 Foto · 3 alles erledigt
   const nDone=st===3?3:st, nowI=st===3?-1:st;
   document.querySelectorAll('#tcSteps .step').forEach((el,i)=>{ el.classList.toggle('done',i<nDone); el.classList.toggle('now',i===nowI); el.querySelector('i').textContent=i<nDone?'✓':String(i+1); });
@@ -979,7 +1041,7 @@ async function renderToday(){ computeDay(); const d=chosenDay(); let st=0, other
   // 3.7: Macht meist ein anderes Gerät die Fotos, wird „Foto vom Tag“ zum Schieberegler mit Schloss
   const lead=leadId(), slide=st===2&&!!lead&&lead!==myDev().id, phs=$('phSlide'); phs.hidden=!slide;
   if(slide){ pb.hidden=true; $('phsWho').textContent=`Fotos macht meist ${devName(lead)}`; tcB.insertBefore(phs,bb); if(!phsBusy) phsSet(0,false); }
-  const nd=d&&d<24?d+1:null; $('tcDone').hidden=st!==3;
+  const nd=T&&T<24?T+1:null; $('tcDone').hidden=st!==3;
   $('tcDone').textContent=(other?`Foto auf dem ${other} gemacht. `:'')+(nd?`Morgen geht es mit Beutel ${bagFor(nd)} weiter.`:'Alle 24 Tage gebaut – frohe Weihnachten!');
   $('albumBtn').hidden=st!==3; $('progBtn').hidden=!HAS_PDF; $('progBtn').classList.toggle('gone',st===3); $('progBtn').setAttribute('aria-hidden',st===3?'true':'false'); $('progBtn').tabIndex=st===3?-1:0; }
 // 3.6: „Bauen abgeschlossen“ (unter der letzten Seite der Anleitung), wird über GitHub abgeglichen
@@ -1131,6 +1193,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.9','17.12.2026',['Neu: Tag nicht geschafft? In der Wichtelwerkstatt unter „Nächsten Tag vorbereiten“ steht dann oben „Noch nicht gebaut“ mit „Auf morgen verschieben“','Danach zeigt die Vorbereitung die Kiste für morgen: der verschobene Beutel liegt schon drin, der nächste kommt dazu; zurücknehmen per Regler','Am nächsten Tag ein Scan für beide Beutel; die Heute-Karte zeigt „Tag 16 + 17“ und führt der Reihe nach durch Bauen und Foto von Tag 16, dann Tag 17','Bleibt noch ein Tag liegen, reihen sich die Tage weiter auf – immer der älteste zuerst; der Abgleich über GitHub nimmt die verschobenen Tage mit']],
  ['3.8.1','12.12.2026',['Fehler behoben: Nach „Bauanleitung“ auf der Scan-Karte liefen Kamerabild und Schneemann hinter Beutel und Teilen weiter – jetzt endet der Scan, der Schnee bleibt','„Zurück“ in der Beutelansicht führt dann zur Startseite, dort geht es mit „Weiter bauen“ weiter','Fehler behoben: Verliert die Kamera den Aufkleber, hing der 3D-Schneemann in der Luft – jetzt blendet er aus und kommt zurück, sobald der Aufkleber wieder im Bild ist']],
  ['3.8','09.12.2026',['3D-Schneemann aus Steinen: Er baut sich nach dem Scan Stein für Stein auf dem Deckel auf (erster Scan des Tages ca. 17 Sekunden, danach 3 Sekunden, Antippen überspringt)','Er bewegt Kopf, Arme, Mund und Hut und spricht seinen Satz mit eigener Stimme','Wichtelwerkstatt → Schneemann: Heiligabend-Satz auswählen, mit Hörprobe','Ohne Kamera liegt der Deckel jetzt schräg von vorn, passend zum 3D-Schneemann','Geräte ohne 3D zeigen weiter die bisherige Animation']],
  ['3.7.1','08.12.2026',['Fehler behoben: Nach „Bauen abgeschlossen“ blieb die Beutelansicht über dem Menü stehen – sie wird jetzt schon beim Öffnen der Anleitung ausgeblendet']],
@@ -1497,17 +1560,23 @@ function boxQuad(){ const key=W+'x'+H; if(boxQ.k===key) return boxQ.q;
 // ---------- Ablauf ----------
 function showCard(){
   const d=chosenDay(); special=d===6||d===24;
-  $('cDay').textContent=d?(d===6?'TAG 6 · NIKOLAUS':d===24?'TAG 24 · HEILIGABEND':'TAG '+d):'ADVENTSKISTE';
-  $('cBag').textContent=d?'Heute: Beutel '+bagFor(d):'Schon bereit!';
-  const tx=d?textFor(d):{p:pre}; $('cText').textContent=tx.p;
+  const q=d&&HAS_PDF?dueDays():[], multi=q.length>1, w=multi?(workDay()||d):d; // 3.9: Doppeltag
+  let tx;
+  if(multi){ const i=Math.max(0,q.indexOf(w)), n=q.length;
+    $('cDay').textContent=`TAG ${q.join(' + ')}`; $('cBag').textContent=`Beutel ${andList(q.map(bagFor))}`;
+    tx={p:i>0?`Tag ${q[i-1]} ist fertig. Weiter mit Beutel ${bagFor(w)}.`:`Heute ${['','','zwei','drei','vier','fünf'][n]||n} Beutel: erst Beutel ${bagFor(q[0])} bauen und fotografieren, dann ${n>2?`Beutel ${andList(q.slice(1).map(bagFor))}, der Reihe nach`:`Beutel ${bagFor(q[1])}`}.`,
+      list:q.map(x=>`Tag ${x}: ${textFor(x).p}`)}; }
+  else { $('cDay').textContent=d?(d===6?'TAG 6 · NIKOLAUS':d===24?'TAG 24 · HEILIGABEND':'TAG '+d):'ADVENTSKISTE';
+    $('cBag').textContent=d?'Heute: Beutel '+bagFor(d):'Schon bereit!'; tx=d?textFor(d):{p:pre}; }
+  $('cText').textContent=tx.p;
   const ul=$('cList'); ul.innerHTML=''; (tx.list||[]).forEach(s=>{const li=document.createElement('li');li.textContent=s;ul.appendChild(li);});
-  setPdf($('cPdf'),d); updateCardStk(d); $('missBar').hidden=true;
+  setPdf($('cPdf'),w); $('cPdf').textContent=multi?`Bauanleitung ${bagFor(w)}`:'Bauanleitung'; $('cPdf').classList.toggle('multi',multi); updateCardStk(w); $('missBar').hidden=true;
   const c=$('card'); c.classList.remove('mini'); c.classList.add('show'); clearTimeout(cardT); cardT=setTimeout(()=>c.classList.add('mini'),5000);
   checkMissing(d);
 }
 // 3.5: Fehlen beim Vortag noch Fotos, nach dem Scannen darauf hinweisen – vor dem Bauen sieht das Haus noch aus wie gestern
 let missDay=0;
-async function checkMissing(d){ missDay=0; if(!d||d<2||sel.value!=='auto') return; const p=d-1; let skip=false; try{ skip=sessionStorage.getItem('ak-miss-skip')===String(p); }catch(e){} if(skip) return;
+async function checkMissing(d){ missDay=0; if(!d||d<2||sel.value!=='auto') return; const p=d-1; if(dueDays().includes(p)) return; /* 3.9: verschobener Tag ist heute ohnehin dran */ let skip=false; try{ skip=sessionStorage.getItem('ak-miss-skip')===String(p); }catch(e){} if(skip) return;
   try{ gal.all=await phAll(); }catch(e){ return; } const miss=missingKnown(p); if(!miss.length||chosenDay()!==d) return;
   missDay=p; $('cMissTxt').textContent=`Von Tag ${p} fehlt noch das Foto. Nachholen vor dem Weiterbauen?`; $('missBar').hidden=false; } // 3.6: als Leiste oben, die Karte bleibt kompakt
 $('cMissSkip').onclick=()=>{ try{ sessionStorage.setItem('ak-miss-skip',String(missDay)); }catch(e){} $('missBar').hidden=true; };
@@ -1914,7 +1983,7 @@ async function startShotsSafe(d,steps,opt){ let all=[]; try{ all=await phAll(); 
 // 3.5: Ein Foto gehört zum gescannten und gebauten Tag ohne Foto – nicht zur Uhrzeit. Ist heute noch nicht gescannt und fehlt beim zuletzt gescannten Tag das Foto, gilt dieser Tag.
 function lastOpenedDay(){ try{ return +((localStorage.getItem('ak-opened')||'').split('|')[1])||0; }catch(e){ return 0; } }
 function photoTarget(){ const d=chosenDay(); if(!d||sel.value!=='auto') return d; let scanned=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); }catch(e){}
-  if(scanned) return d; const p=lastOpenedDay(); return p&&p<d&&missingKnown(p).length?p:d; }
+  if(scanned) return workDay()||d; /* 3.9: Doppeltag */ const p=lastOpenedDay(); return p&&p<d&&missingKnown(p).length?p:d; }
 const shotSteps=(d,miss)=>miss.length?miss:(d===24?['vorne','hinten','rund']:['vorne','hinten']);
 // --- 3.5: Fotos verwalten – anderem Tag zuordnen, Vorversionen zurückholen ---
 const fmtWhen=t=>{ const d=new Date(t); return isNaN(d)?'':`${pad(d.getDate())}.${pad(d.getMonth()+1)}., ${pad(d.getHours())}:${pad(d.getMinutes())} Uhr`; };
@@ -2023,7 +2092,7 @@ $('gBigClose').onclick=()=>{ zoomClose($('gBig'),$('gDay')); };
 $('gBigRetake').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; if(await startShotsSafe(r.day,[r.kind])) $('gBig').style.display='none'; };
 $('progBtn').onclick=()=>{ unlockAudio(); openGallery(); };
 $('albumBtn').onclick=()=>{ unlockAudio(); openGallery(); };
-$('buildBtn').onclick=()=>{ const d=chosenDay(); if(d&&HAS_PDF) openBag(d,'build'); };
+$('buildBtn').onclick=()=>{ const d=workDay()||chosenDay(); if(d&&HAS_PDF) openBag(d,'build'); }; /* 3.9: Doppeltag – der Tag, der gerade dran ist */
 $('photoBtn').onclick=async()=>{ unlockAudio(); try{ gal.all=await phAll(); }catch(e){ gal.all=[]; } const d=photoTarget(); if(!d) return; startShotsSafe(d,shotSteps(d,galMissing(d)),{ret:'start'}); };
 
 // --- Diashow ---
@@ -2272,7 +2341,7 @@ renderReqBtn(); setTimeout(syncReqs,1500);
 // ---------- 3.1: Einstellungen-Sync über settings.json (gleicher Schlüssel wie bei den Requests) ----------
 // Je Einstellung Wert (Text wie im Gerät gespeichert) und Zeitpunkt der letzten Änderung; die neueste Änderung gewinnt.
 const SET_API='https://api.github.com/repos/Lazo7/adventskiste/contents/settings.json';
-const SKEYS={eve:'ak-eve',refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',lead:'ak-lead',devs:'ak-devs',plist:'ak-plist'}; // 3.7: alte Fotoliste photos (3.6) wird nicht mehr geschrieben
+const SKEYS={eve:'ak-eve',refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',lead:'ak-lead',devs:'ak-devs',plist:'ak-plist',late:'ak-late'}; // 3.7: alte Fotoliste photos (3.6) wird nicht mehr geschrieben
 const lsRaw=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 // Meta: t = Zeitpunkt der letzten lokalen Änderung, v = zuletzt gesehener Wert (zum Erkennen von Änderungen)
 function setNote(){ const m=lsJ.get('ak-set-meta')||{}; m.t=m.t||{}; m.v=m.v||{}; let ch=false;
@@ -2442,11 +2511,14 @@ let bvDay=null, bvFrom='bags';
 let bvEdit=false;
 function openBag(d,from){ bvDay=d; bvFrom=from; bvEdit=false; if(from==='card') scanEnd(); /* 3.8.1: Scan beenden statt nur ausblenden – kein Kamerabild und kein Schneemann mehr hinter der Beutelansicht, der Schnee läuft weiter */ showScreen('bagv'); renderBagView(); $('bagv').scrollTop=0; }
 function renderBagView(){ const d=bvDay, f=bvFrom, P=printed();
+  renderLate(); $('bvRow').hidden=false; $('bvMulti').hidden=true; // 3.9
   $('bvBackLbl').textContent=f==='bags'?'Beutelzuordnung':f==='prep'?'Einstellungen':f==='card'?'Zurück':'Start';
   $('bvGo').hidden=!(d&&HAS_PDF&&(f==='build'||f==='card')); document.querySelector('#bagv .bvFoot').classList.toggle('stick',!$('bvGo').hidden);
   renderPrepDone(f==='prep'?d:null,false);
   $('bvKick').textContent=d?(f==='prep'?`NÄCHSTER TAG · TAG ${d}`:`TAG ${d}`):'';
-  if(!d){ $('bvTitle').textContent='Geschafft!'; $('bvCard').hidden=true; $('bvParts').hidden=true; $('bvTxt').textContent='Alle 24 Tage sind gebaut – frohe Weihnachten!'; return; }
+  if(!d){ const L0=f==='prep'?postponedTonight():[]; /* 3.9: Tag 24 verschoben */
+    if(L0.length){ $('bvKick').textContent=`MORGEN · ${dayWord(L0).toUpperCase()}`; $('bvTitle').textContent=`Beutel ${andList(L0.map(bagFor))}`; $('bvCard').hidden=true; $('bvParts').hidden=true; return; }
+    $('bvTitle').textContent='Geschafft!'; $('bvCard').hidden=true; $('bvParts').hidden=true; $('bvTxt').textContent='Alle 24 Tage sind gebaut – frohe Weihnachten!'; return; }
   const bag=bagFor(d), n=bagN(bag), edit=dayUnlocked, it=STK[d]||[], panel=$('bvPanel');
   $('bvCard').hidden=false; $('bvParts').hidden=false;
   $('bvTitle').textContent=`Beutel ${bag}`; $('bvNum').textContent=bag;
@@ -2455,14 +2527,23 @@ function renderBagView(){ const d=bvDay, f=bvFrom, P=printed();
   $('bvMul').setAttribute('aria-label',canEdit&&!on?`${n} ${n===1?'Tüte':'Tüten'} – antippen zum Ändern`:`${n} ${n===1?'Tüte':'Tüten'}`);
   $('bvCard').classList.toggle('editing',on); $('bvMinus').hidden=$('bvPlus').hidden=$('bvDone').hidden=!on; $('bvHint').hidden=!(canEdit&&!on); $('bvMinus').disabled=n<=1; $('bvPlus').disabled=n>=9;
   $('bvTxt').textContent=`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} bereitlegen`;
+  // 3.9: Verschobene Tage bleiben in der Kiste, der nächste Beutel kommt dazu
+  const LP=f==='prep'?postponedTonight().filter(x=>x<d):[], pfx=LP.length?`TAG ${d} · `:'';
+  if(LP.length){ const all=[...LP,d], mu=$('bvMulti'); $('bvRow').hidden=true; mu.hidden=false; mu.classList.toggle('n3',all.length===3||all.length>4);
+    $('bvKick').textContent=`NÄCHSTER TAG · TAG ${all.join(' + ')}`; $('bvTitle').textContent=`Beutel ${andList(all.map(bagFor))}`;
+    mu.replaceChildren(...all.map(x=>{ const b=bagFor(x), k=bagN(b), el=document.createElement('div'), inBox=x<d; el.className='bvMi'+(inBox?' in':''); el.setAttribute('role','listitem');
+      el.innerHTML='<div class="bvSym"><img src="assets/3d/beutel.svg" alt=""><span></span></div><span class="bvChip"></span>';
+      el.querySelector('img').alt=`Beutel ${b}`; el.querySelector('.bvSym span').textContent=b;
+      el.querySelector('.bvChip').textContent=inBox?(all.length>2?'✓ drin':'✓ liegt schon drin'):(k>1?`×${k} dazulegen`:'dazulegen'); return el; }));
+    $('bvTxt').textContent=(all.length>2?`Beutel ${andList(LP.map(bagFor))} liegen schon drin. `:'')+`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} dazulegen`; }
   panel.innerHTML=''; panel.className='bvPanel';
   if(!it.length){ $('bvPartsKick').textContent=''; const x=document.createElement('div'); x.className='bvNone'; x.textContent='An diesem Tag gibt es keine Sticker und keine bedruckten Steine.'; panel.appendChild(x); return; }
   if(P){ const L=bagParts(d), g=document.createElement('div'); g.className='bvGrid'+(L.length<=2?' few':''); /* 3.6: wenige Steine mittig */
-    $('bvPartsKick').textContent=`BEDRUCKTE STEINE · ${L.reduce((s,x)=>s+x.cnt,0)}`;
+    $('bvPartsKick').textContent=`BEDRUCKTE STEINE · ${pfx}${L.reduce((s,x)=>s+x.cnt,0)}`;
     L.forEach(x=>{ const c=document.createElement('div'); c.className='bvItem'; c.innerHTML='<div class="bvPic"><img alt=""></div><b></b><span></span>';
       const im=c.querySelector('img'); im.src=x.src; im.alt=x.txt; c.querySelector('b').textContent=`${x.cnt}x`; c.querySelector('span').textContent=x.txt; g.appendChild(c); });
     panel.appendChild(g); return; }
-  $('bvPartsKick').textContent=`STICKER · ${stkCount(d)}`; panel.classList.add('sheets');
+  $('bvPartsKick').textContent=`STICKER · ${pfx}${stkCount(d)}`; panel.classList.add('sheets');
   [1,2].forEach(b=>{ const nrs=[...new Set(it.filter(x=>stkSheet(x[0])===b).map(x=>+x[0]))].sort((p,q)=>p-q); if(!nrs.length) return;
     const c=document.createElement('div'); c.className='bvSheet'; c.innerHTML='<img alt=""><b></b><span></span>';
     const im=c.querySelector('img'); im.src=`assets/3d/boegen/bogen${b}_tag${pad2(d)}.webp`; im.alt=`Stickerbogen ${b}, die Sticker des Tages sind rot markiert`;
@@ -2472,6 +2553,24 @@ $('bvPlus').onclick=()=>{ const b=bagFor(bvDay); setBagCount(b,bagN(b)+1); rende
 $('bvMul').onclick=async()=>{ if(!dayUnlocked||bvFrom!=='bags'||bvEdit) return; const b=bagFor(bvDay);
   if(await askConfirm('Anzahl anpassen?',`Die Tüten sind normalerweise für den ganzen Advent richtig hinterlegt. Nur ändern, wenn für Beutel ${b} mehr oder weniger Tüten im Karton sind.`,'Anpassen','gold')){ bvEdit=true; renderBagView(); } };
 $('bvDone').onclick=()=>{ bvEdit=false; renderBagView(); };
+// 3.9: Tag nicht geschafft – Karte oben in „Nächsten Tag vorbereiten“, danach Regler zum Zurücknehmen
+function renderLate(){ const box=$('lateBox'), on=bvFrom==='prep'&&HAS_PDF&&sel.value==='auto'&&!!chosenDay();
+  const P=on?postponedTonight():[], O=on&&!P.length?lateOpenToday():[];
+  box.hidden=!(P.length||O.length); $('latePin').innerHTML=''; $('bagv').classList.toggle('lateOpen',!!O.length);
+  $('lateCard').hidden=!O.length; $('lateSlide').hidden=!P.length;
+  if(P.length){ $('lsTxt').textContent=`${dayWord(P)} auf morgen verschoben`; lsSet(100,true); }
+  if(O.length){ const T=chosenDay(), nd=T<24?T+1:null, built=O.some(builtDay);
+    $('lateKick').textContent=`TAG ${O.join(' + ')} · HEUTE`; $('lateTitle').textContent=built?'Noch nicht fertig':'Noch nicht gebaut';
+    $('lateTxt').textContent=(built?'':`${O.length>1?`Beutel ${andList(O.map(bagFor))} bleiben`:`Beutel ${bagFor(O[0])} bleibt`} in der Kiste. `)+(nd?`Morgen baut ihr erst ${dayWord(O)}, dann Tag ${nd}.`:`Morgen baut ihr ${dayWord(O)} fertig.`); } }
+$('lateBtn').onclick=()=>needPin('latePin',()=>{ postponeOpen(); renderBagView(); });
+function lsSet(v,snap){ const el=$('lateSlide'), w=100-v, f=(v/100).toFixed(4), c=psColor(v);
+  el.classList.toggle('snap',!!snap); $('lsKnob').style.left=`calc(4px + (100% - 64px) * ${f})`; el.style.background=c; $('lsKnob').style.color=c;
+  $('lsDone').style.opacity=1-psSs(w/38); $('lsUndo').style.opacity=psSs((w-50)/25); $('lsUndo').style.width=`calc((100% - 64px) * ${(1-v/100).toFixed(4)} + 4px)`; $('lsRange').value=v; }
+let lsBusy=false;
+$('lsRange').addEventListener('input',async()=>{ const v=+$('lsRange').value; lsSet(v,false); if(v>2||lsBusy) return; lsBusy=true;
+  const P=postponedTonight(), ok=await askConfirm('Verschieben zurücknehmen?',`${dayWord(P)} ${P.length>1?'werden':'wird'} dann nicht auf morgen verschoben.`,'Zurücknehmen');
+  lsBusy=false; if(ok) needPin('latePin',()=>{ undoPostpone(); renderBagView(); }); lsSet(100,true); });
+['pointerup','touchend','mouseup','pointercancel'].forEach(ev=>$('lsRange').addEventListener(ev,()=>{ if(!lsBusy) lsSet(100,true); }));
 let vRet=null; // 3.7.1: Beutelansicht beim Öffnen der Anleitung ausblenden; nur „X“ (ohne „Bauen abgeschlossen“) bringt sie zurück
 $('bvGo').onclick=()=>{ if(bvDay&&HAS_PDF){ vRet='bagv'; $('bagv').style.display='none'; openViewer(pdfFor(bvDay),{buildDay:bvDay}); } };
 $('bvBack').onclick=()=>{ const f=bvFrom; if(f==='bags'){ renderBags(); showScreen('bags'); } else if(f==='prep') openSettings(); else if(f==='card'){ showScreen('start'); renderToday(); } /* 3.8.1: Scan ist beendet, Heute-Karte zeigt „Weiter bauen“ */ else { showScreen('start'); renderToday(); } };

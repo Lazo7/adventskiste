@@ -159,6 +159,15 @@
    "c": "2026-12-13T16:11:44.000Z",
    "s": "neu",
    "n": "Angelegt am 13.12. Anlass: Die Kiste ist zu flach, das Modell passt im aktuellen Baustand nicht mehr hinein. Endhöhe des Hauses laut 3D-Modell 27,1 cm (LEGO: über 27 cm hoch, 34 cm breit, 37 cm tief) → Innenhöhe mindestens 29–30 cm. Lazos Notiz: 37,3 cm ist das Maß, das er für seine Behelfskiste braucht."
+  },
+  {
+   "id": "mxp9late3n9x",
+   "t": "Tag nicht geschafft: Einen nicht geschafften Tag markieren können. Die App bietet dann an, gleich den nächsten Tag vorzubereiten. Am nächsten Tag sind dann beide hintereinander fällig.",
+   "c": "2026-12-16T22:34:00.000Z",
+   "s": "umgesetzt",
+   "v": "3.9",
+   "n": "Umgesetzt in 3.9: „Auf morgen verschieben“ in „Nächsten Tag vorbereiten“, Vorbereitung mit beiden Beuteln, Doppeltag mit einem Scan und fester Reihenfolge Bauen → Foto je Tag; beliebig viele Tage der Reihe nach. Neuer Schneemann-Satz für den Doppeltag ist für die Überarbeitung des Schneemanns vermerkt.",
+   "sm": "2026-12-17T00:00:00.000Z"
   }
  ]
 }
