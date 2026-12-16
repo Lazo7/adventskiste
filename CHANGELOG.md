@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.9 | Tag nicht geschafft: auf morgen verschieben, Doppeltag | – |
+| [3.9](https://github.com/Lazo7/adventskiste/tree/2613516a675549ee6e855a93a6db6c0c5ddd6a82) | Tag nicht geschafft: auf morgen verschieben, Doppeltag | [`2613516`](https://github.com/Lazo7/adventskiste/commit/2613516a675549ee6e855a93a6db6c0c5ddd6a82) |
 | [3.8](https://github.com/Lazo7/adventskiste/tree/b31c777b5ccf3cd9c1ee693273afb3a51120165c) | 3D-Schneemann aus Steinen mit Stimme, Heiligabend-Satz | [`b31c777`](https://github.com/Lazo7/adventskiste/commit/b31c777b5ccf3cd9c1ee693273afb3a51120165c) |
 | [3.3](https://github.com/Lazo7/adventskiste/tree/d8f601a0cd7006cc16596d3dd267efdd58eab024) | Das ganze Haus in AR (Apple), Figuren, Schalter in der Werkstatt | [`d8f601a`](https://github.com/Lazo7/adventskiste/commit/d8f601a0cd7006cc16596d3dd267efdd58eab024) |
 | [3.2](https://github.com/Lazo7/adventskiste/tree/5d425127fea7ae093c141b04509c0277fe32a8a0) | Beutelansicht mit 3D-Teilen, vor der Anleitung | [`5d42512`](https://github.com/Lazo7/adventskiste/commit/5d425127fea7ae093c141b04509c0277fe32a8a0) |
@@ -57,6 +57,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-17
 
 ### Version 3.9 – Tag nicht geschafft
+<sub>Commit [`2613516`](https://github.com/Lazo7/adventskiste/commit/2613516a675549ee6e855a93a6db6c0c5ddd6a82)</sub>
 
 Aus Lazos Wunsch vom 16.12. (Tag 16 wurde nicht gebaut). Mockup „Adventskiste – Tag nicht geschafft 3.9 (Entwurf)“ freigegeben am 16.12.
 
