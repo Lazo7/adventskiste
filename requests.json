@@ -181,7 +181,7 @@
    "t": "Heute-Karte: Der Text oben soll sich auf den Live-Stand des Tages beziehen – egal ob einfacher Tag oder Mehrfachtag. Beispiel: „Tag 16 ist fertig! Weiter mit Beutel 17“ ist richtig, solange Beutel 17 noch nicht gebaut ist. Ist Beutel 17 auch fertig, sollte es „weiter mit Foto“ heißen – es fehlt ja nur noch das Foto 17.",
    "c": "2026-12-17T22:44:00.000Z",
    "s": "neu",
-   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot (handschriftlich). Befund: renderToday() setzt die Überschrift nur nach Tag bzw. Position im Doppeltag, nicht nach dem Schritt (Scannen/Bauen/Foto). Vorschlag: Überschrift je Schritt, Versionsvorschlag 3.9.1."
+   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot (handschriftlich). Befund: renderToday() setzt die Überschrift nur nach Tag bzw. Position im Doppeltag, nicht nach dem Schritt (Scannen/Bauen/Foto). Vorschlag: Überschrift je Schritt, Versionsvorschlag 3.9.1. 17.12.: Überschriften je Schritt von Lazo bestätigt (Scannen: Beutel 17 · Bauen: Beutel 17 bauen bzw. Tag 16 ist fertig! Weiter mit Beutel 17 · Foto: Beutel 17 ist gebaut! Weiter mit dem Foto · Geschafft!). Geprüft: Bauen auf dem nicht führenden Gerät kommt über den Abgleich (built) beim führenden an. Dazu Lazos Wunsch: Startseite gleicht sich die ersten 5 Minuten alle 60 Sekunden ab, danach nur noch bei jeder Aktion."
   },
   {
    "id": "mxqlcenter18",
@@ -195,7 +195,7 @@
    "t": "Option für die Designrichtlinie: Wenn der Text in einer Zeile 80 % der Boxbreite erreicht, dann mehrzeilig.",
    "c": "2026-12-17T22:44:00.000Z",
    "s": "neu",
-   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot: „Vorbereitung abgeschlossen“ im Regler steht fest zweizeilig (<br>), obwohl quer viel Platz ist. Vorschlag: einzeilig, solange der Text höchstens 80 % des freien Platzes braucht, sonst ausgewogen zweizeilig (CSS max-width 80 % + text-wrap: balance). Umfang noch abstimmen (nur Regler oder alle Knöpfe, Chips, Karten). Versionsvorschlag 3.9.1."
+   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot: „Vorbereitung abgeschlossen“ im Regler steht fest zweizeilig (<br>), obwohl quer viel Platz ist. Vorschlag: einzeilig, solange der Text höchstens 80 % des freien Platzes braucht, sonst ausgewogen zweizeilig (CSS max-width 80 % + text-wrap: balance). Umfang noch abstimmen (nur Regler oder alle Knöpfe, Chips, Karten). Versionsvorschlag 3.9.1. 17.12. präzisiert: gemeint ist zunächst nur der Anzeigebereich Sticker/bedruckte Steine. Mockup „Adventskiste – 80-%-Regel 3.9.1 (Entwurf)“ mit und ohne Regel; danach entscheidet Lazo, ob weitere Bereiche dazukommen."
   }
  ]
 }
