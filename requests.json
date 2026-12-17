@@ -175,6 +175,27 @@
    "c": "2026-12-16T23:11:00.000Z",
    "s": "neu",
    "n": "Angelegt am 17.12. zu 3.9 (Screenshot iPhone 00:10). Befund: Der Chip richtet sich nur danach, ob der Tag verschoben ist (x<d), nicht nach „Vorbereitung bestätigt“; außerdem zeichnet „Vorbereitung abgeschlossen“ nur den Fußbereich neu, nicht die Beutelansicht. Vorschlag: bestätigt → alle Chips „✓ liegt schon drin“, Satz „Alle Tüten liegen in der Kiste“; Zurücksetzen per Regler stellt „dazulegen“ wieder her. Zum Abstimmen: Hinweistext „Die Kiste für Tag 17 ist gepackt“ bei verschobenen Tagen als „Tag 16 + 17“. Versionsvorschlag 3.9.1 (Anpassung an Bestehendem)."
+  },
+  {
+   "id": "mxqlivetx17a",
+   "t": "Heute-Karte: Der Text oben soll sich auf den Live-Stand des Tages beziehen – egal ob einfacher Tag oder Mehrfachtag. Beispiel: „Tag 16 ist fertig! Weiter mit Beutel 17“ ist richtig, solange Beutel 17 noch nicht gebaut ist. Ist Beutel 17 auch fertig, sollte es „weiter mit Foto“ heißen – es fehlt ja nur noch das Foto 17.",
+   "c": "2026-12-17T22:44:00.000Z",
+   "s": "neu",
+   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot (handschriftlich). Befund: renderToday() setzt die Überschrift nur nach Tag bzw. Position im Doppeltag, nicht nach dem Schritt (Scannen/Bauen/Foto). Vorschlag: Überschrift je Schritt, Versionsvorschlag 3.9.1."
+  },
+  {
+   "id": "mxqlcenter18",
+   "t": "Beutelansicht (iPad quer): Der Text „An diesem Tag gibt es keine Sticker und keine bedruckten Steine.“ soll in der Mitte der Box stehen, zentriert in Höhe und Breite.",
+   "c": "2026-12-17T22:44:00.000Z",
+   "s": "neu",
+   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot (Vorbereitung Tag 18). Befund: .bvNone steht oben links, die Box wird quer auf die Höhe der Beutelbox gestreckt. Versionsvorschlag 3.9.1."
+  },
+  {
+   "id": "mxqlzeile80p",
+   "t": "Option für die Designrichtlinie: Wenn der Text in einer Zeile 80 % der Boxbreite erreicht, dann mehrzeilig.",
+   "c": "2026-12-17T22:44:00.000Z",
+   "s": "neu",
+   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot: „Vorbereitung abgeschlossen“ im Regler steht fest zweizeilig (<br>), obwohl quer viel Platz ist. Vorschlag: einzeilig, solange der Text höchstens 80 % des freien Platzes braucht, sonst ausgewogen zweizeilig (CSS max-width 80 % + text-wrap: balance). Umfang noch abstimmen (nur Regler oder alle Knöpfe, Chips, Karten). Versionsvorschlag 3.9.1."
   }
  ]
 }
