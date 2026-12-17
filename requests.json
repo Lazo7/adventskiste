@@ -194,8 +194,9 @@
    "id": "mxqlzeile80p",
    "t": "Option für die Designrichtlinie: Wenn der Text in einer Zeile 80 % der Boxbreite erreicht, dann mehrzeilig.",
    "c": "2026-12-17T22:44:00.000Z",
-   "s": "neu",
-   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot: „Vorbereitung abgeschlossen“ im Regler steht fest zweizeilig (<br>), obwohl quer viel Platz ist. Vorschlag: einzeilig, solange der Text höchstens 80 % des freien Platzes braucht, sonst ausgewogen zweizeilig (CSS max-width 80 % + text-wrap: balance). Umfang noch abstimmen (nur Regler oder alle Knöpfe, Chips, Karten). Versionsvorschlag 3.9.1. 17.12. präzisiert: gemeint ist zunächst nur der Anzeigebereich Sticker/bedruckte Steine. Mockup „Adventskiste – 80-%-Regel 3.9.1 (Entwurf)“ mit und ohne Regel; danach entscheidet Lazo, ob weitere Bereiche dazukommen."
+   "s": "geplant",
+   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot: „Vorbereitung abgeschlossen“ im Regler steht fest zweizeilig (<br>), obwohl quer viel Platz ist. Vorschlag: einzeilig, solange der Text höchstens 80 % des freien Platzes braucht, sonst ausgewogen zweizeilig (CSS max-width 80 % + text-wrap: balance). Umfang noch abstimmen (nur Regler oder alle Knöpfe, Chips, Karten). Versionsvorschlag 3.9.1. 17.12. präzisiert: gemeint ist zunächst nur der Anzeigebereich Sticker/bedruckte Steine. Mockup „Adventskiste – 80-%-Regel 3.9.1 (Entwurf)“ mit und ohne Regel; danach entscheidet Lazo, ob weitere Bereiche dazukommen. 18.12.: Lazo – gilt für alle Bereiche (Hinweis Sticker-Bereich, Satz in der Beutelbox, Chips, Schieberegler) und wird in die Designrichtlinie übernommen.",
+   "v": "3.9.1"
   }
  ]
 }
