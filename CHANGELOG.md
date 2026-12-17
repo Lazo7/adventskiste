@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.9.1 | Live-Überschrift, Abgleich, Chips, 80-%-Regel | – |
+| [3.9.1](https://github.com/Lazo7/adventskiste/tree/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) | Live-Überschrift, Abgleich, Chips, 80-%-Regel | [`c3695a4`](https://github.com/Lazo7/adventskiste/commit/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) |
 | [3.9](https://github.com/Lazo7/adventskiste/tree/2613516a675549ee6e855a93a6db6c0c5ddd6a82) | Tag nicht geschafft: auf morgen verschieben, Doppeltag | [`2613516`](https://github.com/Lazo7/adventskiste/commit/2613516a675549ee6e855a93a6db6c0c5ddd6a82) |
 | [3.8](https://github.com/Lazo7/adventskiste/tree/b31c777b5ccf3cd9c1ee693273afb3a51120165c) | 3D-Schneemann aus Steinen mit Stimme, Heiligabend-Satz | [`b31c777`](https://github.com/Lazo7/adventskiste/commit/b31c777b5ccf3cd9c1ee693273afb3a51120165c) |
 | [3.3](https://github.com/Lazo7/adventskiste/tree/d8f601a0cd7006cc16596d3dd267efdd58eab024) | Das ganze Haus in AR (Apple), Figuren, Schalter in der Werkstatt | [`d8f601a`](https://github.com/Lazo7/adventskiste/commit/d8f601a0cd7006cc16596d3dd267efdd58eab024) |
@@ -58,6 +58,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-18
 
 ### Version 3.9.1 – Überschrift mit Live-Stand, Chips nach der Vorbereitung, 80-%-Regel
+<sub>Commit [`c3695a4`](https://github.com/Lazo7/adventskiste/commit/c3695a4793f8af2e73fde973dbf5ed376ccfd29e)</sub>
 
 Aus Lazos Screenshots vom 17.12. (iPhone 00:10, iPad 23:14 und Heute-Karte, handschriftlich). Requests `mxpb1chip917`, `mxqlivetx17a`, `mxqlcenter18`, `mxqlzeile80p`. Mockup „Adventskiste – 80-%-Regel 3.9.1 (Entwurf)“, Freigabe 18.12.
 
