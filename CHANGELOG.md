@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.9.1 | Live-Überschrift, Abgleich, Chips, 80-%-Regel | – |
 | [3.9](https://github.com/Lazo7/adventskiste/tree/2613516a675549ee6e855a93a6db6c0c5ddd6a82) | Tag nicht geschafft: auf morgen verschieben, Doppeltag | [`2613516`](https://github.com/Lazo7/adventskiste/commit/2613516a675549ee6e855a93a6db6c0c5ddd6a82) |
 | [3.8](https://github.com/Lazo7/adventskiste/tree/b31c777b5ccf3cd9c1ee693273afb3a51120165c) | 3D-Schneemann aus Steinen mit Stimme, Heiligabend-Satz | [`b31c777`](https://github.com/Lazo7/adventskiste/commit/b31c777b5ccf3cd9c1ee693273afb3a51120165c) |
 | [3.3](https://github.com/Lazo7/adventskiste/tree/d8f601a0cd7006cc16596d3dd267efdd58eab024) | Das ganze Haus in AR (Apple), Figuren, Schalter in der Werkstatt | [`d8f601a`](https://github.com/Lazo7/adventskiste/commit/d8f601a0cd7006cc16596d3dd267efdd58eab024) |
@@ -53,6 +54,19 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-18
+
+### Version 3.9.1 – Überschrift mit Live-Stand, Chips nach der Vorbereitung, 80-%-Regel
+
+Aus Lazos Screenshots vom 17.12. (iPhone 00:10, iPad 23:14 und Heute-Karte, handschriftlich). Requests `mxpb1chip917`, `mxqlivetx17a`, `mxqlcenter18`, `mxqlzeile80p`. Mockup „Adventskiste – 80-%-Regel 3.9.1 (Entwurf)“, Freigabe 18.12.
+
+- **Heute-Karte:** Die Überschrift richtet sich nach dem Schritt: Scannen „Beutel 17“ (Doppeltag „Beutel 16 und 17“), Bauen „Beutel 17 bauen“ (zweiter Tag „Tag 16 ist fertig! Weiter mit Beutel 17“), Foto „Beutel 17 ist gebaut! Weiter mit dem Foto“, fertig „Geschafft!“. Vorher blieb „Weiter mit Beutel 17“ stehen, auch wenn nur noch das Foto fehlte.
+- **Abgleich:** Die Startseite gleicht sich nach dem Öffnen (und beim Zurückkommen auf die Startseite) 5 Minuten lang jede Minute mit GitHub ab, danach nur noch bei Aktionen. So kommt „gebaut“ vom iPad schneller beim führenden Foto-Gerät an.
+- **Vorbereitung:** Nach „Vorbereitung abgeschlossen“ steht unter allen Tüten „✓ liegt schon drin“ und „Alle Tüten liegen schon in der Kiste.“ (einzelner Tag: „3 Tüten mit der Nummer 18 liegen schon in der Kiste.“); die Ansicht wechselt sofort, Zurücksetzen per Regler stellt „dazulegen“ wieder her. Hinweistext „Die Kiste für Tag 16 + 17 ist gepackt“.
+- **Hinweis mittig:** „An diesem Tag gibt es keine Sticker und keine bedruckten Steine.“ steht mittig in Höhe und Breite.
+- **80-%-Regel (neu in der Designrichtlinie):** Text in Boxen, Chips und Schiebereglern nimmt höchstens 80 % der Breite ein, sonst ausgewogen mehrzeilig. Der feste Umbruch in „Vorbereitung abgeschlossen“ entfällt (iPad quer jetzt einzeilig).
+- Getestet lokal in Chrome (iPhone hoch, iPad quer) mit festgestellter Uhrzeit: Überschriften in allen Schritten (einfacher Tag und Doppeltag), Chips vor/nach Bestätigen und nach Zurücksetzen, Abgleich-Takt (5 × in 5 Minuten, danach keiner), Hinweis mittig; keine Skriptfehler. Nicht prüfbar: echter Abgleich zweier Geräte. Offline-Cache v36.
 
 ## 2026-12-17
 

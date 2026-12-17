@@ -328,6 +328,7 @@ body.photo #fx{display:none}
 .prepSlide[hidden],#prepConfirm[hidden]{display:none}
 .psDone{position:absolute;left:20px;top:0;bottom:0;display:flex;align-items:center;gap:10px;text-align:left;font:800 16px/1.15 Montserrat,sans-serif;pointer-events:none}
 .psDone svg{width:22px;height:22px;flex:none}
+.psDone{right:68px}.psDone>span{max-width:80%;text-wrap:balance} /* 3.9.1: 80-%-Regel statt festem Umbruch */
 .psUndo{position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:800 17px Montserrat,sans-serif;white-space:nowrap;overflow:hidden;opacity:0;pointer-events:none}
 .psKnob{position:absolute;top:4px;left:calc(100% - 60px);width:56px;height:56px;border-radius:50%;background:#fff;color:#2E9E5B;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0005;pointer-events:none}
 .psKnob svg{width:22px;height:22px}
@@ -343,7 +344,7 @@ body.photo #fx{display:none}
 .lateCard{box-sizing:border-box;border-radius:44px;border:1.5px solid var(--gold);background:#0B1C36;padding:16px;display:flex;flex-direction:column;gap:10px;text-align:center}
 .lateCard .kicker{font-size:13px;letter-spacing:.1em}
 .lateCard h3{margin:0;font:400 24px/1.15 "Archivo Black",sans-serif}
-.lateCard p{margin:0;font-weight:500;font-size:15px;line-height:1.4;opacity:.92}
+.lateCard p{margin:0 auto;max-width:80%;text-wrap:balance;font-weight:500;font-size:15px;line-height:1.4;opacity:.92}
 .lateCard button{min-height:56px;font-size:18px}
 #bagv.lateOpen .bvWrap,#bagv.lateOpen .bvFoot{opacity:.55}
 .bvRow[hidden],.bvMulti[hidden]{display:none}
@@ -354,7 +355,7 @@ body.photo #fx{display:none}
 .bvMi{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .bvMi .bvSym{width:96px;height:96px}.bvMi .bvSym span{font-size:38px}
 .bvMi.in .bvSym{opacity:.7}
-.bvChip{padding:4px 12px;border-radius:14px;background:#ffffff24;font-weight:700;font-size:13px;text-align:center}
+.bvChip{box-sizing:border-box;max-width:80%;text-wrap:balance;padding:4px 12px;border-radius:14px;background:#ffffff24;font-weight:700;font-size:13px;text-align:center}
 .bvMi.in .bvChip{background:#F6C3432e;color:var(--gold)}
 /* 3.2 Beutelzuordnung und Beutelansicht */
 .lrow.bagRow{min-height:60px;padding:8px 14px}
@@ -386,7 +387,7 @@ body.photo #fx{display:none}
 .bvCard[hidden],.bvMul[hidden],.bvParts[hidden],#bvGo[hidden]{display:none}
 .bvStepBtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:999px;background:#ffffff22;color:#fff;font:700 24px Montserrat,sans-serif}
 .bvStepBtn:disabled{opacity:.35}
-.bvTxt{font-weight:700;font-size:16px;line-height:1.35;text-align:center}
+.bvTxt{font-weight:700;font-size:16px;line-height:1.35;text-align:center;max-width:80%;margin-left:auto;margin-right:auto;text-wrap:balance}
 .bvParts{display:flex;flex-direction:column;gap:10px;min-width:0}
 .bvParts .gh{padding-left:4px}
 .bvPanel{display:flex;flex-direction:column;gap:10px}
@@ -401,7 +402,8 @@ body.photo #fx{display:none}
 .bvSheet{flex:1;min-width:0;background:#E9EEF5;border-radius:28px;padding:12px;display:flex;flex-direction:column;gap:6px;color:#0B1C36}
 .bvSheet img{width:100%;height:auto;max-height:440px;object-fit:contain}
 .bvSheet b{font-weight:800;font-size:14px}.bvSheet span{color:#3B4A63;font-size:13px}
-.bvNone{border-radius:16px;background:#ffffff1a;padding:16px;font-size:15px;line-height:1.4}
+.bvNone{border-radius:16px;background:#ffffff1a;padding:16px;font-size:15px;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center}
+.bvNone span{max-width:80%;text-wrap:balance} /* 3.9.1: mittig, 80-%-Regel */
 .bvFoot{display:flex;flex-direction:column;align-items:center;gap:10px}
 .bvFoot.stick{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:2}
 @media (orientation:landscape) and (min-width:700px){#bagv .page{max-width:960px}.bvWrap{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px;row-gap:8px;align-items:stretch}.bvBag,.bvParts{display:contents}.bvBag>div:first-child{grid-column:1;grid-row:1}.bvParts .gh{grid-column:2;grid-row:1;align-self:end;padding-bottom:6px}.bvCard{grid-column:1;grid-row:2}.bvPanel{grid-column:2;grid-row:2}.bvPanel>*{height:100%}.bvGrid{grid-template-columns:repeat(3,minmax(0,1fr));align-content:space-evenly}.bvPanel.sheets{flex-direction:row;align-items:stretch}}
@@ -465,7 +467,7 @@ button.wide{width:100%}
 .phSlide{position:relative;width:100%;height:64px;border-radius:999px;background:#D7263D;overflow:hidden;touch-action:none;box-shadow:0 0 0 3px #fff,0 0 40px #F6C34388;flex:none}
 .phSlide[hidden]{display:none}
 .phsTx{position:absolute;left:74px;right:14px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;text-align:left;pointer-events:none;line-height:1.2}
-.phsTx b{font:800 17px Montserrat,sans-serif}.phsTx small{font-size:12px;font-weight:600;opacity:.92;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.phsTx b{font:800 17px Montserrat,sans-serif;max-width:80%;text-wrap:balance}.phsTx small{font-size:12px;font-weight:600;opacity:.92;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .phsEnd{position:absolute;left:0;top:0;bottom:0;width:4px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;opacity:0;pointer-events:none;font:800 17px Montserrat,sans-serif}
 .phsKnob{position:absolute;top:4px;left:4px;width:56px;height:56px;border-radius:50%;background:#fff;color:#D7263D;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0005;pointer-events:none}
 .phsKnob svg{width:24px;height:24px}
@@ -631,7 +633,7 @@ button.wide{width:100%}
       <div class="prepDone" id="prepDone" hidden>
         <button class="ghost" id="prepConfirm">Vorbereitung abgeschlossen</button>
         <div class="prepSlide" id="prepSlide" hidden>
-          <span class="psDone" id="psDone"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Vorbereitung<br>abgeschlossen</span></span>
+          <span class="psDone" id="psDone"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Vorbereitung abgeschlossen</span></span>
           <span class="psUndo" id="psUndo">rückgängig</span>
           <span class="psKnob" id="psKnob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
           <input type="range" id="psRange" min="0" max="100" value="100" aria-label="Vorbereitung zurücksetzen: Regler nach links schieben">
@@ -1026,7 +1028,9 @@ async function renderToday(){ computeDay(); const T=chosenDay(); let st=0, other
   if(T===24&&st===3) arAutoOn();
   const multi=q.length>1, idx=multi?Math.max(0,q.indexOf(d)):0;
   $('tcKick').textContent=!T?'ADVENTSKISTE':(multi&&idx>0&&st!==3?`TAG ${d} · HEUTE · ${idx+1} VON ${q.length}`:`TAG ${multi?q.join(' + '):T} · HEUTE`);
-  $('todayText').textContent=!T?pre:(st===3?'Geschafft!':multi?(idx>0?`Tag ${q[idx-1]} ist fertig! Weiter mit Beutel ${bagFor(d)}`:`Beutel ${andList(q.map(bagFor))}`):`Beutel ${bagFor(T)}`);
+  const B=bagFor(d||T); // 3.9.1: Überschrift zeigt den Live-Stand des Tages
+  $('todayText').textContent=!T?pre:st===3?'Geschafft!':st===0?(multi?`Beutel ${andList(q.map(bagFor))}`:`Beutel ${B}`)
+    :st===1?(multi&&idx>0?`Tag ${q[idx-1]} ist fertig! Weiter mit Beutel ${B}`:`Beutel ${B} bauen`):`Beutel ${B} ist gebaut! Weiter mit dem Foto`;
   const td=$('tcDays'); td.hidden=!multi;
   td.replaceChildren(...(multi?q.map((x,i)=>{ const sp=document.createElement('span'), done=st===3||i<idx; sp.setAttribute('role','listitem'); sp.className=done?'done':i===idx?'now':''; sp.textContent=(done?'✓ ':'')+`Tag ${x}`; return sp; }):[]));
   $('tcSteps').hidden=!T||!HAS_PDF;
@@ -1163,6 +1167,7 @@ let dayUnlocked=false; try{ dayUnlocked=sessionStorage.getItem('ak-day-unlocked'
 let setScroll=0;
 function showScreen(id){ const se=$('settings'); if(se.style.display==='flex') setScroll=se.scrollTop;
   if(id==='start'&&(mode!=='idle'&&mode!=='photo'||$('hud').style.display==='block')){ scanGen++; clearTimeout(window._camWait); stopAll(); $('hud').style.display='none'; $('camFail').hidden=true; $('missBar').hidden=true; } // 3.6
+  if(id==='start'){ try{ pollArm(); }catch(e){} } /* 3.9.1 */
   ['start','settings','labelView','changelog','bags','bagv','gallery','requests','intro','music','refillS','allpdf','pinchgS','ghsync','phm','devs'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
   if(id==='settings') se.scrollTop=setScroll; else if(id&&$(id)&&$(id).classList.contains('list')) $(id).scrollTop=0; }
 function calStatusText(){ $('calVal').textContent=lidQ?'Eingemessen':'Noch nicht'; $('calStatus').textContent=lidQ?'':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetBtn').hidden=!(HAS_PDF&&lidQ); }
@@ -1193,6 +1198,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.9.1','18.12.2026',['Heute-Karte: Die Überschrift zeigt den Stand des Tages – „Beutel 17 bauen“, „Beutel 17 ist gebaut! Weiter mit dem Foto“, am Doppeltag „Tag 16 ist fertig! Weiter mit Beutel 17“','Startseite gleicht sich nach dem Öffnen 5 Minuten lang jede Minute ab, danach bei jeder Aktion – so kommt „gebaut“ vom anderen Gerät schneller an','Vorbereitung: Nach „Vorbereitung abgeschlossen“ steht unter allen Tüten „liegt schon drin“; die Ansicht wechselt sofort','Hinweis „keine Sticker …“ steht mittig in der Box','Neue Regel: Text in Boxen, Chips und Reglern nimmt höchstens 80 % der Breite ein, sonst ausgewogen zweizeilig']],
  ['3.9','17.12.2026',['Neu: Tag nicht geschafft? In der Wichtelwerkstatt unter „Nächsten Tag vorbereiten“ steht dann oben „Noch nicht gebaut“ mit „Auf morgen verschieben“','Danach zeigt die Vorbereitung die Kiste für morgen: der verschobene Beutel liegt schon drin, der nächste kommt dazu; zurücknehmen per Regler','Am nächsten Tag ein Scan für beide Beutel; die Heute-Karte zeigt „Tag 16 + 17“ und führt der Reihe nach durch Bauen und Foto von Tag 16, dann Tag 17','Bleibt noch ein Tag liegen, reihen sich die Tage weiter auf – immer der älteste zuerst; der Abgleich über GitHub nimmt die verschobenen Tage mit']],
  ['3.8.1','12.12.2026',['Fehler behoben: Nach „Bauanleitung“ auf der Scan-Karte liefen Kamerabild und Schneemann hinter Beutel und Teilen weiter – jetzt endet der Scan, der Schnee bleibt','„Zurück“ in der Beutelansicht führt dann zur Startseite, dort geht es mit „Weiter bauen“ weiter','Fehler behoben: Verliert die Kamera den Aufkleber, hing der 3D-Schneemann in der Luft – jetzt blendet er aus und kommt zurück, sobald der Aufkleber wieder im Bild ist']],
  ['3.8','09.12.2026',['3D-Schneemann aus Steinen: Er baut sich nach dem Scan Stein für Stein auf dem Deckel auf (erster Scan des Tages ca. 17 Sekunden, danach 3 Sekunden, Antippen überspringt)','Er bewegt Kopf, Arme, Mund und Hut und spricht seinen Satz mit eigener Stimme','Wichtelwerkstatt → Schneemann: Heiligabend-Satz auswählen, mit Hörprobe','Ohne Kamera liegt der Deckel jetzt schräg von vorn, passend zum 3D-Schneemann','Geräte ohne 3D zeigen weiter die bisherige Animation']],
@@ -1777,7 +1783,7 @@ async function startScan(){
 }
 function scanBoxMode(){ $('camFail').hidden=true; scanGen++; stopAll(); mode='box'; $('arLid').style.display=''; $('hint').textContent='Tippe auf die Kiste'; $('hint').style.display='block'; $('hud').style.display='block'; }
 function scanEnd(){ scanGen++; sessionMood=null; clearTimeout(window._camWait); $('camFail').hidden=true; $('missBar').hidden=true; stopAll(); $('hud').style.display='none'; $('hint').textContent=HINT0; } /* 3.8.1: Scan vollständig beenden (Kamera, Schneemann, Deckel, Karte); Schnee läuft weiter */
-function goMenu(){ scanEnd(); $('bagv').style.display='none'; /* 3.7.1 */ $('start').style.display='flex'; renderToday(); }
+function goMenu(){ scanEnd(); $('bagv').style.display='none'; /* 3.7.1 */ $('start').style.display='flex'; renderToday(); try{ pollArm(); syncSettings(); }catch(e){} }
 $('goBtn').onclick=startScan;
 $('camRe').onclick=startScan; $('cfRetry').onclick=startScan; $('cfBox').onclick=scanBoxMode; $('cfMenu').onclick=goMenu;
 $('helpGo').onclick=()=>{ if(mode==='cam') scanTimersStart(); else $('scanHelp').hidden=true; };
@@ -2397,7 +2403,11 @@ function setSyncText(){ if(SS.busy) return 'Gleiche ab …'; if(SS.err==='offlin
   if(ghToken()) return 'Mit GitHub abgeglichen'+ts;
   return (SS.local?`Nur hier: ${SS.local} ${SS.local===1?'Änderung ist':'Änderungen sind'} nur auf diesem Gerät. Neuere Werte von GitHub gewinnen.`:'Nur lesen – Einstellungen kommen von GitHub')+ts; }
 setInterval(()=>{ const m=setNote(); if(m.dirty) setSyncSoon(); },2000);
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncSettings(); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ syncSettings(); pollArm(); } });
+// 3.9.1: Startseite gleicht sich nach dem Öffnen die ersten 5 Minuten alle 60 Sekunden ab, danach nur noch bei Aktionen
+let pollUntil=Date.now()+5*60000;
+function pollArm(){ pollUntil=Date.now()+5*60000; }
+setInterval(()=>{ if(document.hidden||Date.now()>pollUntil||$('start').style.display==='none') return; syncSettings(); },60000);
 addEventListener('online',()=>syncSettings());
 setTimeout(syncSettings,1800);
 // ---------- Sticker / bedruckte Steine je Bautag (aus den Anleitungen ermittelt) ----------
@@ -2435,8 +2445,9 @@ function nextDay(){ const d=chosenDay(); if(!d) return (m===11&&dd>24)?null:1; r
 function renderPrepDone(d,isToday){ const box=$('prepDone'), b=$('prepConfirm'); $('prepPin').innerHTML='';
   box.hidden=!(d&&!isToday&&refillCfg().mode==='manual'); if(box.hidden) return; const done=preparedDays().includes(d), t=refillCfg().time;
   b.hidden=done; $('prepSlide').hidden=!done; b.textContent='Vorbereitung abgeschlossen'; psSet(100,true);
-  $('prepDoneMsg').textContent=done?`Die Kiste für Tag ${d} ist gepackt. Ab dem Tageswechsel um ${t} Uhr zeigt der Schneemann: Heute ist was drin. Zum Zurücksetzen den Regler nach links schieben.`:'Erst bestätigen, wenn die Tüten in der Kiste liegen.';
-  b.onclick=()=>needPin('prepPin',()=>{ setPrepared(d,true); renderPrepDone(d,false); });
+  const LPd=postponedTonight().filter(x=>x<d); /* 3.9.1 */
+  $('prepDoneMsg').textContent=done?`Die Kiste für Tag ${[...LPd,d].join(' + ')} ist gepackt. Ab dem Tageswechsel um ${t} Uhr zeigt der Schneemann: Heute ist was drin. Zum Zurücksetzen den Regler nach links schieben.`:'Erst bestätigen, wenn die Tüten in der Kiste liegen.';
+  b.onclick=()=>needPin('prepPin',()=>{ setPrepared(d,true); prepRedraw(d); });
   psDay=d; }
 // 3.4: Schieberegler „Vorbereitung abgeschlossen“ – nach links schieben: Grün → Grau (bis 42 %), Grau hält bis 50 %, dann → Rot (bis 90 %); am Anschlag Rückfrage
 let psDay=null, psBusy=false;
@@ -2449,7 +2460,8 @@ function psSet(v,snap){ const el=$('prepSlide'), w=100-v, f=(v/100).toFixed(4);
   $('psDone').style.opacity=1-psSs(w/38); $('psUndo').style.opacity=psSs((w-50)/25); $('psUndo').style.width=`calc((100% - 64px) * ${(1-v/100).toFixed(4)} + 4px)`; $('psRange').value=v; }
 $('psRange').addEventListener('input',async()=>{ const v=+$('psRange').value; psSet(v,false); if(v>2||psBusy||!psDay) return; psBusy=true;
   const d=psDay, ok=await askConfirm('Vorbereitung zurücksetzen?',`Die Kiste für Tag ${d} gilt dann wieder als nicht gepackt. Der Schneemann zeigt keine volle Kiste.`,'Zurücksetzen');
-  psBusy=false; if(ok) needPin('prepPin',()=>{ setPrepared(d,false); renderPrepDone(d,false); }); psSet(100,true); });
+  psBusy=false; if(ok) needPin('prepPin',()=>{ setPrepared(d,false); prepRedraw(d); }); psSet(100,true); });
+function prepRedraw(d){ if(bvFrom==='prep'&&bvDay===d&&$('bagv').style.display!=='none') renderBagView(); else renderPrepDone(d,false); } /* 3.9.1 */
 ['pointerup','touchend','mouseup','pointercancel'].forEach(ev=>$('psRange').addEventListener(ev,()=>{ if(!psBusy) psSet(100,true); }));
 // 3.7: Foto-Regler – Schloss → offen → Kamera; Farbe Rot (nächster Schritt, gesperrt) → Grau → Grün (freigegeben)
 const PH_RED=[215,38,61];
@@ -2529,15 +2541,17 @@ function renderBagView(){ const d=bvDay, f=bvFrom, P=printed();
   $('bvTxt').textContent=`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} bereitlegen`;
   // 3.9: Verschobene Tage bleiben in der Kiste, der nächste Beutel kommt dazu
   const LP=f==='prep'?postponedTonight().filter(x=>x<d):[], pfx=LP.length?`TAG ${d} · `:'';
+  const conf=f==='prep'&&refillCfg().mode==='manual'&&preparedDays().includes(d); // 3.9.1: Vorbereitung bestätigt → alles liegt in der Kiste
+  if(conf&&!LP.length) $('bvTxt').textContent=`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} ${n===1?'liegt':'liegen'} schon in der Kiste.`;
   if(LP.length){ const all=[...LP,d], mu=$('bvMulti'); $('bvRow').hidden=true; mu.hidden=false; mu.classList.toggle('n3',all.length===3||all.length>4);
     $('bvKick').textContent=`NÄCHSTER TAG · TAG ${all.join(' + ')}`; $('bvTitle').textContent=`Beutel ${andList(all.map(bagFor))}`;
-    mu.replaceChildren(...all.map(x=>{ const b=bagFor(x), k=bagN(b), el=document.createElement('div'), inBox=x<d; el.className='bvMi'+(inBox?' in':''); el.setAttribute('role','listitem');
+    mu.replaceChildren(...all.map(x=>{ const b=bagFor(x), k=bagN(b), el=document.createElement('div'), inBox=x<d||conf; el.className='bvMi'+(inBox?' in':''); el.setAttribute('role','listitem');
       el.innerHTML='<div class="bvSym"><img src="assets/3d/beutel.svg" alt=""><span></span></div><span class="bvChip"></span>';
       el.querySelector('img').alt=`Beutel ${b}`; el.querySelector('.bvSym span').textContent=b;
-      el.querySelector('.bvChip').textContent=inBox?(all.length>2?'✓ drin':'✓ liegt schon drin'):(k>1?`×${k} dazulegen`:'dazulegen'); return el; }));
-    $('bvTxt').textContent=(all.length>2?`Beutel ${andList(LP.map(bagFor))} liegen schon drin. `:'')+`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} dazulegen`; }
+      el.querySelector('.bvChip').textContent=inBox?(all.length>2?(k>1?`✓ ×${k} drin`:'✓ drin'):(k>1?`✓ ×${k} liegen schon drin`:'✓ liegt schon drin')):(k>1?`×${k} dazulegen`:'dazulegen'); return el; }));
+    $('bvTxt').textContent=conf?'Alle Tüten liegen schon in der Kiste.':(all.length>2?`Beutel ${andList(LP.map(bagFor))} liegen schon drin. `:'')+`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} dazulegen`; }
   panel.innerHTML=''; panel.className='bvPanel';
-  if(!it.length){ $('bvPartsKick').textContent=''; const x=document.createElement('div'); x.className='bvNone'; x.textContent='An diesem Tag gibt es keine Sticker und keine bedruckten Steine.'; panel.appendChild(x); return; }
+  if(!it.length){ $('bvPartsKick').textContent=''; const x=document.createElement('div'); x.className='bvNone'; x.innerHTML='<span>An diesem Tag gibt es keine Sticker und keine bedruckten Steine.</span>'; panel.appendChild(x); return; }
   if(P){ const L=bagParts(d), g=document.createElement('div'); g.className='bvGrid'+(L.length<=2?' few':''); /* 3.6: wenige Steine mittig */
     $('bvPartsKick').textContent=`BEDRUCKTE STEINE · ${pfx}${L.reduce((s,x)=>s+x.cnt,0)}`;
     L.forEach(x=>{ const c=document.createElement('div'); c.className='bvItem'; c.innerHTML='<div class="bvPic"><img alt=""></div><b></b><span></span>';
