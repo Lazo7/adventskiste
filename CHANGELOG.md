@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| [3.10](TREE) | Galerie-Regler, Knopfstaffel, Symbole, Galerie quer, Zoomen | COMMITROW |
+| [3.10](https://github.com/Lazo7/adventskiste/tree/2ac508102fee1ee1b134598b61587267ee3c7b31) | Galerie-Regler, Knopfstaffel, Symbole, Galerie quer, Zoomen | [`2ac5081`](https://github.com/Lazo7/adventskiste/commit/2ac508102fee1ee1b134598b61587267ee3c7b31) |
 | [3.9.1](https://github.com/Lazo7/adventskiste/tree/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) | Live-Überschrift, Abgleich, Chips, 80-%-Regel | [`c3695a4`](https://github.com/Lazo7/adventskiste/commit/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) |
 | [3.9](https://github.com/Lazo7/adventskiste/tree/2613516a675549ee6e855a93a6db6c0c5ddd6a82) | Tag nicht geschafft: auf morgen verschieben, Doppeltag | [`2613516`](https://github.com/Lazo7/adventskiste/commit/2613516a675549ee6e855a93a6db6c0c5ddd6a82) |
 | [3.8](https://github.com/Lazo7/adventskiste/tree/b31c777b5ccf3cd9c1ee693273afb3a51120165c) | 3D-Schneemann aus Steinen mit Stimme, Heiligabend-Satz | [`b31c777`](https://github.com/Lazo7/adventskiste/commit/b31c777b5ccf3cd9c1ee693273afb3a51120165c) |
@@ -59,7 +59,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-19
 
 ### Version 3.10 – Galerie-Regler, Knopfstaffel, Symbole, Galerie quer, Zoomen
-<sub>Commit COMMIT</sub>
+<sub>Commit [`2ac5081`](https://github.com/Lazo7/adventskiste/commit/2ac508102fee1ee1b134598b61587267ee3c7b31)</sub>
 
 Anlass: Lazos Meldung vom 18.12. abends – auf dem nicht führenden Gerät ist der Foto-Knopf in der Galerie nicht mit dem Schloss gesperrt. In der Abstimmung (18./19.12., einzeln) zur Nebenversion erweitert. Request `mxs1gal310lk`. Mockup „Adventskiste – Design 3.10 (Entwurf)“, Freigabe 19.12. („ready to code“).
 
