@@ -502,6 +502,83 @@ button.wide{width:100%}
 .nameLbl{display:block;text-align:left;padding-left:18px;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.1em;margin-bottom:6px}
 .nameHint{display:block;text-align:left;padding-left:18px;font-size:13px;opacity:.8;margin:6px 0 14px}
 #nameDlg .row button[hidden]{display:none}
+
+/* 3.10 Knopfstaffel: Groß 64 (weißer Rahmen 3 px) · Mittel 52 · Klein 44. Stufe nach Funktion, nicht nach Farbe.
+   Reihenregel: In einer Reihe gilt für alle die höchste Stufe. */
+button,select,a.btn{min-height:52px}
+.reqbox button,#card .row>*,#card.mini a.btn,#card.mini button,.missBar .row button,.lateCard button,.pvPanel button,#progBtn,#setBtn,.bvDone{min-height:52px}
+.lateCard button{font-size:17px}
+button.go,.tcBtns button,.vDone button,.gBtns button,.gBtns button.go{min-height:64px}
+.tcBtns{min-height:140px}
+.tcBtns button.ghost,.tcBtns button.gold,.gBtns button.ghost{box-shadow:0 0 0 3px #fff}
+.row:has(>button.go:not([hidden]):not([style*="none"]))>button:not(#shutBtn),.row:has(>button.go:not([hidden]):not([style*="none"]))>a.btn{min-height:64px}
+.row:has(>button.go:not([hidden]):not([style*="none"]))>button.ghost,.row:has(>button.go:not([hidden]):not([style*="none"]))>button.gold,.row:has(>button.go:not([hidden]):not([style*="none"]))>a.btn{box-shadow:0 0 0 3px #fff}
+.reqbox button.go{box-shadow:0 0 0 3px #fff,0 0 40px #F6C34388}
+#scanX{height:44px}
+.phmRow button,.phmMove button,.phmMove select,.reqbox .syncrow button{min-height:44px}
+.gSeg,.dvSeg{padding:0;border-radius:22px}
+.gSeg button,.dvSeg button{min-height:44px;height:44px;border-radius:22px}
+.gSeg button{padding:0 18px;font-size:15px}
+/* 3.10 Runde Symbolknöpfe wie der Reglerknopf: Rahmen 4 px, weißer Kreis, Symbol Nachtblau */
+button.rb{width:44px;height:44px;min-width:44px;min-height:44px;padding:4px;margin:0;border:0;border-radius:50%;background:linear-gradient(#fff,#fff) content-box,#ffffff26;color:#0B1C36;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:none;font-size:0}
+button.rb.onph{background:linear-gradient(#fff,#fff) content-box,#0B1C368c}
+button.rb svg{width:20px;height:20px;display:block;flex:none;overflow:visible}
+button.rb.big{width:64px;height:64px;min-height:64px;box-shadow:0 0 0 3px #fff}
+button.rb.big svg{width:24px;height:24px}
+button.rb:disabled{opacity:.35}
+#vBar button.rb,#vBar #vClose.rb{min-width:44px;min-height:44px;padding:4px;background:linear-gradient(#fff,#fff) content-box,#ffffff26;color:#0B1C36}
+.reqitem button.del.rb{width:44px;height:44px;margin:2px 2px 0 0;padding:4px;border-radius:50%;background:linear-gradient(#fff,#fff) content-box,#ffffff1f;color:#0B1C36}
+.gArrow.rb{margin:0 8px}
+.gSrc.rb{position:absolute;left:8px;bottom:8px;z-index:3}
+.gSrc.rb[hidden]{display:none}
+/* 3.10 Foto-Regler auch in der Galerie und in der Großansicht; hell durchsichtige Variante */
+.phSlide input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;-webkit-appearance:none;appearance:none}
+.phSlide input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:64px}
+.phSlide input[type=range]::-moz-range-thumb{width:64px;height:64px;border:0}
+.phSlide.ghost{background:#ffffff22;box-shadow:0 0 0 3px #fff}
+.phSlide.ghost .phsKnob{color:#0B1C36}
+.gBtns .phSlide,.bigRow .phSlide{flex:1;min-width:0}
+/* 3.10 AR-Knopf als Kapsel wie der Foto-Regler */
+.arCard{min-height:64px;height:64px;padding:0 48px 0 76px;border:0;border-radius:999px;background:#ffffff22;box-shadow:0 0 0 3px #fff}
+.arCard a{border-radius:999px}
+.arCard img{left:4px;top:4px;bottom:auto;width:56px;height:56px;border-radius:50%;background:none;object-fit:contain;box-shadow:0 2px 6px #0005}
+.arTx b{font-size:16px;line-height:1.2}.arTx small{font-size:12px;font-weight:600;opacity:.92;line-height:1.2}
+.arCard .chev{position:absolute;right:22px;top:22px;width:20px;height:20px;opacity:.7}
+#gallery{--g:min(calc(100vw - 32px),460px,calc((100dvh - 252px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.475))}
+#gallery.withAr{--g:min(calc(100vw - 32px),460px,calc((100dvh - 328px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.475))}
+/* 3.10 Galerie quer (Variante B): oben Zurück · Galerie · Vorne/Hinten, darunter Tagesfoto links und Sequenz rechts,
+   darunter Foto-Regler unter dem Foto und AR-Knopf unter der Sequenz. iPad: Foto quadratisch; iPhone: zwei gleiche Spalten. */
+@media (orientation:landscape) and (min-width:600px){
+  #gallery{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;column-gap:var(--gg);row-gap:0;padding:max(16px,env(safe-area-inset-top)) max(32px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(32px,env(safe-area-inset-left));
+    --gg:24px;--gW:min(calc(100vw - 64px - env(safe-area-inset-left) - env(safe-area-inset-right)),1180px);--gH:calc(100dvh - 32px - 44px - 64px - 2*var(--gg) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    --gL:min(var(--gH),calc(var(--gW)*.6));--gR:calc(var(--gW) - var(--gL) - var(--gg));--gHt:var(--gL)}
+  #gallery::before,#gallery::after{content:"";flex-basis:100%;height:var(--gg);order:3}
+  #gallery::after{order:6}
+  #gallery>.navBack{order:1;margin:0;align-self:center;width:112px;justify-content:center}
+  #gallery .gHead{order:2;width:auto!important;flex:0 0 calc(var(--gW) - 112px - var(--gg))}
+  #gallery .gDayBox{order:4;width:var(--gL);height:var(--gHt)}
+  #gallery .gSeq{order:5;width:var(--gR);height:var(--gHt)}
+  #gallery .gBtns{order:7;width:var(--gL)!important;margin:0}
+  #gallery .arCard{order:8;width:var(--gR)!important}
+}
+@media (orientation:landscape) and (min-width:600px) and (max-height:520px){
+  #gallery{--gg:16px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));
+    --gW:min(calc(100vw - 2*max(32px,env(safe-area-inset-left),env(safe-area-inset-right))),760px);--gH:calc(100dvh - 24px - 44px - 64px - 2*var(--gg) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    --gL:calc((var(--gW) - var(--gg))/2);--gR:var(--gL);--gHt:var(--gH)}
+  #gallery h2{font-size:26px}
+}
+/* 3.10 Großansicht: Leiste unten, Foto mittig im freien Raum; Zoomen mit zwei Fingern und Doppeltippen */
+#gBigStage{position:absolute;inset:0;overflow:hidden;touch-action:none}
+#gBig img#gBigImg{position:absolute;left:0;top:0;transform:none;width:var(--bs,100vw);height:var(--bs,100vw);transform-origin:0 0;will-change:transform;object-fit:cover;-webkit-user-drag:none;user-select:none}
+#gBig img#gBigImg.snap{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+#gBig .fsArr{top:var(--bmid,50%)}
+#gBig .fsX,#gBig .fsArr,#gBig .pvPanel{transition:opacity .25s}
+#gBig.ui-off .fsX,#gBig.ui-off .fsArr,#gBig.ui-off .pvPanel{opacity:0;pointer-events:none}
+.bigRow{display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.pvPanel .bigRow button.ghost{flex:1;min-height:64px;box-shadow:0 0 0 3px #fff}
+.bigRow .phsTx b{font-size:15px}.bigRow .phsTx small{font-size:11px}.bigRow .phsTx{left:70px;right:10px}
+@media (prefers-reduced-motion:reduce){#gBig img#gBigImg.snap{transition:none}#gBig .fsX,#gBig .fsArr,#gBig .pvPanel{transition:none}}
+#vScroll{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -560,18 +637,18 @@ button.wide{width:100%}
     <div class="gHead"><h2>Galerie</h2><div class="gSeg" id="gSeg" role="group" aria-label="Ansicht"></div></div>
     <button class="gSeq" id="gSeq" aria-label="Sequenz abspielen"><img id="gSeqImg" alt=""><svg class="gPlay" aria-hidden="true" viewBox="0 0 64 64"><path d="M16 9 L54 32 L16 55 Z"/></svg><span class="gCap" id="gSeqCap"></span></button>
     <div class="gDayBox">
-      <button class="gArrow" id="gPrev" aria-label="Vorheriger Tag">‹</button>
+      <button class="gArrow rb onph" id="gPrev" aria-label="Vorheriger Tag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6L9 12L15 18"/></svg></button>
       <div class="gDay" id="gDay"><img id="gDayImg" alt=""><div class="gEmpty" id="gEmpty"></div></div>
       <div class="gLbl" id="gLbl" role="status"></div>
-      <button class="gSrc" id="gSrc" type="button" hidden aria-label="Von welchem Gerät ist dieses Foto?" aria-expanded="false"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#F6C343" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></button>
+      <button class="gSrc rb onph" id="gSrc" type="button" hidden aria-label="Von welchem Gerät ist dieses Foto?" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
       <div class="gSrcTip" id="gSrcTip" role="status" hidden></div>
-      <button class="gArrow" id="gNext" aria-label="Nächster Tag">›</button>
+      <button class="gArrow rb onph" id="gNext" aria-label="Nächster Tag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18"/></svg></button>
     </div>
     <div class="arCard" id="arCard" hidden>
-      <a rel="ar" id="arLink" href="assets/3d/haus.usdz" aria-label="Das ganze Haus in AR auf den Tisch stellen"><img src="assets/3d/haus.webp" alt="Das ganze Haus als 3D-Modell"></a>
+      <a rel="ar" id="arLink" href="assets/3d/haus.usdz" aria-label="Das ganze Haus in AR auf den Tisch stellen"><img src="assets/3d/ar-knopf.svg" alt=""></a>
       <span class="arTx" aria-hidden="true"><b>Das ganze Haus</b><small>In AR auf den Tisch stellen</small></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
     </div>
-    <div class="row gBtns"><button class="ghost" id="gShoot"></button></div>
+    <div class="row gBtns"><button class="ghost" id="gShoot"></button><div class="phSlide" id="gShootSl" hidden><span class="phsTx"><b></b><small></small></span><span class="phsEnd">Kamera</span><span class="phsKnob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><input type="range" min="0" max="100" value="0"></div></div>
   </div>
   <div class="screen list" id="phm" style="display:none"><div class="page">
     <button class="navBack" id="phmBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
@@ -613,9 +690,9 @@ button.wide{width:100%}
         <div class="bvCard" id="bvCard">
           <div class="bvRow" id="bvRow">
             <div class="bvSym"><img src="assets/3d/beutel.svg" alt="Beutelsymbol aus der Anleitung"><span id="bvNum"></span></div>
-            <button type="button" class="bvStepBtn" id="bvMinus" aria-label="Eine Tüte weniger" hidden>−</button>
+            <button type="button" class="bvStepBtn rb" id="bvMinus" aria-label="Eine Tüte weniger" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12H18"/></svg></button>
             <button type="button" class="bvMul" id="bvMul" disabled></button>
-            <button type="button" class="bvStepBtn" id="bvPlus" aria-label="Eine Tüte mehr" hidden>+</button>
+            <button type="button" class="bvStepBtn rb" id="bvPlus" aria-label="Eine Tüte mehr" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6V18M6 12H18"/></svg></button>
           </div>
           <div class="bvMulti" id="bvMulti" role="list" hidden></div>
           <div class="bvTxt" id="bvTxt" role="status"></div>
@@ -880,10 +957,10 @@ button.wide{width:100%}
     </div>
   </div>
   <div id="gBig" style="display:none">
-    <img id="gBigImg" alt="">
-    <button class="fsX" id="gBigClose" type="button" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <button class="gArrow fsArr" id="gBigPrev" type="button" aria-label="Vorheriges Foto">‹</button><button class="gArrow fsArr" id="gBigNext" type="button" aria-label="Nächstes Foto">›</button>
-    <div class="pvPanel"><div id="gBigLbl"></div><div class="row"><button class="ghost" id="gBigRot">↻ Drehen</button><button class="ghost" id="gBigRetake">Neu fotografieren</button></div></div>
+    <div id="gBigStage"><img id="gBigImg" alt=""></div>
+    <button class="fsX rb onph" id="gBigClose" type="button" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7L17 17M17 7L7 17"/></svg></button>
+    <button class="gArrow fsArr rb onph" id="gBigPrev" type="button" aria-label="Vorheriges Foto"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6L9 12L15 18"/></svg></button><button class="gArrow fsArr rb onph" id="gBigNext" type="button" aria-label="Nächstes Foto"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18"/></svg></button>
+    <div class="pvPanel"><div id="gBigLbl"></div><div class="bigRow"><button class="rb big" id="gBigRot" type="button" aria-label="Foto drehen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18.77 10.76A7.2 7.2 0 1 1 10.50 6.18L13.05 5.64M9.86 3.57L13.05 5.64L10.98 8.83"/></svg></button><button class="ghost" id="gBigRetake">Neu fotografieren</button><div class="phSlide ghost" id="gBigSl" hidden><span class="phsTx"><b></b><small></small></span><span class="phsEnd">Kamera</span><span class="phsKnob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><input type="range" min="0" max="100" value="0"></div></div></div>
   </div>
   <div id="player" style="display:none">
     <canvas id="pvCv"></canvas>
@@ -895,7 +972,7 @@ button.wide{width:100%}
         <button class="go" id="pvShare" style="display:none">Video teilen</button>
       </div>
     </div>
-    <button class="fsX" id="pvBack" type="button" aria-label="Zurück zur Galerie"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="fsX rb onph" id="pvBack" type="button" aria-label="Zurück zur Galerie"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7L17 17M17 7L7 17"/></svg></button>
   </div>
   <div id="calUI" style="display:none">
     <div id="calText"></div>
@@ -909,7 +986,7 @@ button.wide{width:100%}
     </div>
   </div>
   <div id="hud">
-    <button class="ghost" id="scanX"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Zurück</button>
+    <button class="ghost" id="scanX"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7L17 17M17 7L7 17"/></svg>Zurück</button>
     <div id="hint" role="status">Kamera auf den Aufkleber der Kiste halten</div>
     <div class="scanCard" id="scanHelp" role="dialog" aria-label="Kiste noch nicht gefunden" hidden>
       <div class="day">NOCH NICHT GEFUNDEN</div>
@@ -956,9 +1033,9 @@ button.wide{width:100%}
   <div id="vLoad">Anleitung wird geladen …</div>
   <div id="vBar">
     <span id="vPage"></span>
-    <button id="vMinus" aria-label="Verkleinern">−</button>
-    <button id="vPlus" aria-label="Vergrößern">+</button>
-    <button id="vClose" aria-label="Anleitung schließen">×</button>
+    <button class="rb" id="vMinus" aria-label="Verkleinern"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12H18"/></svg></button>
+    <button class="rb" id="vPlus" aria-label="Vergrößern"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6V18M6 12H18"/></svg></button>
+    <button class="rb" id="vClose" aria-label="Anleitung schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7L17 17M17 7L7 17"/></svg></button>
   </div>
 </div>
 <script src="lib/schneemann_modell.js"></script>
@@ -1148,7 +1225,13 @@ function doCloseViewer(){ const V=$('viewer'); if(!V.classList.contains('open'))
 function closeViewer(){ if(history.state&&history.state.akViewer){ history.back(); } else doCloseViewer(); }
 addEventListener('popstate',()=>doCloseViewer());
 $('vClose').onclick=e=>{ e.stopPropagation(); closeViewer(); };
-$('vScroll').addEventListener('click',toggleBar);
+// 3.10: Doppeltippen vergrößert an der angetippten Stelle (2-fach) und wieder zurück; einmal tippen blendet die Leiste ein/aus
+(()=>{ let last=0,lx=0,ly=0,t=0; $('vScroll').addEventListener('click',e=>{ const now=Date.now();
+  if(now-last<320&&Math.hypot(e.clientX-lx,e.clientY-ly)<40){ clearTimeout(t); last=0; zoomAt(vZoom===1?2:1,e.clientX,e.clientY); return; }
+  last=now; lx=e.clientX; ly=e.clientY; clearTimeout(t); t=setTimeout(toggleBar,320); }); })();
+function zoomAt(z,cx,cy){ const S=$('vScroll'), r=S.getBoundingClientRect(), ox=cx-r.left, oy=cy-r.top, px=S.scrollLeft+ox, py=S.scrollTop+oy, k=z/vZoom; if(z===vZoom) return;
+  vZoom=z; vToken++; S.querySelectorAll('.pw').forEach(freePage); layoutPages(); S.scrollLeft=px*k-ox; S.scrollTop=py*k-oy;
+  if(vObs){ S.querySelectorAll('.pw').forEach(p=>{vObs.unobserve(p);vObs.observe(p);}); } }
 $('vScroll').addEventListener('scroll',()=>updatePageNo(),{passive:true});
 function setZoom(dir){ const S=$('vScroll'); let i=ZOOMS.indexOf(vZoom)+dir; i=Math.max(0,Math.min(ZOOMS.length-1,i)); if(ZOOMS[i]===vZoom) return;
   const fy=S.scrollTop/Math.max(1,S.scrollHeight), fx=(S.scrollLeft+S.clientWidth/2)/Math.max(1,S.scrollWidth);
@@ -1198,6 +1281,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.10','19.12.2026',['Galerie: Auf einem Gerät, das meist nicht fotografiert, ist „Heute fotografieren“ jetzt ein Schieberegler mit Schloss – wie auf der Heute-Karte; ebenso „Neu fotografieren“ in der Großansicht','Knöpfe in drei Größen für die ganze App: groß (64) für die Schritte des Tages, das Tagesfoto und alle Regler – mit weißem Rahmen –, mittel (52) für Nebenaktionen, klein (44) für Zurück, Umschalter und Pfeile; in einer Reihe sind alle gleich groß','Neue Symbole für Blättern, −, +, ×, Drehen und AR; runde Symbolknöpfe sehen aus wie der Knopf im Regler','„Das ganze Haus“ ist ein Knopf wie der Foto-Regler, mit neuem Symbol','Galerie quer: Tagesfoto links, Sequenz rechts, darunter Foto-Regler und AR-Knopf','Großansicht: Foto mittig über der Leiste; mit zwei Fingern oder Doppeltippen vergrößern, gezoomt füllt das Foto den Bildschirm','Anleitung: Doppeltippen vergrößert an der Stelle und wieder zurück']],
  ['3.9.1','18.12.2026',['Heute-Karte: Die Überschrift zeigt den Stand des Tages – „Beutel 17 bauen“, „Beutel 17 ist gebaut! Weiter mit dem Foto“, am Doppeltag „Tag 16 ist fertig! Weiter mit Beutel 17“','Startseite gleicht sich nach dem Öffnen 5 Minuten lang jede Minute ab, danach bei jeder Aktion – so kommt „gebaut“ vom anderen Gerät schneller an','Vorbereitung: Nach „Vorbereitung abgeschlossen“ steht unter allen Tüten „liegt schon drin“; die Ansicht wechselt sofort','Hinweis „keine Sticker …“ steht mittig in der Box','Neue Regel: Text in Boxen, Chips und Reglern nimmt höchstens 80 % der Breite ein, sonst ausgewogen zweizeilig']],
  ['3.9','17.12.2026',['Neu: Tag nicht geschafft? In der Wichtelwerkstatt unter „Nächsten Tag vorbereiten“ steht dann oben „Noch nicht gebaut“ mit „Auf morgen verschieben“','Danach zeigt die Vorbereitung die Kiste für morgen: der verschobene Beutel liegt schon drin, der nächste kommt dazu; zurücknehmen per Regler','Am nächsten Tag ein Scan für beide Beutel; die Heute-Karte zeigt „Tag 16 + 17“ und führt der Reihe nach durch Bauen und Foto von Tag 16, dann Tag 17','Bleibt noch ein Tag liegen, reihen sich die Tage weiter auf – immer der älteste zuerst; der Abgleich über GitHub nimmt die verschobenen Tage mit']],
  ['3.8.1','12.12.2026',['Fehler behoben: Nach „Bauanleitung“ auf der Scan-Karte liefen Kamerabild und Schneemann hinter Beutel und Teilen weiter – jetzt endet der Scan, der Schnee bleibt','„Zurück“ in der Beutelansicht führt dann zur Startseite, dort geht es mit „Weiter bauen“ weiter','Fehler behoben: Verliert die Kamera den Aufkleber, hing der 3D-Schneemann in der Luft – jetzt blendet er aus und kommt zurück, sobald der Aufkleber wieder im Bild ist']],
@@ -2056,8 +2140,10 @@ function renderDay(){ const list=galList(), r=list[gal.idx];
   const by=r&&r.by, other=!!(by&&by!==myDev().id); $('gSrc').hidden=!other; $('gSrcTip').hidden=true; $('gSrc').setAttribute('aria-expanded','false'); clearTimeout(gSrcT);
   if(other){ const b=document.createElement('b'); b.textContent=devName(by); $('gSrcTip').replaceChildren('Dieses Foto hat ',b,' gemacht.'); }
   $('gPrev').disabled=gal.idx<=0; $('gNext').disabled=gal.idx>=list.length-1; $('gPrev').style.visibility=$('gNext').style.visibility=list.length>1?'':'hidden'; }
-function renderShoot(){ const d=photoTarget(), b=$('gShoot'); if(!d){ b.style.display='none'; return; } b.style.display='';
-  const miss=galMissing(d), today=d===chosenDay(); b.className=miss.length?'go':'ghost'; b.textContent=today?(miss.length?'Heute fotografieren':'Heute neu fotografieren'):(miss.length?`Tag ${d} fotografieren`:`Tag ${d} neu fotografieren`); }
+function renderShoot(){ const d=photoTarget(), b=$('gShoot'), sl=$('gShootSl'); if(!d){ b.style.display='none'; sl.hidden=true; return; }
+  const miss=galMissing(d), today=d===chosenDay(); b.className=miss.length?'go':'ghost'; b.textContent=today?(miss.length?'Heute fotografieren':'Heute neu fotografieren'):(miss.length?`Tag ${d} fotografieren`:`Tag ${d} neu fotografieren`);
+  const lock=lockedPhoto(); b.style.display=lock?'none':''; sl.hidden=!lock; /* 3.10: nicht führendes Gerät → Schloss-Regler */
+  if(lock) gShootLS.show(b.textContent,`Fotos macht meist ${devName(leadId())}`,!miss.length); }
 function galStep(k){ const n=galList().length; const i=Math.max(0,Math.min(n-1,gal.idx+k)); if(i!==gal.idx){ gal.idx=i; renderDay(); } }
 let gSrcT=0; // 3.7: Kamera-Symbol antippen → kurz zeigen, welches Gerät das Foto gemacht hat
 $('gSrc').onclick=()=>{ const t=$('gSrcTip'), on=t.hidden; t.hidden=!on; $('gSrc').setAttribute('aria-expanded',on?'true':'false'); clearTimeout(gSrcT); if(on) gSrcT=setTimeout(()=>{ t.hidden=true; $('gSrc').setAttribute('aria-expanded','false'); },3000); };
@@ -2074,6 +2160,7 @@ function zoomClose(el,to){ const done=()=>{ el.style.display='none'; }; if(reduc
   return el.animate(zoomFrames(to).reverse(),{duration:260,easing:'cubic-bezier(.4,0,.6,1)'}).finished.catch(()=>{}).then(done); }
 $('gSeq').onclick=()=>{ unlockAudio(); if(galList().length) openPlayer('',gal.side,$('gSeq')); };
 $('gShoot').onclick=()=>{ const d=photoTarget(); if(!d) return; startShotsSafe(d,shotSteps(d,galMissing(d))); };
+const gShootLS=lockSlide($('gShootSl'),()=>$('gShoot').onclick()), gBigLS=lockSlide($('gBigSl'),()=>$('gBigRetake').onclick());
 $('gBack').onclick=()=>{ setUrl('seqUrl',$('gSeqImg'),null); setUrl('dayUrl',$('gDayImg'),null); showScreen('start'); renderToday(); };
 (()=>{ const el=$('gDay'); let p=null;
   el.addEventListener('pointerdown',e=>{ p={x:e.clientX,y:e.clientY}; });
@@ -2082,18 +2169,48 @@ $('gBack').onclick=()=>{ setUrl('seqUrl',$('gSeqImg'),null); setUrl('dayUrl',$('
   el.addEventListener('pointercancel',()=>{ p=null; }); })();
 function bigFill(){ const list=galList(), r=list[gal.idx]; if(!r) return false; $('gBigImg').src=gal.dayUrl; $('gBigLbl').textContent=dayLabel(r,list.length,true);
   $('gBigRetake').textContent=r.kind==='rund'?'Finale neu fotografieren':'Neu fotografieren'; $('gBigPrev').disabled=gal.idx<=0; $('gBigNext').disabled=gal.idx>=list.length-1;
-  $('gBigPrev').style.visibility=$('gBigNext').style.visibility=list.length>1?'':'hidden'; return true; }
-function openBig(){ if(bigFill()) zoomOpen($('gBig'),$('gDay')); }
+  $('gBigPrev').style.visibility=$('gBigNext').style.visibility=list.length>1?'':'hidden';
+  const lock=lockedPhoto(); $('gBigRetake').hidden=lock; $('gBigSl').hidden=!lock; if(lock) gBigLS.show($('gBigRetake').textContent,`Fotos macht meist ${devName(leadId())}`,true); /* 3.10 */
+  bigZ.reset(); return true; }
+function openBig(){ if(!bigFill()) return; $('gBig').style.display='block'; bigSize(); zoomOpen($('gBig'),$('gDay')); }
+// 3.10: Großansicht – Leiste unten, Foto mittig im freien Raum darüber (Variante A)
+let bigB={L:0,T:0,S:0};
+function bigSize(){ const G=$('gBig'); if(G.style.display==='none') return; const vw=innerWidth, pan=G.querySelector('.pvPanel').getBoundingClientRect(), x=$('gBigClose').getBoundingClientRect();
+  const top=Math.max(0,x.top-4), bot=pan.top-12, S=Math.max(120,Math.min(vw,bot-top)), T=top+Math.max(0,(bot-top-S)/2), L=(vw-S)/2;
+  bigB={L,T,S}; const im=$('gBigImg'); im.style.left=L+'px'; im.style.top=T+'px'; G.style.setProperty('--bs',S+'px'); G.style.setProperty('--bmid',(T+S/2-22)+'px'); bigZ.reset(); }
+addEventListener('resize',()=>bigSize());
 // 3.5: in der Großansicht mit Pfeilen oder Wischen zwischen den Fotos wechseln
-function bigStep(k){ const i=gal.idx; galStep(k); if(gal.idx===i) return; bigFill(); const im=$('gBigImg'); if(im.animate&&!reduceMotion()) im.animate([{opacity:.3,transform:`translateX(calc(-50% + ${k*40}px))`},{opacity:1,transform:'translateX(-50%)'}],{duration:260,easing:'ease-out'}); }
+function bigStep(k){ const i=gal.idx; galStep(k); if(gal.idx===i) return; bigFill(); const im=$('gBigImg'); if(im.animate&&!reduceMotion()) im.animate([{opacity:.3,transform:`translateX(${k*40}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'}); }
 $('gBigPrev').onclick=()=>bigStep(-1); $('gBigNext').onclick=()=>bigStep(1);
-(()=>{ const el=$('gBigImg'); let p=null; el.style.touchAction='pan-y';
-  el.addEventListener('pointerdown',e=>{ p={x:e.clientX,y:e.clientY}; });
-  el.addEventListener('pointerup',e=>{ if(!p) return; const dx=e.clientX-p.x, dy=e.clientY-p.y; p=null; if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)) bigStep(dx<0?1:-1); });
-  el.addEventListener('pointercancel',()=>{ p=null; }); })();
+// 3.10: Zoomen wie in der Fotos-App – zwei Finger (bis 3-fach), Doppeltippen 2-fach / zurück, gezoomt verschiebt ein Finger;
+//       Wischen blättert nur bei normaler Größe; einmal tippen blendet Leiste, Pfeile und X ein/aus; gezoomt nutzt das Foto den ganzen Bildschirm
+const bigZ=(()=>{ const st=$('gBigStage'), im=$('gBigImg'), G=$('gBig'), pts=new Map(); let z={s:1,tx:0,ty:0}, pinch=null, one=null, lastTap=0, lastXY=null, tapT=0;
+  const ui=on=>G.classList.toggle('ui-off',!on);
+  const apply=snap=>{ im.classList.toggle('snap',!!snap); im.style.transform=z.s===1&&!z.tx&&!z.ty?'':`translate(${z.tx}px,${z.ty}px) scale(${z.s})`; };
+  const axis=(t,P,W,V)=>W<=V?Math.min(V-W-P,Math.max(-P,t)):Math.min(-P,Math.max(V-W-P,t));
+  function fix(){ if(z.s<=1.001){ z={s:1,tx:0,ty:0}; return; } z.s=Math.min(3,z.s); const W=bigB.S*z.s; z.tx=axis(z.tx,bigB.L,W,innerWidth); z.ty=axis(z.ty,bigB.T,W,innerHeight); }
+  function zoomAt(s,cx,cy){ const lx=(cx-bigB.L-z.tx)/z.s, ly=(cy-bigB.T-z.ty)/z.s; z.s=s; z.tx=cx-bigB.L-lx*s; z.ty=cy-bigB.T-ly*s; fix(); apply(true); ui(z.s===1); }
+  const mid=()=>{ const a=[...pts.values()]; return {x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}; };
+  st.addEventListener('pointerdown',e=>{ try{ st.setPointerCapture(e.pointerId); }catch(_){} pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){ const m=mid(); pinch={d0:Math.max(20,m.d),s0:z.s,lx:(m.x-bigB.L-z.tx)/z.s,ly:(m.y-bigB.T-z.ty)/z.s}; one=null; ui(false); }
+    else if(pts.size===1) one={x:e.clientX,y:e.clientY,t:Date.now(),tx:z.tx,ty:z.ty,moved:false}; });
+  st.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)) return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch&&pts.size>=2){ const m=mid(), s=Math.max(.7,Math.min(4,pinch.s0*m.d/pinch.d0)); z.s=s; z.tx=m.x-bigB.L-pinch.lx*s; z.ty=m.y-bigB.T-pinch.ly*s; apply(false); return; }
+    if(one){ const dx=e.clientX-one.x, dy=e.clientY-one.y; if(Math.hypot(dx,dy)>10) one.moved=true; if(z.s>1){ z.tx=one.tx+dx; z.ty=one.ty+dy; apply(false); } } });
+  function end(e){ if(!pts.has(e.pointerId)) return; const p=pts.get(e.pointerId); pts.delete(e.pointerId);
+    if(pinch){ if(pts.size<2){ pinch=null; fix(); apply(true); ui(z.s===1); const r=[...pts.values()][0]; one=r?{x:r.x,y:r.y,t:0,tx:z.tx,ty:z.ty,moved:true}:null; } return; }
+    if(!one) return; const o=one; one=null; const dx=p.x-o.x, dy=p.y-o.y;
+    if(z.s>1&&o.moved){ fix(); apply(true); return; }
+    if(z.s===1&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){ bigStep(dx<0?1:-1); return; }
+    if(o.moved||e.type==='pointercancel') return;
+    const now=Date.now();
+    if(now-lastTap<320&&lastXY&&Math.hypot(p.x-lastXY.x,p.y-lastXY.y)<40){ clearTimeout(tapT); lastTap=0; if(z.s>1){ z={s:1,tx:0,ty:0}; apply(true); ui(true); } else zoomAt(2,p.x,p.y); return; }
+    lastTap=now; lastXY={x:p.x,y:p.y}; clearTimeout(tapT); tapT=setTimeout(()=>ui(G.classList.contains('ui-off')),320); }
+  st.addEventListener('pointerup',end); st.addEventListener('pointercancel',end);
+  return { reset(){ pts.clear(); pinch=null; one=null; z={s:1,tx:0,ty:0}; apply(false); ui(true); }, get s(){ return z.s; } }; })();
 $('gBigRot').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; const b=$('gBigRot'); b.disabled=true;
   try{ const nb=await rotBlob(r.blob,270), u8=new Uint8Array(await nb.arrayBuffer()); const rec={...r,blob:new Blob([withExif(u8,phDesc(r),exifDate(r.ts))],{type:'image/jpeg'})};
-    await phPut(rec); gal.all=await phAll(); renderSeq(); renderDay(); $('gBigImg').src=gal.dayUrl; }catch(e){} b.disabled=false; };
+    await phPut(rec); gal.all=await phAll(); renderSeq(); renderDay(); $('gBigImg').src=gal.dayUrl; bigZ.reset(); }catch(e){} b.disabled=false; };
 $('gBigClose').onclick=()=>{ zoomClose($('gBig'),$('gDay')); };
 $('gBigRetake').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; if(await startShotsSafe(r.day,[r.kind])) $('gBig').style.display='none'; };
 $('progBtn').onclick=()=>{ unlockAudio(); openGallery(); };
@@ -2274,7 +2391,7 @@ function showReqEdit(id,msg){ const r=id?getReqs().find(x=>x.id===id):null; RQ.e
 function showReqList(msg){ RQ.edit=null; $('reqEdit').hidden=true; $('reqList').hidden=false; const list=getReqs().slice().reverse(), rem=remoteIds();
   const item=r=>'<div class="reqitem"><button class="reqtxt" data-req="'+escH(r.id)+'"><span class="tx">'+escH(r.t)+'</span>'+(r.n?'<span class="rn">'+escH(r.n)+'</span>':'')+
     '<span class="dt"><b class="chip st-'+escH(r.s||'neu')+'">'+escH(stLabel(r))+'</b>'+(rem.has(r.id)?'':'<b class="chip local">Nur hier</b>')+fullDate(r.c)+(r.u?' · geändert '+fullDate(r.u):'')+'</span></button>'+
-    '<button class="del" data-reqdel="'+escH(r.id)+'" aria-label="Request löschen">×</button></div>';
+    '<button class="del rb" data-reqdel="'+escH(r.id)+'" aria-label="Request löschen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7L17 17M17 7L7 17"/></svg></button></div>';
   const groups=[['neu','NEU'],['geplant','GEPLANT'],['umgesetzt','UMGESETZT'],['geparkt','GEPARKT']];
   $('reqItems').innerHTML=list.length?groups.map(([k,t])=>{ const g=list.filter(r=>(ST[r.s]?r.s:'neu')===k); return g.length?'<div class="grp"><div class="gh">'+t+' · '+g.length+'</div><div class="lcard">'+g.map(item).join('')+'</div></div>':''; }).join(''):'<div class="lcard"><div class="reqempty">Noch keine Requests abgegeben.</div></div>';
   $('reqMsg').textContent=msg||(list.length?'Antippen zum Bearbeiten.':''); renderSync(); }
@@ -2478,6 +2595,25 @@ function phsRelease(force){ if(phsBusy) return; const v=+$('phsRange').value;
   else if(!force) phsSet(0,true); }
 ['pointerup','touchend','mouseup','pointercancel','change'].forEach(ev=>$('phsRange').addEventListener(ev,()=>phsRelease(false)));
 $('phsRange').addEventListener('keyup',()=>phsRelease(true));
+// 3.10: Schloss-Regler auch in der Galerie und in der Großansicht (nicht führendes Gerät); .ghost = hell durchsichtige Variante
+function lockSlide(el,go){ const R=el.querySelector('input'), K=el.querySelector('.phsKnob'), T=el.querySelector('.phsTx'), E=el.querySelector('.phsEnd'); let busy=false;
+  const GH=[255,255,255,.13], NV=[11,28,54];
+  const col=v=>{ if(!el.classList.contains('ghost')) return phsColor(v);
+    if(v<=42){ const t=psSs(v/42), c=[0,1,2].map(i=>Math.round(GH[i]+(PS_N[i]-GH[i])*t)); return `rgba(${c.join(',')},${(GH[3]+(1-GH[3])*t).toFixed(3)})`; }
+    return v<=50?psLerp(PS_N,PS_N,0):psLerp(PS_N,PS_G,psSs((v-50)/40)); };
+  const knobCol=v=>{ if(!el.classList.contains('ghost')) return phsColor(v); return v<=42?psLerp(NV,PS_N,psSs(v/42)):col(v); };
+  function set(v,snap){ const f=(v/100).toFixed(4); el.classList.toggle('snap',!!snap); el.style.background=v<=0?'':col(v); K.style.color=v<=0?'':knobCol(v);
+    K.style.left=`calc(4px + (100% - 64px) * ${f})`; T.style.opacity=1-psSs(v/38); E.style.opacity=psSs((v-50)/25); E.style.width=`calc((100% - 64px) * ${f} + 4px)`;
+    const ic=v<45?0:v<85?1:2; K.querySelectorAll('svg').forEach((g,i)=>{ g.style.display=i===ic?'':'none'; }); R.value=v; }
+  function release(force){ if(busy) return; const v=+R.value;
+    if(v>=95){ busy=true; set(100,true); E.textContent='Kamera öffnet …'; go(); setTimeout(()=>{ busy=false; E.textContent='Kamera'; set(0,false); },1500); }
+    else if(!force) set(0,true); }
+  R.addEventListener('input',()=>{ if(!busy) set(+R.value,false); });
+  ['pointerup','touchend','mouseup','pointercancel','change'].forEach(ev=>R.addEventListener(ev,()=>release(false)));
+  R.addEventListener('keyup',()=>release(true));
+  return { show(title,who,ghost){ el.querySelector('.phsTx b').textContent=title; el.querySelector('.phsTx small').textContent=who; el.classList.toggle('ghost',!!ghost);
+      R.setAttribute('aria-label',`${title}: Regler nach rechts schieben, um die Kamera zu öffnen`); if(!busy) set(0,false); } }; }
+const lockedPhoto=()=>{ const lead=leadId(); return !!lead&&lead!==myDev().id; };
 function updateCardStk(){} // 3.0: Sticker-Ansicht wandert in den Request Beutelzuordnung
 // Einstellungen: bedruckte Steine, Tüten je Beutel
 // 3.8 Heiligabend-Satz des 3D-Schneemanns (1–4, Standard 1), mit GitHub abgeglichen (SKEYS.eve)

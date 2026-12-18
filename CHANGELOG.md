@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| [3.10](TREE) | Galerie-Regler, Knopfstaffel, Symbole, Galerie quer, Zoomen | COMMITROW |
 | [3.9.1](https://github.com/Lazo7/adventskiste/tree/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) | Live-Überschrift, Abgleich, Chips, 80-%-Regel | [`c3695a4`](https://github.com/Lazo7/adventskiste/commit/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) |
 | [3.9](https://github.com/Lazo7/adventskiste/tree/2613516a675549ee6e855a93a6db6c0c5ddd6a82) | Tag nicht geschafft: auf morgen verschieben, Doppeltag | [`2613516`](https://github.com/Lazo7/adventskiste/commit/2613516a675549ee6e855a93a6db6c0c5ddd6a82) |
 | [3.8](https://github.com/Lazo7/adventskiste/tree/b31c777b5ccf3cd9c1ee693273afb3a51120165c) | 3D-Schneemann aus Steinen mit Stimme, Heiligabend-Satz | [`b31c777`](https://github.com/Lazo7/adventskiste/commit/b31c777b5ccf3cd9c1ee693273afb3a51120165c) |
@@ -54,6 +55,23 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-19
+
+### Version 3.10 – Galerie-Regler, Knopfstaffel, Symbole, Galerie quer, Zoomen
+<sub>Commit COMMIT</sub>
+
+Anlass: Lazos Meldung vom 18.12. abends – auf dem nicht führenden Gerät ist der Foto-Knopf in der Galerie nicht mit dem Schloss gesperrt. In der Abstimmung (18./19.12., einzeln) zur Nebenversion erweitert. Request `mxs1gal310lk`. Mockup „Adventskiste – Design 3.10 (Entwurf)“, Freigabe 19.12. („ready to code“).
+
+- **Galerie-Regler:** Auf einem Gerät, das nicht führend fotografiert, sind „Heute/Tag N (neu) fotografieren“ und „Neu fotografieren“ in der Großansicht Schieberegler mit Schloss – rot mit Ring, wenn ein Foto fehlt, sonst hell durchsichtig; Rot bzw. Durchsichtig → Grau → Grün wie auf der Heute-Karte.
+- **Knopfstaffel für die ganze App:** Groß 64 px mit weißem 3-px-Rahmen (Schritte des Tages, Tagesfoto, alle Regler; rote Hauptaktion leuchtet zusätzlich), Mittel 52 px (Nebenaktionen, Rückfragen), Klein 44 px (Zurück, Umschalter Vorne/Hinten, Pfeile, Listenknöpfe). Stufe nach Funktion, nicht nach Farbe. **Reihenregel:** Stehen Knöpfe in einer Reihe, gilt für alle die höchste Stufe (Einführung, Namensdialog, Großansicht, Fotoaufnahme).
+- **Symbole:** ‹ › − + × und Drehen sind gezeichnete Symbole (Linie 2,4, runde Enden, mittig auf der Knopfmitte) statt Schriftzeichen; Drehen mit Pfeil oben und Spitze im Spalt.
+- **Runde Symbolknöpfe** sehen aus wie der Knopf im Regler: Rahmen 4 px, weißer Kreis, Symbol Nachtblau (Galerie-Pfeile, Kamera-Symbol, Schließen, Tüten −/+, Leiste der Anleitung, Request löschen).
+- **AR-Knopf:** „Das ganze Haus“ ist eine Kapsel wie der Foto-Regler (64 px, weißer Rahmen) mit neuem Symbol: Haus isometrisch auf einer Fläche (`assets/3d/ar-knopf.svg`).
+- **Galerie quer:** oben Zurück · Galerie · Vorne/Hinten in einer Zeile, darunter Tagesfoto links und Sequenz rechts, darunter Foto-Regler und AR-Knopf. iPad: Tagesfoto quadratisch (bis 624 px); iPhone quer: zwei gleich breite Spalten, das Tagesfoto oben/unten angeschnitten.
+- **Großansicht:** Leiste unten, Foto mittig im freien Raum darüber; Drehen als runder Knopf links, der Regler bzw. „Neu fotografieren“ füllt den Rest. Zwei Finger zoomen an der Stelle (bis 3-fach), Doppeltippen vergrößert 2-fach und wieder zurück, gezoomt verschiebt ein Finger das Bild und das Foto nutzt den ganzen Bildschirm (Leiste, Pfeile und X blenden aus); einmal tippen blendet sie ein/aus; Wischen blättert nur bei normaler Größe.
+- **Anleitung:** Doppeltippen vergrößert an der angetippten Stelle und wieder zurück (Pinchen und Tippen für die Leiste wie bisher).
+- Getestet lokal in Chrome (iPhone hoch und quer, iPad hoch und quer) mit eingespielten Fotos und simuliertem nicht führendem Gerät: Galerie-Regler, Großansicht mit Doppeltippen, Pinchen (Touch-Ereignisse), einmal Tippen, Wischen, Anleitung mit Doppeltippen und Leiste, Einführung, Rückfrage, Namensdialog, Beutelansicht; keine Skriptfehler. Offline-Cache v37. Nicht prüfbar: echtes iPhone/iPad (Gesten in Safari, AR Quick Look mit neuem Knopfbild), echte Kamera.
 
 ## 2026-12-18
 

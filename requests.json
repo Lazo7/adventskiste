@@ -204,6 +204,15 @@
    "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot: „Vorbereitung abgeschlossen“ im Regler steht fest zweizeilig (<br>), obwohl quer viel Platz ist. Vorschlag: einzeilig, solange der Text höchstens 80 % des freien Platzes braucht, sonst ausgewogen zweizeilig (CSS max-width 80 % + text-wrap: balance). Umfang noch abstimmen (nur Regler oder alle Knöpfe, Chips, Karten). Versionsvorschlag 3.9.1. 17.12. präzisiert: gemeint ist zunächst nur der Anzeigebereich Sticker/bedruckte Steine. Mockup „Adventskiste – 80-%-Regel 3.9.1 (Entwurf)“ mit und ohne Regel; danach entscheidet Lazo, ob weitere Bereiche dazukommen. 18.12.: Lazo – gilt für alle Bereiche (Hinweis Sticker-Bereich, Satz in der Beutelbox, Chips, Schieberegler) und wird in die Designrichtlinie übernommen. Umgesetzt in 3.9.1 (18.12.).",
    "v": "3.9.1",
    "sm": "2026-12-17T23:45:00.000Z"
+  },
+  {
+   "id": "mxs1gal310lk",
+   "t": "Auf dem nicht führenden Gerät ist der Foto-Knopf in der Galerie nicht mit dem Schloss gesperrt.",
+   "c": "2026-12-18T21:00:00.000Z",
+   "s": "umgesetzt",
+   "n": "Bugfix-Meldung von Lazo am 18.12. abends. Befund: Der Schloss-Regler (3.7) hing nur an der Heute-Karte; Galerie-Knopf und „Neu fotografieren“ in der Großansicht prüften das führende Gerät nicht. In der Abstimmung (18./19.12., Mockup „Adventskiste – Design 3.10 (Entwurf)“) erweitert um Knopfstaffel 64/52/44 mit Reihenregel und weißem Rahmen für Groß, neue Symbole, eine Form für runde Symbolknöpfe, neuen AR-Knopf, Galerie quer (Variante B), Großansicht mittig mit Zoomen und Doppeltippen in der Anleitung. Umgesetzt in 3.10 (19.12.).",
+   "v": "3.10",
+   "sm": "2026-12-19T00:30:00.000Z"
   }
  ]
 }

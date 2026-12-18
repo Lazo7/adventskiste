@@ -26,6 +26,8 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | Einführung | Beim ersten Start sechs Karten mit Einrichtung der PIN; wieder aufrufbar in den Einstellungen. |
 | Sync mit GitHub | Ein Schlüssel für Requests und Einstellungen (Wichtelwerkstatt → „Sync mit GitHub“). Abgeglichen werden Tageswechsel, bedruckte Steine, Beutelanzahl, QR-Format, „Vorbereitung bestätigt“, Einmessung, „heute schon gescannt“, ab 3.9 die verschobenen Tage (`late`) und die PIN über [`settings.json`](settings.json); die neueste Änderung gewinnt. Geräte ohne Schlüssel lesen nur und zeigen „Nur hier“ für lokale Änderungen. Abgleich beim Start, beim Zurückkehren in die App, ab 3.9.1 in den ersten 5 Minuten auf der Startseite jede Minute, beim Öffnen der Einstellungen, nach jeder Änderung, vor dem Scan und mit „Jetzt abgleichen“. Einführung, eigene Musik und Fotos bleiben auf dem Gerät. |
 | Navigation | „Zurück“ oben links auf jeder Unterseite, dazu Wischen vom linken Rand nach rechts (in der installierten App). Auf dem iPad stehen Listen mittig mit höchstens 560 px Breite. |
+| Knöpfe und Symbole (ab 3.10) | Drei Größen für die ganze App: groß 64 px mit weißem Rahmen (Schritte des Tages, Tagesfoto, alle Schieberegler), mittel 52 px (Nebenaktionen, Rückfragen), klein 44 px (Zurück, Umschalter, Pfeile, Listenknöpfe). Stehen Knöpfe in einer Reihe, gilt für alle die größte Stufe. Symbole (Blättern, −, +, ×, Drehen, AR) sind gezeichnet und sitzen mittig; runde Symbolknöpfe sehen aus wie der Knopf im Regler (weißer Kreis, Rahmen, Symbol dunkel). |
+| Galerie (ab 3.10) | Auf einem Gerät, das nicht führend fotografiert, sind „Heute fotografieren“ und „Neu fotografieren“ (Großansicht) Schieberegler mit Schloss. Quer: Tagesfoto links, Sequenz rechts, darunter Foto-Regler und AR-Knopf („Das ganze Haus“, Kapsel wie der Regler); iPhone quer mit zwei gleich breiten Spalten. Großansicht: Foto mittig über der Leiste, mit zwei Fingern oder Doppeltippen vergrößern (bis 3-fach), gezoomt füllt das Foto den Bildschirm, einmal tippen blendet Leiste und Knöpfe ein/aus. In der Anleitung vergrößert Doppeltippen an der Stelle und wieder zurück. |
 | Version | Unten auf der Startseite; Tipp darauf öffnet „Versionen“ mit Änderungsverlauf und Requests. Schema Haupt.Neben.Korrektur, siehe [CHANGELOG](CHANGELOG.md#versionierung). |
 | Installierbar | Als App auf dem Home-Bildschirm (iOS: Teilen → „Zum Home-Bildschirm“, Android: „App installieren“). |
 
@@ -130,7 +132,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.9.1**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.10**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 
