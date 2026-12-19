@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| [3.11.1](TREE_LINK) | Battleplan-Theme nachgebessert, iPhone quer Startseite | COMMIT_LINK |
+| [3.11.1](https://github.com/Lazo7/adventskiste/tree/f55463e4b78debbc0acc9b5a9c4a1ae9564c9f6d) | Battleplan-Theme nachgebessert, iPhone quer Startseite | [`f55463e`](https://github.com/Lazo7/adventskiste/commit/f55463e4b78debbc0acc9b5a9c4a1ae9564c9f6d) |
 | [3.11](https://github.com/Lazo7/adventskiste/tree/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) | Themes, Battleplan-Theme (Wachsmal, Kinderhandschrift) | [`164df6f`](https://github.com/Lazo7/adventskiste/commit/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) |
 | [3.10](https://github.com/Lazo7/adventskiste/tree/2ac508102fee1ee1b134598b61587267ee3c7b31) | Galerie-Regler, Knopfstaffel, Symbole, Galerie quer, Zoomen | [`2ac5081`](https://github.com/Lazo7/adventskiste/commit/2ac508102fee1ee1b134598b61587267ee3c7b31) |
 | [3.9.1](https://github.com/Lazo7/adventskiste/tree/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) | Live-Überschrift, Abgleich, Chips, 80-%-Regel | [`c3695a4`](https://github.com/Lazo7/adventskiste/commit/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) |
@@ -61,7 +61,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-19
 
 ### Version 3.11.1 – Battleplan-Theme nachgebessert
-<sub>Commit COMMIT_LINK</sub>
+<sub>Commit [`f55463e`](https://github.com/Lazo7/adventskiste/commit/f55463e4b78debbc0acc9b5a9c4a1ae9564c9f6d)</sub>
 
 Anlass: Lazos Screenshots vom 19.12. abends (iPad Galerie quer, iPhone Einstellungen). Punkte einzeln entschieden. Request `mxs3bp311fix`.
 
