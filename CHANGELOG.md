@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| [3.11](TREE_LINK) | Themes, Battleplan-Theme (Wachsmal, Kinderhandschrift) | COMMIT_LINK |
+| [3.11](https://github.com/Lazo7/adventskiste/tree/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) | Themes, Battleplan-Theme (Wachsmal, Kinderhandschrift) | [`164df6f`](https://github.com/Lazo7/adventskiste/commit/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) |
 | [3.10](https://github.com/Lazo7/adventskiste/tree/2ac508102fee1ee1b134598b61587267ee3c7b31) | Galerie-Regler, Knopfstaffel, Symbole, Galerie quer, Zoomen | [`2ac5081`](https://github.com/Lazo7/adventskiste/commit/2ac508102fee1ee1b134598b61587267ee3c7b31) |
 | [3.9.1](https://github.com/Lazo7/adventskiste/tree/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) | Live-Überschrift, Abgleich, Chips, 80-%-Regel | [`c3695a4`](https://github.com/Lazo7/adventskiste/commit/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) |
 | [3.9](https://github.com/Lazo7/adventskiste/tree/2613516a675549ee6e855a93a6db6c0c5ddd6a82) | Tag nicht geschafft: auf morgen verschieben, Doppeltag | [`2613516`](https://github.com/Lazo7/adventskiste/commit/2613516a675549ee6e855a93a6db6c0c5ddd6a82) |
@@ -60,7 +60,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-19
 
 ### Version 3.11 – Themes, erstes Theme „Battleplan“
-<sub>Commit COMMIT_LINK</sub>
+<sub>Commit [`164df6f`](https://github.com/Lazo7/adventskiste/commit/164df6fca4ffd4c069698e5ffd17300e9bf2f6af)</sub>
 
 Anlass: Lazos Wunsch vom 19.12. – heute ist Beutel 19 dran, Kevins Schlachtplan auf dem Dachboden. Die App bekommt Themes, das erste im Stil einer Kinderzeichnung mit Wachsmal- bzw. Buntstift. Request `mxs3bp311thm`. Mockup „Adventskiste – Battleplan-Theme 3.11 (Entwurf)“, Freigabe 19.12. („Los“).
 
