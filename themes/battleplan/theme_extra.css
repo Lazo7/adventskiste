@@ -28,7 +28,8 @@ html[data-theme="battleplan"].bpk:is(#bpx#bpx,*) :is(.bpS,.bpO)::before{-webkit-
 html[data-theme="battleplan"].bpk:is(#bpx#bpx,*) .bpS.bpSoft::before{-webkit-mask-image:url(korn_soft.png);mask-image:url(korn_soft.png)}
 html[data-theme="battleplan"].bpk:is(#bpx#bpx,*) :is(h1,.ptitle,.kicker,.tcKick,.gh,.bpWink,.scanCard .day,#card .day,.lateCard .kicker,.bvBag .kicker){-webkit-mask:url(korn.png) 0 0/128px repeat;mask:url(korn.png) 0 0/128px repeat}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .lcard{overflow:visible}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) .lcard>*+*::before{background:#33343F2e!important;height:1.5px}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .lcard>*+*::before{background:#33343F2e!important;height:1.5px;right:12px}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .lrow{padding-top:8px;padding-bottom:8px}
 /* Schritte der Heute-Karte: drei gezeichnete Kreise je Zustand */
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .step i{border-color:transparent!important;background:transparent!important;position:relative;isolation:isolate;width:46px;height:46px;font-size:22px}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .step i::before{content:"";position:absolute;inset:-6px;z-index:-1;background:var(--bpsT) center/100% 100% no-repeat}
@@ -46,11 +47,12 @@ html[data-theme="battleplan"]:is(#bpx#bpx,*) .phSlide.ghost{color:#33343F}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpO{isolation:isolate;box-shadow:none!important}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .phsTx b,html[data-theme="battleplan"]:is(#bpx#bpx,*) .psDone{font-size:19px}
 /* Fotorahmen und kleine Elemente ohne gezeichnete Form */
-html[data-theme="battleplan"]:is(#bpx#bpx,*) .gSeq{box-shadow:0 0 0 2.5px #33343F!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) .gDay{box-shadow:0 0 0 2.5px #33343F}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(.gLbl){background:#FCF9F1e6!important;color:#33343F!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(.gSeg button[aria-pressed="true"],.dvSeg button[aria-pressed="true"],.seg button.on){background:#F7D774!important;color:#33343F!important;box-shadow:inset 0 0 0 2px #33343F}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) .gSeg,html[data-theme="battleplan"]:is(#bpx#bpx,*) .dvSeg{box-shadow:inset 0 0 0 2px #33343F66}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(.gSeq,.gDay){box-shadow:none!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpF::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--bpf) center/100% 100% no-repeat}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .gLbl{color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpSeg{position:relative;isolation:isolate;background:transparent!important;box-shadow:none!important;border-color:transparent!important;color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpSeg::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--bps) center/100% 100% no-repeat;opacity:0}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(.bpSeg[aria-pressed="true"],.bpSeg.on)::before{opacity:1}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .lrow input.sw{background:#33343F33;box-shadow:inset 0 0 0 2px #33343F}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .lrow input.sw::after{box-shadow:0 0 0 2px #33343F}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(input,select,textarea){background:#FCF9F1!important;color:#33343F!important;border:2px solid #33343F99!important}

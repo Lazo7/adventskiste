@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| [3.11.1](TREE_LINK) | Battleplan-Theme nachgebessert, iPhone quer Startseite | COMMIT_LINK |
 | [3.11](https://github.com/Lazo7/adventskiste/tree/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) | Themes, Battleplan-Theme (Wachsmal, Kinderhandschrift) | [`164df6f`](https://github.com/Lazo7/adventskiste/commit/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) |
 | [3.10](https://github.com/Lazo7/adventskiste/tree/2ac508102fee1ee1b134598b61587267ee3c7b31) | Galerie-Regler, Knopfstaffel, Symbole, Galerie quer, Zoomen | [`2ac5081`](https://github.com/Lazo7/adventskiste/commit/2ac508102fee1ee1b134598b61587267ee3c7b31) |
 | [3.9.1](https://github.com/Lazo7/adventskiste/tree/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) | Live-Überschrift, Abgleich, Chips, 80-%-Regel | [`c3695a4`](https://github.com/Lazo7/adventskiste/commit/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) |
@@ -58,6 +59,19 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-19
+
+### Version 3.11.1 – Battleplan-Theme nachgebessert
+<sub>Commit COMMIT_LINK</sub>
+
+Anlass: Lazos Screenshots vom 19.12. abends (iPad Galerie quer, iPhone Einstellungen). Punkte einzeln entschieden. Request `mxs3bp311fix`.
+
+- **Listenzeilen:** im Theme 8 px Innenabstand oben und unten; zweizeilige Zeilen stoßen nicht mehr an Trennlinie oder Kartenrand. Trennlinien enden 12 px vor dem rechten Rand.
+- **Formen:** Füllung liegt 3 px innerhalb der Kontur, Schraffur wird an der Form abgeschnitten (clipPath). Nebenweg (Zurück, Werkstatt abschließen) heller und weiter schraffiert, bei Klein nur angedeutet, mit Papier darunter.
+- **Flocken** nur noch hinter Karten und Knöpfen sichtbar (Nebenwege mit Papierfüllung, Kartenkorn dichter).
+- **Galerie:** Vorne/Hinten (auch Rundherum und Geräte-Umschalter) gezeichnet, gewählte Seite gelb; Fotorahmen als Bleistiftkontur über der Fotokante; Schild „Tag · Beutel“ als Papierkarte; Pfeile auf dem Foto mit einfacher Kontur; AR-Karte mit gezeichnetem Kreis (`themes/battleplan/ar-symbol.svg`, Quick Look unverändert).
+- **Statusleiste** im Theme in der mittleren Papierfarbe `#E6E2D2` (den Streifen selbst zeichnet iOS).
+- **iPhone quer (beide Themes):** Die Startseite scrollt, „Einstellungen“ steht unter der Heute-Karte statt darüber.
+- Getestet lokal in Chrome (iPhone hoch und quer, iPad quer), beide Themes; keine Skriptfehler. Offline-Cache v39. Nicht prüfbar: echtes iPhone/iPad, Galerie mit echten Fotos (Schild, Pfeile, AR-Karte in Safari).
 
 ### Version 3.11 – Themes, erstes Theme „Battleplan“
 <sub>Commit [`164df6f`](https://github.com/Lazo7/adventskiste/commit/164df6fca4ffd4c069698e5ffd17300e9bf2f6af)</sub>

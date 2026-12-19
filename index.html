@@ -579,6 +579,8 @@ button.rb:disabled{opacity:.35}
 .bigRow .phsTx b{font-size:15px}.bigRow .phsTx small{font-size:11px}.bigRow .phsTx{left:70px;right:10px}
 @media (prefers-reduced-motion:reduce){#gBig img#gBigImg.snap{transition:none}#gBig .fsX,#gBig .fsArr,#gBig .pvPanel{transition:none}}
 #vScroll{touch-action:manipulation}
+/* 3.11.1: iPhone quer – Startseite scrollt, „Einstellungen“ steht unter der Heute-Karte statt darüber */
+@media (orientation:landscape) and (max-height:520px){#start{justify-content:flex-start;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}#start .startFoot{position:static;margin-top:4px;width:min(100%,460px);flex:none}}
 .bpOnly{display:none!important} /* 3.11: nur im Battleplan-Theme sichtbar (themes/battleplan/theme.css) */
 </style>
 <script>/* 3.11 Theme früh setzen (ohne Aufblitzen): Battleplan gewählt oder automatisch an Tag 19; Feinabgleich später in themeApply() */
@@ -1294,6 +1296,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.11.1','19.12.2026',['Battleplan-Theme nachgebessert: Listenzeilen mit zwei Zeilen haben Luft, Füllung und Schraffur bleiben innerhalb der Kontur, Trennlinien enden vor dem Rand','Nebenwege (Zurück, Abschließen) heller schraffiert, Flocken nur noch hinter Karten und Knöpfen','Vorne/Hinten, Fotorahmen, Schild auf dem Foto und der Kreis der AR-Karte gezeichnet; Pfeile auf dem Foto mit einfacher Kontur','iPhone quer: „Einstellungen“ überdeckt die Heute-Karte nicht mehr (beide Themes)']],
  ['3.11','19.12.2026',['Neu: Themes. Das erste heißt „Battleplan“: die ganze App wie mit Wachsmalstift auf kariertem Papier gezeichnet, mit Kinderhandschrift, krakeligen Knöpfen und blauen Kritzelflocken','Auf der Startseite steht dann „mit BATTLEPLAN“, und die Knöpfe zur Anleitung heißen „Battleplan“','Wichtelwerkstatt → Aussehen → Theme: Automatisch (an Tag 19 Battleplan), Standard oder Battleplan; wird mit GitHub abgeglichen','Kamerabild, Lichterkette, Schneemann und Fotos bleiben wie sie sind']],
  ['3.10','19.12.2026',['Galerie: Auf einem Gerät, das meist nicht fotografiert, ist „Heute fotografieren“ jetzt ein Schieberegler mit Schloss – wie auf der Heute-Karte; ebenso „Neu fotografieren“ in der Großansicht','Knöpfe in drei Größen für die ganze App: groß (64) für die Schritte des Tages, das Tagesfoto und alle Regler – mit weißem Rahmen –, mittel (52) für Nebenaktionen, klein (44) für Zurück, Umschalter und Pfeile; in einer Reihe sind alle gleich groß','Neue Symbole für Blättern, −, +, ×, Drehen und AR; runde Symbolknöpfe sehen aus wie der Knopf im Regler','„Das ganze Haus“ ist ein Knopf wie der Foto-Regler, mit neuem Symbol','Galerie quer: Tagesfoto links, Sequenz rechts, darunter Foto-Regler und AR-Knopf','Großansicht: Foto mittig über der Leiste; mit zwei Fingern oder Doppeltippen vergrößern, gezoomt füllt das Foto den Bildschirm','Anleitung: Doppeltippen vergrößert an der Stelle und wieder zurück']],
  ['3.9.1','18.12.2026',['Heute-Karte: Die Überschrift zeigt den Stand des Tages – „Beutel 17 bauen“, „Beutel 17 ist gebaut! Weiter mit dem Foto“, am Doppeltag „Tag 16 ist fertig! Weiter mit Beutel 17“','Startseite gleicht sich nach dem Öffnen 5 Minuten lang jede Minute ab, danach bei jeder Aktion – so kommt „gebaut“ vom anderen Gerät schneller an','Vorbereitung: Nach „Vorbereitung abgeschlossen“ steht unter allen Tüten „liegt schon drin“; die Ansicht wechselt sofort','Hinweis „keine Sticker …“ steht mittig in der Box','Neue Regel: Text in Boxen, Chips und Reglern nimmt höchstens 80 % der Breite ein, sonst ausgewogen zweizeilig']],
@@ -2654,7 +2657,7 @@ function themeApply(){ const want=bpOn(), H=document.documentElement;
     bpLoad&&bpLoad.then(()=>{ if(bpOn()&&window.BP) BP.start(); });
   } else { H.removeAttribute('data-theme'); if(window.BP) BP.stop(); }
   $('bvGo').textContent=want?'Battleplan':'Zur Anleitung';
-  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=want?'#F4EEDE':'#0B1C36'; }
+  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=want?'#E6E2D2':'#0B1C36'; } /* 3.11.1: Statusleiste in der mittleren Papierfarbe */
 function anlLbl(){ return bpOn()?'Battleplan':'Bauanleitung'; } /* 3.11: im Battleplan-Theme heißen die Knöpfe zur Anleitung „Battleplan“ */
 $('themeSel').onchange=()=>{ const v=$('themeSel').value; try{ if(v) localStorage.setItem('ak-theme',v); else localStorage.removeItem('ak-theme'); }catch(e){} themeShow(); themeApply(); setSyncSoon(); };
 eveShow();

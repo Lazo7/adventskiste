@@ -223,6 +223,15 @@
    "n": "Lazos Wunsch vom 19.12. Entschieden (einzeln): Umsetzung durch Claude, Gemini nur bei Bedarf; in der Wichtelwerkstatt wählbar, an Tag 19 automatisch; ganze App außer Kamera und 3D-Schneemann; Kinderhandschrift Patrick Hand; Wink „mit BATTLEPLAN“ auf der Startseite; Knöpfe zur Anleitung heißen „Battleplan“ („Alle Anleitungen“ bleibt); Schnee als blaue Kritzelflocken. Mockup „Adventskiste – Battleplan-Theme 3.11 (Entwurf)“. Umgesetzt in 3.11 (19.12.).",
    "v": "3.11",
    "sm": "2026-12-19T13:40:00.000Z"
+  },
+  {
+   "id": "mxs3bp311fix",
+   "t": "Battleplan-Theme auf iPad und iPhone durchgesehen (Screenshots Galerie quer und Einstellungen): Nachbesserungen.",
+   "c": "2026-12-19T21:36:00.000Z",
+   "s": "umgesetzt",
+   "n": "Lazos Screenshots vom 19.12. abends. Einzeln entschieden: Listenzeilen 8 px oben/unten; Füllung 3 px innerhalb der Kontur; Schraffur auf die Form begrenzt; Trennlinien enden vor der Kontur; Nebenweg heller und weiter schraffiert; Statusleiste nur in Papierfarbe (den Streifen zeichnet iOS); Flocken hinter die Inhalte (Nebenwege mit Papierfüllung, Kartenkorn dichter); Vorne/Hinten gekritzelt, Wahl gelb; Fotorahmen gekritzelt; AR-Kreis wie runder Knopf; Schild auf dem Foto als Papierkarte, Pfeile einfache Kontur; iPhone quer Startseite ohne Überdeckung. Umgesetzt in 3.11.1 (19.12.).",
+   "v": "3.11.1",
+   "sm": "2026-12-19T22:30:00.000Z"
   }
  ]
 }
