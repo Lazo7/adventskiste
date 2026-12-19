@@ -214,6 +214,15 @@
    "n": "Bugfix-Meldung von Lazo am 18.12. abends. Befund: Der Schloss-Regler (3.7) hing nur an der Heute-Karte; Galerie-Knopf und „Neu fotografieren“ in der Großansicht prüften das führende Gerät nicht. In der Abstimmung (18./19.12., Mockup „Adventskiste – Design 3.10 (Entwurf)“) erweitert um Knopfstaffel 64/52/44 mit Reihenregel und weißem Rahmen für Groß, neue Symbole, eine Form für runde Symbolknöpfe, neuen AR-Knopf, Galerie quer (Variante B), Großansicht mittig mit Zoomen und Doppeltippen in der Anleitung. Umgesetzt in 3.10 (19.12.).",
    "v": "3.10",
    "sm": "2026-12-19T00:30:00.000Z"
+  },
+  {
+   "id": "mxs3bp311thm",
+   "t": "Theme-Funktion für die App, erstes Theme „Battleplan“ zum Beutel 19 (Kevins Schlachtplan auf dem Dachboden): Stil einer Kinderzeichnung mit Wachsmal- bzw. Buntstift.",
+   "c": "2026-12-19T10:32:00.000Z",
+   "s": "umgesetzt",
+   "n": "Lazos Wunsch vom 19.12. Entschieden (einzeln): Umsetzung durch Claude, Gemini nur bei Bedarf; in der Wichtelwerkstatt wählbar, an Tag 19 automatisch; ganze App außer Kamera und 3D-Schneemann; Kinderhandschrift Patrick Hand; Wink „mit BATTLEPLAN“ auf der Startseite; Knöpfe zur Anleitung heißen „Battleplan“ („Alle Anleitungen“ bleibt); Schnee als blaue Kritzelflocken. Mockup „Adventskiste – Battleplan-Theme 3.11 (Entwurf)“. Umgesetzt in 3.11 (19.12.).",
+   "v": "3.11",
+   "sm": "2026-12-19T13:40:00.000Z"
   }
  ]
 }

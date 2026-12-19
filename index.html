@@ -579,7 +579,13 @@ button.rb:disabled{opacity:.35}
 .bigRow .phsTx b{font-size:15px}.bigRow .phsTx small{font-size:11px}.bigRow .phsTx{left:70px;right:10px}
 @media (prefers-reduced-motion:reduce){#gBig img#gBigImg.snap{transition:none}#gBig .fsX,#gBig .fsArr,#gBig .pvPanel{transition:none}}
 #vScroll{touch-action:manipulation}
+.bpOnly{display:none!important} /* 3.11: nur im Battleplan-Theme sichtbar (themes/battleplan/theme.css) */
 </style>
+<script>/* 3.11 Theme früh setzen (ohne Aufblitzen): Battleplan gewählt oder automatisch an Tag 19; Feinabgleich später in themeApply() */
+(function(){ try{ var s=localStorage.getItem('ak-theme')||'', c={}; try{ c=JSON.parse(localStorage.getItem('ak-refill')||'{}')||{}; }catch(e){}
+  var t=/^\d\d:\d\d$/.test(c.time||'')?c.time.split(':'):['0','0'], n=new Date(), cut=new Date(n); cut.setHours(+t[0],+t[1],0,0); if(n<cut) n.setDate(n.getDate()-1);
+  if(s==='bp'||(s!=='std'&&n.getMonth()===11&&n.getDate()===19)){ document.documentElement.setAttribute('data-theme','battleplan'); document.write('<link rel="stylesheet" href="themes/battleplan/theme.css" id="bpCss">'); }
+}catch(e){} })();</script>
 </head>
 <body>
 <div id="stage">
@@ -609,6 +615,8 @@ button.rb:disabled{opacity:.35}
     <div class="startHead">
       <div class="kicker">UNSERE LEGO</div>
       <h1>Adventskiste</h1>
+      <span class="bpUline bpOnly" aria-hidden="true"></span><div class="bpWink bpOnly"><span>mit</span>BATTLEPLAN</div>
+      <span class="bpDeco bpOnly d1" aria-hidden="true"></span><span class="bpDeco bpOnly d2" aria-hidden="true"></span><span class="bpDeco bpOnly d3" aria-hidden="true"></span>
       <div class="names">für Karla, Andrea &amp; Lazo</div>
     </div>
     <div class="todayCard" id="todayCard">
@@ -747,7 +755,7 @@ button.rb:disabled{opacity:.35}
       <div class="gnote">Antippen zeigt alle Änderungen einer Version.</div>
     </div>
     <div class="grp"><div class="gh">QUELLEN</div>
-      <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). 3D-Schneemann (seit 3.8): Modell und Animation mit Gemini erstellt, Darstellung mit three.js (threejs.org, MIT-Lizenz), Maße der Steine nach LDraw, Stimme mit der Gemini-Sprachausgabe (Google AI Studio). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
+      <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). 3D-Schneemann (seit 3.8): Modell und Animation mit Gemini erstellt, Darstellung mit three.js (threejs.org, MIT-Lizenz), Maße der Steine nach LDraw, Stimme mit der Gemini-Sprachausgabe (Google AI Studio). Battleplan-Theme (seit 3.11): Formen gezeichnet mit Rough.js (roughjs.com, MIT-Lizenz), Schrift Patrick Hand (SIL Open Font License). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
     </div>
   </div></div>
   <!-- Requests: Ideen und Wünsche für die App sammeln -->
@@ -793,6 +801,11 @@ button.rb:disabled{opacity:.35}
       <div class="wsOpen" id="wsOpen" hidden>Werkstatt offen · schließt sich nach 10 Minuten ohne Tippen von selbst.</div>
     </div>
     <div class="ws locked" id="ws">
+      <div class="grp"><div class="gh">AUSSEHEN</div>
+        <div class="lcard">
+          <label class="lrow" id="themeRow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-8 8H6v-6z"/><path d="M11 7l6 6"/></svg><span class="lb">Theme<small>Automatisch an Tag 19</small></span><span class="val" id="themeVal"></span><select id="themeSel" aria-label="Theme auswählen"><option value="">Automatisch</option><option value="std">Standard</option><option value="bp">Battleplan</option></select><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
+        </div>
+      </div>
       <div class="grp"><div class="gh">HEUTE UND MORGEN</div>
         <div class="lcard">
           <label class="lrow" id="dayLabel"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg><span class="lb">Tag wählen</span><span class="val" id="dayVal"></span><select id="daySel" aria-label="Tag auswählen"></select><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
@@ -1093,7 +1106,7 @@ const dayWord=a=>`Tag ${andList(a)}`;
 function setPdf(a,d){ if(HAS_PDF&&d){a.href=pdfFor(d);a.style.display='';a.onclick=e=>{e.preventDefault();openBag(d,'card');};} else a.style.display='none'; }
 // 3.0: Heute-Karte – Scannen · Bauen · Foto; der Hauptknopf zeigt den nächsten Schritt
 let tcLastSt=null;
-async function renderToday(){ computeDay(); const T=chosenDay(); let st=0, other='', q=T?[T]:[], d=T;
+async function renderToday(){ computeDay(); themeApply(); const T=chosenDay(); let st=0, other='', q=T?[T]:[], d=T;
   if(T&&HAS_PDF){ let all=[]; try{ all=await phAll(); await notePhotos(all); }catch(e){}
     lateClean(); q=dueDays(); d=workDay()||T; // 3.9: an Doppeltagen erst der verschobene Tag
     let scanned=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); }catch(e){} const built=builtDay(d);
@@ -1258,7 +1271,7 @@ function dayValText(){ const o=sel.options[sel.selectedIndex]; $('dayVal').textC
 function wsRender(){ const open=dayUnlocked; $('ws').classList.toggle('locked',!open); $('wsCard').hidden=open; $('wsOpen').hidden=!open; $('lockBtn').hidden=!open;
   $('ws').querySelectorAll('button.lrow,select,input').forEach(el=>{ el.disabled=!open; }); $('pinBox').style.display='none'; $('dayBtn').style.display=''; }
 function openSettings(){ ['grpKiste','phItem','musItem','ghBtn','allPdfBtn'].forEach(k=>$(k).hidden=!HAS_PDF); $('printedChk').checked=printed(); $('arChk').checked=arOn(); phStatusText(); bkFile=null; $('bkLb').textContent='Fotos sichern'; $('devsVal').textContent=myDev().name;
-  calStatusText(); refillInfo(); dayValText(); eveShow(); $('scanResetMsg').textContent=''; $('allPdfVal').textContent='24'; wsRender(); showScreen('settings'); syncSettings(); }
+  calStatusText(); refillInfo(); dayValText(); eveShow(); themeShow(); $('scanResetMsg').textContent=''; $('allPdfVal').textContent='24'; wsRender(); showScreen('settings'); syncSettings(); }
 $('setBtn').onclick=()=>{ setScroll=0; openSettings(); };
 document.querySelectorAll('.navBack[data-to="settings"]').forEach(b=>b.onclick=()=>openSettings());
 function goSub(id){ showScreen(id); }
@@ -1281,6 +1294,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.11','19.12.2026',['Neu: Themes. Das erste heißt „Battleplan“: die ganze App wie mit Wachsmalstift auf kariertem Papier gezeichnet, mit Kinderhandschrift, krakeligen Knöpfen und blauen Kritzelflocken','Auf der Startseite steht dann „mit BATTLEPLAN“, und die Knöpfe zur Anleitung heißen „Battleplan“','Wichtelwerkstatt → Aussehen → Theme: Automatisch (an Tag 19 Battleplan), Standard oder Battleplan; wird mit GitHub abgeglichen','Kamerabild, Lichterkette, Schneemann und Fotos bleiben wie sie sind']],
  ['3.10','19.12.2026',['Galerie: Auf einem Gerät, das meist nicht fotografiert, ist „Heute fotografieren“ jetzt ein Schieberegler mit Schloss – wie auf der Heute-Karte; ebenso „Neu fotografieren“ in der Großansicht','Knöpfe in drei Größen für die ganze App: groß (64) für die Schritte des Tages, das Tagesfoto und alle Regler – mit weißem Rahmen –, mittel (52) für Nebenaktionen, klein (44) für Zurück, Umschalter und Pfeile; in einer Reihe sind alle gleich groß','Neue Symbole für Blättern, −, +, ×, Drehen und AR; runde Symbolknöpfe sehen aus wie der Knopf im Regler','„Das ganze Haus“ ist ein Knopf wie der Foto-Regler, mit neuem Symbol','Galerie quer: Tagesfoto links, Sequenz rechts, darunter Foto-Regler und AR-Knopf','Großansicht: Foto mittig über der Leiste; mit zwei Fingern oder Doppeltippen vergrößern, gezoomt füllt das Foto den Bildschirm','Anleitung: Doppeltippen vergrößert an der Stelle und wieder zurück']],
  ['3.9.1','18.12.2026',['Heute-Karte: Die Überschrift zeigt den Stand des Tages – „Beutel 17 bauen“, „Beutel 17 ist gebaut! Weiter mit dem Foto“, am Doppeltag „Tag 16 ist fertig! Weiter mit Beutel 17“','Startseite gleicht sich nach dem Öffnen 5 Minuten lang jede Minute ab, danach bei jeder Aktion – so kommt „gebaut“ vom anderen Gerät schneller an','Vorbereitung: Nach „Vorbereitung abgeschlossen“ steht unter allen Tüten „liegt schon drin“; die Ansicht wechselt sofort','Hinweis „keine Sticker …“ steht mittig in der Box','Neue Regel: Text in Boxen, Chips und Reglern nimmt höchstens 80 % der Breite ein, sonst ausgewogen zweizeilig']],
  ['3.9','17.12.2026',['Neu: Tag nicht geschafft? In der Wichtelwerkstatt unter „Nächsten Tag vorbereiten“ steht dann oben „Noch nicht gebaut“ mit „Auf morgen verschieben“','Danach zeigt die Vorbereitung die Kiste für morgen: der verschobene Beutel liegt schon drin, der nächste kommt dazu; zurücknehmen per Regler','Am nächsten Tag ein Scan für beide Beutel; die Heute-Karte zeigt „Tag 16 + 17“ und führt der Reihe nach durch Bauen und Foto von Tag 16, dann Tag 17','Bleibt noch ein Tag liegen, reihen sich die Tage weiter auf – immer der älteste zuerst; der Abgleich über GitHub nimmt die verschobenen Tage mit']],
@@ -1420,6 +1434,7 @@ function playUrl(url){ if(!url) return;
 const cv=$('fx'), cx=cv.getContext('2d'); let W=0,H=0,DPR=1;
 function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
 addEventListener('resize',resize); resize();
+const bpSnow=()=>mode!=='cam'&&document.documentElement.getAttribute('data-theme')==='battleplan';
 const snow=Array.from({length:reduce?40:110},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,s:.2+Math.random()*.6,w:Math.random()*6}));
 let sparks=[], target=null, lastSeen=0, celebrating=false, celebrateT=0, mode='idle', special=false, snowA=1;
 let lidTarget=null, lidCur=null, lidSeen=0, arBright=1;
@@ -1466,7 +1481,11 @@ function loop(ts){
   if(mode==='cam' && target && !calOk()){ const age=(performance.now()-lastSeen)/1000, a=Math.max(0,1-Math.max(0,age-.4)/1.2);
     if(a>0){ const q=expand(target,2.3); drawGlow(q,t,a); if(celebrating&&Math.random()<(reduce?.1:.45)){const c=center(q);burst(c.x,c.y,3);} } }
   // Schnee
-  if(snowA>0){ cx.fillStyle='#fff'; snow.forEach(f=>{f.y+=f.s/H*(reduce?1:2.2);f.x+=Math.sin(t+f.w)*.0004;if(f.y>1)f.y=-.02;cx.globalAlpha=.75*snowA;cx.beginPath();cx.arc(f.x*W,f.y*H,f.r,0,7);cx.fill();}); cx.globalAlpha=1; }
+  if(snowA>0&&bpSnow()){ /* 3.11 Battleplan: wenige blaue Kritzelflocken; bei „Bewegung reduzieren“ stehen sie */
+    cx.strokeStyle='#2F5DA8'; cx.lineCap='round'; cx.lineWidth=2; cx.globalAlpha=.38*snowA;
+    snow.slice(0,16).forEach((f,i)=>{ if(!reduce){ f.y+=f.s/H*1.4; f.x+=Math.sin(t+f.w)*.0003; if(f.y>1)f.y=-.03; } const R=5+f.r*2.2, a0=f.w+(reduce?0:t*.25), X=f.x*W, Y=f.y*H;
+      cx.beginPath(); for(let k=0;k<3;k++){ const a=a0+k*Math.PI/3; cx.moveTo(X-R*Math.cos(a),Y-R*Math.sin(a)); cx.lineTo(X+R*Math.cos(a),Y+R*Math.sin(a)); } cx.stroke(); }); cx.globalAlpha=1; }
+  else if(snowA>0){ cx.fillStyle='#fff'; snow.forEach(f=>{f.y+=f.s/H*(reduce?1:2.2);f.x+=Math.sin(t+f.w)*.0004;if(f.y>1)f.y=-.02;cx.globalAlpha=.75*snowA;cx.beginPath();cx.arc(f.x*W,f.y*H,f.r,0,7);cx.fill();}); cx.globalAlpha=1; }
   // Funken
   sparks=sparks.filter(p=>p.life>0); sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.vx*=.99;p.life-=.012;cx.globalAlpha=Math.max(0,p.life);cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=10;if(p.star)star(p.x,p.y,p.r*1.8);else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();}});
   cx.globalAlpha=1;cx.shadowBlur=0;
@@ -1660,7 +1679,7 @@ function showCard(){
     $('cBag').textContent=d?'Heute: Beutel '+bagFor(d):'Schon bereit!'; tx=d?textFor(d):{p:pre}; }
   $('cText').textContent=tx.p;
   const ul=$('cList'); ul.innerHTML=''; (tx.list||[]).forEach(s=>{const li=document.createElement('li');li.textContent=s;ul.appendChild(li);});
-  setPdf($('cPdf'),w); $('cPdf').textContent=multi?`Bauanleitung ${bagFor(w)}`:'Bauanleitung'; $('cPdf').classList.toggle('multi',multi); updateCardStk(w); $('missBar').hidden=true;
+  setPdf($('cPdf'),w); $('cPdf').textContent=multi?`${anlLbl()} ${bagFor(w)}`:anlLbl(); $('cPdf').classList.toggle('multi',multi); updateCardStk(w); $('missBar').hidden=true;
   const c=$('card'); c.classList.remove('mini'); c.classList.add('show'); clearTimeout(cardT); cardT=setTimeout(()=>c.classList.add('mini'),5000);
   checkMissing(d);
 }
@@ -2464,7 +2483,7 @@ renderReqBtn(); setTimeout(syncReqs,1500);
 // ---------- 3.1: Einstellungen-Sync über settings.json (gleicher Schlüssel wie bei den Requests) ----------
 // Je Einstellung Wert (Text wie im Gerät gespeichert) und Zeitpunkt der letzten Änderung; die neueste Änderung gewinnt.
 const SET_API='https://api.github.com/repos/Lazo7/adventskiste/contents/settings.json';
-const SKEYS={eve:'ak-eve',refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',lead:'ak-lead',devs:'ak-devs',plist:'ak-plist',late:'ak-late'}; // 3.7: alte Fotoliste photos (3.6) wird nicht mehr geschrieben
+const SKEYS={eve:'ak-eve',refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',lead:'ak-lead',devs:'ak-devs',plist:'ak-plist',late:'ak-late',theme:'ak-theme'}; // 3.7: alte Fotoliste photos (3.6) wird nicht mehr geschrieben
 const lsRaw=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 // Meta: t = Zeitpunkt der letzten lokalen Änderung, v = zuletzt gesehener Wert (zum Erkennen von Änderungen)
 function setNote(){ const m=lsJ.get('ak-set-meta')||{}; m.t=m.t||{}; m.v=m.v||{}; let ch=false;
@@ -2484,6 +2503,7 @@ function setAfterApply(list){
   if(list.includes('lid')){ try{ const j=JSON.parse(lsRaw('ak-lid-v2')||'null'); setLidQ(j&&Array.isArray(j.lid)&&j.lid.length===4?j:null,false); }catch(e){} }
   if(list.includes('lblFmt')) labelFmt=lsRaw('ak-lbl-fmt')==='p'?'p':'q';
   if(list.includes('eve')) eveShow();
+  if(list.includes('theme')){ themeShow(); themeApply(); }
   if(list.includes('opened')&&mode!=='cam') sessionMood=null;
   renderToday();
   if($('settings').style.display==='flex'){ $('printedChk').checked=printed(); $('arChk').checked=arOn(); calStatusText(); refillInfo(); }
@@ -2621,6 +2641,22 @@ function eveLine(){ let n=1; try{ n=parseInt(localStorage.getItem('ak-eve')||'1'
 function eveShow(){ const n=eveLine(); $('eveSel').value=String(n); $('eveVal').textContent='Satz '+n; }
 $('eveRow').addEventListener('pointerdown',()=>unlockAudio());
 $('eveSel').onchange=()=>{ const n=parseInt($('eveSel').value,10)||1; try{ localStorage.setItem('ak-eve',String(n)); }catch(e){} eveShow(); unlockAudio(); if(window.SM3D) SM3D.ready.then(()=>SM3D.previewTag24(n)).catch(()=>{}); };
+// ---------- 3.11 Themes: Standard und Battleplan (Wachsmal, wie Kinderzeichnung); Automatisch = Battleplan an Tag 19 ----------
+function themeSelV(){ try{ const v=localStorage.getItem('ak-theme')||''; return v==='std'||v==='bp'?v:''; }catch(e){ return ''; } }
+function bpOn(){ const v=themeSelV(); if(v) return v==='bp'; const d=logicalDate(); return d.getMonth()===11&&d.getDate()===19; }
+function themeShow(){ const v=themeSelV(); $('themeSel').value=v; $('themeVal').textContent=v==='bp'?'Battleplan':v==='std'?'Standard':'Automatisch · '+(bpOn()?'Battleplan':'Standard'); }
+function loadScript(src){ return new Promise((ok,no)=>{ const e=document.createElement('script'); e.src=src; e.onload=ok; e.onerror=no; document.head.appendChild(e); }); }
+let bpLoad=null;
+function themeApply(){ const want=bpOn(), H=document.documentElement;
+  if(want){ H.setAttribute('data-theme','battleplan');
+    if(!$('bpCss')){ const l=document.createElement('link'); l.rel='stylesheet'; l.href='themes/battleplan/theme.css'; l.id='bpCss'; document.head.appendChild(l); }
+    if(!bpLoad) bpLoad=(window.rough?Promise.resolve():loadScript('lib/rough.js')).then(()=>window.BP?0:loadScript('lib/bp-theme.js')).catch(()=>{ bpLoad=null; });
+    bpLoad&&bpLoad.then(()=>{ if(bpOn()&&window.BP) BP.start(); });
+  } else { H.removeAttribute('data-theme'); if(window.BP) BP.stop(); }
+  $('bvGo').textContent=want?'Battleplan':'Zur Anleitung';
+  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=want?'#F4EEDE':'#0B1C36'; }
+function anlLbl(){ return bpOn()?'Battleplan':'Bauanleitung'; } /* 3.11: im Battleplan-Theme heißen die Knöpfe zur Anleitung „Battleplan“ */
+$('themeSel').onchange=()=>{ const v=$('themeSel').value; try{ if(v) localStorage.setItem('ak-theme',v); else localStorage.removeItem('ak-theme'); }catch(e){} themeShow(); themeApply(); setSyncSoon(); };
 eveShow();
 // 3.3 Ganzes Haus in AR (Apple Quick Look): Schalter in der Werkstatt, Karte in der Galerie
 function arOn(){ try{ return localStorage.getItem('ak-ar')==='1'; }catch(e){ return false; } }

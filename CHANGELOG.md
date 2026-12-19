@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| [3.11](TREE_LINK) | Themes, Battleplan-Theme (Wachsmal, Kinderhandschrift) | COMMIT_LINK |
 | [3.10](https://github.com/Lazo7/adventskiste/tree/2ac508102fee1ee1b134598b61587267ee3c7b31) | Galerie-Regler, Knopfstaffel, Symbole, Galerie quer, Zoomen | [`2ac5081`](https://github.com/Lazo7/adventskiste/commit/2ac508102fee1ee1b134598b61587267ee3c7b31) |
 | [3.9.1](https://github.com/Lazo7/adventskiste/tree/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) | Live-Überschrift, Abgleich, Chips, 80-%-Regel | [`c3695a4`](https://github.com/Lazo7/adventskiste/commit/c3695a4793f8af2e73fde973dbf5ed376ccfd29e) |
 | [3.9](https://github.com/Lazo7/adventskiste/tree/2613516a675549ee6e855a93a6db6c0c5ddd6a82) | Tag nicht geschafft: auf morgen verschieben, Doppeltag | [`2613516`](https://github.com/Lazo7/adventskiste/commit/2613516a675549ee6e855a93a6db6c0c5ddd6a82) |
@@ -57,6 +58,20 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-19
+
+### Version 3.11 – Themes, erstes Theme „Battleplan“
+<sub>Commit COMMIT_LINK</sub>
+
+Anlass: Lazos Wunsch vom 19.12. – heute ist Beutel 19 dran, Kevins Schlachtplan auf dem Dachboden. Die App bekommt Themes, das erste im Stil einer Kinderzeichnung mit Wachsmal- bzw. Buntstift. Request `mxs3bp311thm`. Mockup „Adventskiste – Battleplan-Theme 3.11 (Entwurf)“, Freigabe 19.12. („Los“).
+
+- **Theme wählen:** Wichtelwerkstatt → Aussehen → Theme: Automatisch (an Tag 19 Battleplan, sonst Standard), Standard oder Battleplan. Mit GitHub abgeglichen (`theme`, `ak-theme`). Das Theme wird schon beim Laden gesetzt (kein Aufblitzen) und lädt seine Dateien nur, wenn es an ist.
+- **Battleplan:** kariertes Papier, Kinderhandschrift Patrick Hand für alles, Knöpfe, Karten, Listen und Regler live wie mit Wachsmalstift gezeichnet (Rough.js, `lib/bp-theme.js`): krakelige Bleistiftkontur, Schraffur als Füllung, Wachskorn als Maske. Rollen wie im Standard: Hauptaktion rot mit gelber Kritzellinie statt Leuchten, Nebenaktion gelb, Nebenweg grau schraffiert, Stufe Groß mit doppelter Kontur. Regler behalten ihre Farbe (Richtung), dazu Schraffur und Kontur.
+- **Startseite:** „Adventskiste“ rot mit Unterstrich, „mit BATTLEPLAN“ schräg darunter, Sterne und Schneeflocke; der Schnee fällt als wenige blaue Kritzelflocken (bei „Bewegung reduzieren“ stehen sie).
+- **Wink:** Die Knöpfe zur Anleitung heißen im Theme „Battleplan“ (Beutelansicht, Scan-Karte, am Doppeltag „Battleplan 16“); „Alle Anleitungen“ in der Werkstatt bleibt.
+- Kamerabild, Lichterkette, 2D- und 3D-Schneemann, PDF-Seiten und Fotos bleiben unverändert; über der Kamera bleibt der Schnee weiß.
+- Technik: `themes/battleplan/theme.css` wird mit `build_theme.py` aus dem Stil von `index.html` erzeugt (Farben automatisch) plus `theme_extra.css` (Formen, Schrift, Korn, Startseite). Neue Dateien zusammen ca. 130 KB, im Offline-Cache.
+- Getestet lokal in Chrome (iPhone hoch und quer, iPad quer), beide Themes: Startseite, Einstellungen mit offener Werkstatt, Beutelansicht, Vorbereitung, Galerie mit Foto-Regler, Scan-Karte ohne Kamera, Rückfrage, Einführung, Anleitung; Automatisch/Standard/Battleplan und Umschalten ohne Neuladen; keine Skriptfehler. Offline-Cache v38. Nicht prüfbar: echtes iPhone/iPad (Safari-Masken, Schrift), echte Kamera, Abgleich zweier Geräte.
+- Bekannt (schon vorher so): Auf dem iPhone quer überdeckt „Einstellungen“ unten die Heute-Karte.
 
 ### Version 3.10 – Galerie-Regler, Knopfstaffel, Symbole, Galerie quer, Zoomen
 <sub>Commit [`2ac5081`](https://github.com/Lazo7/adventskiste/commit/2ac508102fee1ee1b134598b61587267ee3c7b31)</sub>

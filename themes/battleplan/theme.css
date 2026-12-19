@@ -1,0 +1,211 @@
+/* 3.11 Battleplan-Theme – erzeugt von build_theme.py aus index.html. Nicht von Hand ändern; Ergänzungen in theme_extra.css. */
+/* Teil 1: Farben automatisch */
+html[data-theme="battleplan"]{color-scheme:light!important}
+html[data-theme="battleplan"] body{background:#F4EEDE!important;color:#33343F!important}
+html[data-theme="battleplan"] .kicker{color:#B8561C!important}
+html[data-theme="battleplan"] button.go{box-shadow:0 0 0 3px #33343F,0 0 40px #E8772E88!important}
+html[data-theme="battleplan"] button.ghost{background:#33343F14!important;color:#33343F!important}
+html[data-theme="battleplan"] select{background:#33343F0e!important;color:#33343F!important;border:1px solid #33343F44!important}
+html[data-theme="battleplan"] #hint{background:#FCF9F1d9!important}
+html[data-theme="battleplan"] #scanX{background:#FCF9F1d1!important;color:#33343F!important}
+html[data-theme="battleplan"] .scanCard{background:#FCF9F1f0!important}
+html[data-theme="battleplan"] .scanCard .day{color:#B8561C!important}
+html[data-theme="battleplan"] button.gold{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] #camFail{background:#33343F80!important}
+html[data-theme="battleplan"] .todayCard{border:1.5px solid #E8772E8c!important;background:#FCF9F1cc!important}
+html[data-theme="battleplan"] .tcDays span{border:2px solid #33343F59!important}
+html[data-theme="battleplan"] .tcDays span.now{border-color:#33343F!important;background:#33343F12!important}
+html[data-theme="battleplan"] .tcDays span.done{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] .tcKick{color:#B8561C!important}
+html[data-theme="battleplan"] .step i{border:2px solid #33343F59!important}
+html[data-theme="battleplan"] .step.now i{border-color:#33343F!important;background:#33343F12!important}
+html[data-theme="battleplan"] .step.done i{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] #progBtn{background:#33343F0c!important}
+html[data-theme="battleplan"] #setBtn{background:#33343F0c!important;color:#33343F!important}
+html[data-theme="battleplan"] .navBack{background:#33343F0f!important;color:#33343F!important}
+html[data-theme="battleplan"] .iconbtn{background:#33343F0f!important;color:#33343F!important}
+html[data-theme="battleplan"] .gh{color:#B8561C!important}
+html[data-theme="battleplan"] .lcard{background:#33343F0f!important}
+html[data-theme="battleplan"] .lrow{color:#33343F!important}
+html[data-theme="battleplan"] .lcard>*+*::before{background:#33343F12!important}
+html[data-theme="battleplan"] .lrow .ic{color:#B8561C!important}
+html[data-theme="battleplan"] .lrow .ck{color:#B8561C!important}
+html[data-theme="battleplan"] .lrow.dz,html[data-theme="battleplan"] .lrow.dz .ic{color:#B3261E!important}
+html[data-theme="battleplan"] .lrow input.sw{background:#33343F1e!important}
+html[data-theme="battleplan"] .lrow .lock{color:#33343F!important}
+html[data-theme="battleplan"] .wsCard{border:1.5px solid #E8772E99!important;background:#F7D77414!important}
+html[data-theme="battleplan"] .wsOpen{color:#B8561C!important}
+html[data-theme="battleplan"] .subbox input:not([type=checkbox]){border:1px solid #33343F55!important;background:#33343F0e!important;color:#33343F!important}
+html[data-theme="battleplan"] .vrow{color:#33343F!important}
+html[data-theme="battleplan"] .vchip{background:#33343F15!important}
+html[data-theme="battleplan"] .vchip.cur{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] .askBg{background:#33343F80!important}
+html[data-theme="battleplan"] #card{background:#FCF9F1ee!important}
+html[data-theme="battleplan"] #card .day{color:#B8561C!important}
+html[data-theme="battleplan"] .missBar{background:#FCF9F1e6!important;border:1.5px solid #E8772Ebf!important}
+html[data-theme="battleplan"] #viewer{background:#F4EEDE!important}
+html[data-theme="battleplan"] .vDone{color:#33343F!important}
+html[data-theme="battleplan"] #vLoad{color:#33343F!important}
+html[data-theme="battleplan"] #vBar{background:#FCF9F1e8!important}
+html[data-theme="battleplan"] #vBar span{color:#33343F!important}
+html[data-theme="battleplan"] #vBar button{background:#33343F16!important;color:#33343F!important}
+html[data-theme="battleplan"] #calUI{background:#FCF9F1ee!important}
+html[data-theme="battleplan"] #calUI{background:#FCF9F1d9!important}
+html[data-theme="battleplan"] .pinbox input{border:1px solid #33343F55!important;background:#33343F0e!important;color:#33343F!important}
+html[data-theme="battleplan"] .pinbox .small{color:#B3261E!important}
+html[data-theme="battleplan"] a.btn{color:#33343F!important}
+html[data-theme="battleplan"] a.btn.gold{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] a.btn.ghost{background:#33343F14!important}
+html[data-theme="battleplan"] button.linkish{color:#33343F!important}
+html[data-theme="battleplan"] .seg button{background:#33343F0e!important;color:#33343F!important;border:1px solid #33343F44!important}
+html[data-theme="battleplan"] .seg button.on{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] .pdfGrid button{background:#33343F10!important;color:#33343F!important}
+html[data-theme="battleplan"] .introCard{background:#FCF9F1cc!important;border:1.5px solid #E8772E88!important}
+html[data-theme="battleplan"] .introDots i{background:#33343F28!important}
+html[data-theme="battleplan"] .introDots i.on{background:#F7D774!important}
+html[data-theme="battleplan"] .linkbtn{color:#33343Fbb!important}
+html[data-theme="battleplan"] .verlink{color:#33343F!important}
+html[data-theme="battleplan"] #shotRot{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] .shotTop{background:#FCF9F1d9!important}
+html[data-theme="battleplan"] #player{background:#FCF9F1!important}
+html[data-theme="battleplan"] .pvPanel{background:#FCF9F1d9!important}
+html[data-theme="battleplan"] #prep{background:#FCF9F1!important}
+html[data-theme="battleplan"] .gSeg{background:#33343F0f!important}
+html[data-theme="battleplan"] .gSeg button{color:#33343F!important}
+html[data-theme="battleplan"] .gSeg button[aria-pressed="true"]{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] .gSeq{background:#33343F0c!important}
+html[data-theme="battleplan"] .gDay{background:#33343F0a!important}
+html[data-theme="battleplan"] .gArrow{background:#FCF9F1cc!important;color:#33343F!important;box-shadow:0 0 0 1.5px #33343F55!important}
+html[data-theme="battleplan"] .gLbl{background:#FCF9F1cc!important}
+html[data-theme="battleplan"] .arCard{border:1.5px solid #E8772E8c!important;background:#FCF9F1cc!important}
+html[data-theme="battleplan"] .arCard img{background:#FCF9F1!important}
+html[data-theme="battleplan"] .phmRow{border-top:1px solid #33343F1f!important}
+html[data-theme="battleplan"] .phmRow img{background:#33343F0c!important}
+html[data-theme="battleplan"] .fsX{background:#FCF9F1cc!important;color:#33343F!important;box-shadow:0 0 0 1.5px #33343F55!important}
+html[data-theme="battleplan"] #refillTime{border:1px solid #33343F55!important;background:#33343F0e!important;color:#33343F!important;color-scheme:light!important}
+html[data-theme="battleplan"] .lateCard{background:#FCF9F1!important}
+html[data-theme="battleplan"] .bvChip{background:#33343F15!important}
+html[data-theme="battleplan"] .bvMi.in .bvChip{background:#F7D7742e!important;color:#B8561C!important}
+html[data-theme="battleplan"] .bDot{border:1.5px solid #33343F8c!important}
+html[data-theme="battleplan"] .bagRow.done .bDot{background:#F7D77440!important;color:#B8561C!important}
+html[data-theme="battleplan"] .bagRow.cur{background:#F7D77429!important}
+html[data-theme="battleplan"] .bagRow.cur .bDot{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] .bNow{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] .bvCard{border:1.5px solid #E8772E8c!important;background:#FCF9F1cc!important}
+html[data-theme="battleplan"] .bvMul{color:#B8561C!important}
+html[data-theme="battleplan"] .bvMul.tap{background:#F7D77421!important}
+html[data-theme="battleplan"] .bvMul.edit{background:#F7D77442!important}
+html[data-theme="battleplan"] .bvStepBtn{background:#33343F14!important;color:#33343F!important}
+html[data-theme="battleplan"] .bvGrid{background:#FCF9F1!important}
+html[data-theme="battleplan"] .bvItem{color:#33343F!important}
+html[data-theme="battleplan"] .bvItem span{color:#5A5E68!important}
+html[data-theme="battleplan"] .bvSheet{background:#FCF9F1!important;color:#33343F!important}
+html[data-theme="battleplan"] .bvSheet span{color:#5A5E68!important}
+html[data-theme="battleplan"] .bvNone{background:#33343F0f!important}
+html[data-theme="battleplan"] .switch input{accent-color:#E8772E!important}
+html[data-theme="battleplan"] #reqTxt{border:1px solid #E8772E66!important;background:#FCF9F1cc!important;color:#33343F!important}
+html[data-theme="battleplan"] #reqTxt::placeholder{color:#33343F88!important}
+html[data-theme="battleplan"] .reqbox button.go{box-shadow:0 0 0 2px #33343F!important}
+html[data-theme="battleplan"] .reqitems{border:1px solid #E8772E55!important;background:#FCF9F1cc!important}
+html[data-theme="battleplan"] .reqitem{border-top:1px solid #33343F22!important}
+html[data-theme="battleplan"] .reqtxt{color:#33343F!important}
+html[data-theme="battleplan"] .reqitem .del{color:#33343Faa!important}
+html[data-theme="battleplan"] .chip{background:#33343F16!important;color:#33343F!important}
+html[data-theme="battleplan"] .chip.st-geplant{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] .chip.st-geparkt{background:#33343F0c!important;color:#33343Faa!important}
+html[data-theme="battleplan"] .chip.local{box-shadow:inset 0 0 0 1px #33343F66!important}
+html[data-theme="battleplan"] .reqtxt .rn{color:#B8561C!important}
+html[data-theme="battleplan"] .ghbox input{border:1px solid #33343F55!important;background:#33343F0e!important;color:#33343F!important}
+html[data-theme="battleplan"] .clog{background:#FCF9F1cc!important;border:1px solid #E8772E55!important}
+html[data-theme="battleplan"] .clog h3{color:#B8561C!important}
+html[data-theme="battleplan"] .clog h3 span{color:#33343F!important}
+html[data-theme="battleplan"] .phSlide{box-shadow:0 0 0 3px #33343F,0 0 40px #E8772E88!important}
+html[data-theme="battleplan"] .gSrc span{background:#FCF9F1cc!important}
+html[data-theme="battleplan"] .gSrcTip{background:#FCF9F1!important;border:1.5px solid #E8772Ebf!important}
+html[data-theme="battleplan"] .gSrcTip b{color:#B8561C!important}
+html[data-theme="battleplan"] .dvRow small.dvMiss{color:#B8561C!important}
+html[data-theme="battleplan"] .dvChip{background:#F7D77433!important;color:#B8561C!important}
+html[data-theme="battleplan"] .dvSeg{background:#33343F12!important}
+html[data-theme="battleplan"] .dvSeg button{color:#33343F!important}
+html[data-theme="battleplan"] .dvSeg button[aria-pressed="true"]{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] .dvMerge{border:1.5px solid #E8772E99!important;background:#F7D77414!important}
+html[data-theme="battleplan"] #nameIn{border:1.5px solid #33343F59!important;background:#33343F0f!important;color:#33343F!important}
+html[data-theme="battleplan"] .nameLbl{color:#B8561C!important}
+html[data-theme="battleplan"] .tcBtns button.ghost,html[data-theme="battleplan"] .tcBtns button.gold,html[data-theme="battleplan"] .gBtns button.ghost{box-shadow:0 0 0 3px #33343F!important}
+html[data-theme="battleplan"] .row:has(>button.go:not([hidden]):not([style*="none"]))>button.ghost,html[data-theme="battleplan"] .row:has(>button.go:not([hidden]):not([style*="none"]))>button.gold,html[data-theme="battleplan"] .row:has(>button.go:not([hidden]):not([style*="none"]))>a.btn{box-shadow:0 0 0 3px #33343F!important}
+html[data-theme="battleplan"] .reqbox button.go{box-shadow:0 0 0 3px #33343F,0 0 40px #E8772E88!important}
+html[data-theme="battleplan"] button.rb{background:linear-gradient(#fff,#fff) content-box,#33343F16!important;color:#33343F!important}
+html[data-theme="battleplan"] button.rb.onph{background:linear-gradient(#fff,#fff) content-box,#FCF9F1cc!important}
+html[data-theme="battleplan"] button.rb.big{box-shadow:0 0 0 3px #33343F!important}
+html[data-theme="battleplan"] #vBar button.rb,html[data-theme="battleplan"] #vBar #vClose.rb{background:linear-gradient(#fff,#fff) content-box,#33343F16!important}
+html[data-theme="battleplan"] .reqitem button.del.rb{background:linear-gradient(#fff,#fff) content-box,#33343F12!important;color:#33343F!important}
+html[data-theme="battleplan"] .phSlide.ghost{background:#33343F14!important;box-shadow:0 0 0 3px #33343F!important}
+html[data-theme="battleplan"] .phSlide.ghost .phsKnob{color:#33343F!important}
+html[data-theme="battleplan"] .arCard{background:#33343F14!important;box-shadow:0 0 0 3px #33343F!important}
+html[data-theme="battleplan"] .pvPanel .bigRow button.ghost{box-shadow:0 0 0 3px #33343F!important}
+/* Teil 2: theme_extra.css */
+@font-face{font-family:"BP Hand";src:url(patrick-hand.woff2) format("woff2");font-display:swap}
+html[data-theme="battleplan"]{color-scheme:light;--ink:#33343F;--gold:#B8561C;--bpRed:#D7263D;--bpBlue:#2F5DA8}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) body{background:#F4EEDE url(papier.webp) 0 0/256px repeat!important;color:#33343F}
+/* Schrift: eine Kinderhandschrift für alles, etwas größer gesetzt (gleiche x-Höhe wie bisher) */
+html[data-theme="battleplan"]:is(#bpx#bpx,*) body *{font-family:"BP Hand","Comic Sans MS","Chalkboard SE",cursive!important;font-weight:400!important;font-synthesis:none;font-size-adjust:.56}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(h1,h2,h3,.ptitle,.tcHead,.bag,.bvMul,.lateCard h3){-webkit-text-stroke:.6px currentColor;letter-spacing:.01em}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(.kicker,.tcKick,.gh,.day,.nameLbl,.bvBag .kicker){letter-spacing:.08em}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bvSym span{font-family:"BP Hand",cursive!important;color:#33343F;text-shadow:none}
+/* Startseite: Titel rot, Kicker blau, Wink „mit BATTLEPLAN“, Unterstrich und Deko */
+.bpOnly{display:none!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpOnly{display:block!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #start .startHead{position:relative;gap:2px}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #start .kicker{color:var(--bpBlue)!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #start h1{color:var(--bpRed);font-size:clamp(46px,14vw,64px);-webkit-text-stroke:0}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpUline{width:min(260px,70vw);height:16px;margin-top:-6px}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpWink{align-self:flex-end;margin:2px 4px 12px 0;color:var(--bpBlue);font-size:26px;line-height:1;letter-spacing:.08em;transform:rotate(-8deg);white-space:nowrap}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpWink span{font-size:17px;letter-spacing:0;margin-right:6px}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpDeco{position:absolute;pointer-events:none}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpDeco.d1{width:30px;height:30px;left:-44px;top:-6px}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpDeco.d2{width:22px;height:22px;right:-30px;top:30px}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpDeco.d3{width:30px;height:30px;right:-44px;top:-36px}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .names{font-size:21px}
+/* Formen: live gezeichnet (lib/bp-theme.js), als Hintergrund im ::before; Korn als Maske, sobald es geladen ist */
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpS{isolation:isolate;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpRel{position:relative}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(.bpS,.bpO)::before{content:"";position:absolute;inset:calc(-1 * var(--bpm,0px));z-index:-1;pointer-events:none;background:var(--bps) center/100% 100% no-repeat;border-radius:0}
+html[data-theme="battleplan"].bpk:is(#bpx#bpx,*) :is(.bpS,.bpO)::before{-webkit-mask:url(korn.png) 0 0/128px repeat;mask:url(korn.png) 0 0/128px repeat}
+html[data-theme="battleplan"].bpk:is(#bpx#bpx,*) .bpS.bpSoft::before{-webkit-mask-image:url(korn_soft.png);mask-image:url(korn_soft.png)}
+html[data-theme="battleplan"].bpk:is(#bpx#bpx,*) :is(h1,.ptitle,.kicker,.tcKick,.gh,.bpWink,.scanCard .day,#card .day,.lateCard .kicker,.bvBag .kicker){-webkit-mask:url(korn.png) 0 0/128px repeat;mask:url(korn.png) 0 0/128px repeat}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .lcard{overflow:visible}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .lcard>*+*::before{background:#33343F2e!important;height:1.5px}
+/* Schritte der Heute-Karte: drei gezeichnete Kreise je Zustand */
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .step i{border-color:transparent!important;background:transparent!important;position:relative;isolation:isolate;width:46px;height:46px;font-size:22px}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .step i::before{content:"";position:absolute;inset:-6px;z-index:-1;background:var(--bpsT) center/100% 100% no-repeat}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .step.now i::before{background-image:var(--bpsN)}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .step.done i::before{background-image:var(--bpsD)}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .step{opacity:.7;font-size:17px}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .step.now,html[data-theme="battleplan"]:is(#bpx#bpx,*) .step.done{opacity:1}
+/* Knöpfe: Schrift */
+html[data-theme="battleplan"]:is(#bpx#bpx,*) button.go,html[data-theme="battleplan"]:is(#bpx#bpx,*) button.danger{color:#fff;text-shadow:0 1px 0 #8E1424}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) button.go{font-size:23px}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(button.gold,a.btn.gold){color:#33343F}
+/* Regler: Farbe bleibt (zeigt die Richtung), dazu Schraffur und Bleistiftrand; Text weiß auf Farbe */
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(.phSlide,.prepSlide){color:#fff}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .phSlide.ghost{color:#33343F}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bpO{isolation:isolate;box-shadow:none!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .phsTx b,html[data-theme="battleplan"]:is(#bpx#bpx,*) .psDone{font-size:19px}
+/* Fotorahmen und kleine Elemente ohne gezeichnete Form */
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .gSeq{box-shadow:0 0 0 2.5px #33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .gDay{box-shadow:0 0 0 2.5px #33343F}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(.gLbl){background:#FCF9F1e6!important;color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(.gSeg button[aria-pressed="true"],.dvSeg button[aria-pressed="true"],.seg button.on){background:#F7D774!important;color:#33343F!important;box-shadow:inset 0 0 0 2px #33343F}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .gSeg,html[data-theme="battleplan"]:is(#bpx#bpx,*) .dvSeg{box-shadow:inset 0 0 0 2px #33343F66}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .lrow input.sw{background:#33343F33;box-shadow:inset 0 0 0 2px #33343F}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .lrow input.sw::after{box-shadow:0 0 0 2px #33343F}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(input,select,textarea){background:#FCF9F1!important;color:#33343F!important;border:2px solid #33343F99!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .lrow select{border:0!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .bvGrid,html[data-theme="battleplan"]:is(#bpx#bpx,*) .bvSheet{color:#33343F}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #viewer{background:#F4EEDE url(papier.webp) 0 0/256px repeat}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #prep{background:#F4EEDE url(papier.webp) 0 0/256px repeat!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .verlink{color:#33343F;opacity:.7}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .tcDays span.now{border-color:#33343F!important}
+@media (prefers-reduced-motion:reduce){html[data-theme="battleplan"]:is(#bpx#bpx,*) *{transition-duration:0s}}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(.kicker,.tcKick,.gh,.scanCard .day,#card .day,.lateCard .kicker,.bvBag .kicker,.nameLbl){font-size:15px}
+
