@@ -129,8 +129,8 @@
    "c": "2026-12-06T17:57:08.220Z",
    "s": "umgesetzt",
    "v": "3.6",
-   "sm": "2026-12-07T20:35:46.000Z",
-   "n": "Umgesetzt in 3.6: Überlagerung Beutelansicht/Scan-Ansicht behoben, Bildschirm bleibt während der Anleitung an, dazu Kamera-Hinweise, Seitenzähler und „Bauen abgeschlossen“."
+   "n": "Umgesetzt in 3.6: Überlagerung Beutelansicht/Scan-Ansicht behoben, Bildschirm bleibt während der Anleitung an, dazu Kamera-Hinweise, Seitenzähler und „Bauen abgeschlossen“.",
+   "sm": "2026-12-07T20:35:46.000Z"
   },
   {
    "id": "mxcb8zu0vtbj",
@@ -143,9 +143,9 @@
    "t": "Gemeinsame Sitzung für alle Geräte: Sobald ein Gerät am ersten Tag startet, beginnt eine Sitzung, an der die anderen Geräte teilnehmen – entweder gleichberechtigt oder mit einem Hauptgerät (Mastersystem). Zu klären: Rollen, wie ein Gerät beitritt, was abgeglichen wird (Scannen, Bauen, Fotos, Einstellungen). Eventuell dabei auch den Austausch der Fotos zwischen den Geräten angehen. Anlass: Das iPad meldete ein fehlendes Foto vom Vortag, obwohl alle Fotos auf dem iPhone aufgenommen wurden.",
    "c": "2026-12-07T20:13:23.000Z",
    "s": "geplant",
+   "v": "3.11",
    "n": "Vorgemerkt am 07.12. für eines der nächsten Releases. Zwischenlösung in 3.6: Fotoliste je Gerät und „Bauen abgeschlossen“ im Abgleich über settings.json. Ergänzt am 08.12.: Automatischer Fotoaustausch direkt von Gerät zu Gerät (WebRTC, beide Geräte gleichzeitig offen, kurzer Vermittler zum Finden, z. B. über das GitHub-Repo; die Fotos selbst laufen nicht darüber). Die einfache Variante (Sicherung per AirDrop über das Teilen-Menü) kommt vorher mit dem Plan „führendes Foto-Gerät“ (3.7). 08.12.: In 3.7 umgesetzt: führendes Foto-Gerät, Gerätenamen, Fotoliste mit Hersteller, Bildaustausch über Sicherung per AirDrop. Offen bleiben die gemeinsame Sitzung und der automatische Austausch (WebRTC). 19.12.: Konzept „Sitzung und Sync“ mit Lazo entschieden: Fotos in privatem Repo adventskiste-fotos (nur Fotos des führenden Geräts; Zweitgeräte bieten ihre Fotos automatisch an, das führende Gerät übernimmt oder lehnt in der Galerie ab), Beitritt per QR, Zeile „zuletzt auf …“ auf der Heute-Karte, Abgleich-Takt wie bisher. Geplant: 3.11 Foto-Ablage und Beitritt, 3.12 Angebote und Zeile. WebRTC, „Auch offen“ und Live-Mitfolgen verworfen.",
-   "sm": "2026-12-19T00:15:00.000Z",
-   "v": "3.11"
+   "sm": "2026-12-19T00:15:00.000Z"
   },
   {
    "id": "mxkdsxjkar3d",
@@ -175,17 +175,8 @@
    "t": "Feature-Korrektur Vorbereitung mit verschobenem Tag: Nach „Vorbereitung abgeschlossen“ zeigt der Chip unter Tüte 17 weiter „dazulegen“. Da die Vorbereitung bestätigt ist, müsste dort ebenfalls „liegt schon drin“ stehen – die Ansicht unter der Tüte soll in dem Moment wechseln, in dem man bestätigt.",
    "c": "2026-12-16T23:11:00.000Z",
    "s": "umgesetzt",
+   "v": "3.9.1",
    "n": "Angelegt am 17.12. zu 3.9 (Screenshot iPhone 00:10). Befund: Der Chip richtet sich nur danach, ob der Tag verschoben ist (x<d), nicht nach „Vorbereitung bestätigt“; außerdem zeichnet „Vorbereitung abgeschlossen“ nur den Fußbereich neu, nicht die Beutelansicht. Vorschlag: bestätigt → alle Chips „✓ liegt schon drin“, Satz „Alle Tüten liegen in der Kiste“; Zurücksetzen per Regler stellt „dazulegen“ wieder her. Zum Abstimmen: Hinweistext „Die Kiste für Tag 17 ist gepackt“ bei verschobenen Tagen als „Tag 16 + 17“. Versionsvorschlag 3.9.1 (Anpassung an Bestehendem). Umgesetzt in 3.9.1 (18.12.).",
-   "v": "3.9.1",
-   "sm": "2026-12-17T23:45:00.000Z"
-  },
-  {
-   "id": "mxqlivetx17a",
-   "t": "Heute-Karte: Der Text oben soll sich auf den Live-Stand des Tages beziehen – egal ob einfacher Tag oder Mehrfachtag. Beispiel: „Tag 16 ist fertig! Weiter mit Beutel 17“ ist richtig, solange Beutel 17 noch nicht gebaut ist. Ist Beutel 17 auch fertig, sollte es „weiter mit Foto“ heißen – es fehlt ja nur noch das Foto 17.",
-   "c": "2026-12-17T22:44:00.000Z",
-   "s": "umgesetzt",
-   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot (handschriftlich). Befund: renderToday() setzt die Überschrift nur nach Tag bzw. Position im Doppeltag, nicht nach dem Schritt (Scannen/Bauen/Foto). Vorschlag: Überschrift je Schritt, Versionsvorschlag 3.9.1. 17.12.: Überschriften je Schritt von Lazo bestätigt (Scannen: Beutel 17 · Bauen: Beutel 17 bauen bzw. Tag 16 ist fertig! Weiter mit Beutel 17 · Foto: Beutel 17 ist gebaut! Weiter mit dem Foto · Geschafft!). Geprüft: Bauen auf dem nicht führenden Gerät kommt über den Abgleich (built) beim führenden an. Dazu Lazos Wunsch: Startseite gleicht sich die ersten 5 Minuten alle 60 Sekunden ab, danach nur noch bei jeder Aktion. Umgesetzt in 3.9.1 (18.12.).",
-   "v": "3.9.1",
    "sm": "2026-12-17T23:45:00.000Z"
   },
   {
@@ -193,8 +184,17 @@
    "t": "Beutelansicht (iPad quer): Der Text „An diesem Tag gibt es keine Sticker und keine bedruckten Steine.“ soll in der Mitte der Box stehen, zentriert in Höhe und Breite.",
    "c": "2026-12-17T22:44:00.000Z",
    "s": "umgesetzt",
-   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot (Vorbereitung Tag 18). Befund: .bvNone steht oben links, die Box wird quer auf die Höhe der Beutelbox gestreckt. Versionsvorschlag 3.9.1. Umgesetzt in 3.9.1 (18.12.).",
    "v": "3.9.1",
+   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot (Vorbereitung Tag 18). Befund: .bvNone steht oben links, die Box wird quer auf die Höhe der Beutelbox gestreckt. Versionsvorschlag 3.9.1. Umgesetzt in 3.9.1 (18.12.).",
+   "sm": "2026-12-17T23:45:00.000Z"
+  },
+  {
+   "id": "mxqlivetx17a",
+   "t": "Heute-Karte: Der Text oben soll sich auf den Live-Stand des Tages beziehen – egal ob einfacher Tag oder Mehrfachtag. Beispiel: „Tag 16 ist fertig! Weiter mit Beutel 17“ ist richtig, solange Beutel 17 noch nicht gebaut ist. Ist Beutel 17 auch fertig, sollte es „weiter mit Foto“ heißen – es fehlt ja nur noch das Foto 17.",
+   "c": "2026-12-17T22:44:00.000Z",
+   "s": "umgesetzt",
+   "v": "3.9.1",
+   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot (handschriftlich). Befund: renderToday() setzt die Überschrift nur nach Tag bzw. Position im Doppeltag, nicht nach dem Schritt (Scannen/Bauen/Foto). Vorschlag: Überschrift je Schritt, Versionsvorschlag 3.9.1. 17.12.: Überschriften je Schritt von Lazo bestätigt (Scannen: Beutel 17 · Bauen: Beutel 17 bauen bzw. Tag 16 ist fertig! Weiter mit Beutel 17 · Foto: Beutel 17 ist gebaut! Weiter mit dem Foto · Geschafft!). Geprüft: Bauen auf dem nicht führenden Gerät kommt über den Abgleich (built) beim führenden an. Dazu Lazos Wunsch: Startseite gleicht sich die ersten 5 Minuten alle 60 Sekunden ab, danach nur noch bei jeder Aktion. Umgesetzt in 3.9.1 (18.12.).",
    "sm": "2026-12-17T23:45:00.000Z"
   },
   {
@@ -202,8 +202,8 @@
    "t": "Option für die Designrichtlinie: Wenn der Text in einer Zeile 80 % der Boxbreite erreicht, dann mehrzeilig.",
    "c": "2026-12-17T22:44:00.000Z",
    "s": "umgesetzt",
-   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot: „Vorbereitung abgeschlossen“ im Regler steht fest zweizeilig (<br>), obwohl quer viel Platz ist. Vorschlag: einzeilig, solange der Text höchstens 80 % des freien Platzes braucht, sonst ausgewogen zweizeilig (CSS max-width 80 % + text-wrap: balance). Umfang noch abstimmen (nur Regler oder alle Knöpfe, Chips, Karten). Versionsvorschlag 3.9.1. 17.12. präzisiert: gemeint ist zunächst nur der Anzeigebereich Sticker/bedruckte Steine. Mockup „Adventskiste – 80-%-Regel 3.9.1 (Entwurf)“ mit und ohne Regel; danach entscheidet Lazo, ob weitere Bereiche dazukommen. 18.12.: Lazo – gilt für alle Bereiche (Hinweis Sticker-Bereich, Satz in der Beutelbox, Chips, Schieberegler) und wird in die Designrichtlinie übernommen. Umgesetzt in 3.9.1 (18.12.).",
    "v": "3.9.1",
+   "n": "Angelegt am 17.12. aus Lazos iPad-Screenshot: „Vorbereitung abgeschlossen“ im Regler steht fest zweizeilig (<br>), obwohl quer viel Platz ist. Vorschlag: einzeilig, solange der Text höchstens 80 % des freien Platzes braucht, sonst ausgewogen zweizeilig (CSS max-width 80 % + text-wrap: balance). Umfang noch abstimmen (nur Regler oder alle Knöpfe, Chips, Karten). Versionsvorschlag 3.9.1. 17.12. präzisiert: gemeint ist zunächst nur der Anzeigebereich Sticker/bedruckte Steine. Mockup „Adventskiste – 80-%-Regel 3.9.1 (Entwurf)“ mit und ohne Regel; danach entscheidet Lazo, ob weitere Bereiche dazukommen. 18.12.: Lazo – gilt für alle Bereiche (Hinweis Sticker-Bereich, Satz in der Beutelbox, Chips, Schieberegler) und wird in die Designrichtlinie übernommen. Umgesetzt in 3.9.1 (18.12.).",
    "sm": "2026-12-17T23:45:00.000Z"
   },
   {
@@ -211,8 +211,8 @@
    "t": "Auf dem nicht führenden Gerät ist der Foto-Knopf in der Galerie nicht mit dem Schloss gesperrt.",
    "c": "2026-12-18T21:00:00.000Z",
    "s": "umgesetzt",
-   "n": "Bugfix-Meldung von Lazo am 18.12. abends. Befund: Der Schloss-Regler (3.7) hing nur an der Heute-Karte; Galerie-Knopf und „Neu fotografieren“ in der Großansicht prüften das führende Gerät nicht. In der Abstimmung (18./19.12., Mockup „Adventskiste – Design 3.10 (Entwurf)“) erweitert um Knopfstaffel 64/52/44 mit Reihenregel und weißem Rahmen für Groß, neue Symbole, eine Form für runde Symbolknöpfe, neuen AR-Knopf, Galerie quer (Variante B), Großansicht mittig mit Zoomen und Doppeltippen in der Anleitung. Umgesetzt in 3.10 (19.12.).",
    "v": "3.10",
+   "n": "Bugfix-Meldung von Lazo am 18.12. abends. Befund: Der Schloss-Regler (3.7) hing nur an der Heute-Karte; Galerie-Knopf und „Neu fotografieren“ in der Großansicht prüften das führende Gerät nicht. In der Abstimmung (18./19.12., Mockup „Adventskiste – Design 3.10 (Entwurf)“) erweitert um Knopfstaffel 64/52/44 mit Reihenregel und weißem Rahmen für Groß, neue Symbole, eine Form für runde Symbolknöpfe, neuen AR-Knopf, Galerie quer (Variante B), Großansicht mittig mit Zoomen und Doppeltippen in der Anleitung. Umgesetzt in 3.10 (19.12.).",
    "sm": "2026-12-19T00:30:00.000Z"
   },
   {
@@ -220,8 +220,8 @@
    "t": "Theme-Funktion für die App, erstes Theme „Battleplan“ zum Beutel 19 (Kevins Schlachtplan auf dem Dachboden): Stil einer Kinderzeichnung mit Wachsmal- bzw. Buntstift.",
    "c": "2026-12-19T10:32:00.000Z",
    "s": "umgesetzt",
-   "n": "Lazos Wunsch vom 19.12. Entschieden (einzeln): Umsetzung durch Claude, Gemini nur bei Bedarf; in der Wichtelwerkstatt wählbar, an Tag 19 automatisch; ganze App außer Kamera und 3D-Schneemann; Kinderhandschrift Patrick Hand; Wink „mit BATTLEPLAN“ auf der Startseite; Knöpfe zur Anleitung heißen „Battleplan“ („Alle Anleitungen“ bleibt); Schnee als blaue Kritzelflocken. Mockup „Adventskiste – Battleplan-Theme 3.11 (Entwurf)“. Umgesetzt in 3.11 (19.12.).",
    "v": "3.11",
+   "n": "Lazos Wunsch vom 19.12. Entschieden (einzeln): Umsetzung durch Claude, Gemini nur bei Bedarf; in der Wichtelwerkstatt wählbar, an Tag 19 automatisch; ganze App außer Kamera und 3D-Schneemann; Kinderhandschrift Patrick Hand; Wink „mit BATTLEPLAN“ auf der Startseite; Knöpfe zur Anleitung heißen „Battleplan“ („Alle Anleitungen“ bleibt); Schnee als blaue Kritzelflocken. Mockup „Adventskiste – Battleplan-Theme 3.11 (Entwurf)“. Umgesetzt in 3.11 (19.12.).",
    "sm": "2026-12-19T13:40:00.000Z"
   },
   {
@@ -229,18 +229,27 @@
    "t": "Battleplan-Theme auf iPad und iPhone durchgesehen (Screenshots Galerie quer und Einstellungen): Nachbesserungen.",
    "c": "2026-12-19T21:36:00.000Z",
    "s": "umgesetzt",
-   "n": "Lazos Screenshots vom 19.12. abends. Einzeln entschieden: Listenzeilen 8 px oben/unten; Füllung 3 px innerhalb der Kontur; Schraffur auf die Form begrenzt; Trennlinien enden vor der Kontur; Nebenweg heller und weiter schraffiert; Statusleiste nur in Papierfarbe (den Streifen zeichnet iOS); Flocken hinter die Inhalte (Nebenwege mit Papierfüllung, Kartenkorn dichter); Vorne/Hinten gekritzelt, Wahl gelb; Fotorahmen gekritzelt; AR-Kreis wie runder Knopf; Schild auf dem Foto als Papierkarte, Pfeile einfache Kontur; iPhone quer Startseite ohne Überdeckung. Umgesetzt in 3.11.1 (19.12.).",
    "v": "3.11.1",
+   "n": "Lazos Screenshots vom 19.12. abends. Einzeln entschieden: Listenzeilen 8 px oben/unten; Füllung 3 px innerhalb der Kontur; Schraffur auf die Form begrenzt; Trennlinien enden vor der Kontur; Nebenweg heller und weiter schraffiert; Statusleiste nur in Papierfarbe (den Streifen zeichnet iOS); Flocken hinter die Inhalte (Nebenwege mit Papierfüllung, Kartenkorn dichter); Vorne/Hinten gekritzelt, Wahl gelb; Fotorahmen gekritzelt; AR-Kreis wie runder Knopf; Schild auf dem Foto als Papierkarte, Pfeile einfache Kontur; iPhone quer Startseite ohne Überdeckung. Umgesetzt in 3.11.1 (19.12.).",
    "sm": "2026-12-19T22:30:00.000Z"
   },
   {
-   "id": "mxt0scan3112",
-   "t": "Kiste scannen: „Die Kamera startet nicht“ auf iPhone und iPad, Live-Bild blitzt kurz auf, rotes Kamerasymbol bleibt. Foto vom Tag geht, beide Themes.",
+   "id": "mxt0arknopf",
+   "t": "Galerie: AR-Knopf „Das ganze Haus“ – runder Symbolkreis ragt links über die Kontur hinaus (Battleplan-Theme).",
    "c": "2026-12-20T21:30:00.000Z",
    "s": "umgesetzt",
-   "n": "Bugfix. Ursache: zweite Funktion loadScript aus 3.11 überschrieb den Lader, jsQR (und qrcode) luden nicht. Umgesetzt in 3.11.2 (20.12.).",
-   "v": "3.11.2",
-   "sm": "2026-12-20T21:40:00.000Z"
+   "v": "3.11.3",
+   "n": "Entschieden 20.12.: Kreis 48 px innerhalb der Kontur. Umgesetzt in 3.11.3 (20.12.).",
+   "sm": "2026-12-20T23:10:00.000Z"
+  },
+  {
+   "id": "mxt0camrahm",
+   "t": "Foto vom Tag: Das Live-Bild läuft über den orangen Rahmen hinaus statt nur darin.",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "umgesetzt",
+   "v": "3.11.3",
+   "n": "Seit 3.4 unverändert (Kamerabild außen zu 62 % abgedunkelt). Entschieden 20.12.: außen ganz abdecken. Umgesetzt in 3.11.3 (20.12.).",
+   "sm": "2026-12-20T23:10:00.000Z"
   },
   {
    "id": "mxt0ghost19a",
@@ -251,15 +260,6 @@
    "sm": "2026-12-20T23:10:00.000Z"
   },
   {
-   "id": "mxt0camrahm",
-   "t": "Foto vom Tag: Das Live-Bild läuft über den orangen Rahmen hinaus statt nur darin.",
-   "c": "2026-12-20T21:30:00.000Z",
-   "s": "umgesetzt",
-   "n": "Seit 3.4 unverändert (Kamerabild außen zu 62 % abgedunkelt). Entschieden 20.12.: außen ganz abdecken. Umgesetzt in 3.11.3 (20.12.).",
-   "sm": "2026-12-20T23:10:00.000Z",
-   "v": "3.11.3"
-  },
-  {
    "id": "mxt0kntext1",
    "t": "Kamera: Knöpfe „Geisterbild aus“ und „Abbrechen“ im Battleplan-Theme wegen der Schraffur kaum lesbar.",
    "c": "2026-12-20T21:30:00.000Z",
@@ -268,57 +268,63 @@
    "sm": "2026-12-20T23:10:00.000Z"
   },
   {
-   "id": "mxt0thcard1",
-   "t": "Einstellungen → Aussehen → Theme: Karte zu niedrig, „Theme“ und Unterzeile angeschnitten (sporadisch, gestern direkt nach dem Update, heute nicht).",
-   "c": "2026-12-20T21:30:00.000Z",
-   "s": "umgesetzt",
-   "n": "Screenshot vom 19.12., 17:00 (3.11); in 3.11.1 behoben (Listenzeilen 8 px oben/unten).",
-   "sm": "2026-12-20T23:10:00.000Z",
-   "v": "3.11.1"
-  },
-  {
-   "id": "mxt0tuete20",
-   "t": "Nächsten Tag vorbereiten: „1 Tüte“ vs. „wenn die Tüten in der Kiste liegen“; „Beutel“ und „Tüte“ gemischt; Tütengrafik nicht im Theme-Stil.",
-   "c": "2026-12-20T21:30:00.000Z",
-   "s": "umgesetzt",
-   "n": "Entschieden 20.12.: überall „Beutel“; Beutelbild im Theme live gezeichnet. Umgesetzt in 3.11.3 (20.12.).",
-   "sm": "2026-12-20T23:10:00.000Z",
-   "v": "3.11.3"
-  },
-  {
-   "id": "mxt0schalter",
-   "t": "Schalter (alle) sind verschoben: Knopf ragt rechts über die Bahn hinaus (Battleplan-Theme).",
-   "c": "2026-12-20T21:30:00.000Z",
-   "s": "umgesetzt",
-   "n": "Ursache: Theme-Regel für Eingabefelder gab den Schaltern 2 px Rand. Umgesetzt in 3.11.3 (20.12.), an = grün schraffiert.",
-   "sm": "2026-12-20T23:10:00.000Z",
-   "v": "3.11.3"
-  },
-  {
-   "id": "mxt0arknopf",
-   "t": "Galerie: AR-Knopf „Das ganze Haus“ – runder Symbolkreis ragt links über die Kontur hinaus (Battleplan-Theme).",
-   "c": "2026-12-20T21:30:00.000Z",
-   "s": "umgesetzt",
-   "n": "Entschieden 20.12.: Kreis 48 px innerhalb der Kontur. Umgesetzt in 3.11.3 (20.12.).",
-   "sm": "2026-12-20T23:10:00.000Z",
-   "v": "3.11.3"
-  },
-  {
-   "id": "mxt0themetx",
-   "t": "Theme-Auswahl unlogisch: Unterzeile steht fest „Automatisch an Tag 19“, auch wenn „Standard“ gewählt ist.",
-   "c": "2026-12-20T21:30:00.000Z",
-   "s": "umgesetzt",
-   "n": "Entschieden 20.12.: Unterzeile nur bei Automatisch („Battleplan an Tag 19, sonst Standard“). Umgesetzt in 3.11.3 (20.12.).",
-   "sm": "2026-12-20T23:10:00.000Z",
-   "v": "3.11.3"
-  },
-  {
    "id": "mxt0reqmode",
    "t": "Request-Modus: per Geste Bildschirm festhalten, Text dazu, auf GitHub hochladen; Claude holt die Meldungen direkt dort ab.",
    "c": "2026-12-20T21:30:00.000Z",
    "s": "neu",
    "n": "Neue Funktion. Entschieden mit Lazo (20.12.): alle drei Auslöser wählbar (schwebender Knopf, Schütteln, Zwei-Finger-Langdruck); Schalter in eigener Gruppe „REQUEST“ in den Einstellungen, nicht hinter der PIN; eigenes privates Repo adventskiste-requests. Bild per Nachbau der Ansicht (kein echter iOS-Screenshot), Foto anhängen als Ausweg; Version, Gerät, Ansicht, Tag, Theme automatisch. Vorgemerkt 20.12. (Lazo): Ablauf des Datenaustauschs wird noch besprochen – GitHub nur als Zwischenspeicher, Meldungen nach dem Abruf durch Claude löschen, nicht unnötig lange liegen lassen.",
    "sm": "2026-12-20T22:50:00.000Z"
+  },
+  {
+   "id": "mxt0scan3112",
+   "t": "Kiste scannen: „Die Kamera startet nicht“ auf iPhone und iPad, Live-Bild blitzt kurz auf, rotes Kamerasymbol bleibt. Foto vom Tag geht, beide Themes.",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "umgesetzt",
+   "v": "3.11.2",
+   "n": "Bugfix. Ursache: zweite Funktion loadScript aus 3.11 überschrieb den Lader, jsQR (und qrcode) luden nicht. Umgesetzt in 3.11.2 (20.12.).",
+   "sm": "2026-12-20T21:40:00.000Z"
+  },
+  {
+   "id": "mxt0schalter",
+   "t": "Schalter (alle) sind verschoben: Knopf ragt rechts über die Bahn hinaus (Battleplan-Theme).",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "umgesetzt",
+   "v": "3.11.3",
+   "n": "Ursache: Theme-Regel für Eingabefelder gab den Schaltern 2 px Rand. Umgesetzt in 3.11.3 (20.12.), an = grün schraffiert.",
+   "sm": "2026-12-20T23:10:00.000Z"
+  },
+  {
+   "id": "mxt0thcard1",
+   "t": "Einstellungen → Aussehen → Theme: Karte zu niedrig, „Theme“ und Unterzeile angeschnitten (sporadisch, gestern direkt nach dem Update, heute nicht).",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "umgesetzt",
+   "v": "3.11.1",
+   "n": "Screenshot vom 19.12., 17:00 (3.11); in 3.11.1 behoben (Listenzeilen 8 px oben/unten).",
+   "sm": "2026-12-20T23:10:00.000Z"
+  },
+  {
+   "id": "mxt0themetx",
+   "t": "Theme-Auswahl unlogisch: Unterzeile steht fest „Automatisch an Tag 19“, auch wenn „Standard“ gewählt ist.",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "umgesetzt",
+   "v": "3.11.3",
+   "n": "Entschieden 20.12.: Unterzeile nur bei Automatisch („Battleplan an Tag 19, sonst Standard“). Umgesetzt in 3.11.3 (20.12.).",
+   "sm": "2026-12-20T23:10:00.000Z"
+  },
+  {
+   "id": "mxt0tuete20",
+   "t": "Nächsten Tag vorbereiten: „1 Tüte“ vs. „wenn die Tüten in der Kiste liegen“; „Beutel“ und „Tüte“ gemischt; Tütengrafik nicht im Theme-Stil.",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "umgesetzt",
+   "v": "3.11.3",
+   "n": "Entschieden 20.12.: überall „Beutel“; Beutelbild im Theme live gezeichnet. Umgesetzt in 3.11.3 (20.12.).",
+   "sm": "2026-12-20T23:10:00.000Z"
+  },
+  {
+   "id": "mxwg9puwyxuc",
+   "t": "Dark & Light Mode für alle Themes",
+   "c": "2026-12-20T23:01:12.104Z",
+   "s": "neu"
   }
  ]
 }
