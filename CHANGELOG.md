@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.11.3 | Rahmen beim Foto, „Beutel“, Theme-Korrekturen | COMMIT |
+| [3.11.3](https://github.com/Lazo7/adventskiste/tree/e336b2faaae08c4b8db22ac10a834ac144d50a2b) | Rahmen beim Foto, „Beutel“, Theme-Korrekturen | [`e336b2f`](https://github.com/Lazo7/adventskiste/commit/e336b2faaae08c4b8db22ac10a834ac144d50a2b) |
 | [3.11.2](https://github.com/Lazo7/adventskiste/tree/3b6ebef23dfd442034cb8840048cfc7d21c6d5ed) | Kiste scannen und QR-Aufkleber gehen wieder | [`3b6ebef`](https://github.com/Lazo7/adventskiste/commit/3b6ebef23dfd442034cb8840048cfc7d21c6d5ed) |
 | [3.11.1](https://github.com/Lazo7/adventskiste/tree/f55463e4b78debbc0acc9b5a9c4a1ae9564c9f6d) | Battleplan-Theme nachgebessert, iPhone quer Startseite | [`f55463e`](https://github.com/Lazo7/adventskiste/commit/f55463e4b78debbc0acc9b5a9c4a1ae9564c9f6d) |
 | [3.11](https://github.com/Lazo7/adventskiste/tree/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) | Themes, Battleplan-Theme (Wachsmal, Kinderhandschrift) | [`164df6f`](https://github.com/Lazo7/adventskiste/commit/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) |
@@ -63,7 +63,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-20
 
 ### Version 3.11.3 – Rahmen beim Foto, „Beutel“, Theme-Korrekturen
-<sub>Commit COMMIT</sub>
+<sub>Commit [`e336b2f`](https://github.com/Lazo7/adventskiste/commit/e336b2faaae08c4b8db22ac10a834ac144d50a2b)</sub>
 
 Anlass: Lazos Bug-Sammlung vom 20.12. abends (Screenshots Kamera Tag 19, Vorbereitung Tag 20, Einstellungen, Galerie). Punkte einzeln entschieden. Requests `mxt0camrahm`, `mxt0tuete20`, `mxt0schalter`, `mxt0arknopf`, `mxt0themetx`.
 
