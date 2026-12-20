@@ -317,8 +317,8 @@
    "t": "Request-Modus: per Geste Bildschirm festhalten, Text dazu, auf GitHub hochladen; Claude holt die Meldungen direkt dort ab.",
    "c": "2026-12-20T21:30:00.000Z",
    "s": "neu",
-   "n": "Neue Funktion. Entschieden mit Lazo (20.12.): alle drei Auslöser wählbar (schwebender Knopf, Schütteln, Zwei-Finger-Langdruck); Schalter in eigener Gruppe „REQUEST“ in den Einstellungen, nicht hinter der PIN; eigenes privates Repo adventskiste-requests. Bild per Nachbau der Ansicht (kein echter iOS-Screenshot), Foto anhängen als Ausweg; Version, Gerät, Ansicht, Tag, Theme automatisch.",
-   "sm": "2026-12-20T21:40:00.000Z"
+   "n": "Neue Funktion. Entschieden mit Lazo (20.12.): alle drei Auslöser wählbar (schwebender Knopf, Schütteln, Zwei-Finger-Langdruck); Schalter in eigener Gruppe „REQUEST“ in den Einstellungen, nicht hinter der PIN; eigenes privates Repo adventskiste-requests. Bild per Nachbau der Ansicht (kein echter iOS-Screenshot), Foto anhängen als Ausweg; Version, Gerät, Ansicht, Tag, Theme automatisch. Vorgemerkt 20.12. (Lazo): Ablauf des Datenaustauschs wird noch besprochen – GitHub nur als Zwischenspeicher, Meldungen nach dem Abruf durch Claude löschen, nicht unnötig lange liegen lassen.",
+   "sm": "2026-12-20T22:50:00.000Z"
   }
  ]
 }
