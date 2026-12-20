@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.11.3 | Rahmen beim Foto, „Beutel“, Theme-Korrekturen | COMMIT |
 | [3.11.2](https://github.com/Lazo7/adventskiste/tree/3b6ebef23dfd442034cb8840048cfc7d21c6d5ed) | Kiste scannen und QR-Aufkleber gehen wieder | [`3b6ebef`](https://github.com/Lazo7/adventskiste/commit/3b6ebef23dfd442034cb8840048cfc7d21c6d5ed) |
 | [3.11.1](https://github.com/Lazo7/adventskiste/tree/f55463e4b78debbc0acc9b5a9c4a1ae9564c9f6d) | Battleplan-Theme nachgebessert, iPhone quer Startseite | [`f55463e`](https://github.com/Lazo7/adventskiste/commit/f55463e4b78debbc0acc9b5a9c4a1ae9564c9f6d) |
 | [3.11](https://github.com/Lazo7/adventskiste/tree/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) | Themes, Battleplan-Theme (Wachsmal, Kinderhandschrift) | [`164df6f`](https://github.com/Lazo7/adventskiste/commit/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) |
@@ -60,6 +61,18 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-20
+
+### Version 3.11.3 – Rahmen beim Foto, „Beutel“, Theme-Korrekturen
+<sub>Commit COMMIT</sub>
+
+Anlass: Lazos Bug-Sammlung vom 20.12. abends (Screenshots Kamera Tag 19, Vorbereitung Tag 20, Einstellungen, Galerie). Punkte einzeln entschieden. Requests `mxt0camrahm`, `mxt0tuete20`, `mxt0schalter`, `mxt0arknopf`, `mxt0themetx`.
+
+- **Foto vom Tag:** Das Kamerabild wird auf den Rahmen beschnitten (`clip-path` in `layoutShot()`), außen ist nur noch der Hintergrund zu sehen (vorher seit 3.4 Kamerabild zu 62 % abgedunkelt). Bis das Bild seine Größe kennt, bleibt es unsichtbar.
+- **Begriff „Beutel“** überall statt „Tüte“ (Beutelansicht, Vorbereitung, Beutelzuordnung, Rückfrage „Anzahl anpassen?“, Einführung, Vorlesetexte). Hinweis „Erst bestätigen, wenn der Beutel in der Kiste liegt“ bzw. „… die Beutel … liegen“ je nach Anzahl.
+- **Battleplan-Theme:** Beutelbild live gezeichnet (Rolle `bag` in `lib/bp-theme.js`: Umriss wie `beutel.svg`, Bleistiftkontur, graue Schraffur, gezackte Nähte, angedeutete Steine). Schalter ohne den 2-px-Rand der Eingabefelder (schob den Knopf nach rechts unten, „an“ blieb papierweiß); aus = Papier mit Kontur, an = grün schraffiert. Kreis im AR-Knopf 48 px, ganz innerhalb der Kontur.
+- **Einstellungen → Theme:** Unterzeile nur bei „Automatisch“: „Battleplan an Tag 19, sonst Standard“.
+- **Getestet** lokal in Chrome (iPhone hoch), beide Themes: Kamera mit simuliertem Hoch- und Querformat (außen nichts mehr sichtbar), Vorbereitung Tag 20/21 (×3), Schalter an/aus, AR-Knopf, Theme-Zeile; keine Skriptfehler. Offline-Cache v41. Nicht prüfbar: echte Kamera auf iPhone/iPad.
+- Geprüft, ohne Änderung: Geisterbild liegt genau im Rahmen (gleicher Zuschnitt wie das Live-Bild); abgeschnittene Theme-Zeile (Screenshot vom 19.12., 17:00) war schon mit 3.11.1 behoben.
 
 ### Version 3.11.2 – Kiste scannen geht wieder (Bugfix)
 <sub>Commit [`3b6ebef`](https://github.com/Lazo7/adventskiste/commit/3b6ebef23dfd442034cb8840048cfc7d21c6d5ed)</sub>

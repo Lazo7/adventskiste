@@ -248,7 +248,7 @@ button.linkish{background:none;color:#fff;opacity:.7;text-decoration:underline;f
 .bottomlinks{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:0}
 .verlink{background:none;color:#fff;opacity:.55;font:600 12px Montserrat,sans-serif;min-height:36px;padding:0 16px;letter-spacing:.04em}
 #ghost,#shotPrev{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;pointer-events:none}
-#shotFrame{position:absolute;z-index:5;pointer-events:none;border:2px solid var(--gold);border-radius:6px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);display:none}
+#shotFrame{position:absolute;z-index:5;pointer-events:none;border:2px solid var(--gold);border-radius:6px;display:none} /* 3.11.3: außen kein Kamerabild mehr – das Video wird auf den Rahmen beschnitten (layoutShot) */
 #shotRot{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--gold);color:#0B1C36;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;white-space:nowrap;display:none}
 #ghost{opacity:.35}
 #shotUI{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
@@ -700,9 +700,9 @@ button.rb:disabled{opacity:.35}
         <div class="bvCard" id="bvCard">
           <div class="bvRow" id="bvRow">
             <div class="bvSym"><img src="assets/3d/beutel.svg" alt="Beutelsymbol aus der Anleitung"><span id="bvNum"></span></div>
-            <button type="button" class="bvStepBtn rb" id="bvMinus" aria-label="Eine Tüte weniger" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12H18"/></svg></button>
+            <button type="button" class="bvStepBtn rb" id="bvMinus" aria-label="Ein Beutel weniger" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12H18"/></svg></button>
             <button type="button" class="bvMul" id="bvMul" disabled></button>
-            <button type="button" class="bvStepBtn rb" id="bvPlus" aria-label="Eine Tüte mehr" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6V18M6 12H18"/></svg></button>
+            <button type="button" class="bvStepBtn rb" id="bvPlus" aria-label="Ein Beutel mehr" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6V18M6 12H18"/></svg></button>
           </div>
           <div class="bvMulti" id="bvMulti" role="list" hidden></div>
           <div class="bvTxt" id="bvTxt" role="status"></div>
@@ -805,7 +805,7 @@ button.rb:disabled{opacity:.35}
     <div class="ws locked" id="ws">
       <div class="grp"><div class="gh">AUSSEHEN</div>
         <div class="lcard">
-          <label class="lrow" id="themeRow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-8 8H6v-6z"/><path d="M11 7l6 6"/></svg><span class="lb">Theme<small>Automatisch an Tag 19</small></span><span class="val" id="themeVal"></span><select id="themeSel" aria-label="Theme auswählen"><option value="">Automatisch</option><option value="std">Standard</option><option value="bp">Battleplan</option></select><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
+          <label class="lrow" id="themeRow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-8 8H6v-6z"/><path d="M11 7l6 6"/></svg><span class="lb">Theme<small id="themeSub">Battleplan an Tag 19, sonst Standard</small></span><span class="val" id="themeVal"></span><select id="themeSel" aria-label="Theme auswählen"><option value="">Automatisch</option><option value="std">Standard</option><option value="bp">Battleplan</option></select><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
         </div>
       </div>
       <div class="grp"><div class="gh">HEUTE UND MORGEN</div>
@@ -1296,6 +1296,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.11.3','20.12.2026',['Foto vom Tag: Außerhalb des Rahmens ist kein Kamerabild mehr zu sehen – nur das, was aufs Foto kommt','Überall „Beutel“ statt „Tüte“; der Hinweis bei der Vorbereitung passt zur Anzahl („wenn der Beutel in der Kiste liegt“)','Battleplan: Beutelbild gezeichnet, Schalter sitzen richtig (an = grün), Kreis im AR-Knopf innerhalb der Kontur','Einstellungen: Unterzeile beim Theme nur noch bei „Automatisch“ – „Battleplan an Tag 19, sonst Standard“']],
  ['3.11.2','20.12.2026',['Kiste scannen geht wieder: Seit 3.11 startete der Scan nicht mehr („Die Kamera startet nicht“), weil die Erkennung des Aufklebers nicht geladen wurde','Ebenso wieder da: die QR-Aufkleber zum Drucken in der Wichtelwerkstatt']],
  ['3.11.1','19.12.2026',['Battleplan-Theme nachgebessert: Listenzeilen mit zwei Zeilen haben Luft, Füllung und Schraffur bleiben innerhalb der Kontur, Trennlinien enden vor dem Rand','Nebenwege (Zurück, Abschließen) heller schraffiert, Flocken nur noch hinter Karten und Knöpfen','Vorne/Hinten, Fotorahmen, Schild auf dem Foto und der Kreis der AR-Karte gezeichnet; Pfeile auf dem Foto mit einfacher Kontur','iPhone quer: „Einstellungen“ überdeckt die Heute-Karte nicht mehr (beide Themes)']],
  ['3.11','19.12.2026',['Neu: Themes. Das erste heißt „Battleplan“: die ganze App wie mit Wachsmalstift auf kariertem Papier gezeichnet, mit Kinderhandschrift, krakeligen Knöpfen und blauen Kritzelflocken','Auf der Startseite steht dann „mit BATTLEPLAN“, und die Knöpfe zur Anleitung heißen „Battleplan“','Wichtelwerkstatt → Aussehen → Theme: Automatisch (an Tag 19 Battleplan), Standard oder Battleplan; wird mit GitHub abgeglichen','Kamerabild, Lichterkette, Schneemann und Fotos bleiben wie sie sind']],
@@ -1375,7 +1376,7 @@ $('pinChg').addEventListener('submit',async ev=>{ ev.preventDefault(); if(await 
 const INTRO=[['🎄','Willkommen!','Eure Adventskiste: Jeden Tag ein Beutel – nach 24 Tagen steht euer Haus. Hier kurz, wie die App funktioniert.'],
  ['📦','Kiste scannen','„Kiste scannen“ tippen und die Kamera auf den QR-Aufkleber am Deckel halten. Der Schneemann zeigt euch, ob heute schon etwas in der Kiste ist.'],
  ['📖','Weiter bauen','Nach dem Scan öffnet „Weiter bauen“ auf der Startseite genau die Seiten für heute – mit Zoom zum Heranholen.'],
- ['🎁','Nächsten Tag vorbereiten','Zeigt, welche Tüten und Sticker für morgen in die Kiste kommen. Zu finden in den Einstellungen in der Wichtelwerkstatt.'],
+ ['🎁','Nächsten Tag vorbereiten','Zeigt, welche Beutel und Sticker für morgen in die Kiste kommen. Zu finden in den Einstellungen in der Wichtelwerkstatt.'],
  ['📸','Foto vom Tag','Nach dem Bauen „Foto vom Tag“ tippen und zwei Fotos machen. In der Galerie wird daraus am Ende ein Video vom ganzen Aufbau.'],
  ['🔒','Wichtelwerkstatt','Mit der PIN öffnet ihr in den Einstellungen die Wichtelwerkstatt: Tag wählen, Vorbereitung, Einmessen, Zurücksetzen. Die PIN gilt nur auf diesem Gerät.']];
 let introI=0, introFirst=false;
@@ -2038,7 +2039,7 @@ async function rotBlob(blob,ccw){ ccw=((ccw%360)+360)%360; if(!ccw) return blob;
 function shotBox(){ const W0=innerWidth, H0=innerHeight, T=Math.min(W0-16,H0*.52), cx=W0/2, cy=Math.max(T/2+120,H0*.42); return {T,x:cx-T/2,y:cy-T/2,cx,cy}; }
 function layoutShot(){ const v=$('cam'), b=shotBox(), f=$('shotFrame'); f.style.cssText=`display:block;left:${b.x}px;top:${b.y}px;width:${b.T}px;height:${b.T}px`;
   ['ghost','shotPrev'].forEach(id=>{ const e=$(id); e.style.inset='auto'; e.style.left=b.x+'px'; e.style.top=b.y+'px'; e.style.width=e.style.height=b.T+'px'; }); // inset zuerst, sonst setzt es left/top wieder zurück
-  if(v.videoWidth){ const k=b.T/Math.min(v.videoWidth,v.videoHeight), w=v.videoWidth*k, h=v.videoHeight*k; Object.assign(v.style,{inset:'auto',left:(b.cx-w/2)+'px',top:(b.cy-h/2)+'px',width:w+'px',height:h+'px',objectFit:'fill'}); }
+  if(v.videoWidth){ const k=b.T/Math.min(v.videoWidth,v.videoHeight), w=v.videoWidth*k, h=v.videoHeight*k; const L=b.cx-w/2, T0=b.cy-h/2; Object.assign(v.style,{inset:'auto',left:L+'px',top:T0+'px',width:w+'px',height:h+'px',objectFit:'fill',clipPath:`inset(${b.y-T0}px ${L+w-b.x-b.T}px ${T0+h-b.y-b.T}px ${b.x-L}px round 6px)`}); } else v.style.clipPath='inset(50%)'; /* 3.11.3: nur im Rahmen sichtbar */
   const r=devRot(); $('shotRot').style.display=r?'block':'none'; $('ghost').style.transform=`rotate(${r}deg)`; }
 let shotTick=0;
 let shot={day:0,steps:[],i:0,nr:0,blob:null,ghostOn:true,roundCleared:false};
@@ -2587,7 +2588,7 @@ function renderPrepDone(d,isToday){ const box=$('prepDone'), b=$('prepConfirm');
   box.hidden=!(d&&!isToday&&refillCfg().mode==='manual'); if(box.hidden) return; const done=preparedDays().includes(d), t=refillCfg().time;
   b.hidden=done; $('prepSlide').hidden=!done; b.textContent='Vorbereitung abgeschlossen'; psSet(100,true);
   const LPd=postponedTonight().filter(x=>x<d); /* 3.9.1 */
-  $('prepDoneMsg').textContent=done?`Die Kiste für Tag ${[...LPd,d].join(' + ')} ist gepackt. Ab dem Tageswechsel um ${t} Uhr zeigt der Schneemann: Heute ist was drin. Zum Zurücksetzen den Regler nach links schieben.`:'Erst bestätigen, wenn die Tüten in der Kiste liegen.';
+  $('prepDoneMsg').textContent=done?`Die Kiste für Tag ${[...LPd,d].join(' + ')} ist gepackt. Ab dem Tageswechsel um ${t} Uhr zeigt der Schneemann: Heute ist was drin. Zum Zurücksetzen den Regler nach links schieben.`:(bagN(bagFor(d))+LPd.length>1?'Erst bestätigen, wenn die Beutel in der Kiste liegen.':'Erst bestätigen, wenn der Beutel in der Kiste liegt.'); /* 3.11.3 */
   b.onclick=()=>needPin('prepPin',()=>{ setPrepared(d,true); prepRedraw(d); });
   psDay=d; }
 // 3.4: Schieberegler „Vorbereitung abgeschlossen“ – nach links schieben: Grün → Grau (bis 42 %), Grau hält bis 50 %, dann → Rot (bis 90 %); am Anschlag Rückfrage
@@ -2648,7 +2649,7 @@ $('eveSel').onchange=()=>{ const n=parseInt($('eveSel').value,10)||1; try{ local
 // ---------- 3.11 Themes: Standard und Battleplan (Wachsmal, wie Kinderzeichnung); Automatisch = Battleplan an Tag 19 ----------
 function themeSelV(){ try{ const v=localStorage.getItem('ak-theme')||''; return v==='std'||v==='bp'?v:''; }catch(e){ return ''; } }
 function bpOn(){ const v=themeSelV(); if(v) return v==='bp'; const d=logicalDate(); return d.getMonth()===11&&d.getDate()===19; }
-function themeShow(){ const v=themeSelV(); $('themeSel').value=v; $('themeVal').textContent=v==='bp'?'Battleplan':v==='std'?'Standard':'Automatisch · '+(bpOn()?'Battleplan':'Standard'); }
+function themeShow(){ const v=themeSelV(); $('themeSel').value=v; $('themeSub').style.display=v?'none':''; /* 3.11.3: Unterzeile nur bei Automatisch */ $('themeVal').textContent=v==='bp'?'Battleplan':v==='std'?'Standard':'Automatisch · '+(bpOn()?'Battleplan':'Standard'); }
 /* 3.11.2: eigener Lader entfernt – er hieß wie loadScript(srcs) und überschrieb ihn, dadurch luden jsQR (Scan) und qrcode (QR-Aufkleber) nicht mehr */
 let bpLoad=null;
 function themeApply(){ const want=bpOn(), H=document.documentElement;
@@ -2691,8 +2692,8 @@ function renderBags(){ const box=$('bagList'); box.innerHTML=''; const cur=chose
   $('bagSub').textContent=`Welcher Beutel an welchem Tag dran ist. Antippen zeigt den Beutel und ${P?'die bedruckten Steine':'die Sticker'} dazu.`;
   for(let d=1;d<=24;d++){ const bag=bagFor(d), n=bagN(bag), k=P?brickCount(d):stkCount(d), done=d<cur, now=d===cur;
     const b=document.createElement('button'); b.type='button'; b.className='lrow bagRow'+(done?' done':'')+(now?' cur':'');
-    b.innerHTML=`<span class="bDot">${done?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>':d}</span><span class="lb">Beutel ${bag}${now?'<span class="bNow">HEUTE</span>':''}<small>Tag ${d}${n>1?` · ${n} Tüten`:''}</small></span><span class="val">${k?(P?`${k} ${k===1?'Stein':'Steine'}`:`${k} Sticker`):''}</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>`;
-    b.setAttribute('aria-label',`Tag ${d}, Beutel ${bag}${n>1?`, ${n} Tüten`:''}${done?', erledigt':''}${now?', heute':''}`);
+    b.innerHTML=`<span class="bDot">${done?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>':d}</span><span class="lb">Beutel ${bag}${now?'<span class="bNow">HEUTE</span>':''}<small>Tag ${d}${n>1?` · ${n} Beutel`:''}</small></span><span class="val">${k?(P?`${k} ${k===1?'Stein':'Steine'}`:`${k} Sticker`):''}</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>`;
+    b.setAttribute('aria-label',`Tag ${d}, Beutel ${bag}${n>1?`, ${n} Beutel`:''}${done?', erledigt':''}${now?', heute':''}`);
     b.onclick=()=>openBag(d,'bags'); box.appendChild(b); } }
 // 3.2 Beutelansicht: vor der Anleitung, in der Beutelzuordnung und beim Vorbereiten
 let bvDay=null, bvFrom='bags';
@@ -2712,20 +2713,20 @@ function renderBagView(){ const d=bvDay, f=bvFrom, P=printed();
   $('bvTitle').textContent=`Beutel ${bag}`; $('bvNum').textContent=bag;
   const canEdit=edit&&f==='bags', on=canEdit&&bvEdit;
   $('bvMul').textContent=`×${n}`; $('bvMul').hidden=!(n>1||canEdit); $('bvMul').disabled=!canEdit||on; $('bvMul').classList.toggle('tap',canEdit&&!on); $('bvMul').classList.toggle('edit',on);
-  $('bvMul').setAttribute('aria-label',canEdit&&!on?`${n} ${n===1?'Tüte':'Tüten'} – antippen zum Ändern`:`${n} ${n===1?'Tüte':'Tüten'}`);
+  $('bvMul').setAttribute('aria-label',canEdit&&!on?`${n} Beutel – antippen zum Ändern`:`${n} Beutel`);
   $('bvCard').classList.toggle('editing',on); $('bvMinus').hidden=$('bvPlus').hidden=$('bvDone').hidden=!on; $('bvHint').hidden=!(canEdit&&!on); $('bvMinus').disabled=n<=1; $('bvPlus').disabled=n>=9;
-  $('bvTxt').textContent=`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} bereitlegen`;
+  $('bvTxt').textContent=`${n} Beutel mit der Nummer ${bag} bereitlegen`;
   // 3.9: Verschobene Tage bleiben in der Kiste, der nächste Beutel kommt dazu
   const LP=f==='prep'?postponedTonight().filter(x=>x<d):[], pfx=LP.length?`TAG ${d} · `:'';
   const conf=f==='prep'&&refillCfg().mode==='manual'&&preparedDays().includes(d); // 3.9.1: Vorbereitung bestätigt → alles liegt in der Kiste
-  if(conf&&!LP.length) $('bvTxt').textContent=`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} ${n===1?'liegt':'liegen'} schon in der Kiste.`;
+  if(conf&&!LP.length) $('bvTxt').textContent=`${n} Beutel mit der Nummer ${bag} ${n===1?'liegt':'liegen'} schon in der Kiste.`;
   if(LP.length){ const all=[...LP,d], mu=$('bvMulti'); $('bvRow').hidden=true; mu.hidden=false; mu.classList.toggle('n3',all.length===3||all.length>4);
     $('bvKick').textContent=`NÄCHSTER TAG · TAG ${all.join(' + ')}`; $('bvTitle').textContent=`Beutel ${andList(all.map(bagFor))}`;
     mu.replaceChildren(...all.map(x=>{ const b=bagFor(x), k=bagN(b), el=document.createElement('div'), inBox=x<d||conf; el.className='bvMi'+(inBox?' in':''); el.setAttribute('role','listitem');
       el.innerHTML='<div class="bvSym"><img src="assets/3d/beutel.svg" alt=""><span></span></div><span class="bvChip"></span>';
       el.querySelector('img').alt=`Beutel ${b}`; el.querySelector('.bvSym span').textContent=b;
       el.querySelector('.bvChip').textContent=inBox?(all.length>2?(k>1?`✓ ×${k} drin`:'✓ drin'):(k>1?`✓ ×${k} liegen schon drin`:'✓ liegt schon drin')):(k>1?`×${k} dazulegen`:'dazulegen'); return el; }));
-    $('bvTxt').textContent=conf?'Alle Tüten liegen schon in der Kiste.':(all.length>2?`Beutel ${andList(LP.map(bagFor))} liegen schon drin. `:'')+`${n} ${n===1?'Tüte':'Tüten'} mit der Nummer ${bag} dazulegen`; }
+    $('bvTxt').textContent=conf?'Alle Beutel liegen schon in der Kiste.':(all.length>2?`Beutel ${andList(LP.map(bagFor))} liegen schon drin. `:'')+`${n} Beutel mit der Nummer ${bag} dazulegen`; }
   panel.innerHTML=''; panel.className='bvPanel';
   if(!it.length){ $('bvPartsKick').textContent=''; const x=document.createElement('div'); x.className='bvNone'; x.innerHTML='<span>An diesem Tag gibt es keine Sticker und keine bedruckten Steine.</span>'; panel.appendChild(x); return; }
   if(P){ const L=bagParts(d), g=document.createElement('div'); g.className='bvGrid'+(L.length<=2?' few':''); /* 3.6: wenige Steine mittig */
@@ -2741,7 +2742,7 @@ function renderBagView(){ const d=bvDay, f=bvFrom, P=printed();
 $('bvMinus').onclick=()=>{ const b=bagFor(bvDay); setBagCount(b,bagN(b)-1); renderBagView(); };
 $('bvPlus').onclick=()=>{ const b=bagFor(bvDay); setBagCount(b,bagN(b)+1); renderBagView(); };
 $('bvMul').onclick=async()=>{ if(!dayUnlocked||bvFrom!=='bags'||bvEdit) return; const b=bagFor(bvDay);
-  if(await askConfirm('Anzahl anpassen?',`Die Tüten sind normalerweise für den ganzen Advent richtig hinterlegt. Nur ändern, wenn für Beutel ${b} mehr oder weniger Tüten im Karton sind.`,'Anpassen','gold')){ bvEdit=true; renderBagView(); } };
+  if(await askConfirm('Anzahl anpassen?',`Die Anzahl ist normalerweise für den ganzen Advent richtig hinterlegt. Nur ändern, wenn mit der Nummer ${b} mehr oder weniger Beutel im Karton sind.`,'Anpassen','gold')){ bvEdit=true; renderBagView(); } };
 $('bvDone').onclick=()=>{ bvEdit=false; renderBagView(); };
 // 3.9: Tag nicht geschafft – Karte oben in „Nächsten Tag vorbereiten“, danach Regler zum Zurücknehmen
 function renderLate(){ const box=$('lateBox'), on=bvFrom==='prep'&&HAS_PDF&&sel.value==='auto'&&!!chosenDay();
