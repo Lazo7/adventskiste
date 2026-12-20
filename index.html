@@ -1296,6 +1296,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.11.2','20.12.2026',['Kiste scannen geht wieder: Seit 3.11 startete der Scan nicht mehr („Die Kamera startet nicht“), weil die Erkennung des Aufklebers nicht geladen wurde','Ebenso wieder da: die QR-Aufkleber zum Drucken in der Wichtelwerkstatt']],
  ['3.11.1','19.12.2026',['Battleplan-Theme nachgebessert: Listenzeilen mit zwei Zeilen haben Luft, Füllung und Schraffur bleiben innerhalb der Kontur, Trennlinien enden vor dem Rand','Nebenwege (Zurück, Abschließen) heller schraffiert, Flocken nur noch hinter Karten und Knöpfen','Vorne/Hinten, Fotorahmen, Schild auf dem Foto und der Kreis der AR-Karte gezeichnet; Pfeile auf dem Foto mit einfacher Kontur','iPhone quer: „Einstellungen“ überdeckt die Heute-Karte nicht mehr (beide Themes)']],
  ['3.11','19.12.2026',['Neu: Themes. Das erste heißt „Battleplan“: die ganze App wie mit Wachsmalstift auf kariertem Papier gezeichnet, mit Kinderhandschrift, krakeligen Knöpfen und blauen Kritzelflocken','Auf der Startseite steht dann „mit BATTLEPLAN“, und die Knöpfe zur Anleitung heißen „Battleplan“','Wichtelwerkstatt → Aussehen → Theme: Automatisch (an Tag 19 Battleplan), Standard oder Battleplan; wird mit GitHub abgeglichen','Kamerabild, Lichterkette, Schneemann und Fotos bleiben wie sie sind']],
  ['3.10','19.12.2026',['Galerie: Auf einem Gerät, das meist nicht fotografiert, ist „Heute fotografieren“ jetzt ein Schieberegler mit Schloss – wie auf der Heute-Karte; ebenso „Neu fotografieren“ in der Großansicht','Knöpfe in drei Größen für die ganze App: groß (64) für die Schritte des Tages, das Tagesfoto und alle Regler – mit weißem Rahmen –, mittel (52) für Nebenaktionen, klein (44) für Zurück, Umschalter und Pfeile; in einer Reihe sind alle gleich groß','Neue Symbole für Blättern, −, +, ×, Drehen und AR; runde Symbolknöpfe sehen aus wie der Knopf im Regler','„Das ganze Haus“ ist ein Knopf wie der Foto-Regler, mit neuem Symbol','Galerie quer: Tagesfoto links, Sequenz rechts, darunter Foto-Regler und AR-Knopf','Großansicht: Foto mittig über der Leiste; mit zwei Fingern oder Doppeltippen vergrößern, gezoomt füllt das Foto den Bildschirm','Anleitung: Doppeltippen vergrößert an der Stelle und wieder zurück']],
@@ -2648,12 +2649,12 @@ $('eveSel').onchange=()=>{ const n=parseInt($('eveSel').value,10)||1; try{ local
 function themeSelV(){ try{ const v=localStorage.getItem('ak-theme')||''; return v==='std'||v==='bp'?v:''; }catch(e){ return ''; } }
 function bpOn(){ const v=themeSelV(); if(v) return v==='bp'; const d=logicalDate(); return d.getMonth()===11&&d.getDate()===19; }
 function themeShow(){ const v=themeSelV(); $('themeSel').value=v; $('themeVal').textContent=v==='bp'?'Battleplan':v==='std'?'Standard':'Automatisch · '+(bpOn()?'Battleplan':'Standard'); }
-function loadScript(src){ return new Promise((ok,no)=>{ const e=document.createElement('script'); e.src=src; e.onload=ok; e.onerror=no; document.head.appendChild(e); }); }
+/* 3.11.2: eigener Lader entfernt – er hieß wie loadScript(srcs) und überschrieb ihn, dadurch luden jsQR (Scan) und qrcode (QR-Aufkleber) nicht mehr */
 let bpLoad=null;
 function themeApply(){ const want=bpOn(), H=document.documentElement;
   if(want){ H.setAttribute('data-theme','battleplan');
     if(!$('bpCss')){ const l=document.createElement('link'); l.rel='stylesheet'; l.href='themes/battleplan/theme.css'; l.id='bpCss'; document.head.appendChild(l); }
-    if(!bpLoad) bpLoad=(window.rough?Promise.resolve():loadScript('lib/rough.js')).then(()=>window.BP?0:loadScript('lib/bp-theme.js')).catch(()=>{ bpLoad=null; });
+    if(!bpLoad) bpLoad=(window.rough?Promise.resolve():loadScript([LIB_DIR+'rough.js'])).then(()=>window.BP?0:loadScript([LIB_DIR+'bp-theme.js'])).catch(()=>{ bpLoad=null; });
     bpLoad&&bpLoad.then(()=>{ if(bpOn()&&window.BP) BP.start(); });
   } else { H.removeAttribute('data-theme'); if(window.BP) BP.stop(); }
   $('bvGo').textContent=want?'Battleplan':'Zur Anleitung';

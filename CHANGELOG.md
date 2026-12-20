@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.11.2 | Kiste scannen und QR-Aufkleber gehen wieder | COMMIT |
 | [3.11.1](https://github.com/Lazo7/adventskiste/tree/f55463e4b78debbc0acc9b5a9c4a1ae9564c9f6d) | Battleplan-Theme nachgebessert, iPhone quer Startseite | [`f55463e`](https://github.com/Lazo7/adventskiste/commit/f55463e4b78debbc0acc9b5a9c4a1ae9564c9f6d) |
 | [3.11](https://github.com/Lazo7/adventskiste/tree/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) | Themes, Battleplan-Theme (Wachsmal, Kinderhandschrift) | [`164df6f`](https://github.com/Lazo7/adventskiste/commit/164df6fca4ffd4c069698e5ffd17300e9bf2f6af) |
 | [3.10](https://github.com/Lazo7/adventskiste/tree/2ac508102fee1ee1b134598b61587267ee3c7b31) | Galerie-Regler, Knopfstaffel, Symbole, Galerie quer, Zoomen | [`2ac5081`](https://github.com/Lazo7/adventskiste/commit/2ac508102fee1ee1b134598b61587267ee3c7b31) |
@@ -57,6 +58,17 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-20
+
+### Version 3.11.2 – Kiste scannen geht wieder (Bugfix)
+<sub>Commit COMMIT</sub>
+
+Anlass: Lazos Meldung vom 20.12. abends – auf iPhone und iPad meldet „Kiste scannen“ „Die Kamera startet nicht“; das Live-Bild blitzt kurz auf, das rote Kamerasymbol bleibt. „Foto vom Tag“ funktioniert, beide Themes betroffen. Request `mxt0scan3112`.
+
+- **Befund:** 3.11 hat für das Battleplan-Theme eine zweite Funktion `loadScript(src)` eingebaut. Sie hieß wie der bestehende Lader `loadScript(srcs)` (Liste mit Ersatzadresse) und hat ihn im selben Block überschrieben. `loadJsQR()` übergab seine Liste damit als eine einzige Adresse (`lib/jsQR.js,https://…`) → 404 → `startCam()` brach nach dem Kamerastart ab → Fehlerkarte, Kamera blieb 15 s offen. Gleiche Ursache: QR-Aufkleber (`qrcode.js`) luden nicht. Die Anleitung (PDF) lief zufällig weiter (Liste mit nur einem Eintrag).
+- **Lösung:** zweite Funktion entfernt; das Theme lädt `rough.js` und `bp-theme.js` über den gemeinsamen Lader.
+- **Getestet** lokal in Chrome (iPhone hoch) mit simulierter Kamera: vorher Fehlerkarte und 404 auf `jsQR.js`, nachher Scan läuft, jsQR geladen; Battleplan-Theme lädt seine Skripte; keine Skriptfehler. Offline-Cache v40. Nicht prüfbar: echte Kamera auf iPhone/iPad.
 
 ## 2026-12-19
 

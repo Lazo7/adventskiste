@@ -232,6 +232,87 @@
    "n": "Lazos Screenshots vom 19.12. abends. Einzeln entschieden: Listenzeilen 8 px oben/unten; Füllung 3 px innerhalb der Kontur; Schraffur auf die Form begrenzt; Trennlinien enden vor der Kontur; Nebenweg heller und weiter schraffiert; Statusleiste nur in Papierfarbe (den Streifen zeichnet iOS); Flocken hinter die Inhalte (Nebenwege mit Papierfüllung, Kartenkorn dichter); Vorne/Hinten gekritzelt, Wahl gelb; Fotorahmen gekritzelt; AR-Kreis wie runder Knopf; Schild auf dem Foto als Papierkarte, Pfeile einfache Kontur; iPhone quer Startseite ohne Überdeckung. Umgesetzt in 3.11.1 (19.12.).",
    "v": "3.11.1",
    "sm": "2026-12-19T22:30:00.000Z"
+  },
+  {
+   "id": "mxt0scan3112",
+   "t": "Kiste scannen: „Die Kamera startet nicht“ auf iPhone und iPad, Live-Bild blitzt kurz auf, rotes Kamerasymbol bleibt. Foto vom Tag geht, beide Themes.",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "umgesetzt",
+   "n": "Bugfix. Ursache: zweite Funktion loadScript aus 3.11 überschrieb den Lader, jsQR (und qrcode) luden nicht. Umgesetzt in 3.11.2 (20.12.).",
+   "v": "3.11.2",
+   "sm": "2026-12-20T21:40:00.000Z"
+  },
+  {
+   "id": "mxt0ghost19a",
+   "t": "Foto vom Tag (Tag 19): Geisterbild vom Vortag ist größer bzw. anders zugeschnitten als das Live-Bild und liegt nicht deckungsgleich.",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "neu",
+   "n": "Bugfix, Befund offen. Meldung 20.12.",
+   "sm": "2026-12-20T21:40:00.000Z"
+  },
+  {
+   "id": "mxt0camrahm",
+   "t": "Foto vom Tag: Das Live-Bild läuft über den orangen Rahmen hinaus statt nur darin.",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "neu",
+   "n": "Bugfix, Befund offen. Meldung 20.12.",
+   "sm": "2026-12-20T21:40:00.000Z"
+  },
+  {
+   "id": "mxt0kntext1",
+   "t": "Kamera: Knöpfe „Geisterbild aus“ und „Abbrechen“ im Battleplan-Theme wegen der Schraffur kaum lesbar.",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "neu",
+   "n": "Von Claude im Screenshot gesehen, von Lazo nicht widersprochen. Meldung 20.12.",
+   "sm": "2026-12-20T21:40:00.000Z"
+  },
+  {
+   "id": "mxt0thcard1",
+   "t": "Einstellungen → Aussehen → Theme: Karte zu niedrig, „Theme“ und Unterzeile angeschnitten (sporadisch, gestern direkt nach dem Update, heute nicht).",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "neu",
+   "n": "Bugfix, vermutlich Layout vor dem Laden der Schrift. Meldung 20.12.",
+   "sm": "2026-12-20T21:40:00.000Z"
+  },
+  {
+   "id": "mxt0tuete20",
+   "t": "Nächsten Tag vorbereiten: „1 Tüte“ vs. „wenn die Tüten in der Kiste liegen“; „Beutel“ und „Tüte“ gemischt; Tütengrafik nicht im Theme-Stil.",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "neu",
+   "n": "Feature-Korrektur/Optik. Meldung 20.12.",
+   "sm": "2026-12-20T21:40:00.000Z"
+  },
+  {
+   "id": "mxt0schalter",
+   "t": "Schalter (alle) sind verschoben: Knopf ragt rechts über die Bahn hinaus (Battleplan-Theme).",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "neu",
+   "n": "Bugfix. Meldung 20.12.",
+   "sm": "2026-12-20T21:40:00.000Z"
+  },
+  {
+   "id": "mxt0arknopf",
+   "t": "Galerie: AR-Knopf „Das ganze Haus“ – runder Symbolkreis ragt links über die Kontur hinaus (Battleplan-Theme).",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "neu",
+   "n": "Bugfix. Meldung 20.12. Vorne/Hinten bleibt wie es ist (Lazo).",
+   "sm": "2026-12-20T21:40:00.000Z"
+  },
+  {
+   "id": "mxt0themetx",
+   "t": "Theme-Auswahl unlogisch: Unterzeile steht fest „Automatisch an Tag 19“, auch wenn „Standard“ gewählt ist.",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "neu",
+   "n": "Feature-Korrektur. Vorschlag Claude: Unterzeile je Auswahl („Battleplan an Tag 19, sonst Standard“ / „Immer Standard“ / „Immer Battleplan“). Meldung 20.12.",
+   "sm": "2026-12-20T21:40:00.000Z"
+  },
+  {
+   "id": "mxt0reqmode",
+   "t": "Request-Modus: per Geste Bildschirm festhalten, Text dazu, auf GitHub hochladen; Claude holt die Meldungen direkt dort ab.",
+   "c": "2026-12-20T21:30:00.000Z",
+   "s": "neu",
+   "n": "Neue Funktion. Entschieden mit Lazo (20.12.): alle drei Auslöser wählbar (schwebender Knopf, Schütteln, Zwei-Finger-Langdruck); Schalter in eigener Gruppe „REQUEST“ in den Einstellungen, nicht hinter der PIN; eigenes privates Repo adventskiste-requests. Bild per Nachbau der Ansicht (kein echter iOS-Screenshot), Foto anhängen als Ausweg; Version, Gerät, Ansicht, Tag, Theme automatisch.",
+   "sm": "2026-12-20T21:40:00.000Z"
   }
  ]
 }
