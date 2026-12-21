@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.12 | Fotos auf allen Geräten (Foto-Ablage, QR-Beitritt) | COMMIT |
 | [3.11.3](https://github.com/Lazo7/adventskiste/tree/e336b2faaae08c4b8db22ac10a834ac144d50a2b) | Rahmen beim Foto, „Beutel“, Theme-Korrekturen | [`e336b2f`](https://github.com/Lazo7/adventskiste/commit/e336b2faaae08c4b8db22ac10a834ac144d50a2b) |
 | [3.11.2](https://github.com/Lazo7/adventskiste/tree/3b6ebef23dfd442034cb8840048cfc7d21c6d5ed) | Kiste scannen und QR-Aufkleber gehen wieder | [`3b6ebef`](https://github.com/Lazo7/adventskiste/commit/3b6ebef23dfd442034cb8840048cfc7d21c6d5ed) |
 | [3.11.1](https://github.com/Lazo7/adventskiste/tree/f55463e4b78debbc0acc9b5a9c4a1ae9564c9f6d) | Battleplan-Theme nachgebessert, iPhone quer Startseite | [`f55463e`](https://github.com/Lazo7/adventskiste/commit/f55463e4b78debbc0acc9b5a9c4a1ae9564c9f6d) |
@@ -59,6 +60,21 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-21
+
+### Version 3.12 – Fotos auf allen Geräten
+<sub>Commit COMMIT</sub>
+
+Anlass: Konzept „Sitzung und Sync“ vom 19.12. (Request `mxdpju4xkq0m`), erster Teil. Lazo hat 3.12 am 21.12. abends gewählt; drei offene Punkte einzeln entschieden; Mockup „Adventskiste – Fotos auf allen Geräten 3.12 (Entwurf)“ freigegeben (23:08).
+
+- **Foto-Ablage:** privates Repo `adventskiste-fotos`, Tagesfotos als `tag-NN/vorne.jpg`, `hinten.jpg`, `rund-NN.jpg`, Inhaltsverzeichnis `index.json` (Aufnahmezeit, Hersteller, Größe, sha, hochgeladen von). Gleicher Schlüssel wie Requests und Einstellungen.
+- **Hochladen:** nur das führende Gerät; das erste Mal per Knopf „Fotos hochladen · Tag 1–21“ in „Geräte und Fotos“ mit Fortschrittsbalken, danach jedes neue oder geänderte (auch gedrehte) Tagesfoto von selbst. Inhaltsverzeichnis alle 5 Fotos und am Ende; abgebrochene Uploads gehen beim nächsten Öffnen weiter. Verschobene Fotos fallen aus dem Inhaltsverzeichnis.
+- **Holen:** jedes Gerät mit Schlüssel nach jedem Einstellungs-Abgleich (Öffnen, Zurückkommen, 5 Minuten jede Minute, Aktionen); Regeln wie beim Import aus 3.7 – Foto des führenden Geräts wird gezeigt, ein eigenes bleibt als Zweitfoto, ein älteres Foto desselben Geräts wird Vorversion. Galerie und Heute-Karte zeigen die Fotos ohne Import.
+- **Stand** nur in der Wichtelwerkstatt (Gruppe „Foto-Ablage“): x von y, lädt hoch / holt Fotos mit Balken, „Alles abgeglichen · vor 2 Min.“, offline (wartende Fotos), kein Zugriff (mit Weg und „Nochmal versuchen“), Schlüssel fehlt.
+- **Gerät hinzufügen:** Gruppe „Geräte“ → QR-Code mit Schlüssel und Gerätenamen, 2 Minuten sichtbar (nur bei offener Wichtelwerkstatt). Neues Gerät: „Sync mit GitHub“ → „Diesem Gerät beitreten“ → „QR-Code scannen“ (eigene Kameraansicht, endet beim Verlassen); danach Abgleich, Fotos holen und Frage nach dem Gerätenamen. Eintippen bleibt als Ausweg.
+- **Getestet** lokal in Chrome (iPhone hoch) mit nachgebildeter GitHub-Schnittstelle und drei Geräten: Erst-Upload, Holen mit eigenem Foto als Zweitfoto, Neu-Foto auf dem führenden Gerät → Vorversion auf dem anderen, Beitritt per QR (Kamera mit eingespieltem Code), kein Zugriff; beide Themes; keine Skriptfehler. Offline-Cache v42. **Nicht prüfbar:** echte GitHub-Schnittstelle mit dem privaten Repo, echte Kamera beim QR-Scan, schlechtes Netz.
+- Abweichung vom Mockup: Die Zeile „iPad · holt Fotos · vor 1 Std.“ unter „Geräte“ fehlt noch – dafür müsste jedes Gerät seinen Stand in `settings.json` schreiben; kommt mit 3.13 („zuletzt auf …“).
 
 ## 2026-12-20
 

@@ -481,6 +481,14 @@ button.wide{width:100%}
 .gSrc svg{width:16px;height:16px}
 .gSrcTip{position:absolute;left:12px;bottom:56px;z-index:3;max-width:calc(100% - 24px);padding:10px 14px;border-radius:18px;background:#0B1C36;border:1.5px solid #F6C343bf;font-size:14px;font-weight:600;line-height:1.35;text-align:left}
 .gSrcTip b{color:var(--gold)}
+.fsBox:has(>[hidden]:first-child+[hidden]+[hidden]){display:none}.fsBox{padding-top:4px}.fsBar{height:10px;border-radius:5px;background:#ffffff26;overflow:hidden}.fsBar>i{display:block;height:100%;width:0;border-radius:5px;background:var(--gold);transition:width .3s}
+.lrow .val.warn{color:#FF9A9A;opacity:1}
+.qaBox{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 16px;border-radius:30px}.qaImg svg{display:block;width:min(240px,70vw);height:auto;border-radius:12px}.qaTime{font-weight:700;font-size:17px}.qaBar{width:80%;height:6px}.qaClose{margin-top:8px}
+#qrJoin{position:fixed;inset:0;z-index:30;background:#000;flex-direction:column}#qjVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qjTop{position:absolute;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top));padding:14px 18px;border-radius:24px;background:#0B1C36e6;text-align:center;display:flex;flex-direction:column;gap:2px}.qjTop span{font-size:14px;opacity:.85}
+.qjFrame{position:absolute;left:50%;top:50%;width:min(64vw,260px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--gold);border-radius:18px}
+.qjErr{position:absolute;left:16px;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));padding:12px 16px;border-radius:20px;background:#0B1C36e6;font-size:14px;line-height:1.4;text-align:center}
+.qjFoot{position:absolute;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 .dvRow{position:relative;padding:12px 16px;display:flex;flex-direction:column;gap:3px;text-align:left}
 .lcard>.dvRow::before{left:16px}
 .dvTop{display:flex;align-items:center;gap:8px;min-height:36px}
@@ -673,9 +681,27 @@ button.rb:disabled{opacity:.35}
     <div class="psub">Welches Gerät welches Foto gemacht hat und auf welchen Geräten es liegt.</div>
     <div class="grp"><div class="gh">DIESES GERÄT</div><div class="lcard"><button class="lrow" id="dvNameBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span class="lb">Name</span><span class="val" id="dvNameVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
     <div class="grp"><div class="gh">FÜHREND FÜR FOTOS</div><div class="lcard"><div class="lrow dvInfo"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="lb" id="dvLeadLb"></span><span class="val" id="dvLeadVal"></span></div><button class="lrow" id="dvLeadBtn" type="button"><span class="ic"></span><span class="lb">Dieses Gerät führend machen</span></button></div><div class="gnote">Fotos machen geht auf jedem Gerät. Das führende Gerät ist nur der Hinweis, wo sie meist entstehen.</div></div>
+    <div class="grp" id="fsGrp"><div class="gh">FOTO-ABLAGE</div><div class="lcard"><div class="lrow dvInfo"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 18z"/><path d="M12 15v-5M9.5 12.5 12 10l2.5 2.5"/></svg><span class="lb">Foto-Ablage</span><span class="val" id="fsVal"></span></div><div class="subbox fsBox"><div class="fsBar" id="fsBar" hidden><i id="fsFill"></i></div><div class="small" id="fsLine" role="status" hidden></div><button class="gold" id="fsBtn" type="button" hidden></button></div></div><div class="gnote" id="fsNote" hidden></div></div>
+    <div class="grp"><div class="gh">GERÄTE</div><div class="lcard"><button class="lrow" id="qrAddBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v6h-6"/></svg><span class="lb">Gerät hinzufügen</span><span class="val">QR-Code</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="gnote">Das neue Gerät scannt den Code und ist danach eingerichtet: Schlüssel, Einstellungen, alle Fotos.</div></div>
     <div class="grp"><div class="gh">FOTOS</div><div class="lcard" id="dvList"></div><div class="gnote">Gibt es auf diesem Gerät ein eigenes Foto, lässt sich im Chip auf „lokal“ umschalten. Beide Fotos bleiben erhalten.</div></div>
     <div class="grp"><div class="gh">ZUSAMMENFÜHREN</div><div class="dvMerge"><p id="dvMergeTx"></p><button class="gold" id="dvImBtn" type="button">Sicherung importieren</button><button class="ghost" id="dvShareBtn" type="button"><span id="dvShareLb">Sicherung teilen</span></button><div class="small" id="dvStatus" role="status"></div></div></div>
   </div></div>
+  <div class="screen list" id="qrAdd" style="display:none"><div class="page">
+    <button class="navBack" id="qaBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Geräte und Fotos</button>
+    <h2 class="ptitle">Gerät hinzufügen</h2>
+    <div class="psub">Auf dem neuen Gerät: Einstellungen → Wichtelwerkstatt → Sync mit GitHub → „QR-Code scannen“.</div>
+    <div class="lcard qaBox" id="qaBox"><div class="qaImg" id="qaImg"></div><div class="qaTime" id="qaTime" role="status"></div><div class="fsBar qaBar"><i id="qaFill"></i></div></div>
+    <div class="lcard" id="qaNoKey" hidden><div class="subbox"><div class="small" style="max-width:none">Dieses Gerät hat noch keinen GitHub-Schlüssel. Erst unter „Sync mit GitHub“ einrichten, dann kann es andere Geräte hinzufügen.</div></div></div>
+    <div class="gnote">Der Code enthält den GitHub-Schlüssel. Nicht abfotografieren oder weiterschicken. Nach 2 Minuten verschwindet er.</div>
+    <button class="ghost qaClose" id="qaClose" type="button">Schließen</button>
+  </div></div>
+  <div class="screen" id="qrJoin" style="display:none">
+    <video id="qjVid" playsinline muted autoplay></video>
+    <div class="qjTop"><b>QR-Code scannen</b><span>Den Code vom anderen Gerät in den Rahmen halten.</span></div>
+    <div class="qjFrame" aria-hidden="true"></div>
+    <div class="qjErr" id="qjErr" role="status" hidden></div>
+    <div class="qjFoot"><button class="gold" id="qjRetry" type="button" hidden>Nochmal versuchen</button><button class="ghost" id="qjCancel" type="button">Abbrechen</button></div>
+  </div>
   <div class="screen list" id="bags" style="display:none"><div class="page">
     <button class="navBack" id="bagsBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
     <h2 class="ptitle">Beutelzuordnung</h2>
@@ -926,9 +952,10 @@ button.rb:disabled{opacity:.35}
       </div></div>
       <div class="gnote">Abgeglichen werden Tageswechsel, bedruckte Steine, Beutelanzahl, QR-Format, „Vorbereitung bestätigt“, Einmessung, „heute schon gescannt“ und die PIN. Die neueste Änderung gewinnt. Einführung, eigene Musik und Fotos bleiben auf dem Gerät.</div>
     </div>
+    <div class="grp"><div class="gh">DIESEM GERÄT BEITRETEN</div><div class="lcard"><div class="subbox"><div class="small" style="max-width:none;opacity:.9">Auf einem eingerichteten Gerät „Geräte und Fotos“ → „Gerät hinzufügen“ öffnen und den QR-Code scannen.</div><button class="gold" id="qjBtn" type="button">QR-Code scannen</button></div></div></div>
     <div class="grp"><div class="gh">GITHUB-SCHLÜSSEL</div>
       <div class="lcard"><div class="subbox ghbox" id="ghBox">
-        <div class="small" style="max-width:none;opacity:.85">Mit einem GitHub-Schlüssel schreibt dieses Gerät Requests und Einstellungen in die Dateien <b>requests.json</b> und <b>settings.json</b> im Repo. Ohne Schlüssel liest es nur. Schlüssel anlegen auf github.com → Settings → Developer settings → Fine-grained tokens: nur Repository „adventskiste“, Recht „Contents: Read and write“.</div>
+        <div class="small" style="max-width:none;opacity:.85">Mit einem GitHub-Schlüssel schreibt dieses Gerät Requests und Einstellungen in die Dateien <b>requests.json</b> und <b>settings.json</b> im Repo. Ohne Schlüssel liest es nur. Schlüssel anlegen auf github.com → Settings → Developer settings → Fine-grained tokens: Repositories „adventskiste“ und „adventskiste-fotos“, Recht „Contents: Read and write“.</div>
         <input id="ghTok" type="password" placeholder="github_pat_…" aria-label="GitHub-Schlüssel" autocomplete="off" spellcheck="false">
         <div class="twobtns"><button class="gold" id="ghSave">Speichern</button><button class="ghost" id="ghDel">Entfernen</button></div>
       </div></div>
@@ -1266,7 +1293,8 @@ let setScroll=0;
 function showScreen(id){ const se=$('settings'); if(se.style.display==='flex') setScroll=se.scrollTop;
   if(id==='start'&&(mode!=='idle'&&mode!=='photo'||$('hud').style.display==='block')){ scanGen++; clearTimeout(window._camWait); stopAll(); $('hud').style.display='none'; $('camFail').hidden=true; $('missBar').hidden=true; } // 3.6
   if(id==='start'){ try{ pollArm(); }catch(e){} } /* 3.9.1 */
-  ['start','settings','labelView','changelog','bags','bagv','gallery','requests','intro','music','refillS','allpdf','pinchgS','ghsync','phm','devs'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
+  try{ if(id!=='qrJoin') qjStop(); if(id!=='qrAdd') qaStop(); }catch(e){} /* 3.12 */
+  ['start','settings','labelView','changelog','bags','bagv','gallery','requests','intro','music','refillS','allpdf','pinchgS','ghsync','phm','devs','qrAdd','qrJoin'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
   if(id==='settings') se.scrollTop=setScroll; else if(id&&$(id)&&$(id).classList.contains('list')) $(id).scrollTop=0; }
 function calStatusText(){ $('calVal').textContent=lidQ?'Eingemessen':'Noch nicht'; $('calStatus').textContent=lidQ?'':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetBtn').hidden=!(HAS_PDF&&lidQ); }
 function dayValText(){ const o=sel.options[sel.selectedIndex]; $('dayVal').textContent=o?o.textContent:''; }
@@ -1296,6 +1324,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.12','21.12.2026',['Fotos auf allen Geräten: Das führende Gerät legt seine Tagesfotos in eine private Foto-Ablage auf GitHub, die anderen Geräte holen sie von selbst – kein Import mehr','Wichtelwerkstatt → Geräte und Fotos: neue Gruppe „Foto-Ablage“ mit Stand und dem Knopf für das einmalige Hochladen der bisherigen Tage','Neues Gerät per QR-Code: „Gerät hinzufügen“ zeigt 2 Minuten lang einen Code, das neue Gerät scannt ihn unter „Sync mit GitHub“ und ist eingerichtet','Fotografiert das führende Gerät einen Tag neu, bekommen die anderen das neue Foto; ihr altes bleibt als Vorversion. Eigene Fotos eines Geräts bleiben als Zweitfoto erhalten']],
  ['3.11.3','20.12.2026',['Foto vom Tag: Außerhalb des Rahmens ist kein Kamerabild mehr zu sehen – nur das, was aufs Foto kommt','Überall „Beutel“ statt „Tüte“; der Hinweis bei der Vorbereitung passt zur Anzahl („wenn der Beutel in der Kiste liegt“)','Battleplan: Beutelbild gezeichnet, Schalter sitzen richtig (an = grün), Kreis im AR-Knopf innerhalb der Kontur','Einstellungen: Unterzeile beim Theme nur noch bei „Automatisch“ – „Battleplan an Tag 19, sonst Standard“']],
  ['3.11.2','20.12.2026',['Kiste scannen geht wieder: Seit 3.11 startete der Scan nicht mehr („Die Kamera startet nicht“), weil die Erkennung des Aufklebers nicht geladen wurde','Ebenso wieder da: die QR-Aufkleber zum Drucken in der Wichtelwerkstatt']],
  ['3.11.1','19.12.2026',['Battleplan-Theme nachgebessert: Listenzeilen mit zwei Zeilen haben Luft, Füllung und Schraffur bleiben innerhalb der Kontur, Trennlinien enden vor dem Rand','Nebenwege (Zurück, Abschließen) heller schraffiert, Flocken nur noch hinter Karten und Knöpfen','Vorne/Hinten, Fotorahmen, Schild auf dem Foto und der Kreis der AR-Karte gezeichnet; Pfeile auf dem Foto mit einfacher Kontur','iPhone quer: „Einstellungen“ überdeckt die Heute-Karte nicht mehr (beide Themes)']],
@@ -2073,7 +2102,7 @@ async function saveShot(blob,kind,nr){ const me=myDev().id, rec={key:phKey(shot.
   if(kind!=='rund'){ const old=(await phAll()).find(r=>r.key===rec.key);
     if(old&&old.by&&old.by!==me){ const lo=(await locAll()).find(r=>r.key===rec.key); if(lo) await keepAlt([lo]); await stPut(LOC_STORE,[old]); } // 3.7: Foto eines anderen Geräts bleibt als Zweitfoto
     else if(old) await keepAlt([old]); }
-  await phPut(rec); phAll().then(notePhotos).catch(()=>{});
+  await phPut(rec); phAll().then(notePhotos).catch(()=>{}); try{ fsSoon(3000); }catch(e){} /* 3.12 */
   if(!leadId()) (async()=>{ try{ await syncSettings(); }catch(e){} if(!leadId()) setLead(me); })(); // 3.7: erstes Gerät mit eigenem Foto wird führend – vorher abgleichen, ob schon eines führt
   try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} }
 async function nextStep(){ shot.i++; shot.nr=0; if(shot.i>=shot.steps.length){ endShots(); const st=shot.steps; if(shot.ret==='start'){ showScreen('start'); renderToday(); return; } openGallery({day:shot.day,side:st.includes('vorne')?'vorne':st[0],msg:`Gespeichert! Tag ${shot.day} ist in der Galerie.`}); return; } shotScreen(); }
@@ -2234,7 +2263,7 @@ const bigZ=(()=>{ const st=$('gBigStage'), im=$('gBigImg'), G=$('gBig'), pts=new
   return { reset(){ pts.clear(); pinch=null; one=null; z={s:1,tx:0,ty:0}; apply(false); ui(true); }, get s(){ return z.s; } }; })();
 $('gBigRot').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; const b=$('gBigRot'); b.disabled=true;
   try{ const nb=await rotBlob(r.blob,270), u8=new Uint8Array(await nb.arrayBuffer()); const rec={...r,blob:new Blob([withExif(u8,phDesc(r),exifDate(r.ts))],{type:'image/jpeg'})};
-    await phPut(rec); gal.all=await phAll(); renderSeq(); renderDay(); $('gBigImg').src=gal.dayUrl; bigZ.reset(); }catch(e){} b.disabled=false; };
+    await phPut(rec); gal.all=await phAll(); renderSeq(); renderDay(); $('gBigImg').src=gal.dayUrl; bigZ.reset(); fsSoon(3000); }catch(e){} b.disabled=false; };
 $('gBigClose').onclick=()=>{ zoomClose($('gBig'),$('gDay')); };
 $('gBigRetake').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; if(await startShotsSafe(r.day,[r.kind])) $('gBig').style.display='none'; };
 $('progBtn').onclick=()=>{ unlockAudio(); openGallery(); };
@@ -2356,7 +2385,7 @@ async function importFiles(fl,st){ st.textContent='Importiere …'; const me=myD
 // 3.7: Geräte und Fotos (Wichtelwerkstatt)
 async function swapLoc(key){ let cur=null, lo=null; try{ cur=(await phAll()).find(r=>r.key===key); lo=(await locAll()).find(r=>r.key===key); }catch(e){} if(!cur||!lo) return;
   await stPut(PH_STORE,[lo]); await stPut(LOC_STORE,[cur]); await notePhotos(await phAll()); }
-async function renderDevs(){ const me=myDev(), lead=leadId(); $('dvNameVal').textContent=me.name;
+async function renderDevs(){ const me=myDev(), lead=leadId(); $('dvNameVal').textContent=me.name; try{ fsPrep(); }catch(e){} /* 3.12 */
   $('dvLeadLb').textContent=lead?devName(lead):'Noch keins'; $('dvLeadVal').textContent=lead===me.id?'dieses Gerät':lead?'':'das erste Gerät mit Foto'; $('dvLeadBtn').hidden=lead===me.id;
   let all=[], loc=[]; try{ all=await phAll(); loc=await locAll(); await notePhotos(all); }catch(e){}
   const pl=plGet(), box=$('dvList'); box.replaceChildren(); let miss=0;
@@ -2378,7 +2407,7 @@ async function renderDevs(){ const me=myDev(), lead=leadId(); $('dvNameVal').tex
   $('dvMergeTx').textContent=lead===me.id?'Dieses Gerät ist führend. Teile die Sicherung per AirDrop, damit die anderen Geräte alle Fotos haben.'
     :miss?`${miss} ${miss===1?'Foto fehlt':'Fotos fehlen'} auf diesem Gerät. Hol die Sicherung von ${lead?devName(lead):'dem Gerät mit den Fotos'}: dort „Sicherung teilen“ → AirDrop, dann hier importieren.`
     :'Auf diesem Gerät sind alle Fotos aus der Liste.'; }
-$('devsBtn').onclick=()=>{ bkFile=null; $('dvShareLb').textContent='Sicherung teilen'; $('dvStatus').textContent=''; showScreen('devs'); renderDevs(); };
+$('devsBtn').onclick=()=>{ bkFile=null; $('dvShareLb').textContent='Sicherung teilen'; $('dvStatus').textContent=''; showScreen('devs'); renderDevs(); fsSync(); };
 $('devsBack').onclick=()=>openSettings();
 $('dvNameBtn').onclick=async()=>{ if(await askName(false)) renderDevs(); };
 $('dvLeadBtn').onclick=async()=>{ if(!(await askConfirm('Dieses Gerät führend machen?',`Die anderen Geräte zeigen dann „Fotos macht meist ${myDev().name}“.`,'Führend machen','gold'))) return; setLead(myDev().id); renderDevs(); renderToday(); };
@@ -2538,7 +2567,7 @@ function syncSettings(){ if(!HAS_PDF) return Promise.resolve(); if(SS.busy){ SS.
         if(i===3) throw new Error('conflict'); }
       SS.err=null; SS.last=new Date().toISOString(); lsJ.set('ak-set-last',SS.last); lsJ.set('ak-set-local',SS.local); }
     catch(e){ SS.err=e.message==='auth'?'auth':'net'; }
-    SS.busy=false; renderSync(); if(SS.again){ SS.again=false; syncSettings(); } })();
+    SS.busy=false; renderSync(); try{ fsSoon(); }catch(e){} /* 3.12 */ if(SS.again){ SS.again=false; syncSettings(); } })();
   return SS.p; }
 function setSyncText(){ if(SS.busy) return 'Gleiche ab …'; if(SS.err==='offline') return 'Offline – wird später abgeglichen.'; if(SS.err==='auth') return 'GitHub-Zugang abgelehnt – Schlüssel prüfen.';
   if(SS.err) return 'Abgleich gerade nicht möglich – später nochmal.'; const t=SS.last?new Date(SS.last):null, ts=t?` · zuletzt ${fullDate(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`:'';
@@ -2552,6 +2581,143 @@ function pollArm(){ pollUntil=Date.now()+5*60000; }
 setInterval(()=>{ if(document.hidden||Date.now()>pollUntil||$('start').style.display==='none') return; syncSettings(); },60000);
 addEventListener('online',()=>syncSettings());
 setTimeout(syncSettings,1800);
+// ---------- 3.12: Foto-Ablage im privaten Repo adventskiste-fotos (gleicher Schlüssel wie Requests und Einstellungen) ----------
+// Das führende Gerät lädt seine Tagesfotos hoch (erstmals per Knopf in „Geräte und Fotos“), alle Geräte mit Schlüssel holen,
+// was ihnen fehlt. index.json = Inhaltsverzeichnis {fotos: {Schlüssel: {p: Pfad, ts, by: Hersteller, up: hochgeladen von, size, sha, day, kind, nr}}}.
+const FS_REPO='https://api.github.com/repos/Lazo7/adventskiste-fotos', FS_API=FS_REPO+'/contents/';
+const FS={busy:false,again:false,err:null,phase:'',done:0,total:0,cur:'',last:lsJ.get('ak-fs-last'),idx:null,sha:null,localN:0,pend:0,t:0,p:null};
+const fsInit=()=>lsRaw('ak-fs-init')==='1';
+const fsPath=r=>`tag-${pad(r.day)}/${r.kind==='rund'?'rund-'+pad(r.nr||1):r.kind}.jpg`;
+const fsH=raw=>({'Accept':raw?'application/vnd.github.raw':'application/vnd.github+json','Authorization':'Bearer '+ghToken()});
+const fsKOrd=k=>k==='vorne'?0:k==='hinten'?1:2;
+function fsAuth(r){ if(r.status===401||r.status===403) throw new Error('auth'); return r; }
+async function fsGetIdx(){ const r=fsAuth(await fetch(`${FS_API}index.json?ref=main&_=${Date.now()}`,{headers:fsH(),cache:'no-store'}));
+  if(r.status===404){ const q=fsAuth(await fetch(FS_REPO,{headers:fsH(),cache:'no-store'})); if(q.status===404) throw new Error('noaccess'); if(!q.ok) throw new Error('HTTP '+q.status); return {sha:null,fotos:{}}; }
+  if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(), d=JSON.parse(b64dec(j.content||'')||'{}');
+  return {sha:j.sha,fotos:(d&&typeof d.fotos==='object'&&d.fotos)||{}}; }
+async function fsPut(path,b64,sha,msg){ const body={message:msg,branch:'main',content:b64}; if(sha) body.sha=sha;
+  return fsAuth(await fetch(FS_API+path,{method:'PUT',headers:{...fsH(),'Content-Type':'application/json'},body:JSON.stringify(body)})); }
+async function fsShaOf(path){ const r=fsAuth(await fetch(`${FS_API}${path}?ref=main&_=${Date.now()}`,{headers:fsH(),cache:'no-store'})); if(!r.ok) return null; return (await r.json()).sha||null; }
+const blob64=b=>new Promise((ok,no)=>{ const f=new FileReader(); f.onload=()=>ok(String(f.result).split(',')[1]||''); f.onerror=()=>no(f.error); f.readAsDataURL(b); });
+async function fsPutFile(path,blob,sha,msg){ const c=await blob64(blob); let r=await fsPut(path,c,sha,msg);
+  if(r.status===409||r.status===422){ r=await fsPut(path,c,await fsShaOf(path),msg); } // Datei schon da (z. B. Abbruch vor dem Inhaltsverzeichnis)
+  if(r.status===404) throw new Error('noaccess'); if(!r.ok) throw new Error('HTTP '+r.status); return ((await r.json()).content||{}).sha||null; }
+async function fsPutIdx(){ for(let i=0;i<4;i++){
+    const body=b64enc(JSON.stringify({app:'adventskiste',hinweis:'Wird von der App geschrieben (3.12): Tagesfotos des führenden Geräts. p: Pfad, ts: Aufnahmezeit, by: Hersteller, up: hochgeladen von.',fotos:FS.idx},null,1)+'\n');
+    const r=await fsPut('index.json',body,FS.sha,'Foto-Ablage: Inhaltsverzeichnis');
+    if(r.ok){ FS.sha=((await r.json()).content||{}).sha||null; return; }
+    if(r.status===409||r.status===422){ const rem=await fsGetIdx(); FS.idx={...rem.fotos,...FS.idx}; FS.sha=rem.sha; continue; }
+    if(r.status===404) throw new Error('noaccess'); throw new Error('HTTP '+r.status); }
+  throw new Error('conflict'); }
+function fsSoon(ms){ clearTimeout(FS.t); FS.t=setTimeout(fsSync,ms||1500); }
+// Holen: wie ein Import vom führenden Gerät (Regeln aus 3.7) – nichts geht verloren
+async function fsStore(e,blob,me,lead){ const rec={key:e.k,day:e.day,kind:e.kind,nr:e.kind==='rund'?(e.nr||1):0,ts:e.ts,by:e.by||lead||me,blob};
+  const cur=(await phAll()).find(x=>x.key===rec.key), lo=(await locAll()).find(x=>x.key===rec.key);
+  if(!cur){ await phPut(rec); return; }
+  const curBy=cur.by||me;
+  if(rec.kind==='rund'||curBy===rec.by){ await keepAlt([cur]); await phPut(rec); return; } // 3.12: neueres Foto desselben Geräts – das alte wird Vorversion
+  if(lo) await keepAlt([lo]);
+  if(rec.by===lead&&curBy!==lead){ await stPut(LOC_STORE,[cur]); await phPut(rec); } // eigenes Foto bleibt als Zweitfoto
+  else await stPut(LOC_STORE,[rec]); }
+function fsSync(){ if(!HAS_PDF||!ghToken()){ FS.err=null; fsRender(); return Promise.resolve(); }
+  if(FS.busy){ FS.again=true; return FS.p; }
+  if(navigator.onLine===false){ FS.err='offline'; fsRender(); return Promise.resolve(); }
+  FS.busy=true; FS.p=(async()=>{ const me=myDev().id;
+    try{ const g=await fsGetIdx(); FS.idx=g.fotos; FS.sha=g.sha; FS.err=null; let all=await phAll(); const lead=leadId(); FS.localN=all.length;
+      // 1) Hochladen: nur das führende Gerät, erst nach dem Erst-Upload per Knopf
+      if(lead===me&&fsInit()){
+        const todo=all.filter(r=>{ const x=FS.idx[r.key]; return !x||Math.abs((x.ts||0)-r.ts)>SAME_MS||x.size!==r.blob.size; }).sort((a,b)=>a.day-b.day||fsKOrd(a.kind)-fsKOrd(b.kind)||(a.nr||0)-(b.nr||0));
+        const gone=Object.keys(FS.idx).filter(k=>FS.idx[k].up===me&&!all.some(r=>r.key===k)); // verschoben oder entfernt: aus dem Inhaltsverzeichnis nehmen
+        gone.forEach(k=>delete FS.idx[k]);
+        if(todo.length){ FS.phase='up'; FS.total=todo.length; FS.done=0; let n=0;
+          for(const r of todo){ FS.cur=`Tag ${r.day} ${r.kind==='rund'?'rundherum '+(r.nr||1):r.kind}`; fsRender();
+            const p=fsPath(r), sha=await fsPutFile(p,r.blob,FS.idx[r.key]&&FS.idx[r.key].sha,`Foto: Tag ${r.day} ${r.kind}${r.kind==='rund'?' '+pad(r.nr||1):''}`);
+            FS.idx[r.key]={p,ts:r.ts,by:r.by||me,up:me,size:r.blob.size,sha,day:r.day,kind:r.kind,nr:r.nr||0};
+            FS.done++; if(++n%5===0) await fsPutIdx(); fsRender(); }
+          await fsPutIdx(); }
+        else if(gone.length) await fsPutIdx(); }
+      // 2) Holen: was hier fehlt oder neuer ist
+      all=await phAll(); const loc=await locAll(), same=(x,e)=>x&&Math.abs((x.ts||0)-(e.ts||0))<=SAME_MS;
+      const want=Object.entries(FS.idx).map(([k,e])=>({k,...e})).filter(e=>{ if(!e.p||!e.day) return false;
+          const cur=all.find(x=>x.key===e.k), lo=loc.find(x=>x.key===e.k);
+          if(same(cur,e)||same(lo,e)) return false;
+          if(lead===me&&cur) return false; // das führende Gerät behält seine eigenen Fotos (es lädt sie selbst hoch)
+          return true; }).sort((a,b)=>a.day-b.day||fsKOrd(a.kind)-fsKOrd(b.kind)||(a.nr||0)-(b.nr||0));
+      if(want.length){ FS.phase='down'; FS.total=want.length; FS.done=0; fsRender();
+        for(const e of want){ const r=fsAuth(await fetch(`${FS_API}${e.p}?ref=main&_=${e.sha||e.ts}`,{headers:fsH(true),cache:'no-store'}));
+          if(!r.ok){ FS.done++; continue; } const b=await r.blob(); await fsStore(e,new Blob([b],{type:'image/jpeg'}),me,lead); FS.done++; fsRender(); }
+        await notePhotos(await phAll());
+        if($('gallery').style.display==='flex'){ try{ gal.all=await phAll(); renderSeq(); renderDay(); }catch(e){} }
+        try{ renderToday(); }catch(e){} }
+      FS.localN=(await phAll()).length; FS.last=new Date().toISOString(); lsJ.set('ak-fs-last',FS.last); }
+    catch(e){ FS.err=e.message==='auth'||e.message==='noaccess'?'noaccess':(navigator.onLine===false?'offline':'net'); }
+    try{ const all=await phAll(); FS.pend=leadId()===me&&FS.idx?all.filter(r=>{ const x=FS.idx[r.key]; return !x||Math.abs((x.ts||0)-r.ts)>SAME_MS||x.size!==r.blob.size; }).length:0; }catch(e){}
+    FS.busy=false; FS.phase=''; fsRender(); if(FS.again){ FS.again=false; fsSync(); } })();
+  return FS.p; }
+function fsAgo(t){ if(!t) return ''; const m=Math.round((Date.now()-new Date(t))/60000); return m<1?'gerade eben':m<60?`vor ${m} Min.`:m<24*60?`vor ${Math.round(m/60)} Std.`:fullDate(t); }
+function fsRender(){ const v=$('fsVal'); if(!v||$('devs').style.display!=='flex') return; const me=myDev().id, lead=leadId(), isLead=lead===me, idxN=FS.idx?Object.keys(FS.idx).length:0;
+  const bar=$('fsBar'), line=$('fsLine'), btn=$('fsBtn'), note=$('fsNote'); let val='', tx='', b='', nt='', p=-1, warn=false;
+  if(!ghToken()){ val='Schlüssel fehlt'; tx='Ohne GitHub-Schlüssel nutzt dieses Gerät die Foto-Ablage nicht. Unter „Sync mit GitHub“ per QR-Code beitreten.'; }
+  else if(FS.phase==='up'){ val='lädt hoch …'; p=FS.total?FS.done/FS.total:0; tx=`${FS.done} von ${FS.total} Fotos · ${FS.cur}`; nt='Du kannst die App weiter benutzen. Wird sie geschlossen, geht es beim nächsten Öffnen an derselben Stelle weiter.'; }
+  else if(FS.phase==='down'){ val='holt Fotos …'; p=FS.total?FS.done/FS.total:0; tx=`${FS.done} von ${FS.total} Fotos geholt`; nt='Die Fotos erscheinen in der Galerie, sobald sie da sind – kein Import nötig. Eigene Fotos dieses Geräts bleiben erhalten (als Zweitfoto).'; }
+  else if(FS.err==='noaccess'){ val='kein Zugriff'; warn=true; tx='Der GitHub-Schlüssel darf „adventskiste-fotos“ nicht lesen oder schreiben. Auf github.com den Schlüssel bearbeiten und das Repo hinzufügen (Contents: Read and write).'; b='Nochmal versuchen'; }
+  else if(FS.err==='offline'){ val='offline'; tx=isLead&&FS.pend?`Offline – ${FS.pend} ${FS.pend===1?'Foto wartet':'Fotos warten'}. Sie gehen raus, sobald wieder Netz da ist.`:'Offline – Fotos kommen, sobald wieder Netz da ist.'; }
+  else if(FS.err){ val='gerade nicht erreichbar'; tx='GitHub antwortet gerade nicht. Es geht später von selbst weiter.'; b='Nochmal versuchen'; }
+  else if(!FS.idx){ val=FS.busy?'prüft …':''; tx=FS.busy?'Frage die Foto-Ablage ab …':''; }
+  else if(isLead&&!fsInit()){ val=`${idxN} von ${FS.localN} Fotos`; const ds=[...new Set((FS.days||[]))]; b=`Fotos hochladen${FS.range?' · '+FS.range:''}`;
+    tx='Einmal alle Fotos dieses Geräts in die private Ablage legen, am besten im WLAN'+(FS.mb?` (etwa ${FS.mb} MB)`:'')+'. Danach geht jedes neue Tagesfoto von selbst hinein, und die anderen Geräte holen es sich.'; }
+  else if(!idxN){ val='leer'; tx=lead?`Noch keine Fotos in der Ablage. ${devName(lead)} lädt sie hoch.`:'Noch keine Fotos in der Ablage. Das führende Gerät lädt sie hoch.'; }
+  else { val=isLead&&FS.pend?`${FS.pend} ${FS.pend===1?'Foto wartet':'Fotos warten'}`:`✓ ${idxN} von ${idxN}`; tx=`Alles abgeglichen · ${fsAgo(FS.last)}`; if(isLead&&FS.pend) tx='Wird gleich hochgeladen.';
+    nt=isLead?'Neue Tagesfotos gehen nach „Übernehmen“ von selbst hinein. Fotografierst du einen Tag neu, bekommen die anderen Geräte das neue Foto; ihr altes bleibt als Vorversion unter „Fotos verwalten“.'
+      :'Die Fotos des führenden Geräts kommen von selbst auf dieses Gerät. Eigene Fotos bleiben erhalten (als Zweitfoto).'; }
+  v.textContent=val; v.classList.toggle('warn',warn); bar.hidden=p<0; if(p>=0) $('fsFill').style.width=Math.round(p*100)+'%';
+  line.textContent=tx; line.hidden=!tx; btn.textContent=b; btn.hidden=!b; note.textContent=nt; note.hidden=!nt; }
+async function fsPrep(){ try{ const all=await phAll(), ds=all.map(r=>r.day); FS.localN=all.length; FS.range=ds.length?(Math.min(...ds)===Math.max(...ds)?`Tag ${ds[0]}`:`Tag ${Math.min(...ds)}–${Math.max(...ds)}`):'';
+    FS.mb=Math.max(1,Math.round(all.reduce((s,r)=>s+(r.blob?r.blob.size:0),0)/1048576)); }catch(e){} fsRender(); }
+$('fsBtn').onclick=()=>{ if(!FS.err&&leadId()===myDev().id&&!fsInit()){ try{ localStorage.setItem('ak-fs-init','1'); }catch(e){} } FS.err=null; fsSync(); fsRender(); };
+addEventListener('online',()=>fsSoon(800));
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) fsSoon(2500); });
+setTimeout(()=>fsSync(),4000);
+
+// ---------- 3.12: Gerät hinzufügen per QR-Code (zeigen auf dem eingerichteten Gerät, scannen auf dem neuen) ----------
+const QJ_PFX='AKJ1.';
+const b64u=s=>b64enc(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''), b64ud=s=>b64dec(s.replace(/-/g,'+').replace(/_/g,'/'));
+let qaT=0;
+function qaStop(){ clearInterval(qaT); qaT=0; $('qaImg').replaceChildren(); }
+async function qaOpen(){ if(!ghToken()){ $('qaNoKey').hidden=false; $('qaBox').hidden=true; showScreen('qrAdd'); return; }
+  $('qaNoKey').hidden=true; $('qaBox').hidden=false; showScreen('qrAdd');
+  try{ await loadScript([LIB_DIR+'qrcode.js','https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js']); }catch(e){ $('qaTime').textContent='Der QR-Code lässt sich gerade nicht erzeugen.'; return; }
+  const q=qrcode(0,'M'); q.addData(QJ_PFX+b64u(JSON.stringify({t:ghToken(),d:devsGet()}))); q.make(); const n=q.getModuleCount(); let d='';
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(q.isDark(y,x)) d+=`M${x} ${y}h1v1h-1z`;
+  $('qaImg').innerHTML=`<svg viewBox="-3 -3 ${n+6} ${n+6}" role="img" aria-label="QR-Code zum Beitreten" shape-rendering="crispEdges"><rect x="-3" y="-3" width="${n+6}" height="${n+6}" fill="#fff"/><path d="${d}" fill="#0B1C36"/></svg>`;
+  const end=Date.now()+120000, tick=()=>{ const s=Math.max(0,Math.ceil((end-Date.now())/1000)); $('qaTime').textContent=`Noch ${Math.floor(s/60)}:${pad(s%60)} sichtbar`; $('qaFill').style.width=(s/120*100)+'%';
+    if(s<=0||$('qrAdd').style.display!=='flex'){ qaStop(); if($('qrAdd').style.display==='flex'){ showScreen('devs'); renderDevs(); } } };
+  tick(); qaT=setInterval(tick,500); }
+$('qrAddBtn').onclick=qaOpen;
+$('qaClose').onclick=$('qaBack').onclick=()=>{ qaStop(); showScreen('devs'); renderDevs(); };
+let qjStream=null, qjT=0, qjBusy=false;
+function qjStop(){ clearInterval(qjT); qjT=0; if(qjStream){ qjStream.getTracks().forEach(t=>t.stop()); qjStream=null; } const v=$('qjVid'); v.srcObject=null; }
+function qjMsg(t){ $('qjErr').textContent=t; $('qjErr').hidden=!t; }
+async function qjOpen(){ qjMsg(''); $('qjRetry').hidden=true; showScreen('qrJoin');
+  try{ await loadJsQR(); qjStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false}); }
+  catch(e){ qjStop(); qjMsg(e&&e.name==='NotAllowedError'?'Die Kamera ist für die Adventskiste nicht erlaubt. In den Einstellungen des Geräts die Kamera freigeben oder den Schlüssel eintippen.':'Die Kamera startet nicht. Nochmal versuchen oder den Schlüssel eintippen.'); $('qjRetry').hidden=false; return; }
+  if($('qrJoin').style.display!=='flex'){ qjStop(); return; }
+  const v=$('qjVid'); v.srcObject=qjStream; try{ await v.play(); }catch(e){}
+  const c=document.createElement('canvas'), x=c.getContext('2d',{willReadFrequently:true});
+  qjT=setInterval(()=>{ if(qjBusy||!v.videoWidth) return; const k=Math.min(1,900/Math.max(v.videoWidth,v.videoHeight)); c.width=Math.round(v.videoWidth*k); c.height=Math.round(v.videoHeight*k);
+    x.drawImage(v,0,0,c.width,c.height); const code=window.jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'});
+    if(!code||!code.data) return; if(!code.data.startsWith(QJ_PFX)){ qjMsg(/adventskiste/i.test(code.data)?'Das ist der Aufkleber der Kiste. Bitte den Code aus „Gerät hinzufügen“ scannen.':'Das ist nicht der Code zum Beitreten.'); return; }
+    qjBusy=true; qjJoin(code.data).finally(()=>{ qjBusy=false; }); },180); }
+async function qjJoin(s){ let o=null; try{ o=JSON.parse(b64ud(s.slice(QJ_PFX.length))); }catch(e){}
+  if(!o||!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(o.t||'')){ qjMsg('Der Code ist nicht lesbar. Auf dem anderen Gerät neu öffnen.'); return; }
+  qjStop(); try{ localStorage.setItem('ak-gh-token',o.t); }catch(e){}
+  const me=myDev().id, d0=devsGet(); Object.entries(o.d||{}).forEach(([i,n])=>{ if(i!==me&&n&&!d0[i]) d0[i]=n; }); devsSet(d0);
+  SY.err=null; FS.err=null; showScreen('devs'); renderDevs(); $('dvStatus').textContent='Beigetreten – Einstellungen und Fotos werden geholt.';
+  try{ await Promise.all([syncReqs(),syncSettings()]); }catch(e){} renderSync(); fsSync();
+  if(!myDev().named) setTimeout(async()=>{ await askName(false); renderDevs(); },400); }
+$('qjBtn').onclick=qjOpen;
+$('qjRetry').onclick=qjOpen;
+$('qjCancel').onclick=()=>{ qjStop(); goSub('ghsync'); renderSync(); };
 // ---------- Sticker / bedruckte Steine je Bautag (aus den Anleitungen ermittelt) ----------
 // [Nummer, Beschreibung, Anzahl, Bild]
 // Sticker je Bautag, aus den 24 Anleitungen ermittelt (Stand 03.12.2026, mit Stickerbögen abgeglichen).
