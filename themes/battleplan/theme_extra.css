@@ -71,3 +71,12 @@ html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(.kicker,.tcKick,.gh,.scanCard .
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .arCard img{left:10px;top:8px;width:48px;height:48px}
 /* 3.11.3: Beutelbild live gezeichnet (bp-theme.js, Rolle „bag“), das glatte Bild bleibt unsichtbar darunter */
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .bvSym img{visibility:hidden}
+/* 3.13: Request-Modus – Melde-Blatt und Hinweis auf Papier */
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqPanel{background:#FCF9F1!important;color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqX{background:#33343F1a!important;color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSeg{background:#33343F14!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSeg button{color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSeg button[aria-pressed="true"]{background:#F7D774!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqNote{background:#F7D77433!important;border-color:#B8561C66!important;color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #rqPrev{border-color:#33343F99!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) .rqToast{background:#FCF9F1!important;color:#33343F!important}

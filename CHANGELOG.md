@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.13 | Request-Modus | COMMIT |
 | [3.12](https://github.com/Lazo7/adventskiste/tree/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) | Fotos auf allen Geräten (Foto-Ablage, QR-Beitritt) | [`ac14fb4`](https://github.com/Lazo7/adventskiste/commit/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) |
 | [3.11.3](https://github.com/Lazo7/adventskiste/tree/e336b2faaae08c4b8db22ac10a834ac144d50a2b) | Rahmen beim Foto, „Beutel“, Theme-Korrekturen | [`e336b2f`](https://github.com/Lazo7/adventskiste/commit/e336b2faaae08c4b8db22ac10a834ac144d50a2b) |
 | [3.11.2](https://github.com/Lazo7/adventskiste/tree/3b6ebef23dfd442034cb8840048cfc7d21c6d5ed) | Kiste scannen und QR-Aufkleber gehen wieder | [`3b6ebef`](https://github.com/Lazo7/adventskiste/commit/3b6ebef23dfd442034cb8840048cfc7d21c6d5ed) |
@@ -62,6 +63,19 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-21
+
+### Version 3.13 – Request-Modus
+<sub>Commit COMMIT</sub>
+
+Anlass: Lazos Wunsch vom 20.12. (Request `mxt0reqmode`): Bugs und Ideen sofort aus der App melden statt sie zu vergessen. Fragen am 20. und 21.12. einzeln entschieden, Mockup „Adventskiste – Request-Modus 3.13 (Entwurf)“ am 21.12. freigegeben, „3.13 live“ um 23:45.
+
+- **Einstellungen:** Requests → Gruppe „Request-Modus“ (Hauptschalter, „Knopf am Rand“, „Zweimal schütteln“, „Zwei Finger lange drücken“, einzeln schaltbar), gilt für alle Geräte (Sync `reqmode`); Gruppe „Wartet auf Abholung“ mit Anzahl und Alter.
+- **Auslöser:** gelber Knopf rechts am Rand (hoch und runter verschiebbar, Lage je Gerät); Schütteln über die Bewegungssensoren (iOS fragt einmal nach „Bewegung und Ausrichtung“, auf anderen Geräten beim nächsten Tipp); zwei Finger 0,9 s still halten – nicht in Kamera, Anleitung und Großansicht.
+- **Melde-Blatt:** festgehaltene Ansicht (html2canvas, MIT, `lib/html2canvas.min.js`), Stelle mit dem Finger einkreisen (Zurück nimmt den letzten Strich), „Foto“ hängt bis zu drei Bilder aus den Fotos an, Fehler/Idee, Text, Kontextzeile. Hinweis, wenn Kamerabild oder 3D-Schneemann im Bild fehlen.
+- **Senden:** Bild, Anhänge und zuletzt `meldungen/<id>.json` ins private Repo `adventskiste-requests`; ohne Netz oder Schlüssel Warteschlange auf dem Gerät (IndexedDB `misc`), geht beim nächsten Netz raus. Hinweis oben: „Gesendet“ bzw. „Gespeichert – noch nicht gesendet“.
+- **Aufräumen:** Die App löscht Meldungen, die nach 14 Tagen nicht abgeholt sind (höchstens einmal am Tag). Claude holt auf Zuruf und wöchentlich ab, trägt als Request ein und setzt den Verlauf des Repos neu auf.
+- **Getestet** lokal in Chrome (iPhone hoch) mit nachgebildeter GitHub-Schnittstelle: Einschalten, Knopf, Einkreisen, Senden, offline und Nachsenden, Abgleich der Einstellung auf ein zweites Gerät, Zwei-Finger-Langdruck (Touch-Ereignisse), Löschen nach 14 Tagen; beide Themes; 3.12-Tests und Scan erneut; keine Skriptfehler. Offline-Cache v43. **Nicht prüfbar:** Schütteln auf echtem Gerät, echte GitHub-Schnittstelle, Bildtreue des Nachbaus in Safari.
+- Abweichung vom Mockup: Kein eigener „Stift“-Knopf – auf dem Bild wird immer gezeichnet, „Zurück“ nimmt den letzten Strich.
 
 ### Version 3.12 – Fotos auf allen Geräten
 <sub>Commit [`ac14fb4`](https://github.com/Lazo7/adventskiste/commit/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d)</sub>

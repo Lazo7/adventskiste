@@ -1,8 +1,8 @@
 // Adventskiste – einfacher Offline-Cache. HTML immer zuerst aus dem Netz (damit Updates sofort ankommen).
-const CACHE = 'adventskiste-v42';
+const CACHE = 'adventskiste-v43';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'lib/jsQR.js', 'lib/qrcode.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'assets/lid.webp', 'assets/body.webp', 'assets/hat.webp', 'assets/bg.webp',
   'lib/three.module.min.js', 'lib/schneemann_modell.js', 'lib/snowman3d.js', 'assets/ton/ton.json', 'assets/ton/voll_1.m4a', 'assets/ton/voll_2.m4a', 'assets/ton/leer_1.m4a', 'assets/ton/leer_2.m4a', 'assets/ton/ungepackt_1.m4a', 'assets/ton/ungepackt_2.m4a', 'assets/ton/tag24_1.m4a', 'assets/ton/tag24_2.m4a', 'assets/ton/tag24_3.m4a', 'assets/ton/tag24_4.m4a',
-  'lib/rough.js', 'lib/bp-theme.js', 'themes/battleplan/theme.css', 'themes/battleplan/papier.webp', 'themes/battleplan/korn.png', 'themes/battleplan/korn_soft.png', 'themes/battleplan/patrick-hand.woff2', 'themes/battleplan/ar-symbol.svg',
+  'lib/rough.js', 'lib/bp-theme.js', 'lib/html2canvas.min.js', 'themes/battleplan/theme.css', 'themes/battleplan/papier.webp', 'themes/battleplan/korn.png', 'themes/battleplan/korn_soft.png', 'themes/battleplan/patrick-hand.woff2', 'themes/battleplan/ar-symbol.svg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });

@@ -489,6 +489,17 @@ button.wide{width:100%}
 .qjFrame{position:absolute;left:50%;top:50%;width:min(64vw,260px);aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--gold);border-radius:18px}
 .qjErr{position:absolute;left:16px;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));padding:12px 16px;border-radius:20px;background:#0B1C36e6;font-size:14px;line-height:1.4;text-align:center}
 .qjFoot{position:absolute;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#reqFab{position:fixed;right:0;top:72%;z-index:9000;width:48px;height:52px;padding:0 0 0 4px;border:0;border-radius:26px 0 0 26px;background:var(--gold);color:#0B1C36;box-shadow:0 2px 10px #0006;display:flex;align-items:center;justify-content:center;touch-action:none}#reqFab[hidden]{display:none}#reqFab svg{width:24px;height:24px}
+#reqSheet{position:fixed;inset:0;z-index:9500}#reqSheet[hidden]{display:none}.rqDim{position:absolute;inset:0;background:#000a}
+.rqPanel{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 20px - env(safe-area-inset-top));overflow:auto;border-radius:30px 30px 0 0;background:linear-gradient(#13284a,#1C3F6B);color:#fff;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:12px;text-align:left;max-width:560px;margin:0 auto}
+.rqHead{display:flex;align-items:center;gap:8px}.rqHead b{font-size:22px;font-weight:800}.rqX{margin-left:auto;width:44px;height:44px;border:0;border-radius:22px;background:#ffffff21;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.rqTop{display:flex;gap:12px;align-items:flex-start}.rqPrevBox{flex:none;height:min(360px,42vh);display:flex}#rqPrev{position:static;inset:auto;border-radius:14px;border:2px solid #ffffff55;touch-action:none;display:block}
+.rqTools{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}.rqTools button{height:44px}.rqTools .small{max-width:none}
+.rqNote{padding:12px 14px;border-radius:18px;background:#F6C3431f;border:1px solid #F6C34366;font-size:14px;line-height:1.45}
+.rqSeg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:22px;background:#ffffff1a}.rqSeg button{height:36px;border:0;border-radius:18px;background:none;color:#fff;font:600 15px Montserrat,sans-serif}.rqSeg button[aria-pressed="true"]{background:var(--gold);color:#0B1C36;font-weight:700}
+#rqText{min-height:72px;border-radius:16px;border:1px solid #ffffff55;background:#ffffff12;color:#fff;padding:10px 14px;font:16px/1.4 Montserrat,sans-serif;resize:vertical}.rqCtx{max-width:none}
+.rqToast{position:fixed;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top));z-index:9600;max-width:528px;margin:0 auto;padding:14px 16px;border-radius:24px;background:#0B1C36f0;border:2px solid var(--gold);color:#fff;display:flex;flex-direction:column;gap:2px;text-align:left}.rqToast.ok{border-color:#2E9E5B}.rqToast[hidden]{display:none}.rqToast span{font-size:13px;opacity:.85}
+.rqGrp{margin-top:8px}
 .dvRow{position:relative;padding:12px 16px;display:flex;flex-direction:column;gap:3px;text-align:left}
 .lcard>.dvRow::before{left:16px}
 .dvTop{display:flex;align-items:center;gap:8px;min-height:36px}
@@ -783,7 +794,7 @@ button.rb:disabled{opacity:.35}
       <div class="gnote">Antippen zeigt alle Änderungen einer Version.</div>
     </div>
     <div class="grp"><div class="gh">QUELLEN</div>
-      <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). 3D-Schneemann (seit 3.8): Modell und Animation mit Gemini erstellt, Darstellung mit three.js (threejs.org, MIT-Lizenz), Maße der Steine nach LDraw, Stimme mit der Gemini-Sprachausgabe (Google AI Studio). Battleplan-Theme (seit 3.11): Formen gezeichnet mit Rough.js (roughjs.com, MIT-Lizenz), Schrift Patrick Hand (SIL Open Font License). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
+      <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). 3D-Schneemann (seit 3.8): Modell und Animation mit Gemini erstellt, Darstellung mit three.js (threejs.org, MIT-Lizenz), Maße der Steine nach LDraw, Stimme mit der Gemini-Sprachausgabe (Google AI Studio). Battleplan-Theme (seit 3.11): Formen gezeichnet mit Rough.js (roughjs.com, MIT-Lizenz), html2canvas (html2canvas.hertzen.com, MIT-Lizenz) für den Request-Modus, Schrift Patrick Hand (SIL Open Font License). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
     </div>
   </div></div>
   <!-- Requests: Ideen und Wünsche für die App sammeln -->
@@ -796,6 +807,8 @@ button.rb:disabled{opacity:.35}
       <div class="reqgroups" id="reqItems"></div>
       <div class="gnote" id="reqMsg"></div>
       <div class="twobtns"><button class="ghost" id="reqCopy">Alle kopieren</button><button class="ghost" id="reqTxtBtn">Als .txt teilen</button></div>
+      <div class="grp rqGrp"><div class="gh">REQUEST-MODUS</div><div class="lcard"><label class="lrow" for="rqOn"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.5v.5"/></svg><span class="lb">Request-Modus<small>Bildschirm festhalten und melden</small></span><input type="checkbox" class="sw" id="rqOn" role="switch" aria-label="Request-Modus"></label><div id="rqSubs" hidden><label class="lrow" for="rqFab"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 15.5v.5"/></svg><span class="lb">Knopf am Rand</span><input type="checkbox" class="sw" id="rqFab" role="switch" aria-label="Knopf am Rand"></label><label class="lrow" for="rqShake"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/></svg><span class="lb">Zweimal schütteln</span><input type="checkbox" class="sw" id="rqShake" role="switch" aria-label="Zweimal schütteln"></label><label class="lrow" for="rqPress"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="5" height="11" rx="2.5"/><rect x="10" y="4" width="5" height="16" rx="2.5"/><path d="M17 13h3"/></svg><span class="lb">Zwei Finger lange drücken</span><input type="checkbox" class="sw" id="rqPress" role="switch" aria-label="Zwei Finger lange drücken"></label></div></div><div class="gnote">Gilt für alle Geräte. Ein Kontext kommt automatisch mit: Version, Gerät, Ansicht, Tag, Theme.</div></div>
+      <div class="grp rqGrp"><div class="gh">WARTET AUF ABHOLUNG</div><div class="lcard"><div class="lrow dvInfo"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span class="lb" id="rqWaitLb"></span><span class="val" id="rqWaitVal"></span></div></div><div class="gnote" id="rqWaitNote"></div></div>
     </div>
     <div id="reqEdit" class="page" hidden>
       <button class="navBack" id="reqDone" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Requests</button>
@@ -955,7 +968,7 @@ button.rb:disabled{opacity:.35}
     <div class="grp"><div class="gh">DIESEM GERÄT BEITRETEN</div><div class="lcard"><div class="subbox"><div class="small" style="max-width:none;opacity:.9">Auf einem eingerichteten Gerät „Geräte und Fotos“ → „Gerät hinzufügen“ öffnen und den QR-Code scannen.</div><button class="gold" id="qjBtn" type="button">QR-Code scannen</button></div></div></div>
     <div class="grp"><div class="gh">GITHUB-SCHLÜSSEL</div>
       <div class="lcard"><div class="subbox ghbox" id="ghBox">
-        <div class="small" style="max-width:none;opacity:.85">Mit einem GitHub-Schlüssel schreibt dieses Gerät Requests und Einstellungen in die Dateien <b>requests.json</b> und <b>settings.json</b> im Repo. Ohne Schlüssel liest es nur. Schlüssel anlegen auf github.com → Settings → Developer settings → Fine-grained tokens: Repositories „adventskiste“ und „adventskiste-fotos“, Recht „Contents: Read and write“.</div>
+        <div class="small" style="max-width:none;opacity:.85">Mit einem GitHub-Schlüssel schreibt dieses Gerät Requests und Einstellungen in die Dateien <b>requests.json</b> und <b>settings.json</b> im Repo. Ohne Schlüssel liest es nur. Schlüssel anlegen auf github.com → Settings → Developer settings → Fine-grained tokens: Repositories „adventskiste“, „adventskiste-fotos“ und „adventskiste-requests“, Recht „Contents: Read and write“.</div>
         <input id="ghTok" type="password" placeholder="github_pat_…" aria-label="GitHub-Schlüssel" autocomplete="off" spellcheck="false">
         <div class="twobtns"><button class="gold" id="ghSave">Speichern</button><button class="ghost" id="ghDel">Entfernen</button></div>
       </div></div>
@@ -1070,6 +1083,19 @@ button.rb:disabled{opacity:.35}
 <div id="nameDlg" hidden><div class="askBg"></div><div class="scanCard" role="dialog" aria-modal="true" aria-labelledby="nameTitle"><div class="day" id="nameKick">ERSTES FOTO</div><div class="bag" id="nameTitle">Wie heißt dieses Gerät?</div><p id="nameText"></p><label class="nameLbl" for="nameIn">GERÄTENAME</label><input id="nameIn" type="text" maxlength="30" autocomplete="off" enterkeyhint="done"><span class="nameHint" id="nameHint"></span><div class="row"><button class="ghost" id="nameNo">Abbrechen</button><button class="go" id="nameYes">Weiter zum Foto</button></div></div></div>
 <div id="ask" hidden><div class="askBg"></div><div class="scanCard" role="dialog" aria-modal="true" aria-labelledby="askTitle"><div class="day">SICHER?</div><div class="bag" id="askTitle"></div><p id="askText"></p><div class="row"><button class="ghost" id="askNo">Abbrechen</button><button class="danger" id="askYes"></button></div></div></div>
 
+<button type="button" id="reqFab" aria-label="Melden" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.5v.5"/></svg></button>
+<div id="reqSheet" hidden role="dialog" aria-modal="true" aria-label="Melden"><div class="rqDim"></div><div class="rqPanel">
+  <div class="rqHead"><b>Melden</b><button type="button" class="rqX" id="rqX" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="width:18px;height:18px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="rqTop"><div class="rqPrevBox"><canvas id="rqPrev" role="img" aria-label="Festgehaltener Bildschirm – mit dem Finger einkreisen, was gemeint ist"></canvas></div>
+    <div class="rqTools"><button type="button" class="ghost" id="rqUndo">Zurück</button><button type="button" class="ghost" id="rqFoto">Foto</button><div class="small" id="rqFiles" hidden></div><div class="small">Mit dem Finger einkreisen, was gemeint ist. „Foto“ hängt einen Screenshot aus den Fotos an.</div></div></div>
+  <div class="rqNote" id="rqCamNote" hidden></div>
+  <div class="rqSeg" role="group" aria-label="Art"><button type="button" id="rqKindF" aria-pressed="true">Fehler</button><button type="button" id="rqKindI" aria-pressed="false">Idee</button></div>
+  <textarea id="rqText" aria-label="Was ist los?" placeholder="Was ist los? Was sollte anders sein?"></textarea>
+  <div class="small rqCtx" id="rqCtx"></div><div class="small" id="rqMsg" role="status"></div>
+  <div class="twobtns"><button type="button" class="ghost" id="rqCancel">Abbrechen</button><button type="button" class="gold" id="rqSend">Senden</button></div>
+  <input type="file" id="rqFile" accept="image/*" multiple hidden>
+</div></div>
+<div id="rqToast" class="rqToast" role="status" hidden><b id="rqToastT"></b><span id="rqToastS"></span></div>
 <div id="viewer" aria-modal="true" role="dialog" aria-label="Bauanleitung">
   <div id="vScroll"></div>
   <div id="vLoad">Anleitung wird geladen …</div>
@@ -1324,6 +1350,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.13','21.12.2026',['Request-Modus (Requests → Request-Modus): Bildschirm festhalten, Stelle mit dem Finger einkreisen, kurz schreiben, senden – per Knopf am Rand, zweimal Schütteln oder zwei Finger lange drücken','Meldungen liegen nur im privaten Repo „adventskiste-requests“, bis Claude sie abholt; nach 14 Tagen löscht die App sie','Ohne Netz bleibt eine Meldung auf dem Gerät und geht später raus']],
  ['3.12','21.12.2026',['Fotos auf allen Geräten: Das führende Gerät legt seine Tagesfotos in eine private Foto-Ablage auf GitHub, die anderen Geräte holen sie von selbst – kein Import mehr','Wichtelwerkstatt → Geräte und Fotos: neue Gruppe „Foto-Ablage“ mit Stand und dem Knopf für das einmalige Hochladen der bisherigen Tage','Neues Gerät per QR-Code: „Gerät hinzufügen“ zeigt 2 Minuten lang einen Code, das neue Gerät scannt ihn unter „Sync mit GitHub“ und ist eingerichtet','Fotografiert das führende Gerät einen Tag neu, bekommen die anderen das neue Foto; ihr altes bleibt als Vorversion. Eigene Fotos eines Geräts bleiben als Zweitfoto erhalten']],
  ['3.11.3','20.12.2026',['Foto vom Tag: Außerhalb des Rahmens ist kein Kamerabild mehr zu sehen – nur das, was aufs Foto kommt','Überall „Beutel“ statt „Tüte“; der Hinweis bei der Vorbereitung passt zur Anzahl („wenn der Beutel in der Kiste liegt“)','Battleplan: Beutelbild gezeichnet, Schalter sitzen richtig (an = grün), Kreis im AR-Knopf innerhalb der Kontur','Einstellungen: Unterzeile beim Theme nur noch bei „Automatisch“ – „Battleplan an Tag 19, sonst Standard“']],
  ['3.11.2','20.12.2026',['Kiste scannen geht wieder: Seit 3.11 startete der Scan nicht mehr („Die Kamera startet nicht“), weil die Erkennung des Aufklebers nicht geladen wurde','Ebenso wieder da: die QR-Aufkleber zum Drucken in der Wichtelwerkstatt']],
@@ -2449,7 +2476,7 @@ function showReqList(msg){ RQ.edit=null; $('reqEdit').hidden=true; $('reqList').
   $('reqItems').innerHTML=list.length?groups.map(([k,t])=>{ const g=list.filter(r=>(ST[r.s]?r.s:'neu')===k); return g.length?'<div class="grp"><div class="gh">'+t+' · '+g.length+'</div><div class="lcard">'+g.map(item).join('')+'</div></div>':''; }).join(''):'<div class="lcard"><div class="reqempty">Noch keine Requests abgegeben.</div></div>';
   $('reqMsg').textContent=msg||(list.length?'Antippen zum Bearbeiten.':''); renderSync(); }
 const leaveReq=async()=>!reqDirty()||await askConfirm('Änderungen verwerfen?','Deine Änderungen an diesem Request gehen verloren.','Verwerfen');
-$('reqBtn').onclick=()=>{ showReqList(); showScreen('requests'); syncReqs(); };
+$('reqBtn').onclick=()=>{ showReqList(); showScreen('requests'); syncReqs(); try{ rqApply(); rqRender(); rqWaitLoad(); rqFlush(); }catch(e){} };
 $('reqTxt').addEventListener('input',e=>{ if(!RQ.edit){ const v=e.target.value; if(v.trim()) lsJ.set('ak-reqDraft',v); else try{ localStorage.removeItem('ak-reqDraft'); }catch(err){} } });
 $('reqSave').onclick=()=>{ const t=$('reqTxt').value.replace(/\s+$/,'');
   if(!t.trim()){ $('reqEditMsg').textContent=RQ.edit?'Der Text ist leer. Zum Löschen in der Liste auf × tippen.':'Schreib zuerst deine Idee.'; return; }
@@ -2517,7 +2544,7 @@ renderReqBtn(); setTimeout(syncReqs,1500);
 // ---------- 3.1: Einstellungen-Sync über settings.json (gleicher Schlüssel wie bei den Requests) ----------
 // Je Einstellung Wert (Text wie im Gerät gespeichert) und Zeitpunkt der letzten Änderung; die neueste Änderung gewinnt.
 const SET_API='https://api.github.com/repos/Lazo7/adventskiste/contents/settings.json';
-const SKEYS={eve:'ak-eve',refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',lead:'ak-lead',devs:'ak-devs',plist:'ak-plist',late:'ak-late',theme:'ak-theme'}; // 3.7: alte Fotoliste photos (3.6) wird nicht mehr geschrieben
+const SKEYS={eve:'ak-eve',refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',lead:'ak-lead',devs:'ak-devs',plist:'ak-plist',late:'ak-late',theme:'ak-theme',reqmode:'ak-reqmode'}; // 3.7: alte Fotoliste photos (3.6) wird nicht mehr geschrieben
 const lsRaw=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 // Meta: t = Zeitpunkt der letzten lokalen Änderung, v = zuletzt gesehener Wert (zum Erkennen von Änderungen)
 function setNote(){ const m=lsJ.get('ak-set-meta')||{}; m.t=m.t||{}; m.v=m.v||{}; let ch=false;
@@ -2538,6 +2565,7 @@ function setAfterApply(list){
   if(list.includes('lblFmt')) labelFmt=lsRaw('ak-lbl-fmt')==='p'?'p':'q';
   if(list.includes('eve')) eveShow();
   if(list.includes('theme')){ themeShow(); themeApply(); }
+  if(list.includes('reqmode')){ try{ rqApply(); }catch(e){} } /* 3.13 */
   if(list.includes('opened')&&mode!=='cam') sessionMood=null;
   renderToday();
   if($('settings').style.display==='flex'){ $('printedChk').checked=printed(); $('arChk').checked=arOn(); calStatusText(); refillInfo(); }
@@ -2718,6 +2746,131 @@ async function qjJoin(s){ let o=null; try{ o=JSON.parse(b64ud(s.slice(QJ_PFX.len
 $('qjBtn').onclick=qjOpen;
 $('qjRetry').onclick=qjOpen;
 $('qjCancel').onclick=()=>{ qjStop(); goSub('ghsync'); renderSync(); };
+// ---------- 3.13: Request-Modus – Bildschirm festhalten, einkreisen, Text, ins private Repo adventskiste-requests ----------
+// Einstellung ak-reqmode {on, fab, shake, press} gilt für alle Geräte (Sync-Schlüssel reqmode). Meldungen: meldungen/<id>.json + .jpg (+ -foto1.jpg …).
+// Claude holt sie ab, trägt sie als Request ein und löscht sie (Verlauf neu); die App löscht Meldungen nach 14 Tagen.
+const RM_REPO='https://api.github.com/repos/Lazo7/adventskiste-requests', RM_API=RM_REPO+'/contents/', RM_DAYS=14;
+const rqCfg=()=>Object.assign({on:false,fab:true,shake:false,press:true},lsJ.get('ak-reqmode')||{});
+function rqSetCfg(c){ try{ localStorage.setItem('ak-reqmode',JSON.stringify(c)); }catch(e){} setSyncSoon(); rqApply(); }
+const RM={busy:false,wait:null,oldest:0,err:null,shot:null,strokes:[],cur:null,files:[],kind:'fehler',ctx:null,open:false};
+function rqView(){ if($('viewer')&&!$('viewer').hidden&&getComputedStyle($('viewer')).display!=='none') return 'Anleitung';
+  if(document.body.classList.contains('photo')) return 'Foto vom Tag'; if(mode==='cam'||$('hud').style.display==='block') return 'Kiste scannen';
+  if($('gBig')&&$('gBig').style.display!=='none') return 'Galerie (Großansicht)';
+  const N={start:'Startseite',settings:'Einstellungen',gallery:'Galerie',bagv:'Beutelansicht',bags:'Beutelzuordnung',devs:'Geräte und Fotos',requests:'Requests',ghsync:'Sync mit GitHub',changelog:'Versionen',intro:'Einführung',music:'Musik',refillS:'Neuer Tag und volle Kiste',allpdf:'Alle Anleitungen',pinchgS:'Einstellungen',phm:'Fotos verwalten',labelView:'QR-Aufkleber',qrAdd:'Gerät hinzufügen',qrJoin:'QR-Code scannen'};
+  const s=Object.keys(N).find(k=>$(k)&&getComputedStyle($(k)).display!=='none'); return s?N[s]:'Startseite'; }
+function rqNoPicture(){ return document.body.classList.contains('photo')||mode==='cam'||($('ar3d')&&$('ar3d').style.display!=='none'&&$('ar3d').offsetParent!==null); }
+// --- Auslöser ---
+function rqApply(){ const c=rqCfg(), f=$('reqFab'); f.hidden=!(c.on&&c.fab)||RM.open; try{ const y=+localStorage.getItem('ak-req-fab-y'); if(y) f.style.top=Math.min(innerHeight-80,Math.max(60,y))+'px'; }catch(e){}
+  if($('rqOn')){ $('rqOn').checked=c.on; $('rqFab').checked=c.fab; $('rqShake').checked=c.shake; $('rqPress').checked=c.press; $('rqSubs').hidden=!c.on; }
+  rqShakeArm(); }
+(()=>{ const f=$('reqFab'); let sy=0, st=0, drag=false, pid=null;
+  f.addEventListener('pointerdown',e=>{ pid=e.pointerId; sy=e.clientY; st=f.offsetTop; drag=false; try{ f.setPointerCapture(pid); }catch(x){} });
+  f.addEventListener('pointermove',e=>{ if(pid!==e.pointerId) return; const dy=e.clientY-sy; if(Math.abs(dy)>6) drag=true; if(drag) f.style.top=Math.min(innerHeight-80,Math.max(60,st+dy))+'px'; });
+  f.addEventListener('pointerup',e=>{ if(pid!==e.pointerId) return; pid=null; if(drag){ try{ localStorage.setItem('ak-req-fab-y',String(f.offsetTop)); }catch(x){} } else rqStart(); });
+  f.addEventListener('pointercancel',()=>{ pid=null; }); })();
+let rqMot=false, rqPeaks=[], rqLast=0;
+function rqMotion(e){ const a=e.acceleration&&e.acceleration.x!=null?e.acceleration:null, g=e.accelerationIncludingGravity; let m=0;
+  if(a) m=Math.hypot(a.x||0,a.y||0,a.z||0); else if(g) m=Math.abs(Math.hypot(g.x||0,g.y||0,g.z||0)-9.81);
+  const now=Date.now(); if(m<17||now-rqLast<2500||RM.open) return; rqPeaks=rqPeaks.filter(t=>now-t<1200); if(!rqPeaks.length||now-rqPeaks[rqPeaks.length-1]>180) rqPeaks.push(now);
+  if(rqPeaks.length>=3){ rqPeaks=[]; rqLast=now; rqStart(); } } /* zweimal kräftig hin und her = drei Ausschläge in gut einer Sekunde */
+function rqShakeArm(){ const c=rqCfg(), want=c.on&&c.shake;
+  if(want&&!rqMot){ addEventListener('devicemotion',rqMotion); rqMot=true; } else if(!want&&rqMot){ removeEventListener('devicemotion',rqMotion); rqMot=false; } }
+async function rqMotionPerm(){ try{ if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function') return (await DeviceMotionEvent.requestPermission())==='granted'; }catch(e){ return false; } return true; }
+// iOS fragt nur nach einem Tipp: ist Schütteln von einem anderen Gerät aus eingeschaltet, beim nächsten Tipp hier einmal fragen
+document.addEventListener('pointerup',()=>{ const c=rqCfg(); if(c.on&&c.shake&&!sessionStorage.getItem('ak-rq-perm')){ sessionStorage.setItem('ak-rq-perm','1'); rqMotionPerm(); } },{capture:true});
+(()=>{ let t=0, p0=null; const no=()=>{ clearTimeout(t); t=0; p0=null; };
+  document.addEventListener('touchstart',e=>{ const c=rqCfg(); if(!(c.on&&c.press)||RM.open||e.touches.length!==2){ no(); return; }
+    const el=e.target; if(el.closest&&el.closest('#viewer,#gBig,#qrJoin,#reqSheet')||document.body.classList.contains('photo')||mode==='cam') return no();
+    p0=[...e.touches].map(x=>[x.clientX,x.clientY]); clearTimeout(t); t=setTimeout(()=>{ t=0; p0=null; rqStart(); },900); },{passive:true});
+  document.addEventListener('touchmove',e=>{ if(!t||!p0) return; if(e.touches.length!==2) return no(); const q=[...e.touches]; if(q.some((x,i)=>Math.hypot(x.clientX-p0[i][0],x.clientY-p0[i][1])>24)) no(); },{passive:true});
+  document.addEventListener('touchend',no,{passive:true}); document.addEventListener('touchcancel',no,{passive:true}); })();
+// --- Festhalten ---
+async function rqCapture(){ try{ await loadScript([LIB_DIR+'html2canvas.min.js','https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js']); }catch(e){ return null; }
+  const k=Math.min(2,window.devicePixelRatio||1);
+  try{ const c=await html2canvas(document.body,{backgroundColor:getComputedStyle(document.body).backgroundColor||'#0B1C36',scale:k,useCORS:true,logging:false,width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,x:0,y:0,
+      ignoreElements:el=>el.id==='reqFab'||el.id==='reqSheet'||el.id==='rqToast'}); return c; }catch(e){ return null; } }
+async function rqStart(){ if(RM.open) return; RM.open=true; $('reqFab').hidden=true;
+  RM.ctx={v:VERSIONS[0][0],dev:myDev().name,devId:myDev().id,view:rqView(),day:chosenDay(),theme:(()=>{ try{ return bpOn()?'Battleplan':'Standard'; }catch(e){ return ''; } })(),ts:Date.now(),w:innerWidth,h:innerHeight,ua:navigator.userAgent};
+  const noPic=rqNoPicture(); RM.shot=await rqCapture(); RM.strokes=[]; RM.cur=null; RM.files=[]; RM.kind='fehler';
+  $('rqText').value=''; $('rqCamNote').hidden=!noPic&&!!RM.shot; $('rqCamNote').textContent=RM.shot?'Kamerabild und 3D-Schneemann fehlen im festgehaltenen Bild. Bei Bedarf über „Foto“ einen Screenshot anhängen.':'Der Bildschirm ließ sich nicht festhalten. Bei Bedarf über „Foto“ einen Screenshot anhängen.';
+  $('rqCtx').textContent=`${RM.ctx.v} · ${RM.ctx.dev} · ${RM.ctx.view} · Tag ${RM.ctx.day} · ${RM.ctx.theme} · ${pad(new Date().getDate())}.${pad(new Date().getMonth()+1)}. ${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
+  rqKind('fehler'); rqFilesShow(); $('rqMsg').textContent=''; $('rqSend').disabled=false; $('reqSheet').hidden=false; rqDraw(); setTimeout(()=>{ try{ $('rqText').focus({preventScroll:true}); }catch(e){} },350); }
+function rqClose(){ $('reqSheet').hidden=true; RM.open=false; RM.shot=null; rqApply(); }
+function rqKind(k){ RM.kind=k; $('rqKindF').setAttribute('aria-pressed',k==='fehler'?'true':'false'); $('rqKindI').setAttribute('aria-pressed',k==='idee'?'true':'false'); }
+$('rqKindF').onclick=()=>rqKind('fehler'); $('rqKindI').onclick=()=>rqKind('idee');
+function rqDraw(){ const cv=$('rqPrev'), x=cv.getContext('2d'), s=RM.shot, box=cv.parentElement.getBoundingClientRect();
+  const ar=s?s.width/s.height:innerWidth/innerHeight, H=Math.min(box.height||360,360), W=Math.round(H*ar); cv.style.width=W+'px'; cv.style.height=H+'px';
+  const d=window.devicePixelRatio||1; cv.width=Math.round(W*d); cv.height=Math.round(H*d); x.setTransform(d,0,0,d,0,0);
+  x.fillStyle='#1d2a3d'; x.fillRect(0,0,W,H); if(s) x.drawImage(s,0,0,W,H);
+  x.strokeStyle='#FF3B4E'; x.lineWidth=Math.max(3,W*.018); x.lineCap='round'; x.lineJoin='round';
+  [...RM.strokes,...(RM.cur?[RM.cur]:[])].forEach(st=>{ if(st.length<2) return; x.beginPath(); st.forEach((p,i)=>i?x.lineTo(p[0]*W,p[1]*H):x.moveTo(p[0]*W,p[1]*H)); x.stroke(); }); }
+(()=>{ const cv=$('rqPrev'); const pt=e=>{ const r=cv.getBoundingClientRect(); return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]; };
+  cv.addEventListener('pointerdown',e=>{ e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(x){} RM.cur=[pt(e)]; rqDraw(); });
+  cv.addEventListener('pointermove',e=>{ if(!RM.cur) return; RM.cur.push(pt(e)); rqDraw(); });
+  const up=()=>{ if(RM.cur&&RM.cur.length>1) RM.strokes.push(RM.cur); RM.cur=null; rqDraw(); }; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up); })();
+$('rqUndo').onclick=()=>{ RM.strokes.pop(); rqDraw(); };
+$('rqFoto').onclick=()=>$('rqFile').click();
+$('rqFile').onchange=()=>{ const fl=[...$('rqFile').files].filter(f=>/^image\//.test(f.type)).slice(0,3-RM.files.length); RM.files.push(...fl); $('rqFile').value=''; rqFilesShow(); };
+function rqFilesShow(){ $('rqFiles').textContent=RM.files.length?`${RM.files.length} ${RM.files.length===1?'Foto':'Fotos'} angehängt`:''; $('rqFiles').hidden=!RM.files.length; }
+async function rqJpeg(src,max){ let w=src.width, h=src.height; const k=Math.min(1,max/Math.max(w,h)); const c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); c.getContext('2d').drawImage(src,0,0,c.width,c.height); return {c,blob:await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}; }
+async function rqCompose(){ if(!RM.shot) return null; const s=RM.shot, c=document.createElement('canvas'); c.width=s.width; c.height=s.height; const x=c.getContext('2d'); x.drawImage(s,0,0);
+  x.strokeStyle='#FF3B4E'; x.lineWidth=Math.max(4,c.width*.012); x.lineCap='round'; x.lineJoin='round';
+  RM.strokes.forEach(st=>{ x.beginPath(); st.forEach((p,i)=>i?x.lineTo(p[0]*c.width,p[1]*c.height):x.moveTo(p[0]*c.width,p[1]*c.height)); x.stroke(); });
+  return (await rqJpeg(c,1800)).blob; }
+async function rqFileJpeg(f){ try{ const b=await createImageBitmap(f); return (await rqJpeg(b,2000)).blob; }catch(e){ return f; } }
+$('rqCancel').onclick=$('rqX').onclick=()=>rqClose();
+$('rqSend').onclick=async()=>{ const text=$('rqText').value.trim(); if(!text&&!RM.strokes.length){ $('rqMsg').textContent='Bitte kurz schreiben, was los ist.'; return; }
+  $('rqSend').disabled=true; $('rqMsg').textContent='Wird vorbereitet …';
+  const id=Date.now().toString(36)+'-'+myDev().id, img=await rqCompose(), att=[]; for(const f of RM.files) att.push(await rqFileJpeg(f));
+  const meta={id,art:RM.kind,text,ctx:RM.ctx,bild:img?`meldungen/${id}.jpg`:null,anhang:att.map((_,i)=>`meldungen/${id}-foto${i+1}.jpg`)};
+  try{ await miscPut('rq-'+id,{meta,img,att}); }catch(e){}
+  rqClose(); const ok=await rqFlush(); rqToast(ok?'Gesendet':'Gespeichert – noch nicht gesendet',ok?'Liegt für Claude bereit. Abgeholt wird auf Zuruf oder spätestens nächste Woche.':!ghToken()?'Dieses Gerät hat keinen GitHub-Schlüssel. Die Meldung bleibt hier, bis einer eingerichtet ist.':`Geht raus, sobald wieder Netz da ist · ${RM.qn} ${RM.qn===1?'wartet':'warten'}`,ok); };
+function rqToast(t,s,ok){ const e=$('rqToast'); e.className='rqToast'+(ok?' ok':''); $('rqToastT').textContent=t; $('rqToastS').textContent=s; e.hidden=false; clearTimeout(e._t); e._t=setTimeout(()=>{ e.hidden=true; },5000); }
+$('rqToast').onclick=()=>{ $('rqToast').hidden=true; };
+const rqH=()=>({'Accept':'application/vnd.github+json','Authorization':'Bearer '+ghToken()});
+async function rqPut(path,blobOrText,msg){ const c=typeof blobOrText==='string'?b64enc(blobOrText):await blob64(blobOrText);
+  let r=await fetch(RM_API+path,{method:'PUT',headers:{...rqH(),'Content-Type':'application/json'},body:JSON.stringify({message:msg,branch:'main',content:c})});
+  if(r.status===422){ const g=await fetch(`${RM_API}${path}?ref=main&_=${Date.now()}`,{headers:rqH(),cache:'no-store'}); const sha=g.ok?(await g.json()).sha:null;
+    r=await fetch(RM_API+path,{method:'PUT',headers:{...rqH(),'Content-Type':'application/json'},body:JSON.stringify({message:msg,branch:'main',content:c,sha})}); }
+  if(r.status===401||r.status===403||r.status===404) throw new Error('noaccess'); if(!r.ok) throw new Error('HTTP '+r.status); }
+async function rqQueue(){ try{ return (await stAll('misc')).filter(r=>String(r.key).startsWith('rq-')); }catch(e){ return []; } }
+let rqFlushing=null;
+function rqFlush(){ if(rqFlushing) return rqFlushing; rqFlushing=(async()=>{ let q=await rqQueue(); RM.qn=q.length; if(!q.length) return true; if(!ghToken()||navigator.onLine===false) return false;
+    try{ for(const it of q){ const m=it.meta;
+        if(it.img) await rqPut(m.bild,it.img,`Meldung ${m.id}: Bild`);
+        for(let i=0;i<(it.att||[]).length;i++) await rqPut(m.anhang[i],it.att[i],`Meldung ${m.id}: Foto ${i+1}`);
+        await rqPut(`meldungen/${m.id}.json`,JSON.stringify(m,null,1)+'\n',`Meldung ${m.id}: ${m.art}`); // zuletzt: die Meldung ist vollständig
+        await miscPut(it.key,null); }
+      RM.err=null; RM.qn=0; rqWaitLoad(); return true; }
+    catch(e){ RM.err=e.message==='noaccess'?'noaccess':'net'; RM.qn=(await rqQueue()).length; return false; } })().finally(()=>{ rqFlushing=null; rqRender(); });
+  return rqFlushing; }
+// Wartende Meldungen zählen, ältere als 14 Tage löschen (höchstens einmal am Tag)
+async function rqWaitLoad(){ if(!ghToken()){ RM.wait=null; rqRender(); return; }
+  try{ const r=await fetch(`${RM_API}meldungen?ref=main&_=${Date.now()}`,{headers:rqH(),cache:'no-store'});
+    if(r.status===404){ const q=await fetch(RM_REPO,{headers:rqH(),cache:'no-store'}); if(q.status===404||q.status===401||q.status===403) throw new Error('noaccess'); RM.wait=0; RM.oldest=0; RM.err=null; rqRender(); return; }
+    if(r.status===401||r.status===403) throw new Error('noaccess'); if(!r.ok) throw new Error('HTTP '+r.status);
+    const L=await r.json(), ts=n=>parseInt(String(n).split('-')[0],36)||0, js=L.filter(f=>/\.json$/.test(f.name));
+    RM.wait=js.length; RM.oldest=js.length?Math.min(...js.map(f=>ts(f.name))):0; RM.err=null; rqRender();
+    const day=new Date().toDateString(); if(localStorage.getItem('ak-rq-purge')===day) return; localStorage.setItem('ak-rq-purge',day);
+    const old=L.filter(f=>ts(f.name)&&Date.now()-ts(f.name)>RM_DAYS*864e5);
+    for(const f of old){ await fetch(RM_API+f.path,{method:'DELETE',headers:{...rqH(),'Content-Type':'application/json'},body:JSON.stringify({message:`Meldung nach ${RM_DAYS} Tagen nicht abgeholt: gelöscht`,branch:'main',sha:f.sha})}); }
+    if(old.length) rqWaitLoad(); }
+  catch(e){ RM.err=e.message==='noaccess'?'noaccess':(navigator.onLine===false?'offline':'net'); rqRender(); } }
+function rqRender(){ const v=$('rqWaitVal'); if(!v) return; const n=RM.wait, q=RM.qn||0; let lb='', val='', note='';
+  if(!ghToken()){ lb='Kein Schlüssel'; note='Ohne GitHub-Schlüssel bleiben Meldungen auf diesem Gerät, bis einer eingerichtet ist.'; }
+  else if(RM.err==='noaccess'){ lb='Kein Zugriff'; val=''; note='Der GitHub-Schlüssel darf „adventskiste-requests“ nicht lesen oder schreiben. Auf github.com den Schlüssel bearbeiten und das Repo hinzufügen (Contents: Read and write).'; }
+  else if(n==null){ lb=RM.err?'Gerade nicht erreichbar':'Frage ab …'; }
+  else { lb=n?`${n} ${n===1?'Meldung':'Meldungen'}`:'Keine Meldungen'; val=n&&RM.oldest?(()=>{ const d=Math.floor((Date.now()-RM.oldest)/864e5); return d<1?'älteste von heute':d===1?'älteste von gestern':`älteste vor ${d} Tagen`; })():''; }
+  if(q) val=(val?val+' · ':'')+`${q} hier in der Warteschlange`;
+  $('rqWaitLb').textContent=lb; v.textContent=val; v.classList.toggle('warn',RM.err==='noaccess'); $('rqWaitNote').textContent=note||`Meldungen liegen im privaten Repo „adventskiste-requests“. Claude holt sie auf Zuruf und einmal pro Woche ab, trägt sie als Request ein und löscht sie dann. Was nach ${RM_DAYS} Tagen nicht abgeholt ist, löscht die App.`; }
+// Einstellungen (Requests-Bildschirm)
+$('rqOn').onchange=()=>{ const c=rqCfg(); c.on=$('rqOn').checked; rqSetCfg(c); if(c.on&&c.shake) rqMotionPerm(); };
+$('rqFab').onchange=()=>{ const c=rqCfg(); c.fab=$('rqFab').checked; rqSetCfg(c); };
+$('rqShake').onchange=async()=>{ const c=rqCfg(); c.shake=$('rqShake').checked; if(c.shake){ const ok=await rqMotionPerm(); if(!ok){ c.shake=false; $('rqShake').checked=false; $('rqWaitNote').textContent='Für „Zweimal schütteln“ braucht die Adventskiste den Zugriff auf „Bewegung und Ausrichtung“.'; } } rqSetCfg(c); };
+$('rqPress').onchange=()=>{ const c=rqCfg(); c.press=$('rqPress').checked; rqSetCfg(c); };
+addEventListener('online',()=>{ rqFlush(); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) setTimeout(rqFlush,3000); });
+setTimeout(()=>{ rqApply(); rqFlush(); },3000);
 // ---------- Sticker / bedruckte Steine je Bautag (aus den Anleitungen ermittelt) ----------
 // [Nummer, Beschreibung, Anzahl, Bild]
 // Sticker je Bautag, aus den 24 Anleitungen ermittelt (Stand 03.12.2026, mit Stickerbögen abgeglichen).
