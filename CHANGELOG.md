@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.13 | Request-Modus | COMMIT |
+| [3.13](https://github.com/Lazo7/adventskiste/tree/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) | Request-Modus | [`89ca93d`](https://github.com/Lazo7/adventskiste/commit/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) |
 | [3.12](https://github.com/Lazo7/adventskiste/tree/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) | Fotos auf allen Geräten (Foto-Ablage, QR-Beitritt) | [`ac14fb4`](https://github.com/Lazo7/adventskiste/commit/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) |
 | [3.11.3](https://github.com/Lazo7/adventskiste/tree/e336b2faaae08c4b8db22ac10a834ac144d50a2b) | Rahmen beim Foto, „Beutel“, Theme-Korrekturen | [`e336b2f`](https://github.com/Lazo7/adventskiste/commit/e336b2faaae08c4b8db22ac10a834ac144d50a2b) |
 | [3.11.2](https://github.com/Lazo7/adventskiste/tree/3b6ebef23dfd442034cb8840048cfc7d21c6d5ed) | Kiste scannen und QR-Aufkleber gehen wieder | [`3b6ebef`](https://github.com/Lazo7/adventskiste/commit/3b6ebef23dfd442034cb8840048cfc7d21c6d5ed) |
@@ -65,7 +65,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-21
 
 ### Version 3.13 – Request-Modus
-<sub>Commit COMMIT</sub>
+<sub>Commit [`89ca93d`](https://github.com/Lazo7/adventskiste/commit/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2)</sub>
 
 Anlass: Lazos Wunsch vom 20.12. (Request `mxt0reqmode`): Bugs und Ideen sofort aus der App melden statt sie zu vergessen. Fragen am 20. und 21.12. einzeln entschieden, Mockup „Adventskiste – Request-Modus 3.13 (Entwurf)“ am 21.12. freigegeben, „3.13 live“ um 23:45.
 
