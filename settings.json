@@ -65,6 +65,10 @@
   "theme": {
    "v": "bp",
    "t": 1797962011657
+  },
+  "reqmode": {
+   "v": "{\"on\":true,\"fab\":true,\"shake\":false,\"press\":true}",
+   "t": 1797962071181
   }
  }
 }
