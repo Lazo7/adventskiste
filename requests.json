@@ -372,6 +372,14 @@
    "v": "3.14",
    "n": "Neue Funktion, im Mockup ansehen. Stand 3.13: „Foto“ hängt bis zu 3 Bilder an, sie werden aber weder gezeigt noch markiert. Vorschlag Claude: Bildleiste im Melde-Blatt (Bild 1 = festgehaltener Bildschirm, weitere = angehängte Fotos), blättern per Wischen und ‹ ›, Markierungen je Bild; „Weitere Ansicht festhalten“ (Blatt klappt ein, man geht zur nächsten Ansicht, tippt den Knopf erneut); Bezug im Text über Kürzel „Bild 2 · Rot: …“; bis zu 5 Bilder. 3.14: fünf Bildplätze, „Folgeansicht“ oder „Bild“, jedes Bild mit eigenen Markierungen; Text bezieht sich mit „Bild n · Farbe“.",
    "sm": "2026-12-22T19:36:13.000Z"
+  },
+  {
+   "id": "mxz5f4i31euc",
+   "t": "Warum sind die Buttons und Schalter braun? (im Melde-Blatt, Battleplan-Theme)",
+   "c": "2026-12-22T20:07:01.000Z",
+   "s": "neu",
+   "n": "Aus dem Request-Modus (Fehler) vom 22.12., 21:07, XV (iPhone), Startseite, Tag 22, Battleplan, Version 3.14 – zugleich erster Sendetest: Senden ging in Safari durch. Bild: iOS-Screenshot des Melde-Blatts – Blatt dunkelblau statt Papier, gewähltes Werkzeug, „Dick“ und „Fehler“ braun-orange, leere Bildplätze hell gestrichelt. Befund folgt.",
+   "sm": "2026-12-22T20:20:47.000Z"
   }
  ]
 }
