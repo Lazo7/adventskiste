@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.14 | Request-Modus: mehrere Bilder, Werkzeuge, Farben, Layout iPad | (folgt) |
 | [3.13](https://github.com/Lazo7/adventskiste/tree/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) | Request-Modus | [`89ca93d`](https://github.com/Lazo7/adventskiste/commit/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) |
 | [3.12](https://github.com/Lazo7/adventskiste/tree/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) | Fotos auf allen Geräten (Foto-Ablage, QR-Beitritt) | [`ac14fb4`](https://github.com/Lazo7/adventskiste/commit/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) |
 | [3.11.3](https://github.com/Lazo7/adventskiste/tree/e336b2faaae08c4b8db22ac10a834ac144d50a2b) | Rahmen beim Foto, „Beutel“, Theme-Korrekturen | [`e336b2f`](https://github.com/Lazo7/adventskiste/commit/e336b2faaae08c4b8db22ac10a834ac144d50a2b) |
@@ -62,6 +63,22 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
+## 2026-12-22
+
+### Version 3.14 – Request-Modus: mehrere Bilder, Werkzeuge, Layout iPad
+<sub>Commit (folgt)</sub>
+
+Anlass: Lazos Test von 3.13 am 22.12. abends auf iPhone und iPad (Requests `mxy5yfzt7x7o`, `mxy3ffg2z786`, `mxy6irgujy80`, `mxy42u64j6pg`, `mxyndqqbct1e`). Mockup „Adventskiste – Request-Modus 3.14 (Entwurf)“ in vier Runden abgestimmt und am 22.12. freigegeben. Auf Lazos Wunsch keine 3.13.1: Die Funktion ist neu, es fällt nichts aus.
+
+- **Requests-Seite:** oben in der Zeile von „‹ Versionen“ die runden Knöpfe Sync (zwei drehende Pfeile, um 45° nach links gekippt) und Zahnrad; das Zahnrad öffnet die eigene Seite „Request-Modus“ mit den Gruppen „Request-Modus“ und „Wartet auf Abholung“.
+- **Bilder:** fünf Plätze über dem Bild. Ein leerer Platz bietet „Folgeansicht“ (Blatt geht zu, zur nächsten Ansicht wechseln, gelben Melde-Knopf antippen) oder „Bild“ (Foto, Album oder Datei). Das gewählte Bild noch einmal antippen: „Bild entfernen“.
+- **Werkzeuge:** Stift, Rechteck, Pfeil, Nummer, Schwärzen, Radierer, Zurück, Leeren; Farben Rot, Orange, Cyan, Lila rechts untereinander; Stärke fein und dick; Fehler/Idee untereinander im Werkzeugblock. Vollbild zum Markieren über die Ecke des Bilds, mit Blättern zwischen den Bildern.
+- **Text:** Die erste Markierung einer Farbe auf einem Bild schreibt „Bild 1 · Rot:“ in den Text, jede Nummer „Bild 1 · Cyan ①:“. Wird die Markierung entfernt und steht hinter der Zeile nichts, verschwindet sie wieder. Schwärzen schreibt nichts.
+- **Aufteilung:** iPhone hoch Bild | Werkzeugblock, darunter Text; iPad quer als Karte mittig Bild quer | Werkzeugblock | Text, darunter Bildplätze und Knöpfe; iPad hoch wie iPhone als Karte mittig. Knöpfe überall 44 px, der Block verteilt sich über die Bildhöhe.
+- **Senden:** Fehler beim Vorbereiten werden angezeigt (vorher blieb das Blatt stumm stehen). Lässt sich ein Bild nicht lesen, geht die Meldung ohne dieses Bild raus, der Grund steht in der Meldung (`fehler`). Bilder liegen als Text in der Warteschlange; klappt die Warteschlange nicht, wird direkt gesendet. Ablage: `meldungen/<id>-1.jpg … -5.jpg` und zuletzt `meldungen/<id>.json` (`format: 2`, `bilder` mit Ansicht und Zahl der Markierungen).
+- **Getestet** lokal in Chrome (iPhone hoch, iPad quer und hoch), beide Themes, mit nachgebildeter GitHub-Schnittstelle: Zahnrad-Seite, alle Werkzeuge, Textzeilen mit Radierer und Zurück, Folgeansicht, Bild aus Datei, Vollbild, Senden mit drei Bildern, Fehlerfall „Bild nicht lesbar“ (wie vermutlich in Safari); Scan und Foto-Ablage erneut; keine Skriptfehler. Offline-Cache v44. **Nicht prüfbar:** Safari auf echtem iPhone/iPad (ob der Sende-Fehler damit wirklich weg ist, zeigt Lazos Test), echte GitHub-Schnittstelle.
+- Eigene Festlegungen: Bild entfernen über erneutes Antippen; Folgeansicht mit pulsierendem Melde-Knopf und Hinweis oben (Antippen des Hinweises: zurück ohne neues Bild); im Vollbild ohne „Leeren“ (wie im Mockup).
+
 ## 2026-12-21
 
 ### Version 3.13 – Request-Modus
@@ -76,6 +93,7 @@ Anlass: Lazos Wunsch vom 20.12. (Request `mxt0reqmode`): Bugs und Ideen sofort a
 - **Aufräumen:** Die App löscht Meldungen, die nach 14 Tagen nicht abgeholt sind (höchstens einmal am Tag). Claude holt auf Zuruf und wöchentlich ab, trägt als Request ein und setzt den Verlauf des Repos neu auf.
 - **Getestet** lokal in Chrome (iPhone hoch) mit nachgebildeter GitHub-Schnittstelle: Einschalten, Knopf, Einkreisen, Senden, offline und Nachsenden, Abgleich der Einstellung auf ein zweites Gerät, Zwei-Finger-Langdruck (Touch-Ereignisse), Löschen nach 14 Tagen; beide Themes; 3.12-Tests und Scan erneut; keine Skriptfehler. Offline-Cache v43. **Nicht prüfbar:** Schütteln auf echtem Gerät, echte GitHub-Schnittstelle, Bildtreue des Nachbaus in Safari.
 - Abweichung vom Mockup: Kein eigener „Stift“-Knopf – auf dem Bild wird immer gezeichnet, „Zurück“ nimmt den letzten Strich.
+- **Bekannter Fehler** (Lazo, 22.12.): „Senden“ geht auf iPhone und iPad nicht, „Abbrechen“ schon – behoben in 3.14 (keine eigene Korrektur, auf Lazos Wunsch).
 
 ### Version 3.12 – Fotos auf allen Geräten
 <sub>Commit [`ac14fb4`](https://github.com/Lazo7/adventskiste/commit/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d)</sub>

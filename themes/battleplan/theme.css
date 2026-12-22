@@ -129,14 +129,29 @@ html[data-theme="battleplan"] .lrow .val.warn{color:#B3261E!important}
 html[data-theme="battleplan"] .qjTop{background:#FCF9F1e6!important}
 html[data-theme="battleplan"] .qjErr{background:#FCF9F1e6!important}
 html[data-theme="battleplan"] #reqFab{background:#F7D774!important;color:#33343F!important}
-html[data-theme="battleplan"] .rqPanel{background:linear-gradient(#13284a,#F4EEDE)!important;color:#33343F!important}
+@media (prefers-reduced-motion:reduce){html[data-theme="battleplan"] #reqFab.follow{box-shadow:0 0 0 4px #E8772E88!important}}
+html[data-theme="battleplan"] .rqPanelIn{background:linear-gradient(#13284a,#F4EEDE)!important;color:#33343F!important}
 html[data-theme="battleplan"] .rqX{background:#33343F13!important;color:#33343F!important}
-html[data-theme="battleplan"] #rqPrev{border:2px solid #33343F55!important}
-html[data-theme="battleplan"] .rqNote{background:#F7D7741f!important;border:1px solid #E8772E66!important}
-html[data-theme="battleplan"] .rqSeg{background:#33343F0f!important}
-html[data-theme="battleplan"] .rqSeg button{color:#33343F!important}
-html[data-theme="battleplan"] .rqSeg button[aria-pressed="true"]{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] .rqSlot{border:1px solid #33343F55!important;color:#33343F!important}
+html[data-theme="battleplan"] .rqSlot span{background:#FCF9F1e6!important}
+html[data-theme="battleplan"] .rqSlot.add{border:1px dashed #33343F66!important}
+html[data-theme="battleplan"] .rqPrevBox{border:2px solid #33343F55!important}
+html[data-theme="battleplan"] .rqBigBtn{background:#FCF9F1cc!important}
+html[data-theme="battleplan"] .rqTb{background:#33343F13!important;color:#33343F!important}
+html[data-theme="battleplan"] .rqTb[aria-pressed="true"]{background:#F7D774!important;color:#33343F!important}
+html[data-theme="battleplan"] .rqCol{border:2px solid #33343F44!important}
+html[data-theme="battleplan"] .rqCol[aria-pressed="true"]{border:3px solid #33343F!important}
+html[data-theme="battleplan"] .rqStk{background:#33343F0f!important}
+html[data-theme="battleplan"] .rqStk button[aria-pressed="true"]{background:#F7D774!important}
+html[data-theme="battleplan"] .rqStk button[aria-pressed="true"] span{background:#FCF9F1!important}
+html[data-theme="battleplan"] .rqSegV{background:#33343F0f!important}
+html[data-theme="battleplan"] .rqSegV button{color:#33343F!important}
+html[data-theme="battleplan"] .rqSegV button[aria-pressed="true"]{background:#F7D774!important;color:#33343F!important}
 html[data-theme="battleplan"] #rqText{border:1px solid #33343F55!important;background:#33343F0a!important;color:#33343F!important}
+html[data-theme="battleplan"] .rqNote{background:#F7D7741f!important;border:1px solid #E8772E66!important}
+html[data-theme="battleplan"] .rqMenu{background:#FCF9F1!important}
+html[data-theme="battleplan"] .rqMenu button{background:#33343F0f!important;color:#33343F!important}
+html[data-theme="battleplan"] #rqFull{background:#FCF9F1!important;color:#33343F!important}
 html[data-theme="battleplan"] .rqToast{background:#FCF9F1f0!important;color:#33343F!important}
 html[data-theme="battleplan"] .dvRow small.dvMiss{color:#B8561C!important}
 html[data-theme="battleplan"] .dvChip{background:#F7D77433!important;color:#B8561C!important}
@@ -233,12 +248,18 @@ html[data-theme="battleplan"]:is(#bpx#bpx,*) .arCard img{left:10px;top:8px;width
 /* 3.11.3: Beutelbild live gezeichnet (bp-theme.js, Rolle „bag“), das glatte Bild bleibt unsichtbar darunter */
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .bvSym img{visibility:hidden}
 /* 3.13: Request-Modus – Melde-Blatt und Hinweis auf Papier */
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqPanel{background:#FCF9F1!important;color:#33343F!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqX{background:#33343F1a!important;color:#33343F!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSeg{background:#33343F14!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSeg button{color:#33343F!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSeg button[aria-pressed="true"]{background:#F7D774!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqPanelIn,html[data-theme="battleplan"]:is(#bpx#bpx,*) #rqFull,html[data-theme="battleplan"]:is(#bpx#bpx,*) #rqFull .rqFBar{background:#FCF9F1!important;color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #rqFull .rqFBar{border:2px solid #33343F33!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqX,html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqTb{background:#33343F14!important;color:#33343F!important;border:1.5px solid #33343F66!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqTb[aria-pressed="true"]{background:#F7D774!important;border-color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqBigBtn{background:#FCF9F1e6!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqCol{border-color:#33343F55!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqCol[aria-pressed="true"]{border-color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqStk,html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSegV{background:#33343F14!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqStk button span{background:#33343F!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqStk button[aria-pressed="true"]{background:#F7D774!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSegV button{color:#33343F!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSegV button[aria-pressed="true"]{background:#F7D774!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSlot{border-color:#33343F88!important;color:#33343F!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSlot.add{background:#33343F0a!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSlot.on{border:3px solid #B8561C!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqMenu{background:#FCF9F1!important;border:2px solid #33343F55!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqMenu button{background:#33343F14!important;color:#33343F!important}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqNote{background:#F7D77433!important;border-color:#B8561C66!important;color:#33343F!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #rqPrev{border-color:#33343F99!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqPrevBox{border-color:#33343F99!important}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .rqToast{background:#FCF9F1!important;color:#33343F!important}
 

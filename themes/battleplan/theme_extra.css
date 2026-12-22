@@ -72,11 +72,17 @@ html[data-theme="battleplan"]:is(#bpx#bpx,*) .arCard img{left:10px;top:8px;width
 /* 3.11.3: Beutelbild live gezeichnet (bp-theme.js, Rolle „bag“), das glatte Bild bleibt unsichtbar darunter */
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .bvSym img{visibility:hidden}
 /* 3.13: Request-Modus – Melde-Blatt und Hinweis auf Papier */
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqPanel{background:#FCF9F1!important;color:#33343F!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqX{background:#33343F1a!important;color:#33343F!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSeg{background:#33343F14!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSeg button{color:#33343F!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSeg button[aria-pressed="true"]{background:#F7D774!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqPanelIn,html[data-theme="battleplan"]:is(#bpx#bpx,*) #rqFull,html[data-theme="battleplan"]:is(#bpx#bpx,*) #rqFull .rqFBar{background:#FCF9F1!important;color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #rqFull .rqFBar{border:2px solid #33343F33!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqX,html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqTb{background:#33343F14!important;color:#33343F!important;border:1.5px solid #33343F66!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqTb[aria-pressed="true"]{background:#F7D774!important;border-color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqBigBtn{background:#FCF9F1e6!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqCol{border-color:#33343F55!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqCol[aria-pressed="true"]{border-color:#33343F!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqStk,html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSegV{background:#33343F14!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqStk button span{background:#33343F!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) :is(#reqSheet,#rqFull) .rqStk button[aria-pressed="true"]{background:#F7D774!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSegV button{color:#33343F!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSegV button[aria-pressed="true"]{background:#F7D774!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSlot{border-color:#33343F88!important;color:#33343F!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSlot.add{background:#33343F0a!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqSlot.on{border:3px solid #B8561C!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqMenu{background:#FCF9F1!important;border:2px solid #33343F55!important}html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqMenu button{background:#33343F14!important;color:#33343F!important}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqNote{background:#F7D77433!important;border-color:#B8561C66!important;color:#33343F!important}
-html[data-theme="battleplan"]:is(#bpx#bpx,*) #rqPrev{border-color:#33343F99!important}
+html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqPrevBox{border-color:#33343F99!important}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .rqToast{background:#FCF9F1!important;color:#33343F!important}

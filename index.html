@@ -490,16 +490,46 @@ button.wide{width:100%}
 .qjErr{position:absolute;left:16px;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));padding:12px 16px;border-radius:20px;background:#0B1C36e6;font-size:14px;line-height:1.4;text-align:center}
 .qjFoot{position:absolute;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 #reqFab{position:fixed;right:0;top:72%;z-index:9000;width:48px;height:52px;padding:0 0 0 4px;border:0;border-radius:26px 0 0 26px;background:var(--gold);color:#0B1C36;box-shadow:0 2px 10px #0006;display:flex;align-items:center;justify-content:center;touch-action:none}#reqFab[hidden]{display:none}#reqFab svg{width:24px;height:24px}
-#reqSheet{position:fixed;inset:0;z-index:9500}#reqSheet[hidden]{display:none}.rqDim{position:absolute;inset:0;background:#000a}
-.rqPanel{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 20px - env(safe-area-inset-top));overflow:auto;border-radius:30px 30px 0 0;background:linear-gradient(#13284a,#1C3F6B);color:#fff;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;gap:12px;text-align:left;max-width:560px;margin:0 auto}
-.rqHead{display:flex;align-items:center;gap:8px}.rqHead b{font-size:22px;font-weight:800}.rqX{margin-left:auto;width:44px;height:44px;border:0;border-radius:22px;background:#ffffff21;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
-.rqTop{display:flex;gap:12px;align-items:flex-start}.rqPrevBox{flex:none;height:min(360px,42vh);display:flex}#rqPrev{position:static;inset:auto;border-radius:14px;border:2px solid #ffffff55;touch-action:none;display:block}
-.rqTools{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}.rqTools button{height:44px}.rqTools .small{max-width:none}
-.rqNote{padding:12px 14px;border-radius:18px;background:#F6C3431f;border:1px solid #F6C34366;font-size:14px;line-height:1.45}
-.rqSeg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:22px;background:#ffffff1a}.rqSeg button{height:36px;border:0;border-radius:18px;background:none;color:#fff;font:600 15px Montserrat,sans-serif}.rqSeg button[aria-pressed="true"]{background:var(--gold);color:#0B1C36;font-weight:700}
-#rqText{min-height:72px;border-radius:16px;border:1px solid #ffffff55;background:#ffffff12;color:#fff;padding:10px 14px;font:16px/1.4 Montserrat,sans-serif;resize:vertical}.rqCtx{max-width:none}
+#reqFab.follow{animation:rqPulse 1.4s ease-in-out infinite}@keyframes rqPulse{50%{box-shadow:0 0 0 6px #F6C34355,0 2px 10px #0006}}@media (prefers-reduced-motion:reduce){#reqFab.follow{animation:none;box-shadow:0 0 0 4px #F6C34388}}
+#reqSheet{position:fixed;inset:0;z-index:9500}#reqSheet[hidden]{display:none}.rqDim{position:absolute;inset:0;background:#000a}#rqSafe{position:absolute;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.rqPanel{position:absolute;left:0;right:0;bottom:0;top:calc(18px + env(safe-area-inset-top));display:flex;justify-content:center;pointer-events:none}
+.rqPanelIn{pointer-events:auto;position:relative;width:100%;height:100%;overflow:auto;border-radius:30px 30px 0 0;background:linear-gradient(#13284a,#1C3F6B);color:#fff;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:left;
+  display:grid;grid-template-columns:auto 148px;grid-template-rows:auto auto auto minmax(110px,1fr) auto;grid-template-areas:"head head" "slots slots" "prev block" "txt txt" "btns btns";column-gap:12px;row-gap:12px;justify-content:space-between;align-content:start}
+.rqHead{grid-area:head;display:flex;align-items:center;gap:8px}.rqHead b{font-size:22px;font-weight:800}.rqX{margin-left:auto;width:44px;height:44px;border:0;border-radius:22px;background:#ffffff21;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}.rqX svg{width:20px;height:20px}
+.rqSlots{grid-area:slots;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.rqSlot{position:relative;height:56px;min-height:56px;padding:0;margin:0;border:1px solid #ffffff55;border-radius:12px;overflow:hidden;background:#000;color:#fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+.rqSlot.on{border:3px solid var(--gold)}.rqSlot canvas{position:absolute;inset:0;width:100%;height:100%}.rqSlot span{position:absolute;left:3px;top:3px;min-width:16px;height:16px;border-radius:8px;background:#0B1C36e6;font:700 11px/16px Montserrat,sans-serif;text-align:center}
+.rqSlot.add{background:none;border:1px dashed #ffffff66}.rqSlot.add svg{width:20px;height:20px}
+.rqPrevBox{grid-area:prev;position:relative;align-self:center;border-radius:14px;overflow:hidden;border:2px solid #ffffff55;box-sizing:border-box;background:#1d2a3d}
+#rqPrev,#rqBig{position:static;inset:auto;display:block;touch-action:none;width:100%;height:100%}
+.rqBigBtn{position:absolute;right:6px;bottom:6px;background:#0B1C36cc!important}
+.rqBlock{grid-area:block;width:148px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.rqGrid{display:grid;grid-template-columns:repeat(3,44px);grid-auto-rows:44px;gap:8px}
+.rqTb{width:44px;height:44px;min-height:44px;padding:0;margin:0;border:0;border-radius:22px;background:#ffffff21;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}.rqTb svg{width:20px;height:20px}
+.rqTb[aria-pressed="true"]{background:var(--gold);color:#0B1C36}.rqTb:disabled{opacity:.35}
+.rqCol{width:44px;height:44px;min-height:44px;margin:0;border-radius:22px;border:2px solid #ffffff44;background:var(--c) content-box;padding:5px;box-sizing:border-box;flex:none}.rqCol[aria-pressed="true"]{border:3px solid #fff}
+.rqStk{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:22px;background:#ffffff1a;height:44px;box-sizing:border-box}
+.rqStk button{border:0;border-radius:19px;background:none;min-height:0;height:38px;padding:0;margin:0;display:flex;align-items:center;justify-content:center}.rqStk button span{width:22px;height:3px;border-radius:2px;background:#fff}.rqStk button[data-rqw="1"] span{height:7px;border-radius:4px}
+.rqStk button[aria-pressed="true"]{background:var(--gold)}.rqStk button[aria-pressed="true"] span{background:#0B1C36}
+.rqSegV{display:grid;grid-template-rows:44px 44px;padding:4px;border-radius:26px;background:#ffffff1a}.rqSegV button{height:44px;min-height:44px;border:0;border-radius:22px;background:none;color:#fff;font:600 15px Montserrat,sans-serif;margin:0;padding:0}.rqSegV button[aria-pressed="true"]{background:var(--gold);color:#0B1C36;font-weight:700}
+.rqTxtCol{grid-area:txt;display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+#rqText{flex:1;min-height:96px;width:100%;box-sizing:border-box;border-radius:16px;border:1px solid #ffffff55;background:#ffffff12;color:#fff;padding:10px 14px;font:16px/1.45 Montserrat,sans-serif;resize:none;margin:0}
+.rqCtx,.rqMsgL{max-width:none}.rqMsgL:empty{display:none}.rqBtns{grid-area:btns;margin:0}
+.rqNote{padding:10px 14px;border-radius:18px;background:#F6C3431f;border:1px solid #F6C34366;font-size:14px;line-height:1.45}
+.rqMenu{position:absolute;z-index:5;padding:6px;border-radius:22px;background:#0B1C36;box-shadow:0 6px 20px #000a;display:flex;flex-direction:column;gap:6px;min-width:170px}.rqMenu[hidden]{display:none}
+.rqMenu button{height:44px;min-height:44px;margin:0;padding:0 16px 0 12px;border:0;border-radius:16px;background:#ffffff1a;color:#fff;font:600 15px Montserrat,sans-serif;display:flex;align-items:center;gap:10px}.rqMenu svg{width:20px;height:20px;flex:none}
+/* Tablet hoch: Karte mittig, Aufbau wie iPhone */
+#reqSheet.rqT .rqPanel{top:0;align-items:center}#reqSheet.rqT .rqPanelIn{height:auto;max-height:calc(100% - 48px);border-radius:36px;padding:24px;column-gap:24px;row-gap:16px;grid-template-rows:auto auto auto minmax(200px,auto) auto}#reqSheet.rqT #rqText{min-height:200px}
+/* quer: Bild | Werkzeuge | Text, darunter Bildplätze | Knöpfe */
+#reqSheet.rqL .rqPanel{top:0;align-items:center}#reqSheet.rqL .rqPanelIn{height:auto;max-height:calc(100% - 24px);border-radius:36px;padding:24px;column-gap:24px;row-gap:16px;grid-template-columns:auto 148px minmax(248px,1fr);grid-template-rows:auto auto auto;grid-template-areas:"head head head" "prev block txt" "slots btns btns";align-items:stretch}
+#reqSheet.rqL .rqSlots{align-self:center}#reqSheet.rqL .rqBtns{align-self:center}#reqSheet.rqL #rqText{min-height:0}
+#rqFull{position:fixed;inset:0;z-index:9550;background:#0B1C36;color:#fff;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));box-sizing:border-box;gap:12px}#rqFull[hidden]{display:none}
+.rqFTop{display:flex;align-items:center;gap:12px}.rqFTop b{flex:1;text-align:center;font-size:16px}.rqFTop .gold{width:auto;min-width:96px;height:44px;min-height:44px;margin:0;padding:0 20px}
+.rqBigBox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}#rqBig{width:auto;height:auto;border-radius:12px}
+.rqFBar{align-self:center;width:min(100%,560px);padding:10px;border-radius:30px;background:#13284a;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+.rqFTools,.rqFCols{display:flex;justify-content:space-between;align-items:center;gap:6px}.rqFCols .rqStk{width:120px}
 .rqToast{position:fixed;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top));z-index:9600;max-width:528px;margin:0 auto;padding:14px 16px;border-radius:24px;background:#0B1C36f0;border:2px solid var(--gold);color:#fff;display:flex;flex-direction:column;gap:2px;text-align:left}.rqToast.ok{border-color:#2E9E5B}.rqToast[hidden]{display:none}.rqToast span{font-size:13px;opacity:.85}
-.rqGrp{margin-top:8px}
+.rqGrp{margin-top:8px}.rqTopRow{display:flex;align-items:center;gap:8px}.rqTopRow .navBack{align-self:center}.rqSp{flex:1}.rqCtxNote{margin-top:-4px}
 .dvRow{position:relative;padding:12px 16px;display:flex;flex-direction:column;gap:3px;text-align:left}
 .lcard>.dvRow::before{left:16px}
 .dvTop{display:flex;align-items:center;gap:8px;min-height:36px}
@@ -800,15 +830,20 @@ button.rb:disabled{opacity:.35}
   <!-- Requests: Ideen und Wünsche für die App sammeln -->
   <div class="screen list" id="requests" style="display:none">
     <div id="reqList" class="page">
-      <button class="navBack" id="reqClose" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Versionen</button>
-      <div class="ptitleRow"><h2 class="ptitle">Requests</h2><button class="iconbtn" id="reqSyncBtn" aria-label="Jetzt synchronisieren"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5M4 12a8 8 0 0 1 14-5M18 3v4h-4M6 21v-4h4"/></svg></button></div>
+      <div class="rqTopRow"><button class="navBack" id="reqClose" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Versionen</button><span class="rqSp"></span><button type="button" class="rb" id="reqSyncBtn" aria-label="Jetzt synchronisieren"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-45 12 12)"><path d="M5.2 10.2A7 7 0 0 1 18 8.2"/><path d="M18.6 4.4v4h-4"/><path d="M18.8 13.8A7 7 0 0 1 6 15.8"/><path d="M5.4 19.6v-4h4"/></g></svg></button><button type="button" class="rb" id="rqGear" aria-label="Request-Modus einstellen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.88 9.86 L21.43 10.20 L21.43 13.80 L18.88 14.14 L18.37 15.35 L19.94 17.40 L17.40 19.94 L15.35 18.37 L14.14 18.88 L13.80 21.43 L10.20 21.43 L9.86 18.88 L8.65 18.37 L6.60 19.94 L4.06 17.40 L5.63 15.35 L5.12 14.14 L2.57 13.80 L2.57 10.20 L5.12 9.86 L5.63 8.65 L4.06 6.60 L6.60 4.06 L8.65 5.63 L9.86 5.12 L10.20 2.57 L13.80 2.57 L14.14 5.12 L15.35 5.63 L17.40 4.06 L19.94 6.60 L18.37 8.65 Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div>
+      <h2 class="ptitle">Requests</h2>
       <div class="psub" id="reqSync" role="status"></div>
       <button class="gold wide" id="reqNew">Neuer Request</button>
       <div class="reqgroups" id="reqItems"></div>
       <div class="gnote" id="reqMsg"></div>
       <div class="twobtns"><button class="ghost" id="reqCopy">Alle kopieren</button><button class="ghost" id="reqTxtBtn">Als .txt teilen</button></div>
-      <div class="grp rqGrp"><div class="gh">REQUEST-MODUS</div><div class="lcard"><label class="lrow" for="rqOn"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.5v.5"/></svg><span class="lb">Request-Modus<small>Bildschirm festhalten und melden</small></span><input type="checkbox" class="sw" id="rqOn" role="switch" aria-label="Request-Modus"></label><div id="rqSubs" hidden><label class="lrow" for="rqFab"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 15.5v.5"/></svg><span class="lb">Knopf am Rand</span><input type="checkbox" class="sw" id="rqFab" role="switch" aria-label="Knopf am Rand"></label><label class="lrow" for="rqShake"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/></svg><span class="lb">Zweimal schütteln</span><input type="checkbox" class="sw" id="rqShake" role="switch" aria-label="Zweimal schütteln"></label><label class="lrow" for="rqPress"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="5" height="11" rx="2.5"/><rect x="10" y="4" width="5" height="16" rx="2.5"/><path d="M17 13h3"/></svg><span class="lb">Zwei Finger lange drücken</span><input type="checkbox" class="sw" id="rqPress" role="switch" aria-label="Zwei Finger lange drücken"></label></div></div><div class="gnote">Gilt für alle Geräte. Ein Kontext kommt automatisch mit: Version, Gerät, Ansicht, Tag, Theme.</div></div>
-      <div class="grp rqGrp"><div class="gh">WARTET AUF ABHOLUNG</div><div class="lcard"><div class="lrow dvInfo"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span class="lb" id="rqWaitLb"></span><span class="val" id="rqWaitVal"></span></div></div><div class="gnote" id="rqWaitNote"></div></div>
+    </div>
+    <div id="reqMode" class="page" hidden>
+      <button class="navBack" id="rqModeBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Requests</button>
+      <h2 class="ptitle">Request-Modus</h2>
+      <div class="psub">Bildschirm festhalten, markieren und melden. Gilt für alle Geräte.</div>
+      <div class="grp rqGrp"><div class="gh">REQUEST-MODUS</div><div class="lcard"><label class="lrow" for="rqOn"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.5v.5"/></svg><span class="lb">Request-Modus<small>Bildschirm festhalten und melden</small></span><input type="checkbox" class="sw" id="rqOn" role="switch" aria-label="Request-Modus"></label><div id="rqSubs" hidden><label class="lrow" for="rqFab"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 15.5v.5"/></svg><span class="lb">Knopf am Rand</span><input type="checkbox" class="sw" id="rqFab" role="switch" aria-label="Knopf am Rand"></label><label class="lrow" for="rqShake"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4 9v6M20 9v6"/></svg><span class="lb">Zweimal schütteln</span><input type="checkbox" class="sw" id="rqShake" role="switch" aria-label="Zweimal schütteln"></label><label class="lrow" for="rqPress"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="5" height="11" rx="2.5"/><rect x="10" y="4" width="5" height="16" rx="2.5"/><path d="M17 13h3"/></svg><span class="lb">Zwei Finger lange drücken</span><input type="checkbox" class="sw" id="rqPress" role="switch" aria-label="Zwei Finger lange drücken"></label></div></div><div class="gnote">Ein Kontext kommt automatisch mit: Version, Gerät, Ansicht, Tag, Theme.</div></div>
+            <div class="grp rqGrp"><div class="gh">WARTET AUF ABHOLUNG</div><div class="lcard"><div class="lrow dvInfo"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span class="lb" id="rqWaitLb"></span><span class="val" id="rqWaitVal"></span></div></div><div class="gnote" id="rqWaitNote"></div></div>
     </div>
     <div id="reqEdit" class="page" hidden>
       <button class="navBack" id="reqDone" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Requests</button>
@@ -1084,17 +1119,21 @@ button.rb:disabled{opacity:.35}
 <div id="ask" hidden><div class="askBg"></div><div class="scanCard" role="dialog" aria-modal="true" aria-labelledby="askTitle"><div class="day">SICHER?</div><div class="bag" id="askTitle"></div><p id="askText"></p><div class="row"><button class="ghost" id="askNo">Abbrechen</button><button class="danger" id="askYes"></button></div></div></div>
 
 <button type="button" id="reqFab" aria-label="Melden" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.5v.5"/></svg></button>
-<div id="reqSheet" hidden role="dialog" aria-modal="true" aria-label="Melden"><div class="rqDim"></div><div class="rqPanel">
-  <div class="rqHead"><b>Melden</b><button type="button" class="rqX" id="rqX" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="width:18px;height:18px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="rqTop"><div class="rqPrevBox"><canvas id="rqPrev" role="img" aria-label="Festgehaltener Bildschirm – mit dem Finger einkreisen, was gemeint ist"></canvas></div>
-    <div class="rqTools"><button type="button" class="ghost" id="rqUndo">Zurück</button><button type="button" class="ghost" id="rqFoto">Foto</button><div class="small" id="rqFiles" hidden></div><div class="small">Mit dem Finger einkreisen, was gemeint ist. „Foto“ hängt einen Screenshot aus den Fotos an.</div></div></div>
-  <div class="rqNote" id="rqCamNote" hidden></div>
-  <div class="rqSeg" role="group" aria-label="Art"><button type="button" id="rqKindF" aria-pressed="true">Fehler</button><button type="button" id="rqKindI" aria-pressed="false">Idee</button></div>
-  <textarea id="rqText" aria-label="Was ist los?" placeholder="Was ist los? Was sollte anders sein?"></textarea>
-  <div class="small rqCtx" id="rqCtx"></div><div class="small" id="rqMsg" role="status"></div>
-  <div class="twobtns"><button type="button" class="ghost" id="rqCancel">Abbrechen</button><button type="button" class="gold" id="rqSend">Senden</button></div>
+<div id="reqSheet" hidden role="dialog" aria-modal="true" aria-label="Melden"><div class="rqDim"></div><div class="rqPanel"><div class="rqPanelIn" id="rqPanelIn">
+  <div class="rqHead"><b>Melden</b><button type="button" class="rqX" id="rqX" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="rqSlots" id="rqSlots" role="group" aria-label="Bilder der Meldung, bis zu 5"></div>
+  <div class="rqPrevBox" id="rqPrevBox"><canvas id="rqPrev" role="img" aria-label="Festgehaltener Bildschirm – mit dem Finger markieren"></canvas><button type="button" class="rqTb rqBigBtn" id="rqBigBtn" aria-label="Groß markieren"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div class="rqBlock" id="rqBlock"><div class="rqGrid"><button type="button" class="rqTb" data-rqt="pen" aria-label="Stift" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button><button type="button" class="rqTb" data-rqt="rect" aria-label="Rechteck" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg></button><button type="button" class="rqCol" data-rqc="0" aria-label="Rot" aria-pressed="false" style="--c:#FF3B4E"></button><button type="button" class="rqTb" data-rqt="arrow" aria-label="Pfeil" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5"/><path d="M10 5h9v9"/></svg></button><button type="button" class="rqTb" data-rqt="num" aria-label="Nummer" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M11 9l2-1.5V16"/></svg></button><button type="button" class="rqCol" data-rqc="1" aria-label="Orange" aria-pressed="false" style="--c:#FF9F1C"></button><button type="button" class="rqTb" data-rqt="black" aria-label="Schwärzen" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="10" rx="1.5" fill="currentColor"/></svg></button><button type="button" class="rqTb" data-rqt="eraser" aria-label="Radierer" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H6l-3-3z"/><path d="M9 9l6 6"/></svg></button><button type="button" class="rqCol" data-rqc="2" aria-label="Cyan" aria-pressed="false" style="--c:#29C7F2"></button><button type="button" class="rqTb" data-rqa="undo" aria-label="Zurück"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5"/><path d="M5 12h9a5 5 0 0 1 0 10h-2"/></svg></button><button type="button" class="rqTb" data-rqa="clear" aria-label="Leeren"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></button><button type="button" class="rqCol" data-rqc="3" aria-label="Lila" aria-pressed="false" style="--c:#B46CFF"></button></div><div class="rqStk" role="group" aria-label="Stärke"><button type="button" data-rqw="0" aria-label="Fein" aria-pressed="false"><span></span></button><button type="button" data-rqw="1" aria-label="Dick" aria-pressed="true"><span></span></button></div><div class="rqSegV" role="group" aria-label="Art"><button type="button" id="rqKindF" aria-pressed="true">Fehler</button><button type="button" id="rqKindI" aria-pressed="false">Idee</button></div></div>
+  <div class="rqTxtCol"><div class="rqNote" id="rqCamNote" hidden></div><textarea id="rqText" aria-label="Was ist los?" placeholder="Was ist los? Was sollte anders sein?"></textarea><div class="small rqCtx" id="rqCtx"></div><div class="small rqMsgL" id="rqMsg" role="status"></div></div>
+  <div class="twobtns rqBtns"><button type="button" class="ghost" id="rqCancel">Abbrechen</button><button type="button" class="gold" id="rqSend">Senden</button></div>
+  <div class="rqMenu" id="rqMenu" role="menu" hidden></div>
   <input type="file" id="rqFile" accept="image/*" multiple hidden>
-</div></div>
+</div></div><div id="rqSafe" aria-hidden="true"></div></div>
+<div id="rqFull" hidden role="dialog" aria-modal="true" aria-label="Groß markieren">
+  <div class="rqFTop"><button type="button" class="rqTb" id="rqFullP" aria-label="Vorheriges Bild"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="rqFullT">Bild 1 von 1</b><button type="button" class="rqTb" id="rqFullN" aria-label="Nächstes Bild"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="gold" id="rqFullDone">Fertig</button></div>
+  <div class="rqBigBox" id="rqBigBox"><canvas id="rqBig" role="img" aria-label="Bild zum Markieren"></canvas></div>
+  <div class="rqFBar"><div class="rqFTools"><button type="button" class="rqTb" data-rqt="pen" aria-label="Stift" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></button><button type="button" class="rqTb" data-rqt="rect" aria-label="Rechteck" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg></button><button type="button" class="rqTb" data-rqt="arrow" aria-label="Pfeil" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5"/><path d="M10 5h9v9"/></svg></button><button type="button" class="rqTb" data-rqt="num" aria-label="Nummer" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M11 9l2-1.5V16"/></svg></button><button type="button" class="rqTb" data-rqt="black" aria-label="Schwärzen" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="10" rx="1.5" fill="currentColor"/></svg></button><button type="button" class="rqTb" data-rqt="eraser" aria-label="Radierer" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-9 9H6l-3-3z"/><path d="M9 9l6 6"/></svg></button><button type="button" class="rqTb" data-rqa="undo" aria-label="Zurück"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5"/><path d="M5 12h9a5 5 0 0 1 0 10h-2"/></svg></button></div><div class="rqFCols"><button type="button" class="rqCol" data-rqc="0" aria-label="Rot" aria-pressed="false" style="--c:#FF3B4E"></button><button type="button" class="rqCol" data-rqc="1" aria-label="Orange" aria-pressed="false" style="--c:#FF9F1C"></button><button type="button" class="rqCol" data-rqc="2" aria-label="Cyan" aria-pressed="false" style="--c:#29C7F2"></button><button type="button" class="rqCol" data-rqc="3" aria-label="Lila" aria-pressed="false" style="--c:#B46CFF"></button><div class="rqStk" role="group" aria-label="Stärke"><button type="button" data-rqw="0" aria-label="Fein" aria-pressed="false"><span></span></button><button type="button" data-rqw="1" aria-label="Dick" aria-pressed="true"><span></span></button></div></div></div>
+</div>
 <div id="rqToast" class="rqToast" role="status" hidden><b id="rqToastT"></b><span id="rqToastS"></span></div>
 <div id="viewer" aria-modal="true" role="dialog" aria-label="Bauanleitung">
   <div id="vScroll"></div>
@@ -1350,6 +1389,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.14','22.12.2026',['Request-Modus: bis zu 5 Bilder je Meldung – Folgeansicht festhalten oder Bild aus den Fotos','Werkzeuge: Stift, Rechteck, Pfeil, Nummer, Schwärzen, Radierer, Zurück, Leeren; 4 Farben, fein und dick; Vollbild zum Markieren','Die erste Markierung einer Farbe schreibt „Bild 1 · Rot:“ in den Text','Melde-Blatt passt sich an iPhone, iPad quer und hoch an','Einstellungen hinter dem Zahnrad oben auf der Requests-Seite','Senden zeigt Fehler und schickt notfalls ohne Bild']],
  ['3.13','21.12.2026',['Request-Modus (Requests → Request-Modus): Bildschirm festhalten, Stelle mit dem Finger einkreisen, kurz schreiben, senden – per Knopf am Rand, zweimal Schütteln oder zwei Finger lange drücken','Meldungen liegen nur im privaten Repo „adventskiste-requests“, bis Claude sie abholt; nach 14 Tagen löscht die App sie','Ohne Netz bleibt eine Meldung auf dem Gerät und geht später raus']],
  ['3.12','21.12.2026',['Fotos auf allen Geräten: Das führende Gerät legt seine Tagesfotos in eine private Foto-Ablage auf GitHub, die anderen Geräte holen sie von selbst – kein Import mehr','Wichtelwerkstatt → Geräte und Fotos: neue Gruppe „Foto-Ablage“ mit Stand und dem Knopf für das einmalige Hochladen der bisherigen Tage','Neues Gerät per QR-Code: „Gerät hinzufügen“ zeigt 2 Minuten lang einen Code, das neue Gerät scannt ihn unter „Sync mit GitHub“ und ist eingerichtet','Fotografiert das führende Gerät einen Tag neu, bekommen die anderen das neue Foto; ihr altes bleibt als Vorversion. Eigene Fotos eines Geräts bleiben als Zweitfoto erhalten']],
  ['3.11.3','20.12.2026',['Foto vom Tag: Außerhalb des Rahmens ist kein Kamerabild mehr zu sehen – nur das, was aufs Foto kommt','Überall „Beutel“ statt „Tüte“; der Hinweis bei der Vorbereitung passt zur Anzahl („wenn der Beutel in der Kiste liegt“)','Battleplan: Beutelbild gezeichnet, Schalter sitzen richtig (an = grün), Kreis im AR-Knopf innerhalb der Kontur','Einstellungen: Unterzeile beim Theme nur noch bei „Automatisch“ – „Battleplan an Tag 19, sonst Standard“']],
@@ -2468,7 +2508,7 @@ function showReqEdit(id,msg){ const r=id?getReqs().find(x=>x.id===id):null; RQ.e
   $('reqTxt').value=r?r.t:(lsJ.get('ak-reqDraft')||''); RQ.orig=$('reqTxt').value;
   $('reqEditMsg').textContent=msg||(r?'„Speichern“ überschreibt diesen Request.':'Der Entwurf bleibt erhalten, bis du ihn speicherst.');
   $('reqListBtn').textContent='Abgegebene Requests ('+getReqs().length+')'; }
-function showReqList(msg){ RQ.edit=null; $('reqEdit').hidden=true; $('reqList').hidden=false; const list=getReqs().slice().reverse(), rem=remoteIds();
+function showReqList(msg){ RQ.edit=null; $('reqEdit').hidden=true; $('reqMode').hidden=true; $('reqList').hidden=false; const list=getReqs().slice().reverse(), rem=remoteIds();
   const item=r=>'<div class="reqitem"><button class="reqtxt" data-req="'+escH(r.id)+'"><span class="tx">'+escH(r.t)+'</span>'+(r.n?'<span class="rn">'+escH(r.n)+'</span>':'')+
     '<span class="dt"><b class="chip st-'+escH(r.s||'neu')+'">'+escH(stLabel(r))+'</b>'+(rem.has(r.id)?'':'<b class="chip local">Nur hier</b>')+fullDate(r.c)+(r.u?' · geändert '+fullDate(r.u):'')+'</span></button>'+
     '<button class="del rb" data-reqdel="'+escH(r.id)+'" aria-label="Request löschen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7L17 17M17 7L7 17"/></svg></button></div>';
@@ -2534,6 +2574,8 @@ function renderSync(){ const e=$('reqSync'); if(e) e.textContent=HAS_PDF?syncTex
   const r=$('reqSyncLine'); if(r) r.textContent=syncText(); const sl=$('setSyncLine'); if(sl) try{ sl.textContent=setSyncText(); }catch(e){}
   const v=$('ghVal'); if(v) v.textContent=ghToken()?'Verbunden':((()=>{ try{ return SS.local; }catch(e){ return 0; } })()?'Nur hier ('+SS.local+')':'Nur lesen'); }
 $('reqSyncBtn').onclick=()=>syncReqs();
+$('rqGear').onclick=()=>{ $('reqList').hidden=true; $('reqEdit').hidden=true; $('reqMode').hidden=false; $('requests').scrollTop=0; try{ rqApply(); rqRender(); rqWaitLoad(); rqFlush(); }catch(e){} };
+$('rqModeBack').onclick=()=>showReqList();
 $('ghSave').onclick=()=>{ const v=$('ghTok').value.trim(); if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)){ $('ghStatus').textContent='Das sieht nicht wie ein GitHub-Schlüssel aus (beginnt mit github_pat_).'; return; }
   try{ localStorage.setItem('ak-gh-token',v); }catch(e){} $('ghTok').value=''; renderSync(); $('ghStatus').textContent='Gespeichert – teste die Verbindung …';
   SY.err=null; Promise.all([syncReqs(),syncSettings()]).then(()=>{ $('ghStatus').textContent=SY.err==='auth'?'GitHub lehnt den Schlüssel ab. Rechte prüfen: nur dieses Repo, „Contents: Read and write“.':SY.err?'Gespeichert, aber GitHub ist gerade nicht erreichbar.':'Verbunden – dieses Gerät schreibt jetzt Requests und Einstellungen nach GitHub.'; }); };
@@ -2752,7 +2794,7 @@ $('qjCancel').onclick=()=>{ qjStop(); goSub('ghsync'); renderSync(); };
 const RM_REPO='https://api.github.com/repos/Lazo7/adventskiste-requests', RM_API=RM_REPO+'/contents/', RM_DAYS=14;
 const rqCfg=()=>Object.assign({on:false,fab:true,shake:false,press:true},lsJ.get('ak-reqmode')||{});
 function rqSetCfg(c){ try{ localStorage.setItem('ak-reqmode',JSON.stringify(c)); }catch(e){} setSyncSoon(); rqApply(); }
-const RM={busy:false,wait:null,oldest:0,err:null,shot:null,strokes:[],cur:null,files:[],kind:'fehler',ctx:null,open:false};
+const RM={busy:false,wait:null,oldest:0,err:null,imgs:[],ci:0,hist:[],lines:new Map(),cur:null,tool:'pen',col:0,thick:1,kind:'fehler',ctx:null,open:false,follow:false,note:'',capErr:'',pw:0,ph:0};
 function rqView(){ if($('viewer')&&!$('viewer').hidden&&getComputedStyle($('viewer')).display!=='none') return 'Anleitung';
   if(document.body.classList.contains('photo')) return 'Foto vom Tag'; if(mode==='cam'||$('hud').style.display==='block') return 'Kiste scannen';
   if($('gBig')&&$('gBig').style.display!=='none') return 'Galerie (Großansicht)';
@@ -2760,7 +2802,7 @@ function rqView(){ if($('viewer')&&!$('viewer').hidden&&getComputedStyle($('view
   const s=Object.keys(N).find(k=>$(k)&&getComputedStyle($(k)).display!=='none'); return s?N[s]:'Startseite'; }
 function rqNoPicture(){ return document.body.classList.contains('photo')||mode==='cam'||($('ar3d')&&$('ar3d').style.display!=='none'&&$('ar3d').offsetParent!==null); }
 // --- Auslöser ---
-function rqApply(){ const c=rqCfg(), f=$('reqFab'); f.hidden=!(c.on&&c.fab)||RM.open; try{ const y=+localStorage.getItem('ak-req-fab-y'); if(y) f.style.top=Math.min(innerHeight-80,Math.max(60,y))+'px'; }catch(e){}
+function rqApply(){ const c=rqCfg(), f=$('reqFab'); f.hidden=RM.follow?false:(!(c.on&&c.fab)||RM.open); try{ const y=+localStorage.getItem('ak-req-fab-y'); if(y) f.style.top=Math.min(innerHeight-80,Math.max(60,y))+'px'; }catch(e){}
   if($('rqOn')){ $('rqOn').checked=c.on; $('rqFab').checked=c.fab; $('rqShake').checked=c.shake; $('rqPress').checked=c.press; $('rqSubs').hidden=!c.on; }
   rqShakeArm(); }
 (()=>{ const f=$('reqFab'); let sy=0, st=0, drag=false, pid=null;
@@ -2771,7 +2813,7 @@ function rqApply(){ const c=rqCfg(), f=$('reqFab'); f.hidden=!(c.on&&c.fab)||RM.
 let rqMot=false, rqPeaks=[], rqLast=0;
 function rqMotion(e){ const a=e.acceleration&&e.acceleration.x!=null?e.acceleration:null, g=e.accelerationIncludingGravity; let m=0;
   if(a) m=Math.hypot(a.x||0,a.y||0,a.z||0); else if(g) m=Math.abs(Math.hypot(g.x||0,g.y||0,g.z||0)-9.81);
-  const now=Date.now(); if(m<17||now-rqLast<2500||RM.open) return; rqPeaks=rqPeaks.filter(t=>now-t<1200); if(!rqPeaks.length||now-rqPeaks[rqPeaks.length-1]>180) rqPeaks.push(now);
+  const now=Date.now(); if(m<17||now-rqLast<2500||(RM.open&&!RM.follow)) return; rqPeaks=rqPeaks.filter(t=>now-t<1200); if(!rqPeaks.length||now-rqPeaks[rqPeaks.length-1]>180) rqPeaks.push(now);
   if(rqPeaks.length>=3){ rqPeaks=[]; rqLast=now; rqStart(); } } /* zweimal kräftig hin und her = drei Ausschläge in gut einer Sekunde */
 function rqShakeArm(){ const c=rqCfg(), want=c.on&&c.shake;
   if(want&&!rqMot){ addEventListener('devicemotion',rqMotion); rqMot=true; } else if(!want&&rqMot){ removeEventListener('devicemotion',rqMotion); rqMot=false; } }
@@ -2779,68 +2821,184 @@ async function rqMotionPerm(){ try{ if(window.DeviceMotionEvent&&typeof DeviceMo
 // iOS fragt nur nach einem Tipp: ist Schütteln von einem anderen Gerät aus eingeschaltet, beim nächsten Tipp hier einmal fragen
 document.addEventListener('pointerup',()=>{ const c=rqCfg(); if(c.on&&c.shake&&!sessionStorage.getItem('ak-rq-perm')){ sessionStorage.setItem('ak-rq-perm','1'); rqMotionPerm(); } },{capture:true});
 (()=>{ let t=0, p0=null; const no=()=>{ clearTimeout(t); t=0; p0=null; };
-  document.addEventListener('touchstart',e=>{ const c=rqCfg(); if(!(c.on&&c.press)||RM.open||e.touches.length!==2){ no(); return; }
-    const el=e.target; if(el.closest&&el.closest('#viewer,#gBig,#qrJoin,#reqSheet')||document.body.classList.contains('photo')||mode==='cam') return no();
+  document.addEventListener('touchstart',e=>{ const c=rqCfg(); if(!(c.on&&c.press)||(RM.open&&!RM.follow)||e.touches.length!==2){ no(); return; }
+    const el=e.target; if(el.closest&&el.closest('#viewer,#gBig,#qrJoin,#reqSheet,#rqFull')||document.body.classList.contains('photo')||mode==='cam') return no();
     p0=[...e.touches].map(x=>[x.clientX,x.clientY]); clearTimeout(t); t=setTimeout(()=>{ t=0; p0=null; rqStart(); },900); },{passive:true});
   document.addEventListener('touchmove',e=>{ if(!t||!p0) return; if(e.touches.length!==2) return no(); const q=[...e.touches]; if(q.some((x,i)=>Math.hypot(x.clientX-p0[i][0],x.clientY-p0[i][1])>24)) no(); },{passive:true});
   document.addEventListener('touchend',no,{passive:true}); document.addEventListener('touchcancel',no,{passive:true}); })();
-// --- Festhalten ---
-async function rqCapture(){ try{ await loadScript([LIB_DIR+'html2canvas.min.js','https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js']); }catch(e){ return null; }
+// --- Festhalten (3.14: bis zu 5 Bilder je Meldung, Werkzeuge, Farben, Stärke, Vollbild) ---
+const RQ_COL=[['Rot','#FF3B4E'],['Orange','#FF9F1C'],['Cyan','#29C7F2'],['Lila','#B46CFF']], RQ_MAX=5;
+const rqCirc=n=>n>=1&&n<=20?String.fromCharCode(0x2460+n-1):'('+n+')';
+async function rqCapture(){ try{ await loadScript([LIB_DIR+'html2canvas.min.js','https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js']); }catch(e){ RM.capErr='html2canvas: '+(e&&e.message||e); return null; }
   const k=Math.min(2,window.devicePixelRatio||1);
   try{ const c=await html2canvas(document.body,{backgroundColor:getComputedStyle(document.body).backgroundColor||'#0B1C36',scale:k,useCORS:true,logging:false,width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,x:0,y:0,
-      ignoreElements:el=>el.id==='reqFab'||el.id==='reqSheet'||el.id==='rqToast'}); return c; }catch(e){ return null; } }
-async function rqStart(){ if(RM.open) return; RM.open=true; $('reqFab').hidden=true;
-  RM.ctx={v:VERSIONS[0][0],dev:myDev().name,devId:myDev().id,view:rqView(),day:chosenDay(),theme:(()=>{ try{ return bpOn()?'Battleplan':'Standard'; }catch(e){ return ''; } })(),ts:Date.now(),w:innerWidth,h:innerHeight,ua:navigator.userAgent};
-  const noPic=rqNoPicture(); RM.shot=await rqCapture(); RM.strokes=[]; RM.cur=null; RM.files=[]; RM.kind='fehler';
-  $('rqText').value=''; $('rqCamNote').hidden=!noPic&&!!RM.shot; $('rqCamNote').textContent=RM.shot?'Kamerabild und 3D-Schneemann fehlen im festgehaltenen Bild. Bei Bedarf über „Foto“ einen Screenshot anhängen.':'Der Bildschirm ließ sich nicht festhalten. Bei Bedarf über „Foto“ einen Screenshot anhängen.';
-  $('rqCtx').textContent=`${RM.ctx.v} · ${RM.ctx.dev} · ${RM.ctx.view} · Tag ${RM.ctx.day} · ${RM.ctx.theme} · ${pad(new Date().getDate())}.${pad(new Date().getMonth()+1)}. ${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
-  rqKind('fehler'); rqFilesShow(); $('rqMsg').textContent=''; $('rqSend').disabled=false; $('reqSheet').hidden=false; rqDraw(); setTimeout(()=>{ try{ $('rqText').focus({preventScroll:true}); }catch(e){} },350); }
-function rqClose(){ $('reqSheet').hidden=true; RM.open=false; RM.shot=null; rqApply(); }
+      ignoreElements:el=>el.id==='reqFab'||el.id==='reqSheet'||el.id==='rqToast'||el.id==='rqFull'}); return c; }catch(e){ RM.capErr='Festhalten: '+(e&&e.message||e); return null; } }
+function rqCtxNow(){ return {v:VERSIONS[0][0],dev:myDev().name,devId:myDev().id,view:rqView(),day:chosenDay(),theme:(()=>{ try{ return bpOn()?'Battleplan':'Standard'; }catch(e){ return ''; } })(),ts:Date.now(),w:innerWidth,h:innerHeight,ua:navigator.userAgent}; }
+function rqCtxLine(){ const c=RM.ctx, d=new Date(c.ts); return `${c.v} · ${c.dev} · ${c.view} · Tag ${c.day} · ${c.theme} · ${pad(d.getDate())}.${pad(d.getMonth()+1)}. ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+async function rqStart(){
+  if(RM.follow){ RM.follow=false; rqToastHide(); const noPic=rqNoPicture(), view=rqView(), s=await rqCapture();
+    if(s){ RM.imgs.push({src:s,w:s.width,h:s.height,kind:'ansicht',view,noPic,marks:[]}); RM.ci=RM.imgs.length-1; } else rqNote('Die Folgeansicht ließ sich nicht festhalten.'+(RM.capErr?' ('+RM.capErr+')':''));
+    rqShow(); return; }
+  if(RM.open) return; RM.open=true; $('reqFab').hidden=true; RM.capErr='';
+  RM.ctx=rqCtxNow(); const noPic=rqNoPicture(), s=await rqCapture();
+  RM.imgs=s?[{src:s,w:s.width,h:s.height,kind:'ansicht',view:RM.ctx.view,noPic,marks:[]}]:[]; RM.ci=0; RM.hist=[]; RM.lines=new Map(); RM.kind='fehler'; RM.cur=null;
+  $('rqText').value=''; rqKind('fehler'); rqNote(''); $('rqMsg').textContent=''; $('rqSend').disabled=false; $('rqCtx').textContent=rqCtxLine();
+  if(!s) rqNote('Der Bildschirm ließ sich nicht festhalten. Über „+“ → „Bild“ einen Screenshot aus den Fotos hinzufügen.'+(RM.capErr?' ('+RM.capErr+')':''));
+  rqShow(); setTimeout(()=>{ try{ if(innerWidth>=700) $('rqText').focus({preventScroll:true}); }catch(e){} },350); }
+function rqShow(){ $('reqSheet').hidden=false; $('reqFab').hidden=true; $('reqFab').classList.remove('follow'); rqMenu(null); rqLayout(); rqTools(); rqSlots(); rqDraw(); rqCamNote(); }
+function rqNote(t){ RM.note=t; rqCamNote(); }
+function rqCamNote(){ const im=RM.imgs[RM.ci]; let t=RM.note||''; if(!t&&im&&im.noPic&&im.kind==='ansicht') t='Kamerabild und 3D-Schneemann fehlen im festgehaltenen Bild. Bei Bedarf über „+“ → „Bild“ einen Screenshot hinzufügen.'; $('rqCamNote').textContent=t; $('rqCamNote').hidden=!t; }
+function rqClose(){ $('reqSheet').hidden=true; $('rqFull').hidden=true; RM.open=false; RM.follow=false; RM.imgs=[]; RM.hist=[]; rqToastHide(); $('reqFab').classList.remove('follow'); rqApply(); }
 function rqKind(k){ RM.kind=k; $('rqKindF').setAttribute('aria-pressed',k==='fehler'?'true':'false'); $('rqKindI').setAttribute('aria-pressed',k==='idee'?'true':'false'); }
 $('rqKindF').onclick=()=>rqKind('fehler'); $('rqKindI').onclick=()=>rqKind('idee');
-function rqDraw(){ const cv=$('rqPrev'), x=cv.getContext('2d'), s=RM.shot, box=cv.parentElement.getBoundingClientRect();
-  const ar=s?s.width/s.height:innerWidth/innerHeight, H=Math.min(box.height||360,360), W=Math.round(H*ar); cv.style.width=W+'px'; cv.style.height=H+'px';
-  const d=window.devicePixelRatio||1; cv.width=Math.round(W*d); cv.height=Math.round(H*d); x.setTransform(d,0,0,d,0,0);
-  x.fillStyle='#1d2a3d'; x.fillRect(0,0,W,H); if(s) x.drawImage(s,0,0,W,H);
-  x.strokeStyle='#FF3B4E'; x.lineWidth=Math.max(3,W*.018); x.lineCap='round'; x.lineJoin='round';
-  [...RM.strokes,...(RM.cur?[RM.cur]:[])].forEach(st=>{ if(st.length<2) return; x.beginPath(); st.forEach((p,i)=>i?x.lineTo(p[0]*W,p[1]*H):x.moveTo(p[0]*W,p[1]*H)); x.stroke(); }); }
-(()=>{ const cv=$('rqPrev'); const pt=e=>{ const r=cv.getBoundingClientRect(); return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]; };
-  cv.addEventListener('pointerdown',e=>{ e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(x){} RM.cur=[pt(e)]; rqDraw(); });
-  cv.addEventListener('pointermove',e=>{ if(!RM.cur) return; RM.cur.push(pt(e)); rqDraw(); });
-  const up=()=>{ if(RM.cur&&RM.cur.length>1) RM.strokes.push(RM.cur); RM.cur=null; rqDraw(); }; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up); })();
-$('rqUndo').onclick=()=>{ RM.strokes.pop(); rqDraw(); };
-$('rqFoto').onclick=()=>$('rqFile').click();
-$('rqFile').onchange=()=>{ const fl=[...$('rqFile').files].filter(f=>/^image\//.test(f.type)).slice(0,3-RM.files.length); RM.files.push(...fl); $('rqFile').value=''; rqFilesShow(); };
-function rqFilesShow(){ $('rqFiles').textContent=RM.files.length?`${RM.files.length} ${RM.files.length===1?'Foto':'Fotos'} angehängt`:''; $('rqFiles').hidden=!RM.files.length; }
-async function rqJpeg(src,max){ let w=src.width, h=src.height; const k=Math.min(1,max/Math.max(w,h)); const c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); c.getContext('2d').drawImage(src,0,0,c.width,c.height); return {c,blob:await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}; }
-async function rqCompose(){ if(!RM.shot) return null; const s=RM.shot, c=document.createElement('canvas'); c.width=s.width; c.height=s.height; const x=c.getContext('2d'); x.drawImage(s,0,0);
-  x.strokeStyle='#FF3B4E'; x.lineWidth=Math.max(4,c.width*.012); x.lineCap='round'; x.lineJoin='round';
-  RM.strokes.forEach(st=>{ x.beginPath(); st.forEach((p,i)=>i?x.lineTo(p[0]*c.width,p[1]*c.height):x.moveTo(p[0]*c.width,p[1]*c.height)); x.stroke(); });
-  return (await rqJpeg(c,1800)).blob; }
-async function rqFileJpeg(f){ try{ const b=await createImageBitmap(f); return (await rqJpeg(b,2000)).blob; }catch(e){ return f; } }
+// Aufteilung: iPhone hoch · Tablet hoch · quer (Tablet und Handy quer)
+function rqSafe(){ const p=$('rqSafe'); if(!p) return [0,0]; const s=getComputedStyle(p); return [parseFloat(s.paddingTop)||0,parseFloat(s.paddingBottom)||0]; }
+function rqLayout(){ const sh=$('reqSheet'), w=innerWidth, h=innerHeight, im=RM.imgs[RM.ci], ar=im?im.w/im.h:w/h, [sT,sB]=rqSafe();
+  const land=w>h&&w>=700, tab=!land&&w>=700; sh.classList.toggle('rqL',land); sh.classList.toggle('rqT',tab);
+  const BW=148; let W,H;
+  if(land){ const cw=Math.min(1132,w-48); const hMax=h-48-48-44-16-16-56-sT-sB, wMax=cw-48-24-BW-24-248; H=Math.max(160,Math.min(hMax,wMax/ar)); W=H*ar; if(W>wMax){ W=wMax; H=W/ar; }
+    $('rqPanelIn').style.width=cw+'px'; }
+  else if(tab){ H=Math.min(h*.44,640); W=H*ar; const wMax=w-48-48-24-BW; if(W>wMax){ W=wMax; H=W/ar; } $('rqPanelIn').style.width=Math.max(480,Math.round(W)+24+BW+48)+'px'; }
+  else { const wMax=w-32-12-BW, hMax=h-18-sT-sB-14-44-56-110-18-52-16-12*5; H=Math.max(220,Math.min(hMax,wMax/ar)); W=H*ar; if(W>wMax){ W=wMax; H=W/ar; } $('rqPanelIn').style.width=''; }
+  W=Math.round(W); H=Math.round(H); const b=$('rqPrevBox'); b.style.width=W+'px'; b.style.height=H+'px'; $('rqBlock').style.minHeight=Math.max(H,364)+'px'; RM.pw=W; RM.ph=H; }
+addEventListener('resize',()=>{ if(RM.open&&!$('reqSheet').hidden){ rqLayout(); rqDraw(); } if(!$('rqFull').hidden) rqFullDraw(); });
+// Zeichnen
+function rqLw(W,H,m){ const d=Math.hypot(W,H); return Math.max(m.w?2.4:1.5,(m.w?.011:.0055)*d); }
+function rqPaint(x,W,H,marks){ x.lineCap='round'; x.lineJoin='round';
+  for(const m of marks){ const col=RQ_COL[m.c][1], lw=rqLw(W,H,m), P=m.p.map(q=>[q[0]*W,q[1]*H]); x.strokeStyle=col; x.fillStyle=col; x.lineWidth=lw;
+    if(m.t==='pen'){ if(P.length<2) continue; x.beginPath(); P.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])); x.stroke(); }
+    else if(m.t==='rect'||m.t==='black'){ const [a,b]=[P[0],P[P.length-1]], X=Math.min(a[0],b[0]), Y=Math.min(a[1],b[1]), Ww=Math.abs(a[0]-b[0]), Hh=Math.abs(a[1]-b[1]);
+      if(m.t==='black'){ x.fillStyle='#000'; x.fillRect(X,Y,Ww,Hh); } else { x.beginPath(); x.rect(X,Y,Ww,Hh); x.stroke(); } }
+    else if(m.t==='arrow'){ const [a,b]=[P[0],P[P.length-1]], ang=Math.atan2(b[1]-a[1],b[0]-a[0]), L=Math.max(10,lw*3.6);
+      x.beginPath(); x.moveTo(a[0],a[1]); x.lineTo(b[0],b[1]); x.moveTo(b[0]-L*Math.cos(ang-.5),b[1]-L*Math.sin(ang-.5)); x.lineTo(b[0],b[1]); x.lineTo(b[0]-L*Math.cos(ang+.5),b[1]-L*Math.sin(ang+.5)); x.stroke(); }
+    else if(m.t==='num'){ const r=Math.max(10,.026*Math.hypot(W,H)), q=P[0]; x.beginPath(); x.arc(q[0],q[1],r,0,Math.PI*2); x.fill();
+      x.fillStyle='#0B1C36'; x.font=`800 ${Math.round(r*1.15)}px Montserrat, sans-serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(String(m.n),q[0],q[1]+r*.06); } } }
+function rqRender2(cv,W,H){ const x=cv.getContext('2d'), d=window.devicePixelRatio||1, im=RM.imgs[RM.ci]; cv.style.width=W+'px'; cv.style.height=H+'px'; cv.width=Math.round(W*d); cv.height=Math.round(H*d); x.setTransform(d,0,0,d,0,0);
+  x.fillStyle='#1d2a3d'; x.fillRect(0,0,W,H);
+  if(!im){ x.fillStyle='#ffffffaa'; x.font='600 14px Montserrat, sans-serif'; x.textAlign='center'; x.fillText('Kein Bild',W/2,H/2); return; }
+  try{ x.drawImage(im.src,0,0,W,H); }catch(e){} rqPaint(x,W,H,im.marks.concat(RM.cur&&RM.cur.cv===cv?[RM.cur]:[])); }
+function rqDraw(){ if(!RM.pw) return; rqRender2($('rqPrev'),RM.pw,RM.ph); rqThumb(RM.ci); }
+// Werkzeuge: alle Knöpfe mit data-rqt (Werkzeug), data-rqc (Farbe), data-rqw (Stärke) – im Blatt und im Vollbild
+function rqTools(){ document.querySelectorAll('[data-rqt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rqt===RM.tool?'true':'false'));
+  document.querySelectorAll('[data-rqc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rqc===RM.col?'true':'false'));
+  document.querySelectorAll('[data-rqw]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rqw===RM.thick?'true':'false')); }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-rqt],[data-rqc],[data-rqw],[data-rqa]'); if(!b||!b.closest('#reqSheet,#rqFull')) return;
+  if(b.dataset.rqt) RM.tool=b.dataset.rqt; else if(b.dataset.rqc!=null) RM.col=+b.dataset.rqc; else if(b.dataset.rqw!=null) RM.thick=+b.dataset.rqw;
+  else if(b.dataset.rqa==='undo') rqUndo(); else if(b.dataset.rqa==='clear') rqClear();
+  rqTools(); });
+function rqHist(){ const im=RM.imgs[RM.ci]; if(!im) return; RM.hist.push({im,m:JSON.stringify(im.marks)}); if(RM.hist.length>80) RM.hist.shift(); }
+function rqUndo(){ const h=RM.hist.pop(); if(!h) return; h.im.marks=JSON.parse(h.m); const i=RM.imgs.indexOf(h.im); if(i>=0) RM.ci=i; rqLines(); rqRedrawAll(); }
+function rqClear(){ const im=RM.imgs[RM.ci]; if(!im||!im.marks.length) return; rqHist(); im.marks=[]; rqLines(); rqRedrawAll(); }
+function rqRedrawAll(){ rqSlots(); rqDraw(); if(!$('rqFull').hidden) rqFullDraw(); }
+function rqDist(p,a,b){ const dx=b[0]-a[0], dy=b[1]-a[1], l=dx*dx+dy*dy, t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l)):0; return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy); }
+function rqHit(m,p,W,H,tol){ const P=m.p.map(q=>[q[0]*W,q[1]*H]), q=[p[0]*W,p[1]*H];
+  if(m.t==='pen'){ for(let i=1;i<P.length;i++) if(rqDist(q,P[i-1],P[i])<tol) return true; return P.length===1&&Math.hypot(q[0]-P[0][0],q[1]-P[0][1])<tol; }
+  if(m.t==='arrow') return rqDist(q,P[0],P[P.length-1])<tol;
+  if(m.t==='num') return Math.hypot(q[0]-P[0][0],q[1]-P[0][1])<Math.max(10,.026*Math.hypot(W,H))+tol*.5;
+  const [a,b]=[P[0],P[P.length-1]], x0=Math.min(a[0],b[0]), x1=Math.max(a[0],b[0]), y0=Math.min(a[1],b[1]), y1=Math.max(a[1],b[1]);
+  if(m.t==='black') return q[0]>x0-tol&&q[0]<x1+tol&&q[1]>y0-tol&&q[1]<y1+tol;
+  const C=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]]; return C.some((c,i)=>rqDist(q,c,C[(i+1)%4])<tol); }
+function rqPointer(cv,getWH){ const pt=e=>{ const r=cv.getBoundingClientRect(); return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]; };
+  let erasing=false;
+  const redraw=()=>{ if(cv.id==='rqBig') rqFullDraw(); else rqDraw(); };
+  const erase=p=>{ const im=RM.imgs[RM.ci], [W,H]=getWH(), n=im.marks.length; im.marks=im.marks.filter(m=>!rqHit(m,p,W,H,14)); if(im.marks.length!==n){ rqLines(); redraw(); } };
+  cv.addEventListener('pointerdown',e=>{ const im=RM.imgs[RM.ci]; if(!im) return; e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(x){} const p=pt(e);
+    if(RM.tool==='eraser'){ rqHist(); erasing=true; erase(p); return; }
+    if(RM.tool==='num'){ rqHist(); const n=Math.max(0,...im.marks.filter(m=>m.t==='num').map(m=>m.n))+1; im.marks.push({t:'num',c:RM.col,w:RM.thick,p:[p],n}); rqLines(); redraw(); return; }
+    RM.cur={t:RM.tool,c:RM.col,w:RM.thick,p:[p],cv}; redraw(); });
+  cv.addEventListener('pointermove',e=>{ if(erasing){ erase(pt(e)); return; } if(!RM.cur||RM.cur.cv!==cv) return; const p=pt(e); if(RM.cur.t==='pen') RM.cur.p.push(p); else RM.cur.p=[RM.cur.p[0],p]; redraw(); });
+  const up=()=>{ if(erasing){ erasing=false; return; } const c=RM.cur; RM.cur=null; if(!c||c.cv!==cv) return; const im=RM.imgs[RM.ci], [W,H]=getWH();
+    const a=c.p[0], b=c.p[c.p.length-1], far=Math.hypot((b[0]-a[0])*W,(b[1]-a[1])*H)>8;
+    if((c.t==='pen'&&c.p.length>1)||(c.t!=='pen'&&far)){ delete c.cv; rqHist(); im.marks.push(c); rqLines(); } redraw(); };
+  cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up); }
+rqPointer($('rqPrev'),()=>[RM.pw,RM.ph]);
+// Textzeilen: die erste Markierung einer Farbe auf einem Bild schreibt „Bild n · Farbe:“, jede Nummer „Bild n · Farbe ①:“. Wird die Markierung ganz entfernt und steht hinter der Zeile noch nichts, verschwindet sie wieder.
+function rqLines(){ const need=new Map();
+  RM.imgs.forEach((im,i)=>im.marks.forEach(m=>{ if(m.t==='black') return; const f=RQ_COL[m.c][0];
+    if(m.t==='num') need.set(`${i}|${m.c}|${m.n}`,`Bild ${i+1} · ${f} ${rqCirc(m.n)}:`); else need.set(`${i}|${m.c}`,`Bild ${i+1} · ${f}:`); }));
+  const ta=$('rqText'); let L=ta.value?ta.value.split('\n'):[], ch=false;
+  for(const [k,lb] of [...RM.lines]){ if(need.has(k)) continue; const j=L.findIndex(l=>l.trim()===lb); if(j>=0){ L.splice(j,1); ch=true; RM.lines.delete(k); } else if(!L.some(l=>l.startsWith(lb))) RM.lines.delete(k); }
+  for(const [k,lb] of need){ if(RM.lines.has(k)) continue; RM.lines.set(k,lb); while(L.length&&!L[L.length-1].trim()) L.pop(); L.push(lb+' '); ch=true; }
+  if(ch){ ta.value=L.join('\n'); try{ ta.scrollTop=ta.scrollHeight; }catch(e){} } }
+// Bildplätze
+function rqThumb(i){ const b=document.querySelector(`#rqSlots [data-slot="${i}"] canvas`), im=RM.imgs[i]; if(!b||!im) return; const r=b.parentElement.getBoundingClientRect(), d=window.devicePixelRatio||1, W=Math.max(1,r.width), H=Math.max(1,r.height);
+  b.width=Math.round(W*d); b.height=Math.round(H*d); const x=b.getContext('2d'); x.setTransform(d,0,0,d,0,0); const k=Math.max(W/im.w,H/im.h), w=im.w*k, h=im.h*k;
+  x.fillStyle='#000'; x.fillRect(0,0,W,H); x.save(); x.translate((W-w)/2,(H-h)/2); try{ x.drawImage(im.src,0,0,w,h); }catch(e){} rqPaint(x,w,h,im.marks); x.restore(); }
+function rqSlots(){ const box=$('rqSlots'); let h='';
+  for(let i=0;i<RQ_MAX;i++){ const im=RM.imgs[i];
+    h+=im?`<button type="button" class="rqSlot${i===RM.ci?' on':''}" data-slot="${i}" aria-label="Bild ${i+1}${i===RM.ci?', ausgewählt – antippen zum Entfernen':''}"><canvas aria-hidden="true"></canvas><span>${i+1}</span></button>`
+      :`<button type="button" class="rqSlot add" data-slot="${i}" aria-label="Bild hinzufügen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`; }
+  box.innerHTML=h; RM.imgs.forEach((_,i)=>rqThumb(i)); }
+$('rqSlots').addEventListener('click',e=>{ const b=e.target.closest('[data-slot]'); if(!b) return; const i=+b.dataset.slot;
+  if(!RM.imgs[i]){ rqMenu(b,[['Folgeansicht','follow'],['Bild','file']]); return; }
+  if(i!==RM.ci){ RM.ci=i; rqMenu(null); rqLayout(); rqSlots(); rqDraw(); rqCamNote(); return; }
+  rqMenu(b,[['Bild entfernen','del']]); });
+function rqMenu(anchor,items){ const m=$('rqMenu'); if(!anchor){ m.hidden=true; return; }
+  m.innerHTML=items.map(([t,a])=>`<button type="button" role="menuitem" data-ma="${a}">${a==='follow'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>':a==='file'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9.5" r="1.5"/></svg>':'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>'}${t}</button>`).join('');
+  const P=$('rqPanelIn').getBoundingClientRect(), r=anchor.getBoundingClientRect(); m.hidden=false; const mw=m.offsetWidth;
+  m.style.left=Math.max(8,Math.min(P.width-mw-8,r.left-P.left+r.width/2-mw/2))+'px'; m.style.top=(r.bottom-P.top+8+$('rqPanelIn').scrollTop)+'px'; }
+$('rqMenu').addEventListener('click',e=>{ const b=e.target.closest('[data-ma]'); if(!b) return; const a=b.dataset.ma; rqMenu(null);
+  if(RM.imgs.length>=RQ_MAX&&a!=='del') return;
+  if(a==='file') $('rqFile').click();
+  else if(a==='follow'){ RM.follow=true; $('reqSheet').hidden=true; const f=$('reqFab'); f.hidden=false; f.classList.add('follow'); rqToast('Folgeansicht','Zur nächsten Ansicht wechseln und auf den gelben Melden-Knopf tippen. Hier tippen: zurück ohne neues Bild.',false,true); }
+  else if(a==='del'){ const i=RM.ci; RM.imgs.splice(i,1); RM.hist=RM.hist.filter(h=>RM.imgs.includes(h.im)); rqRenumber(i); RM.ci=Math.max(0,Math.min(i,RM.imgs.length-1)); rqLayout(); rqSlots(); rqDraw(); rqCamNote(); } });
+document.addEventListener('pointerdown',e=>{ const m=$('rqMenu'); if(!m.hidden&&!e.target.closest('#rqMenu,#rqSlots')) m.hidden=true; },true);
+// Nach dem Entfernen von Bild i: dessen leere Zeilen weg, „Bild k ·“ dahinter um eins kleiner
+function rqRenumber(i){ const ta=$('rqText'); let L=ta.value.split('\n'); const rm=new RegExp(`^Bild ${i+1} · `);
+  L=L.filter(l=>!(rm.test(l)&&/:\s*$/.test(l))).map(l=>l.replace(/^Bild (\d+) · /,(s,k)=>+k>i+1?`Bild ${+k-1} · `:s)); ta.value=L.join('\n'); RM.lines=new Map(); rqLines(); }
+$('rqFile').onchange=async()=>{ const fl=[...$('rqFile').files].filter(f=>/^image\//.test(f.type)||!f.type).slice(0,RQ_MAX-RM.imgs.length); $('rqFile').value='';
+  for(const f of fl){ try{ const c=await rqLoadFile(f); RM.imgs.push({src:c,w:c.width,h:c.height,kind:'bild',view:'Bild aus den Fotos',marks:[]}); RM.ci=RM.imgs.length-1; }catch(e){ rqNote('Ein Bild ließ sich nicht öffnen ('+(e&&e.message||e)+').'); } }
+  rqLayout(); rqSlots(); rqDraw(); rqCamNote(); };
+async function rqLoadFile(f){ let src; try{ src=await createImageBitmap(f); }catch(e){ src=await new Promise((ok,no)=>{ const u=URL.createObjectURL(f), im=new Image(); im.onload=()=>ok(im); im.onerror=()=>no(new Error('Bildformat')); im.src=u; }); }
+  const w=src.width||src.naturalWidth, h=src.height||src.naturalHeight, k=Math.min(1,2000/Math.max(w,h)), c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); c.getContext('2d').drawImage(src,0,0,c.width,c.height); return c; }
+// Vollbild zum Markieren
+function rqFullOpen(){ if(!RM.imgs[RM.ci]) return; $('rqFull').hidden=false; rqTools(); rqFullDraw(); }
+function rqFullDraw(){ const im=RM.imgs[RM.ci], st=$('rqBigBox').getBoundingClientRect(); if(!im) return; const k=Math.min(st.width/im.w,st.height/im.h), W=Math.round(im.w*k), H=Math.round(im.h*k); RM.bw=W; RM.bh=H;
+  rqRender2($('rqBig'),W,H); $('rqFullT').textContent=`Bild ${RM.ci+1} von ${RM.imgs.length}`; $('rqFullP').disabled=RM.ci<=0; $('rqFullN').disabled=RM.ci>=RM.imgs.length-1; }
+rqPointer($('rqBig'),()=>[RM.bw,RM.bh]);
+$('rqBigBtn').onclick=rqFullOpen;
+$('rqFullP').onclick=()=>{ if(RM.ci>0){ RM.ci--; rqFullDraw(); } }; $('rqFullN').onclick=()=>{ if(RM.ci<RM.imgs.length-1){ RM.ci++; rqFullDraw(); } };
+$('rqFullDone').onclick=()=>{ $('rqFull').hidden=true; rqLayout(); rqSlots(); rqDraw(); rqCamNote(); };
+// Senden
+async function rqBlob(c){ let b=null, err=null;
+  try{ b=await Promise.race([new Promise((ok,no)=>{ try{ c.toBlob(ok,'image/jpeg',.85); }catch(e){ no(e); } }),new Promise(ok=>setTimeout(()=>ok(null),8000))]); }catch(e){ err=e; }
+  if(!b){ try{ const u=c.toDataURL('image/jpeg',.85); if(u&&u.length>30) return u.split(',')[1]; }catch(e){ err=e; } throw new Error(err?(err.name||'')+' '+(err.message||''):'kein Bild erzeugt'); }
+  return await blob64(b); }
+async function rqCompose(im){ const k=Math.min(1,1800/Math.max(im.w,im.h)), c=document.createElement('canvas'); c.width=Math.round(im.w*k); c.height=Math.round(im.h*k); const x=c.getContext('2d');
+  x.drawImage(im.src,0,0,c.width,c.height); rqPaint(x,c.width,c.height,im.marks); return await rqBlob(c); }
 $('rqCancel').onclick=$('rqX').onclick=()=>rqClose();
-$('rqSend').onclick=async()=>{ const text=$('rqText').value.trim(); if(!text&&!RM.strokes.length){ $('rqMsg').textContent='Bitte kurz schreiben, was los ist.'; return; }
+$('rqSend').onclick=async()=>{ const text=$('rqText').value.trim(), marks=RM.imgs.reduce((s,im)=>s+im.marks.length,0);
+  if(!text&&!marks){ $('rqMsg').textContent='Bitte kurz schreiben, was los ist.'; return; }
   $('rqSend').disabled=true; $('rqMsg').textContent='Wird vorbereitet …';
-  const id=Date.now().toString(36)+'-'+myDev().id, img=await rqCompose(), att=[]; for(const f of RM.files) att.push(await rqFileJpeg(f));
-  const meta={id,art:RM.kind,text,ctx:RM.ctx,bild:img?`meldungen/${id}.jpg`:null,anhang:att.map((_,i)=>`meldungen/${id}-foto${i+1}.jpg`)};
-  try{ await miscPut('rq-'+id,{meta,img,att}); }catch(e){}
-  rqClose(); const ok=await rqFlush(); rqToast(ok?'Gesendet':'Gespeichert – noch nicht gesendet',ok?'Liegt für Claude bereit. Abgeholt wird auf Zuruf oder spätestens nächste Woche.':!ghToken()?'Dieses Gerät hat keinen GitHub-Schlüssel. Die Meldung bleibt hier, bis einer eingerichtet ist.':`Geht raus, sobald wieder Netz da ist · ${RM.qn} ${RM.qn===1?'wartet':'warten'}`,ok); };
-function rqToast(t,s,ok){ const e=$('rqToast'); e.className='rqToast'+(ok?' ok':''); $('rqToastT').textContent=t; $('rqToastS').textContent=s; e.hidden=false; clearTimeout(e._t); e._t=setTimeout(()=>{ e.hidden=true; },5000); }
-$('rqToast').onclick=()=>{ $('rqToast').hidden=true; };
+  try{ const id=Date.now().toString(36)+'-'+myDev().id, files=[], bilder=[], fehler=[];
+    for(let i=0;i<RM.imgs.length;i++){ const im=RM.imgs[i]; $('rqMsg').textContent=`Bild ${i+1} von ${RM.imgs.length} wird vorbereitet …`;
+      try{ const b64=await rqCompose(im), p=`meldungen/${id}-${i+1}.jpg`; files.push({path:p,b64}); bilder.push({datei:p,nr:i+1,art:im.kind,ansicht:im.view,markierungen:im.marks.length}); }
+      catch(e){ fehler.push(`Bild ${i+1}: ${e.message||e}`); bilder.push({datei:null,nr:i+1,art:im.kind,ansicht:im.view,markierungen:im.marks.length,fehler:String(e.message||e)}); } }
+    if(RM.capErr) fehler.push(RM.capErr);
+    const meta={id,art:RM.kind,text,ctx:RM.ctx,bilder,fehler,format:2}, item={key:'rq-'+id,meta,files};
+    let queued=true; try{ await miscPut(item.key,{meta,files}); }catch(e){ queued=false; fehler.push('Warteschlange: '+(e.message||e)); }
+    rqClose(); let ok;
+    if(queued) ok=await rqFlush(); else { try{ await rqSendItem(item); ok=true; }catch(e){ ok=false; rqToast('Senden ging nicht',`Die Meldung ließ sich weder senden noch hier speichern (${e.message||e}).`,false); return; } }
+    const part=fehler.length&&bilder.some(b=>!b.datei)?` Ohne ${bilder.filter(b=>!b.datei).length===1?'ein Bild':'einige Bilder'} – der Grund steht in der Meldung.`:'';
+    rqToast(ok?'Gesendet':'Gespeichert – noch nicht gesendet',ok?'Liegt für Claude bereit. Abgeholt wird auf Zuruf oder spätestens nächste Woche.'+part:!ghToken()?'Dieses Gerät hat keinen GitHub-Schlüssel. Die Meldung bleibt hier, bis einer eingerichtet ist.':RM.err==='noaccess'?'Der GitHub-Schlüssel darf „adventskiste-requests“ nicht beschreiben. Die Meldung bleibt hier.':`Geht raus, sobald wieder Netz da ist · ${RM.qn} ${RM.qn===1?'wartet':'warten'}`,ok); }
+  catch(e){ $('rqSend').disabled=false; $('rqMsg').textContent='Senden ging nicht: '+(e&&e.message||e)+'. Bitte nochmal versuchen.'; } };
+function rqToast(t,s,ok,stay){ const e=$('rqToast'); e.className='rqToast'+(ok?' ok':''); $('rqToastT').textContent=t; $('rqToastS').textContent=s; e.hidden=false; e._stay=!!stay; clearTimeout(e._t); if(!stay) e._t=setTimeout(()=>{ e.hidden=true; },6000); }
+function rqToastHide(){ const e=$('rqToast'); clearTimeout(e._t); e.hidden=true; e._stay=false; }
+$('rqToast').onclick=()=>{ const e=$('rqToast'); e.hidden=true; if(RM.follow){ RM.follow=false; rqShow(); } };
 const rqH=()=>({'Accept':'application/vnd.github+json','Authorization':'Bearer '+ghToken()});
-async function rqPut(path,blobOrText,msg){ const c=typeof blobOrText==='string'?b64enc(blobOrText):await blob64(blobOrText);
+async function rqPut(path,content,msg,isB64){ const c=isB64?content:typeof content==='string'?b64enc(content):await blob64(content);
   let r=await fetch(RM_API+path,{method:'PUT',headers:{...rqH(),'Content-Type':'application/json'},body:JSON.stringify({message:msg,branch:'main',content:c})});
   if(r.status===422){ const g=await fetch(`${RM_API}${path}?ref=main&_=${Date.now()}`,{headers:rqH(),cache:'no-store'}); const sha=g.ok?(await g.json()).sha:null;
     r=await fetch(RM_API+path,{method:'PUT',headers:{...rqH(),'Content-Type':'application/json'},body:JSON.stringify({message:msg,branch:'main',content:c,sha})}); }
   if(r.status===401||r.status===403||r.status===404) throw new Error('noaccess'); if(!r.ok) throw new Error('HTTP '+r.status); }
+async function rqSendItem(it){ const m=it.meta;
+  if(it.files){ for(let i=0;i<it.files.length;i++) await rqPut(it.files[i].path,it.files[i].b64,`Meldung ${m.id}: Bild ${i+1}`,true); }
+  else { if(it.img) await rqPut(m.bild,it.img,`Meldung ${m.id}: Bild`); for(let i=0;i<(it.att||[]).length;i++) await rqPut(m.anhang[i],it.att[i],`Meldung ${m.id}: Foto ${i+1}`); } /* Warteschlange aus 3.13 */
+  await rqPut(`meldungen/${m.id}.json`,JSON.stringify(m,null,1)+'\n',`Meldung ${m.id}: ${m.art}`); } /* zuletzt: die Meldung ist vollständig */
 async function rqQueue(){ try{ return (await stAll('misc')).filter(r=>String(r.key).startsWith('rq-')); }catch(e){ return []; } }
 let rqFlushing=null;
 function rqFlush(){ if(rqFlushing) return rqFlushing; rqFlushing=(async()=>{ let q=await rqQueue(); RM.qn=q.length; if(!q.length) return true; if(!ghToken()||navigator.onLine===false) return false;
-    try{ for(const it of q){ const m=it.meta;
-        if(it.img) await rqPut(m.bild,it.img,`Meldung ${m.id}: Bild`);
-        for(let i=0;i<(it.att||[]).length;i++) await rqPut(m.anhang[i],it.att[i],`Meldung ${m.id}: Foto ${i+1}`);
-        await rqPut(`meldungen/${m.id}.json`,JSON.stringify(m,null,1)+'\n',`Meldung ${m.id}: ${m.art}`); // zuletzt: die Meldung ist vollständig
-        await miscPut(it.key,null); }
+    try{ for(const it of q){ await rqSendItem(it); await miscPut(it.key,null); }
       RM.err=null; RM.qn=0; rqWaitLoad(); return true; }
     catch(e){ RM.err=e.message==='noaccess'?'noaccess':'net'; RM.qn=(await rqQueue()).length; return false; } })().finally(()=>{ rqFlushing=null; rqRender(); });
   return rqFlushing; }
@@ -3101,7 +3259,7 @@ function updMus(){ $('musVal').textContent=ownMusicUrl?'Eigene':'Standard'; $('m
 loadOwnMusic();
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&mode!=='cam'&&mode!=='photo'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } });
 // 3.0: Wischen vom linken Rand nach rechts wirkt wie „Zurück“ oben links
-function swipeBack(){ if(!$('ask').hidden){ $('askNo').click(); return; } if($('viewer').classList.contains('open')){ closeViewer(); return; }
+function swipeBack(){ if(!$('reqSheet').hidden||!$('rqFull').hidden) return; if(!$('ask').hidden){ $('askNo').click(); return; } if($('viewer').classList.contains('open')){ closeViewer(); return; }
   const scr=[...document.querySelectorAll('.screen')].find(x=>x.style.display==='flex');
   if(scr){ const b=[...scr.querySelectorAll('.navBack')].find(x=>x.offsetParent!==null); if(b){ b.click(); return; } }
   if($('hud').style.display==='block'){ const x=$('scanX'); if(x&&x.offsetParent!==null) x.click(); } }
