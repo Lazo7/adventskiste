@@ -358,6 +358,14 @@
    "s": "neu",
    "n": "Neue Funktion/Feature-Korrektur, im Mockup ansehen. Vorschläge Claude zur Abstimmung: Farben Rot, Orange, Cyan, Lila (auf Nachtblau und Papier gut sichtbar, auch in der Helligkeit verschieden); Radierer strichweise (Antippen/Überstreichen löscht den ganzen Strich); dazu Vollbild zum Markieren (Vorschau auf dem iPhone sehr klein), Nummern-Marker ①②③, Farb-Kürzel im Text („Rot: …“ per Tipp), Alles löschen; optional Rechteck, Pfeil, Schwärzen (z. B. Kinderfotos). Lazo 22.12.: alle Vorschläge ins Mockup (Vollbild zum Markieren, Farb-Kürzel, Nummern, Alles löschen, Rechteck, Pfeil, Schwärzen).",
    "sm": "2026-12-22T18:19:00.000Z"
+  },
+  {
+   "id": "mxyndqqbct1e",
+   "t": "Request-Modus: mehrere Bilder in einer Meldung – durchblättern und in jedem Bild eigene Markierungen; Text und Bilder beziehen sich aufeinander.",
+   "c": "2026-12-22T18:19:00.000Z",
+   "s": "neu",
+   "n": "Neue Funktion, im Mockup ansehen. Stand 3.13: „Foto“ hängt bis zu 3 Bilder an, sie werden aber weder gezeigt noch markiert. Vorschlag Claude: Bildleiste im Melde-Blatt (Bild 1 = festgehaltener Bildschirm, weitere = angehängte Fotos), blättern per Wischen und ‹ ›, Markierungen je Bild; „Weitere Ansicht festhalten“ (Blatt klappt ein, man geht zur nächsten Ansicht, tippt den Knopf erneut); Bezug im Text über Kürzel „Bild 2 · Rot: …“; bis zu 5 Bilder.",
+   "sm": "2026-12-22T18:21:00.000Z"
   }
  ]
 }
