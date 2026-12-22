@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.14 | Request-Modus: mehrere Bilder, Werkzeuge, Farben, Layout iPad | (folgt) |
+| [3.14](https://github.com/Lazo7/adventskiste/tree/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) | Request-Modus: mehrere Bilder, Werkzeuge, Farben, Layout iPad | [`1d3ac2e`](https://github.com/Lazo7/adventskiste/commit/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) |
 | [3.13](https://github.com/Lazo7/adventskiste/tree/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) | Request-Modus | [`89ca93d`](https://github.com/Lazo7/adventskiste/commit/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) |
 | [3.12](https://github.com/Lazo7/adventskiste/tree/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) | Fotos auf allen Geräten (Foto-Ablage, QR-Beitritt) | [`ac14fb4`](https://github.com/Lazo7/adventskiste/commit/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) |
 | [3.11.3](https://github.com/Lazo7/adventskiste/tree/e336b2faaae08c4b8db22ac10a834ac144d50a2b) | Rahmen beim Foto, „Beutel“, Theme-Korrekturen | [`e336b2f`](https://github.com/Lazo7/adventskiste/commit/e336b2faaae08c4b8db22ac10a834ac144d50a2b) |
@@ -66,7 +66,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-22
 
 ### Version 3.14 – Request-Modus: mehrere Bilder, Werkzeuge, Layout iPad
-<sub>Commit (folgt)</sub>
+<sub>Commit [`1d3ac2e`](https://github.com/Lazo7/adventskiste/commit/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5)</sub>
 
 Anlass: Lazos Test von 3.13 am 22.12. abends auf iPhone und iPad (Requests `mxy5yfzt7x7o`, `mxy3ffg2z786`, `mxy6irgujy80`, `mxy42u64j6pg`, `mxyndqqbct1e`). Mockup „Adventskiste – Request-Modus 3.14 (Entwurf)“ in vier Runden abgestimmt und am 22.12. freigegeben. Auf Lazos Wunsch keine 3.13.1: Die Funktion ist neu, es fällt nichts aus.
 
