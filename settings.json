@@ -67,8 +67,8 @@
    "t": 1797962011657
   },
   "reqmode": {
-   "v": "{\"on\":false,\"fab\":true,\"shake\":false,\"press\":true}",
-   "t": 1797962169970
+   "v": "{\"on\":true,\"fab\":true,\"shake\":false,\"press\":true}",
+   "t": 1797962198026
   }
  }
 }
