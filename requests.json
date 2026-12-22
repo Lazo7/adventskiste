@@ -255,6 +255,7 @@
    "id": "mxt0ghost19a",
    "t": "Foto vom Tag (Tag 19): Geisterbild vom Vortag ist größer bzw. anders zugeschnitten als das Live-Bild und liegt nicht deckungsgleich.",
    "c": "2026-12-20T21:30:00.000Z",
+   "d": "2026-12-22T20:09:57.396Z",
    "s": "geparkt",
    "n": "Geprüft 20.12.: Geisterbild liegt genau im Rahmen, gleicher Zuschnitt wie das Live-Bild. Lazo: Geisterbild nicht das Problem, sondern das Bild außerhalb des Rahmens → mxt0camrahm.",
    "sm": "2026-12-20T23:10:00.000Z"
@@ -272,9 +273,9 @@
    "t": "Request-Modus: per Geste Bildschirm festhalten, Text dazu, auf GitHub hochladen; Claude holt die Meldungen direkt dort ab.",
    "c": "2026-12-20T21:30:00.000Z",
    "s": "umgesetzt",
+   "v": "3.13",
    "n": "Neue Funktion. Entschieden mit Lazo (20.12.): alle drei Auslöser wählbar (schwebender Knopf, Schütteln, Zwei-Finger-Langdruck); Schalter in eigener Gruppe „REQUEST“ in den Einstellungen, nicht hinter der PIN; eigenes privates Repo adventskiste-requests. Bild per Nachbau der Ansicht (kein echter iOS-Screenshot), Foto anhängen als Ausweg; Version, Gerät, Ansicht, Tag, Theme automatisch. Vorgemerkt 20.12. (Lazo): Ablauf des Datenaustauschs wird noch besprochen – GitHub nur als Zwischenspeicher, Meldungen nach dem Abruf durch Claude löschen, nicht unnötig lange liegen lassen. Entschieden 21.12. (einzeln): Text und Bild nur im privaten Repo (Zwischenspeicher), Claude trägt beim Abholen als Request ein und löscht; Löschen mit neu aufgesetztem Verlauf (wirklich weg); nicht abgeholte Meldungen löscht die App nach 14 Tagen; Abholen auf Zuruf und einmal pro Woche (geplante Aufgabe); Stelle im Bild mit dem Finger einkreisen; Einstellung für alle Geräte gleich (Abgleich über GitHub), Auslöser einzeln an- und abschaltbar; Version 3.13. Lazo: Das System wird für alle weiteren Entwicklungen übernommen – Liste aller abzufragenden Repos führen. Umgesetzt in 3.13 (21.12.).",
-   "sm": "2026-12-21T23:10:00.000Z",
-   "v": "3.13"
+   "sm": "2026-12-21T23:10:00.000Z"
   },
   {
    "id": "mxt0scan3112",
@@ -328,49 +329,49 @@
    "s": "neu"
   },
   {
-   "id": "mxy5yfzt7x7o",
-   "t": "Request-Modus: „Senden“ im Melde-Blatt funktioniert nicht (iPhone und iPad, Battleplan-Theme), „Abbrechen“ geht.",
-   "c": "2026-12-22T18:12:00.000Z",
-   "s": "umgesetzt",
-   "n": "Bugfix. Meldung 22.12. abends. Befund folgt. Befund: Ein Fehler beim Vorbereiten (vermutlich Safari: Bild nicht lesbar) wurde nicht abgefangen, das Blatt blieb stehen. 3.14: Fehler sichtbar, Meldung geht notfalls ohne Bild raus, Grund in der Meldung. Ob es in Safari wirklich geht, zeigt Lazos Test. Auf Lazos Wunsch keine 3.13.1.",
-   "sm": "2026-12-22T19:36:13.000Z",
-   "v": "3.14"
-  },
-  {
    "id": "mxy3ffg2z786",
    "t": "Request-Modus auf dem iPad: Melde-Blatt mittig und viel zu schmal, nutzt den Platz nicht, Werkzeuge und Hinweis am Rand abgeschnitten.",
    "c": "2026-12-22T18:03:00.000Z",
    "s": "umgesetzt",
+   "v": "3.14",
    "n": "Bugfix. Befund 22.12.: Blatt max. 560 px, Vorschau im Querformat gut 500 px breit – für die Werkzeugspalte bleibt fast nichts. Vorschlag: breites Blatt (ca. 880 px) mit Vorschau links und allem anderen rechts; iPhone und iPad hoch wie jetzt. 3.14: Blatt richtet sich nach dem Gerät – iPad quer als breite Karte (Bild quer | Werkzeuge | Text), iPad hoch wie iPhone als Karte mittig.",
-   "sm": "2026-12-22T19:36:13.000Z",
-   "v": "3.14"
+   "sm": "2026-12-22T19:36:13.000Z"
+  },
+  {
+   "id": "mxy5yfzt7x7o",
+   "t": "Request-Modus: „Senden“ im Melde-Blatt funktioniert nicht (iPhone und iPad, Battleplan-Theme), „Abbrechen“ geht.",
+   "c": "2026-12-22T18:12:00.000Z",
+   "s": "umgesetzt",
+   "v": "3.14",
+   "n": "Bugfix. Meldung 22.12. abends. Befund folgt. Befund: Ein Fehler beim Vorbereiten (vermutlich Safari: Bild nicht lesbar) wurde nicht abgefangen, das Blatt blieb stehen. 3.14: Fehler sichtbar, Meldung geht notfalls ohne Bild raus, Grund in der Meldung. Ob es in Safari wirklich geht, zeigt Lazos Test. Auf Lazos Wunsch keine 3.13.1.",
+   "sm": "2026-12-22T19:36:13.000Z"
   },
   {
    "id": "mxy6irgujy80",
    "t": "Request-Modus: Einstellungen nicht ganz unten auf der Requests-Seite (Weg zu lang), sondern als Zahnrad oben neben dem Sync-Knopf, in der Zeile von „‹ Versionen“; Zahnrad farblich vom Sync-Knopf abgehoben?",
    "c": "2026-12-22T18:12:00.000Z",
    "s": "umgesetzt",
+   "v": "3.14",
    "n": "Feature-Korrektur. Erst im Mockup ansehen (Lazo). Bewertung Claude: Ort passt (eine Funktion, ein Ort; kürzerer Weg; Zeile oben mit Zurück links, Aktionen rechts; Reihenregel: alles Stufe Klein 44). Farbliche Absetzung widerspricht „Eine Form je Art“ (runde Symbolknöpfe sehen gleich aus) – im Mockup als Variante zeigen. 3.14: Variante Z-A – Sync und Zahnrad als runde Knöpfe gleicher Form oben in der Zeile von „‹ Versionen“; eigene Seite „Request-Modus“.",
-   "sm": "2026-12-22T19:36:13.000Z",
-   "v": "3.14"
+   "sm": "2026-12-22T19:36:13.000Z"
   },
   {
    "id": "mxy42u64j6pg",
    "t": "Request-Modus: Werkzeuge im Melde-Blatt erweitern – Stift in zwei Stärken (dick wie heute, fein etwa halb so dick), 4 Farben zur Auswahl (verschiedene Stellen markieren und im Text darauf beziehen, mehrere Probleme in einer Meldung), Radiergummi für Markierungen.",
    "c": "2026-12-22T18:15:00.000Z",
    "s": "umgesetzt",
+   "v": "3.14",
    "n": "Neue Funktion/Feature-Korrektur, im Mockup ansehen. Vorschläge Claude zur Abstimmung: Farben Rot, Orange, Cyan, Lila (auf Nachtblau und Papier gut sichtbar, auch in der Helligkeit verschieden); Radierer strichweise (Antippen/Überstreichen löscht den ganzen Strich); dazu Vollbild zum Markieren (Vorschau auf dem iPhone sehr klein), Nummern-Marker ①②③, Farb-Kürzel im Text („Rot: …“ per Tipp), Alles löschen; optional Rechteck, Pfeil, Schwärzen (z. B. Kinderfotos). Lazo 22.12.: alle Vorschläge ins Mockup (Vollbild zum Markieren, Farb-Kürzel, Nummern, Alles löschen, Rechteck, Pfeil, Schwärzen). 3.14: Stift, Rechteck, Pfeil, Nummer, Schwärzen, Radierer, Zurück, Leeren; 4 Farben; fein/dick; Vollbild; Textzeile „Bild n · Farbe:“ bei der ersten Markierung.",
-   "sm": "2026-12-22T19:36:13.000Z",
-   "v": "3.14"
+   "sm": "2026-12-22T19:36:13.000Z"
   },
   {
    "id": "mxyndqqbct1e",
    "t": "Request-Modus: mehrere Bilder in einer Meldung – durchblättern und in jedem Bild eigene Markierungen; Text und Bilder beziehen sich aufeinander.",
    "c": "2026-12-22T18:19:00.000Z",
    "s": "umgesetzt",
+   "v": "3.14",
    "n": "Neue Funktion, im Mockup ansehen. Stand 3.13: „Foto“ hängt bis zu 3 Bilder an, sie werden aber weder gezeigt noch markiert. Vorschlag Claude: Bildleiste im Melde-Blatt (Bild 1 = festgehaltener Bildschirm, weitere = angehängte Fotos), blättern per Wischen und ‹ ›, Markierungen je Bild; „Weitere Ansicht festhalten“ (Blatt klappt ein, man geht zur nächsten Ansicht, tippt den Knopf erneut); Bezug im Text über Kürzel „Bild 2 · Rot: …“; bis zu 5 Bilder. 3.14: fünf Bildplätze, „Folgeansicht“ oder „Bild“, jedes Bild mit eigenen Markierungen; Text bezieht sich mit „Bild n · Farbe“.",
-   "sm": "2026-12-22T19:36:13.000Z",
-   "v": "3.14"
+   "sm": "2026-12-22T19:36:13.000Z"
   }
  ]
 }
