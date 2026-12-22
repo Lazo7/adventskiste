@@ -326,6 +326,30 @@
    "t": "Dark & Light Mode für alle Themes",
    "c": "2026-12-20T23:01:12.104Z",
    "s": "neu"
+  },
+  {
+   "id": "mxy5yfzt7x7o",
+   "t": "Request-Modus: „Senden“ im Melde-Blatt funktioniert nicht (iPhone und iPad, Battleplan-Theme), „Abbrechen“ geht.",
+   "c": "2026-12-22T18:12:00.000Z",
+   "s": "neu",
+   "n": "Bugfix. Meldung 22.12. abends. Befund folgt.",
+   "sm": "2026-12-22T18:15:00.000Z"
+  },
+  {
+   "id": "mxy3ffg2z786",
+   "t": "Request-Modus auf dem iPad: Melde-Blatt mittig und viel zu schmal, nutzt den Platz nicht, Werkzeuge und Hinweis am Rand abgeschnitten.",
+   "c": "2026-12-22T18:03:00.000Z",
+   "s": "neu",
+   "n": "Bugfix. Befund 22.12.: Blatt max. 560 px, Vorschau im Querformat gut 500 px breit – für die Werkzeugspalte bleibt fast nichts. Vorschlag: breites Blatt (ca. 880 px) mit Vorschau links und allem anderen rechts; iPhone und iPad hoch wie jetzt.",
+   "sm": "2026-12-22T18:15:00.000Z"
+  },
+  {
+   "id": "mxy6irgujy80",
+   "t": "Request-Modus: Einstellungen nicht ganz unten auf der Requests-Seite (Weg zu lang), sondern als Zahnrad oben neben dem Sync-Knopf, in der Zeile von „‹ Versionen“; Zahnrad farblich vom Sync-Knopf abgehoben?",
+   "c": "2026-12-22T18:12:00.000Z",
+   "s": "neu",
+   "n": "Feature-Korrektur. Erst im Mockup ansehen (Lazo). Bewertung Claude: Ort passt (eine Funktion, ein Ort; kürzerer Weg; Zeile oben mit Zurück links, Aktionen rechts; Reihenregel: alles Stufe Klein 44). Farbliche Absetzung widerspricht „Eine Form je Art“ (runde Symbolknöpfe sehen gleich aus) – im Mockup als Variante zeigen.",
+   "sm": "2026-12-22T18:15:00.000Z"
   }
  ]
 }
