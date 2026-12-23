@@ -12,7 +12,7 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | --- | --- |
 | Startseite mit Heute-Karte | Tag, Beutel und die Schritte Scannen · Bauen · Foto. Der große Knopf zeigt den nächsten Schritt: „Kiste scannen“, nach dem Scan „Weiter bauen“ (öffnet die Anleitung des Tages) und „Foto vom Tag“, nach dem Foto „Geschafft!“ mit Blick auf morgen. Vor dem Scan gibt es keine Anleitung, damit das Rätsel nicht verraten wird. Bauen gilt mit dem Foto als fertig; ohne Foto bleibt der Schritt offen. |
 | Kiste scannen | Kamera erkennt den QR-Aufkleber, legt Schneemann-Animation, Leuchtrahmen und Lichterkette perspektivisch auf den Deckel, spielt eine Melodie und zeigt die Tageskarte. „Zurück“ ist immer da; nach 10 s ohne Erkennung ein Tipp, nach 20 s Hilfe mit „Beenden“; bricht die Kamera ab, gibt es „Neu starten“ oder „Zum Menü“. |
-| Schneemann-Animation | Seit 3.8 in 3D (`lib/snowman3d.js`, three.js): Auf dem Deckel entsteht eine Schneefläche, darauf baut sich ein Schneemann aus 348 Steinen auf (erster Scan des Tages ca. 17 s, weitere Scans 3 s, Antippen überspringt). Danach bewegt er Kopf, Arme, Mund und Hut und spricht seinen Satz (`assets/ton/`, austauschbar über `ton.json`): erster Scan freudig, weitere Scans traurig und müde, noch nicht gepackte Kiste verschmitzt, an Heiligabend der in der Wichtelwerkstatt gewählte Satz. Ohne WebGL 2 läuft die bisherige 2D-Animation (Schneemann rollt sich vom Deckel hoch). |
+| Schneemann-Animation | Seit 3.8 in 3D (`modelle/schneemann/`, three.js): Auf dem Deckel entsteht eine Schneefläche, darauf baut sich ein Schneemann aus 348 Steinen auf (erster Scan des Tages ca. 17 s, weitere Scans 3 s, Antippen überspringt). Danach bewegt er Kopf, Arme, Mund und Hut und spricht seinen Satz (`assets/ton/`, austauschbar über `ton.json`): erster Scan freudig, weitere Scans traurig und müde, noch nicht gepackte Kiste verschmitzt, an Heiligabend der in der Wichtelwerkstatt gewählte Satz. Ohne WebGL 2 läuft die bisherige 2D-Animation (Schneemann rollt sich vom Deckel hoch). |
 | Tageskarte | Tag, Beutelnummer und Text des Tages. Klappt nach 5 Sekunden zu einer schmalen Leiste zusammen, Tipp klappt sie wieder auf. |
 | Bauanleitung | Öffnet die PDF des Tages im eigenen Betrachter (PDF.js) mit Seitenzahl, Zoom (+/−) und Schließen-Kreuz. Bereits geöffnete Anleitungen sind offline verfügbar. |
 | Ohne Kamera | Zeigt den Schneemann-Deckel als Bild; Antippen startet Animation und Melodie. |
@@ -28,7 +28,7 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | Navigation | „Zurück“ oben links auf jeder Unterseite, dazu Wischen vom linken Rand nach rechts (in der installierten App). Auf dem iPad stehen Listen mittig mit höchstens 560 px Breite. |
 | Knöpfe und Symbole (ab 3.10) | Drei Größen für die ganze App: groß 64 px mit weißem Rahmen (Schritte des Tages, Tagesfoto, alle Schieberegler), mittel 52 px (Nebenaktionen, Rückfragen), klein 44 px (Zurück, Umschalter, Pfeile, Listenknöpfe). Stehen Knöpfe in einer Reihe, gilt für alle die größte Stufe. Symbole (Blättern, −, +, ×, Drehen, AR) sind gezeichnet und sitzen mittig; runde Symbolknöpfe sehen aus wie der Knopf im Regler (weißer Kreis, Rahmen, Symbol dunkel). |
 | Galerie (ab 3.10) | Auf einem Gerät, das nicht führend fotografiert, sind „Heute fotografieren“ und „Neu fotografieren“ (Großansicht) Schieberegler mit Schloss. Quer: Tagesfoto links, Sequenz rechts, darunter Foto-Regler und AR-Knopf („Das ganze Haus“, Kapsel wie der Regler); iPhone quer mit zwei gleich breiten Spalten. Großansicht: Foto mittig über der Leiste, mit zwei Fingern oder Doppeltippen vergrößern (bis 3-fach), gezoomt füllt das Foto den Bildschirm, einmal tippen blendet Leiste und Knöpfe ein/aus. In der Anleitung vergrößert Doppeltippen an der Stelle und wieder zurück. |
-| Themes (ab 3.11, Schnittstelle ab 3.15) | Wichtelwerkstatt → Aussehen → Theme: **Automatisch** (an Tag 19 Battleplan, sonst Standard), **Standard**, **Battleplan** und alle weiteren aus `themes/themes.json`; mit GitHub abgeglichen (`theme`). Darunter **Hell oder dunkel** (Wie Gerät · Hell · Dunkel, je Gerät, `ak-mode`). Farben über Rollen `--c-…`; ein neues Theme = Ordner + Eintrag in der Liste, kein App-Code – Anleitung `themes/LIESMICH.md`. Battleplan zeichnet Formen mit `lib/bp-theme.js` (Rough.js), seit 3.15 auch dunkel. |
+| Themes (ab 3.11, Schnittstelle ab 3.15, eigene Nummern ab 3.16) | Wichtelwerkstatt → Aussehen → Theme: **Automatisch** (an Tag 19 Battleplan, sonst Standard), **Standard**, **Battleplan** und alle weiteren aus `themes/themes.json`; mit GitHub abgeglichen (`theme`). Darunter **Hell oder dunkel** (Wie Gerät · Hell · Dunkel, je Gerät, `ak-mode`). Farben über Rollen `--c-…`; ein neues Theme = Ordner + Eintrag in der Liste, kein App-Code – Anleitung `themes/LIESMICH.md`. Battleplan zeichnet Formen mit `lib/bp-theme.js` (Rough.js), seit 3.15 auch dunkel. |
 | Version | Unten auf der Startseite; Tipp darauf öffnet „Versionen“ mit Änderungsverlauf und Requests. Schema Haupt.Neben.Korrektur, siehe [CHANGELOG](CHANGELOG.md#versionierung). |
 | Installierbar | Als App auf dem Home-Bildschirm (iOS: Teilen → „Zum Home-Bildschirm“, Android: „App installieren“). |
 
@@ -70,7 +70,7 @@ Sticker-Tage: 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK
 
 ### Ganzes Haus in AR (ab 3.3)
 
-In der Galerie die Karte „Das ganze Haus – In AR auf den Tisch stellen“: öffnet `assets/3d/haus.usdz` in Apple AR Quick Look, in Originalgröße, mit fünf einfachen Figuren (Kevin, Harry, Marv, Kate, Marley). Sichtbar nur, wenn in der Wichtelwerkstatt unter Fotos „Ganzes Haus in AR“ eingeschaltet ist und das Gerät Apple AR kann (iPhone, iPad). Nach Tag 24 schaltet sich der Schalter einmalig von selbst ein, sobald alle Fotos gemacht sind. Sticker am Modell folgen mit den Beutelabschnitten aus Studio.
+In der Galerie die Karte „Das ganze Haus – In AR auf den Tisch stellen“: öffnet `modelle/haus/haus.usdz` in Apple AR Quick Look, in Originalgröße, mit fünf einfachen Figuren (Kevin, Harry, Marv, Kate, Marley). Sichtbar nur, wenn in der Wichtelwerkstatt unter Fotos „Ganzes Haus in AR“ eingeschaltet ist und das Gerät Apple AR kann (iPhone, iPad). Nach Tag 24 schaltet sich der Schalter einmalig von selbst ein, sobald alle Fotos gemacht sind. Sticker am Modell folgen mit den Beutelabschnitten aus Studio.
 
 ### Galerie (vorher Fotoalbum, davor Baufortschritt)
 
@@ -120,8 +120,9 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 | --- | --- |
 | `index.html` | App |
 | `sw.js`, `manifest.webmanifest`, `icons/` | PWA (Offline-Cache, Installation, App-Icon) |
-| `assets/` | Texturen für die Schneemann-Animation, `assets/ton/` Stimme des 3D-Schneemanns (`ton.json`, `LIESMICH.md`) |
-| `lib/` | jsQR, qrcode-generator, PDF.js, three.js r170 (`three.module.min.js`, MIT), 3D-Schneemann (`snowman3d.js`) und sein Bauplan (`schneemann_modell.js`) |
+| `assets/` | Texturen für die Schneemann-Animation |
+| `modelle/` | 3D-Modelle mit Liste `modelle.json` und `LIESMICH.md`: `schneemann/` (Bauplan, Darstellung, `ton/`), `haus/` (AR-Modell) |
+| `lib/` | jsQR, qrcode-generator, PDF.js, three.js r170 (`three.module.min.js`, MIT) |
 | `modell/` | Bauplan des 3D-Schneemanns als LDraw-Datei, Stückliste, Drehpunkte, Prüfskript |
 | `anleitungen/` | 24 Bauanleitungen als PDF (`Tag_XX_Beutel_Y.pdf`), jeweils mit Titelseite |
 
@@ -135,7 +136,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.15**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.16**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 

@@ -208,7 +208,7 @@ button.danger{background:var(--red);color:#fff}
 #ar.vis{opacity:1}
 #ar svg{display:block;width:900px;height:1210px;overflow:visible}
 #ar #arCv{position:absolute;inset:auto;left:0;top:0;width:900px;height:1210px}
-#ar3d,#ar3dHud{pointer-events:none;display:none} /* 3.8: 3D-Schneemann (lib/snowman3d.js), über #ar und unter #fx */
+#ar3d,#ar3dHud{pointer-events:none;display:none} /* 3.8: 3D-Schneemann (modelle/schneemann/), über #ar und unter #fx */
 #calUI{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,460px);background:color-mix(in srgb, var(--c-bg) max(93.3%, var(--c-bg-amin)), transparent);border:1.5px solid var(--gold);border-radius:42px;padding:18px 18px;text-align:center;z-index:5}
 #calText{font-weight:700;margin-bottom:12px}
 #calUI{pointer-events:none;background:color-mix(in srgb, var(--c-bg) max(85.1%, var(--c-bg-amin)), transparent);transition:opacity .2s}
@@ -453,6 +453,7 @@ body.photo #fx{display:none}
 .reqempty{padding:14px 12px;opacity:.7;font-size:14px}
 #changelog{justify-content:flex-start;padding-top:max(28px,env(safe-area-inset-top));gap:16px}
 #changelog h2{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0}
+#verSeg{width:100%;box-sizing:border-box}#verSeg button{flex:1;font-size:14px}.vrow .vn{flex:1;font-weight:700} /* 3.16 Reiter Verlauf · Themes · Modelle */
 .clog{width:min(92vw,460px);flex:1;min-height:0;overflow-y:auto;text-align:left;background:color-mix(in srgb, var(--c-bg) max(66.7%, var(--c-bg-amin)), transparent);border:1px solid color-mix(in srgb, var(--c-goldline) 33.3%, transparent);border-radius:18px;padding:14px 18px}
 .clog h3{margin:14px 0 4px;font:800 15px Montserrat,sans-serif;color:var(--c-head)}
 .clog h3:first-child{margin-top:0}
@@ -646,10 +647,11 @@ button.rb:disabled{opacity:.35}
 @media (orientation:landscape) and (max-height:520px){#start{justify-content:flex-start;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}#start .startFoot{position:static;margin-top:4px;width:min(100%,460px);flex:none}}
 .bpOnly{display:none!important} /* 3.11: nur im Battleplan-Theme sichtbar (themes/battleplan/theme.css) */
 </style>
-<script>window.AKV='3.15'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
+<script>window.AKV='3.16'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
 <script>/* 3.15 Theme und Modus früh setzen (ohne Aufblitzen). Liste: zuletzt geladene themes/themes.json, sonst die eingebaute. Feinabgleich in themeApply() */
-window.AK_THEMES_DEF=[{"key":"std","name":"Standard","v":"1.0","modes":["dunkel","hell"],"schnee":"punkte"},{"key":"bp","id":"battleplan","name":"Battleplan","v":"2.0","css":"themes/battleplan/theme.css","scripts":["lib/rough.js","lib/bp-theme.js"],"global":"BP","auto":["12-19"],"modes":["hell","dunkel"],"schnee":"kritzel","labels":{"anleitung":"Battleplan","zurAnleitung":"Battleplan"},"kopf":"<span class=\"bpUline bpOnly\" aria-hidden=\"true\"></span><div class=\"bpWink bpOnly\"><span>mit</span>BATTLEPLAN</div><span class=\"bpDeco bpOnly d1\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d2\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d3\" aria-hidden=\"true\"></span>"}];
-(function(){ try{ var L=window.AK_THEMES_DEF; try{ var c=JSON.parse(localStorage.getItem('ak-themes')||'null'); if(c&&c.length) L=c; }catch(e){}
+window.AK_THEMES_DEF=[{"key":"std","name":"Standard","v":"1.0","modes":["dunkel","hell"],"schnee":"punkte"},{"key":"bp","id":"battleplan","name":"Battleplan","v":"2.0","css":"themes/battleplan/theme.css","scripts":["lib/rough.js","themes/battleplan/bp-theme.js"],"global":"BP","auto":["12-19"],"modes":["hell","dunkel"],"schnee":"kritzel","labels":{"anleitung":"Battleplan","zurAnleitung":"Battleplan"},"kopf":"<span class=\"bpUline bpOnly\" aria-hidden=\"true\"></span><div class=\"bpWink bpOnly\"><span>mit</span>BATTLEPLAN</div><span class=\"bpDeco bpOnly d1\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d2\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d3\" aria-hidden=\"true\"></span>"}];
+window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":"modelle/schneemann/","scripts":["modelle/schneemann/schneemann_modell.js","modelle/schneemann/snowman3d.js"],"ton":"modelle/schneemann/ton/"},{"key":"haus","name":"Das ganze Haus","v":"1.0","base":"modelle/haus/","ar":"modelle/haus/haus.usdz"}];
+(function(){ try{ var L=window.AK_THEMES_DEF; try{ var c=JSON.parse(localStorage.getItem('ak-themes2')||'null'); if(c&&c.length) L=c; }catch(e){}
   var s=localStorage.getItem('ak-theme')||'', r={}; try{ r=JSON.parse(localStorage.getItem('ak-refill')||'{}')||{}; }catch(e){}
   var t=/^\d\d:\d\d$/.test(r.time||'')?r.time.split(':'):['0','0'], n=new Date(), cut=new Date(n); cut.setHours(+t[0],+t[1],0,0); if(n<cut) n.setDate(n.getDate()-1);
   var md=('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2), e=null, i;
@@ -726,7 +728,7 @@ window.AK_THEMES_DEF=[{"key":"std","name":"Standard","v":"1.0","modes":["dunkel"
       <button class="gArrow rb onph" id="gNext" aria-label="Nächster Tag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18"/></svg></button>
     </div>
     <div class="arCard" id="arCard" hidden>
-      <a rel="ar" id="arLink" href="assets/3d/haus.usdz" aria-label="Das ganze Haus in AR auf den Tisch stellen"><img src="assets/3d/ar-knopf.svg" alt=""></a>
+      <a rel="ar" id="arLink" href="modelle/haus/haus.usdz" aria-label="Das ganze Haus in AR auf den Tisch stellen"><img src="assets/3d/ar-knopf.svg" alt=""></a>
       <span class="arTx" aria-hidden="true"><b>Das ganze Haus</b><small>In AR auf den Tisch stellen</small></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
     </div>
     <div class="row gBtns"><button class="ghost" id="gShoot"></button><div class="phSlide" id="gShootSl" hidden><span class="phsTx"><b></b><small></small></span><span class="phsEnd">Kamera</span><span class="phsKnob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><input type="range" min="0" max="100" value="0"></div></div>
@@ -841,9 +843,10 @@ window.AK_THEMES_DEF=[{"key":"std","name":"Standard","v":"1.0","modes":["dunkel"
     <div class="grp"><div class="gh">IDEEN UND WÜNSCHE</div>
       <div class="lcard"><button class="lrow" id="reqBtn" type="button"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg><span class="lb">Requests</span><span class="val" id="reqVal"></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
-    <div class="grp"><div class="gh">ÄNDERUNGSVERLAUF</div>
+    <div class="dvSeg" id="verSeg" role="group" aria-label="Anzeige"><button type="button" aria-pressed="true">Verlauf</button><button type="button" aria-pressed="false">Themes</button><button type="button" aria-pressed="false">Modelle</button></div>
+    <div class="grp">
       <div class="lcard" id="clogList"></div>
-      <div class="gnote">Antippen zeigt alle Änderungen einer Version.</div>
+      <div class="gnote" id="clogNote">Antippen zeigt alle Änderungen einer Version.</div>
     </div>
     <div class="grp"><div class="gh">QUELLEN</div>
       <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). 3D-Schneemann (seit 3.8): Modell und Animation mit Gemini erstellt, Darstellung mit three.js (threejs.org, MIT-Lizenz), Maße der Steine nach LDraw, Stimme mit der Gemini-Sprachausgabe (Google AI Studio). Battleplan-Theme (seit 3.11): Formen gezeichnet mit Rough.js (roughjs.com, MIT-Lizenz), html2canvas (html2canvas.hertzen.com, MIT-Lizenz) für den Request-Modus, Schrift Patrick Hand (SIL Open Font License). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
@@ -1168,8 +1171,6 @@ window.AK_THEMES_DEF=[{"key":"std","name":"Standard","v":"1.0","modes":["dunkel"
     <button class="rb" id="vClose" aria-label="Anleitung schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7L17 17M17 7L7 17"/></svg></button>
   </div>
 </div>
-<script src="lib/schneemann_modell.js"></script>
-<script src="lib/snowman3d.js"></script>
 <script>
 {
 const MOMENTS=["Die Großfamilie packt für Weihnachten in Paris.","Streit beim Abendessen – Kevin muss zur Strafe auf den Dachboden.","Stromausfall! Alle verschlafen und hetzen zum Flughafen.","Kevin wacht auf – das Haus ist leer.","Kevin feiert seine Freiheit.","Nikolaus! Die Banditen kundschaften das Viertel aus – heute baut ihr ihren Van.","Die vorgetäuschte Weihnachtsparty.","Kevins erstes Abendessen ganz allein.","Kevin bereitet sich vor.","Das Haus im Weihnachtsschmuck.","Kevin erkundet das Haus.","Die schwingenden Farbeimer.","Kevin hüpft aufs Elternbett.","Der berühmte Rasierwasser-Schrei.","Kevin stöbert in Buzz' Zimmer.","Kate merkt im Flugzeug, dass Kevin fehlt.","Kevin zeichnet seinen Schlachtplan.","Kate kämpft sich nach Hause durch.","Kevin traut sich in den Keller.","Der unheimliche Heizkessel.","Der Gangsterfilm gegen den Pizzaboten.","Heiligabend naht: Die Banditen tappen in die Fallen.","Der Nachbar Marley eilt zu Hilfe.","Heiligabend! Kevins Flucht über die Seilrutsche – und die Familie kommt heim."];
@@ -1412,6 +1413,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.16','23.12.2026',['Versionen: Reiter Verlauf, Themes und Modelle – mit eigener Nummer je Theme und 3D-Modell','Themes und Modelle kommen ab jetzt ohne App-Update und liegen danach auch offline bereit']],
  ['3.15','23.12.2026',['Hell oder dunkel: Einstellungen → Aussehen, „Wie Gerät“ folgt iPhone und iPad, je Gerät','Standard hell („Schneetag“) und Battleplan dunkel („Taschenlampe“: Kreide auf Tafel)','Themes über eine Liste (themes/themes.json): neue Themes ohne App-Update','Farben nach Rollen – Grundlage für weitere Themes']],
  ['3.14.1','23.12.2026',['Melde-Blatt: „+“ → „Einfügen“ holt einen iOS-Screenshot aus der Zwischenablage (Screenshot → „Kopieren und löschen“), auch lange ins Textfeld drücken → „Einfügen“','Sperrt Safari die festgehaltene Ansicht, hält die App sie vereinfacht fest und sagt es; der Hinweis nach dem Senden nennt fehlende Bilder','Battleplan: Rahmen des gewählten Bildplatzes gelb','Nächsten Tag vorbereiten: „Auf morgen verschieben“ nur für Tage, die noch nicht gebaut sind','Theme-Dateien passen nach einem Update immer zur neuen Version']],
  ['3.14','22.12.2026',['Request-Modus: bis zu 5 Bilder je Meldung – Folgeansicht festhalten oder Bild aus den Fotos','Werkzeuge: Stift, Rechteck, Pfeil, Nummer, Schwärzen, Radierer, Zurück, Leeren; 4 Farben, fein und dick; Vollbild zum Markieren','Die erste Markierung einer Farbe schreibt „Bild 1 · Rot:“ in den Text','Melde-Blatt passt sich an iPhone, iPad quer und hoch an','Einstellungen hinter dem Zahnrad oben auf der Requests-Seite','Senden zeigt Fehler und schickt notfalls ohne Bild']],
@@ -1459,12 +1461,17 @@ const VERSIONS=[
  ['1.1','30.11.2026',['App-Icon, Installation auf dem Home-Bildschirm, Offline-Speicher','PIN-Sperre für den Tagessprung']],
  ['1.0','30.11.2026',['Kiste scannen mit Melodie, Lichteffekten und Tageskarte','Rätsel-Tipps an Tag 1–4, Filmabend an Tag 5','24 Bauanleitungen mit Titelseite']]];
 $('verBtn').textContent='Version '+VERSIONS[0][0];
-$('verBtn').onclick=()=>{ const box=$('clogList'); box.innerHTML='';
+function verShow(tab){ const box=$('clogList'); box.innerHTML='';
+  document.querySelectorAll('#verSeg button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
+  $('clogNote').textContent=['Antippen zeigt alle Änderungen einer Version.','Neue Themes kommen ohne neue App-Version.','Neue Fassungen der Modelle kommen ohne neue App-Version.'][tab];
+  if(tab){ (tab===1?THEMES:MODELLE).forEach(t=>{ const d=document.createElement('div'); d.className='vrow'; const h=document.createElement('span'); h.className='vh'; const n=document.createElement('span'); n.className='vn'; n.textContent=t.name; const c=document.createElement('b'); c.className='vchip'; c.textContent=t.v||''; h.append(n,c); d.appendChild(h); box.appendChild(d); }); return; }
   VERSIONS.forEach(([v,d,items],i)=>{ const b=document.createElement('button'); b.type='button'; b.className='vrow'; b.setAttribute('aria-expanded',i===0?'true':'false');
     const h=document.createElement('span'); h.className='vh'; const c=document.createElement('b'); c.className='vchip'+(i?'':' cur'); c.textContent=v; const dt=document.createElement('span'); dt.className='vd'; dt.textContent=d;
     h.append(c,dt); h.insertAdjacentHTML('beforeend','<svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>');
     const t=document.createElement('span'); t.className='vt'; t.textContent=items[0]||''; const ul=document.createElement('ul'); ul.className='vl'; items.forEach(x=>{ const li=document.createElement('li'); li.textContent=x; ul.appendChild(li); });
-    b.append(h,t,ul); b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true'); box.appendChild(b); });
+    b.append(h,t,ul); b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true'); box.appendChild(b); }); }
+document.querySelectorAll('#verSeg button').forEach((b,i)=>b.onclick=()=>verShow(i));
+$('verBtn').onclick=()=>{ verShow(0);
   renderReqBtn(); showScreen('changelog'); };
 $('clogBack').onclick=()=>{ showScreen('start'); renderToday(); };
 $('setBack').onclick=()=>{ renderToday(); showScreen('start'); };
@@ -1758,7 +1765,7 @@ function scanMood(){ if(sessionMood) return sessionMood; let last=null; try{ las
   else if(refillCfg().mode==='manual'&&d&&!preparedDays().includes(d)) sessionMood='unpacked'; // noch nicht gepackt: kein Scan-Ereignis verbrauchen
   else { sessionMood='full'; try{ localStorage.setItem('ak-opened',key); }catch(e){} }
   return sessionMood; }
-// 3.8: 3D-Schneemann aus Steinen (lib/snowman3d.js); ohne WebGL 2 oder bei einem Fehler still die 2D-Animation
+// 3.8: 3D-Schneemann aus Steinen (modelle/schneemann/); ohne WebGL 2 oder bei einem Fehler still die 2D-Animation
 let arUse3D=false;
 function musicDuck(f){ try{ player.volume=Math.max(0,Math.min(1,f)); }catch(e){} } /* Melodie leiser, solange der Schneemann spricht (iOS ignoriert volume) */
 function arPlay(mood){ try{ arSvg.setCurrentTime(0); arSvg.unpauseAnimations(); }catch(e){}
@@ -3176,7 +3183,7 @@ $('eveSel').onchange=()=>{ const n=parseInt($('eveSel').value,10)||1; try{ local
 // ---------- 3.11 Themes: Standard und Battleplan (Wachsmal, wie Kinderzeichnung); Automatisch = Battleplan an Tag 19 ----------
 /* 3.15 Theme-Schnittstelle: Liste themes/themes.json (Name, Ordner, Tage für „Automatisch“, Modi, Kopf-Elemente, Beschriftungen),
    Farben über Rollen (--c-…). Ein neues Theme braucht keinen Code: Ordner + Eintrag in der Liste. Modus je Gerät: ak-mode ('' = wie Gerät). */
-let THEMES=(()=>{ try{ const c=JSON.parse(localStorage.getItem('ak-themes')||'null'); if(Array.isArray(c)&&c.length) return c; }catch(e){} return window.AK_THEMES_DEF; })();
+let THEMES=(()=>{ try{ const c=JSON.parse(localStorage.getItem('ak-themes2')||'null'); if(Array.isArray(c)&&c.length) return c; }catch(e){} return window.AK_THEMES_DEF; })();
 function themeByKey(k){ return THEMES.find(t=>t.key===k)||null; }
 function themeSelV(){ try{ const v=localStorage.getItem('ak-theme')||''; return themeByKey(v)?v:''; }catch(e){ return ''; } }
 function themeAuto(){ const d=logicalDate(), md=pad(d.getMonth()+1)+'-'+pad(d.getDate()); return THEMES.find(t=>(t.auto||[]).includes(md))||THEMES[0]; }
@@ -3199,10 +3206,10 @@ function themeVars(){ const cs=getComputedStyle(document.documentElement), t=the
 function themeApply(){ const t=themeCur(), H=document.documentElement, m=themeMode(t), modeChg=H.getAttribute('data-mode')!==m;
   H.setAttribute('data-mode',m);
   if(thPrev&&thPrev!==t.key){ const o=themeByKey(thPrev); if(o&&o.global&&window[o.global]&&window[o.global].stop) window[o.global].stop(); }
-  if(t.css){ H.setAttribute('data-theme',t.id||t.key); const href=t.css+'?v='+window.AKV+'-'+(t.v||'');
+  if(t.css){ H.setAttribute('data-theme',t.id||t.key); const href=t.css+'?v='+encodeURIComponent(t.v||''); /* 3.16: nur die Nummer des Themes zählt */
     let l=$('thCss'); if(!l){ l=document.createElement('link'); l.rel='stylesheet'; l.id='thCss'; document.head.appendChild(l); }
     if(l.getAttribute('href')!==href){ l.onload=()=>themeVars(); l.setAttribute('href',href); }
-    if((t.scripts||[]).length&&!thLoad[t.key]) thLoad[t.key]=t.scripts.reduce((p,src)=>p.then(()=>loadScript([src+(src.startsWith('lib/rough')?'':'?v='+window.AKV+'-'+(t.v||''))])),Promise.resolve()).catch(()=>{ thLoad[t.key]=null; });
+    if((t.scripts||[]).length&&!thLoad[t.key]) thLoad[t.key]=t.scripts.reduce((p,src)=>p.then(()=>loadScript([src+(src.startsWith('lib/')?'':'?v='+encodeURIComponent(t.v||''))])),Promise.resolve()).catch(()=>{ thLoad[t.key]=null; });
     const G=t.global; (thLoad[t.key]||Promise.resolve()).then(()=>{ if(themeCur().key!==t.key||!G||!window[G]) return; window[G].start(); if(modeChg&&window[G].refresh) window[G].refresh(); });
   } else { H.removeAttribute('data-theme'); const l=$('thCss'); if(l) l.remove(); }
   /* Kopf der Startseite: Elemente des Themes (Wink, Deko) */
@@ -3214,10 +3221,34 @@ function anlLbl(){ const t=themeCur(); return (t.labels&&t.labels.anleitung)||'B
 $('themeSel').onchange=()=>{ const v=$('themeSel').value; try{ if(v) localStorage.setItem('ak-theme',v); else localStorage.removeItem('ak-theme'); }catch(e){} themeShow(); themeApply(); setSyncSoon(); };
 document.querySelectorAll('.modeSeg button').forEach(b=>b.onclick=()=>{ if(b.disabled) return; try{ if(b.dataset.mode) localStorage.setItem('ak-mode',b.dataset.mode); else localStorage.removeItem('ak-mode'); }catch(e){} themeShow(); themeApply(); });
 try{ MQ_DARK.addEventListener('change',()=>{ themeApply(); }); }catch(e){}
-/* Liste der Themes aus dem Netz (neue Themes ohne App-Version); zwischengespeichert für den Start */
-fetch('themes/themes.json?v='+window.AKV,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ const L=j&&Array.isArray(j.themes)?j.themes.filter(t=>t&&t.key&&t.name):null; if(!L||!L.length) return;
-  const was=JSON.stringify(THEMES); THEMES=L; try{ localStorage.setItem('ak-themes',JSON.stringify(L)); }catch(e){}
+/* 3.16 Inhalte: Themes und 3D-Modelle kommen über Listen (themes/themes.json, modelle/modelle.json) mit eigener Nummer.
+   Je Eintrag: base (Ordner), files (sofort für offline speichern), lazy (erst beim Ansehen). Neue Nummer: erst alle Dateien holen,
+   dann ersetzen; klappt das nicht, bleibt der bisherige Eintrag. Eine Lieferung ändert damit weder index.html noch sw.js. */
+const INHALT='ak-inhalt';
+function lsList(k){ try{ const l=JSON.parse(localStorage.getItem(k)||'null'); return Array.isArray(l)&&l.length?l:null; }catch(e){ return null; } }
+async function inhaltSync(it){ const files=it.files||[]; if(!window.caches||!it.base) return;
+  const abs=p=>new URL(p,location.href).href, c=await caches.open(INHALT), marke=abs(it.base+'_stand'), m=await c.match(marke), alt=m?await m.text():null, v=String(it.v||'');
+  const fehlt=[]; for(const f of files) if(alt!==v||!(await c.match(abs(it.base+f)))) fehlt.push(f);
+  if(alt===v&&!fehlt.length) return;
+  const neu=await Promise.all(fehlt.map(async f=>{ const r=await fetch(it.base+f+'?neu='+encodeURIComponent(v),{cache:'reload'}); if(!r.ok) throw new Error(f); return [f,r]; }));
+  if(alt!==v) for(const k of await c.keys()) if(k.url.startsWith(abs(it.base))) await c.delete(k);
+  for(const [f,r] of neu) await c.put(abs(it.base+f),r);
+  await c.put(marke,new Response(v)); }
+async function inhaltListe(url,feld,key,def){ const r=await fetch(url,{cache:'no-store'}); if(!r.ok) return null; const j=await r.json();
+  const L=(j&&Array.isArray(j[feld])?j[feld]:[]).filter(t=>t&&t.key&&t.name); if(!L.length) return null;
+  const alt=lsList(key)||def, out=[];
+  for(const it of L){ try{ await inhaltSync(it); out.push(it); }catch(e){ const a=alt.find(x=>x.key===it.key); if(a) out.push(a); } }
+  try{ localStorage.setItem(key,JSON.stringify(out)); }catch(e){} return out; }
+inhaltListe('themes/themes.json?v='+window.AKV,'themes','ak-themes2',window.AK_THEMES_DEF).then(L=>{ if(!L||!L.length) return; const was=JSON.stringify(THEMES); THEMES=L;
   if(JSON.stringify(L)!==was){ thPrev=null; themeApply(); try{ themeShow(); }catch(e){} } }).catch(()=>{});
+let MODELLE=lsList('ak-modelle')||window.AK_MODELLE_DEF;
+function modell(k){ return MODELLE.find(m=>m.key===k)||window.AK_MODELLE_DEF.find(m=>m.key===k); }
+function hausLink(){ const h=modell('haus'); $('arLink').setAttribute('href',h.ar+'?v='+encodeURIComponent(h.v||'')); }
+/* Schneemann laden (Bauplan, dann Darstellung); eine neue Fassung wirkt beim nächsten Öffnen */
+(function(){ const sm=modell('schneemann'); sm.scripts.reduce((p,src)=>p.then(()=>loadScript([src+'?v='+encodeURIComponent(sm.v||'')])),Promise.resolve())
+  .then(()=>{ if(window.SM3D&&sm.ton) SM3D.configure({tonBase:sm.ton}); }).catch(()=>{}); })();
+hausLink();
+inhaltListe('modelle/modelle.json?v='+window.AKV,'modelle','ak-modelle',window.AK_MODELLE_DEF).then(L=>{ if(L&&L.length){ MODELLE=L; hausLink(); } }).catch(()=>{});
 eveShow();
 // 3.3 Ganzes Haus in AR (Apple Quick Look): Schalter in der Werkstatt, Karte in der Galerie
 function arOn(){ try{ return localStorage.getItem('ak-ar')==='1'; }catch(e){ return false; } }

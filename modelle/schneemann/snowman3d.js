@@ -1,5 +1,5 @@
 /* ==========================================================================
- * Adventskiste 3D-Schneemann (lib/snowman3d.js)
+ * Adventskiste 3D-Schneemann (modelle/schneemann/snowman3d.js)
  * Eigenstaendiges WebGL2 / three.js Modul fuer window.SM3D
  * Lizenz Code: Projekt-Lizenz | three.js: MIT | LDraw Teile-Specs: CC BY 4.0
  * Keine externen Server/CDNs zur Laufzeit (100% offline-faehig).
@@ -82,11 +82,11 @@
   /* Eingebettetes, verifiziertes 348-Steine-Modell (exakt identisch zu schneemann.ldr)
    * Format: [part, color, x, y, z, [m0..m8], groupId, step]
    * Gruppen: 0=base, 1=tree, 2=belly, 3=torso, 4=neck_yaw, 5=head, 6=mouth, 7=hat, 8=arm_L, 9=arm_R */
-  /* Bauplan kommt aus lib/schneemann_modell.js (window.SM3D_MODELL), damit das Modell ohne Codeaenderung getauscht werden kann */
+  /* Bauplan kommt aus modelle/schneemann/schneemann_modell.js (window.SM3D_MODELL), damit das Modell ohne Codeaenderung getauscht werden kann */
   const MODELL = global.SM3D_MODELL || {};
   const MODEL_DATA = MODELL.teile || [];
 
-  /* Fallback-Texte falls assets/ton/ton.json nicht erreichbar */
+  /* Fallback-Texte falls modelle/schneemann/ton/ton.json nicht erreichbar */
   const DEFAULT_TON = {
     full: [
       { datei: 'voll_1.m4a', text: 'Heute ist was drin! Schau in die Kiste!' },
@@ -156,7 +156,7 @@
 
   /* Konfigurierbare Optionen */
   const cfg = {
-    tonBase: 'assets/ton/',
+    tonBase: 'modelle/schneemann/ton/',
     threeUrl: 'lib/three.module.min.js',
     lidAnchorTex: [450, 560], /* Mitte oberhalb des QR-Aufklebers in 900x1210 TEX */
     mountEl: null,

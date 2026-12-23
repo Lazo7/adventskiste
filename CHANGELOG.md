@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.16 | Themes und 3D-Modelle mit eigener Nummer, ohne App-Update lieferbar; Reiter unter „Versionen“ | – |
 | [3.15](https://github.com/Lazo7/adventskiste/tree/12364d4d8470e03fca3fc9dd2e215c691524eeda) | Theme-Schnittstelle: Farb-Rollen, themes.json, Hell/Dunkel | [`12364d4`](https://github.com/Lazo7/adventskiste/commit/12364d4d8470e03fca3fc9dd2e215c691524eeda) |
 | [3.14.1](https://github.com/Lazo7/adventskiste/tree/3d4063f1742cde221172701754102ab7a19130b8) | Einfügen aus der Zwischenablage, Safari-Festhalten, Verschieben-Karte | [`3d4063f`](https://github.com/Lazo7/adventskiste/commit/3d4063f1742cde221172701754102ab7a19130b8) |
 | [3.14](https://github.com/Lazo7/adventskiste/tree/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) | Request-Modus: mehrere Bilder, Werkzeuge, Farben, Layout iPad | [`1d3ac2e`](https://github.com/Lazo7/adventskiste/commit/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) |
@@ -66,6 +67,15 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-23 (abends)
+
+### Version 3.16 – Themes und 3D-Modelle getrennt vom Code, Reiter unter „Versionen“
+
+Anlass: Lazos Entscheidung vom 23.12., 19:40: Theme- und Modell-Lieferungen sind vom Code unabhängig, ändern die App-Version nicht und haben eigene Nummern. Mockup „Adventskiste – Nummern für Themes und Modelle 3.16 (Entwurf)“, Tafel A2, Freigabe 19:50.
+
+- „Versionen“: Umschalter Verlauf · Themes · Modelle; in den beiden neuen Reitern Name vorne, Nummer rechts.
+- Listen `themes/themes.json` und `modelle/modelle.json` mit Nummer und Dateien je Eintrag. Die App holt neue Fassungen selbst und speichert sie offline in einem eigenen Speicher (`ak-inhalt`); fehlt eine Datei, bleibt die bisherige Fassung.
+- Umgezogen: Schneemann samt Tonspuren nach `modelle/schneemann/`, Haus nach `modelle/haus/`, `bp-theme.js` in den Theme-Ordner.
+- Anleitungen: `themes/LIESMICH.md`, `modelle/LIESMICH.md`.
 
 ### Version 3.15 – Theme-Schnittstelle: Farb-Rollen, themes.json, Hell/Dunkel
 <sub>Commit [`12364d4`](https://github.com/Lazo7/adventskiste/commit/12364d4d8470e03fca3fc9dd2e215c691524eeda)</sub>

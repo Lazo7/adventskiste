@@ -68,9 +68,15 @@ Nach den Rollen folgen eigene Regeln, immer mit `html[data-theme="<id>"]` davor,
 
 Grundsätze: Design-Richtlinien der App gelten (Rollen, Knopfstaffel, 80-%-Regel, Kontrast). Keine Bilder, Figuren oder Zitate aus Filmen; Motive selbst zeichnen. „Bewegung reduzieren“ beachten.
 
-## 4 Offline
+## 4 Liefern und offline (seit App 3.16)
 
-Neue Dateien in `sw.js` in `SHELL` eintragen und den Cache-Namen erhöhen. Dateien mit `?v=` in der Adresse holt die App aus dem Netz und nimmt offline die gespeicherte Kopie.
+Eine Theme-Lieferung ändert weder `index.html` noch `sw.js` und bekommt keine App-Version. Sie besteht aus dem Ordner und dem Eintrag in `themes.json`:
+
+- `base`: Ordner des Themes, z. B. `"themes/noir/"`.
+- `files`: **alle** Dateien im Ordner, die das Theme braucht (CSS, Skripte, Schriften, Bilder), relativ zu `base`. Die App holt sie und hält sie offline bereit.
+- `v`: eigene Nummer. **Bei jeder Änderung an einer Datei erhöhen**, sonst behalten die Geräte die alte Fassung. Neue Themes beginnen mit 1.0.
+
+Fehlt eine Datei beim Holen, bleibt auf dem Gerät die bisherige Fassung (ein neues Theme erscheint dann noch nicht). Gemeinsame Bibliotheken liegen in `lib/`; eine neue Bibliothek gehört in den Theme-Ordner.
 
 ## 5 Vorhandene Themes
 

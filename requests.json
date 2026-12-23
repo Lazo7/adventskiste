@@ -144,8 +144,8 @@
    "c": "2026-12-07T20:13:23.000Z",
    "s": "geplant",
    "v": "3.15",
-   "n": "Vorgemerkt am 07.12. für eines der nächsten Releases. Zwischenlösung in 3.6: Fotoliste je Gerät und „Bauen abgeschlossen“ im Abgleich über settings.json. Ergänzt am 08.12.: Automatischer Fotoaustausch direkt von Gerät zu Gerät (WebRTC, beide Geräte gleichzeitig offen, kurzer Vermittler zum Finden, z. B. über das GitHub-Repo; die Fotos selbst laufen nicht darüber). Die einfache Variante (Sicherung per AirDrop über das Teilen-Menü) kommt vorher mit dem Plan „führendes Foto-Gerät“ (3.7). 08.12.: In 3.7 umgesetzt: führendes Foto-Gerät, Gerätenamen, Fotoliste mit Hersteller, Bildaustausch über Sicherung per AirDrop. Offen bleiben die gemeinsame Sitzung und der automatische Austausch (WebRTC). 19.12.: Konzept „Sitzung und Sync“ mit Lazo entschieden: Fotos in privatem Repo adventskiste-fotos (nur Fotos des führenden Geräts; Zweitgeräte bieten ihre Fotos automatisch an, das führende Gerät übernimmt oder lehnt in der Galerie ab), Beitritt per QR, Zeile „zuletzt auf …“ auf der Heute-Karte, Abgleich-Takt wie bisher. Geplant: 3.11 Foto-Ablage und Beitritt, 3.12 Angebote und Zeile. WebRTC, „Auch offen“ und Live-Mitfolgen verworfen. Teil 1 umgesetzt in 3.12 (21.12.): Foto-Ablage im privaten Repo, Hochladen und Holen, Erst-Upload, Beitritt per QR. Offen für 3.14: Fotos von Zweitgeräten anbieten und übernehmen, Zeile „zuletzt auf …“. 22.12.: Teil 2 rückt auf 3.15 (3.14 = Request-Modus erweitert).",
-   "sm": "2026-12-22T19:36:13.000Z"
+   "n": "Vorgemerkt am 07.12. für eines der nächsten Releases. Zwischenlösung in 3.6: Fotoliste je Gerät und „Bauen abgeschlossen“ im Abgleich über settings.json. Ergänzt am 08.12.: Automatischer Fotoaustausch direkt von Gerät zu Gerät (WebRTC, beide Geräte gleichzeitig offen, kurzer Vermittler zum Finden, z. B. über das GitHub-Repo; die Fotos selbst laufen nicht darüber). Die einfache Variante (Sicherung per AirDrop über das Teilen-Menü) kommt vorher mit dem Plan „führendes Foto-Gerät“ (3.7). 08.12.: In 3.7 umgesetzt: führendes Foto-Gerät, Gerätenamen, Fotoliste mit Hersteller, Bildaustausch über Sicherung per AirDrop. Offen bleiben die gemeinsame Sitzung und der automatische Austausch (WebRTC). 19.12.: Konzept „Sitzung und Sync“ mit Lazo entschieden: Fotos in privatem Repo adventskiste-fotos (nur Fotos des führenden Geräts; Zweitgeräte bieten ihre Fotos automatisch an, das führende Gerät übernimmt oder lehnt in der Galerie ab), Beitritt per QR, Zeile „zuletzt auf …“ auf der Heute-Karte, Abgleich-Takt wie bisher. Geplant: 3.11 Foto-Ablage und Beitritt, 3.12 Angebote und Zeile. WebRTC, „Auch offen“ und Live-Mitfolgen verworfen. Teil 1 umgesetzt in 3.12 (21.12.): Foto-Ablage im privaten Repo, Hochladen und Holen, Erst-Upload, Beitritt per QR. Offen für 3.14: Fotos von Zweitgeräten anbieten und übernehmen, Zeile „zuletzt auf …“. 22.12.: Teil 2 rückt auf 3.15 (3.14 = Request-Modus erweitert). Teil 2 rückt auf 3.17 (23.12.).",
+   "sm": "2026-12-23T18:57:13.000Z"
   },
   {
    "id": "mxkdsxjkar3d",
@@ -456,6 +456,15 @@
    "v": "3.15",
    "n": "Lazo 23.12., 04:46 und 19:11. 3.15: themes/themes.json, Farb-Rollen --c-…, Anleitung themes/LIESMICH.md.",
    "sm": "2026-12-23T18:33:18.000Z"
+  },
+  {
+   "id": "mxzwinhalt316",
+   "t": "Themes und 3D-Modelle getrennt vom Code liefern, mit eigener Nummer; Nummern unter „Versionen“ mit Reitern Verlauf, Themes, Modelle.",
+   "c": "2026-12-23T18:57:13.000Z",
+   "s": "umgesetzt",
+   "v": "3.16",
+   "n": "Lazo 23.12., 19:40–19:50.",
+   "sm": "2026-12-23T18:57:13.000Z"
   }
  ]
 }

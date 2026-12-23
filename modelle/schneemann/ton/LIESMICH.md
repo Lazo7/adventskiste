@@ -1,4 +1,4 @@
-# Tonspuren des 3D-Schneemanns (`assets/ton/`)
+# Tonspuren des 3D-Schneemanns (`modelle/schneemann/ton/`)
 
 Seit Version 3.8. Die App liest `ton.json`. Jeder Satz ist eine eigene Datei, und der Text in `ton.json` erscheint in der Sprechblase.
 
