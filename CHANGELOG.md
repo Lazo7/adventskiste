@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.14.1 | Einfügen aus der Zwischenablage, Safari-Festhalten, Verschieben-Karte | (folgt) |
 | [3.14](https://github.com/Lazo7/adventskiste/tree/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) | Request-Modus: mehrere Bilder, Werkzeuge, Farben, Layout iPad | [`1d3ac2e`](https://github.com/Lazo7/adventskiste/commit/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) |
 | [3.13](https://github.com/Lazo7/adventskiste/tree/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) | Request-Modus | [`89ca93d`](https://github.com/Lazo7/adventskiste/commit/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) |
 | [3.12](https://github.com/Lazo7/adventskiste/tree/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) | Fotos auf allen Geräten (Foto-Ablage, QR-Beitritt) | [`ac14fb4`](https://github.com/Lazo7/adventskiste/commit/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) |
@@ -62,6 +63,22 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-23
+
+### Version 3.14.1 – Einfügen aus der Zwischenablage, Safari-Festhalten, Verschieben-Karte
+<sub>Commit (folgt)</sub>
+
+Anlass: Meldungen aus dem Request-Modus vom 22.12., 21:07 und 23.12., 02:46 (Requests `mxz5f4i31euc`, `mxzha657d7yb`, `mxzha657etdob`, `mxzha6573fu4c`) und Lazos Vorschlag vom 23.12., 02:57, Screenshots über die Zwischenablage einzufügen. Freigabe 23.12., 02:58.
+
+- **Einfügen:** Ein leerer Bildplatz bietet zuerst „Einfügen“ (dann „Folgeansicht“, „Bild“). Die App holt ein Bild aus der Zwischenablage, etwa einen iOS-Screenshot nach „Fertig“ → „Kopieren und löschen“ – nichts landet im Fotoalbum. Safari fragt dabei jedes Mal mit der Blase „Einfügen“. Auch lange ins Textfeld drücken → „Einfügen“ legt ein Bild in den nächsten freien Platz.
+- **Festhalten in Safari:** Befund aus der Meldung vom 23.12.: Safari sperrt das Auslesen der festgehaltenen Ansicht (`SecurityError`), 3.14 schickte die Meldung ohne dieses Bild. Neu: Gleich nach dem Festhalten prüft die App, ob das Bild lesbar ist; sonst hält sie die Ansicht vereinfacht noch einmal fest (Stufe 1 ohne Hintergrundbilder und gezeichnete Theme-Formen, Stufe 2 auch ohne Bilder und Symbole) und sagt das im Blatt, mit dem Weg über „Einfügen“. Die Meldung schreibt mit, welche Stufe geklappt hat (`festhalten`, `vereinfacht`).
+- **Hinweis nach dem Senden:** nennt fehlende Bilder („Bild 1 fehlt – Safari hat es gesperrt. Text und übrige Bilder sind angekommen.“).
+- **Battleplan:** Rahmen des gewählten Bildplatzes gelb mit Bleistiftkontur statt braun.
+- **Nächsten Tag vorbereiten:** „Auf morgen verschieben“ nur für Tage, die noch nicht gebaut sind (`lateOpenToday()`); fehlt nur das Foto, erinnert die App nach dem nächsten Scan daran (seit 3.5).
+- **Theme nach Updates:** Befund aus der Meldung vom 22.12.: Beim ersten Start nach dem Update kam die neue Seite mit der alten Theme-Datei aus dem Offline-Speicher (Blatt dunkelblau, Knöpfe braun). Neu: `theme.css` und `bp-theme.js` mit Version in der Adresse (`?v=3.14.1`, `window.AKV`), `sw.js` holt solche Dateien aus dem Netz und nimmt offline die Kopie aus dem Cache.
+- Melde-Blatt auf dem iPhone: Mit Hinweis wird das Bild etwas kleiner, reicht der Platz nicht, scrollt das Blatt (vorher lag die Kontextzeile unter den Knöpfen).
+- **Getestet** lokal in Chrome (iPhone hoch, iPad quer), beide Themes: Einfügen aus der Zwischenablage (Bild, nur Text), Sperre nachgestellt (Stufe 0 gesperrt → Stufe 1, alle Stufen gesperrt → Hinweis), Senden mit Stufe und fehlendem Bild, Verschieben-Regel (gebaut/nicht gebaut), Theme-Adresse; 3.14-Tests und Scan erneut; keine Skriptfehler. Offline-Cache v45. **Nicht prüfbar:** Safari auf echtem Gerät (welche Stufe dort klappt, die Blase „Einfügen“).
 
 ## 2026-12-22
 

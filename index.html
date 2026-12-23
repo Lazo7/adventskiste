@@ -494,7 +494,7 @@ button.wide{width:100%}
 #reqSheet{position:fixed;inset:0;z-index:9500}#reqSheet[hidden]{display:none}.rqDim{position:absolute;inset:0;background:#000a}#rqSafe{position:absolute;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .rqPanel{position:absolute;left:0;right:0;bottom:0;top:calc(18px + env(safe-area-inset-top));display:flex;justify-content:center;pointer-events:none}
 .rqPanelIn{pointer-events:auto;position:relative;width:100%;height:100%;overflow:auto;border-radius:30px 30px 0 0;background:linear-gradient(#13284a,#1C3F6B);color:#fff;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:left;
-  display:grid;grid-template-columns:auto 148px;grid-template-rows:auto auto auto minmax(110px,1fr) auto;grid-template-areas:"head head" "slots slots" "prev block" "txt txt" "btns btns";column-gap:12px;row-gap:12px;justify-content:space-between;align-content:start}
+  display:grid;grid-template-columns:auto 148px;grid-template-rows:auto auto auto minmax(auto,1fr) auto;grid-template-areas:"head head" "slots slots" "prev block" "txt txt" "btns btns";column-gap:12px;row-gap:12px;justify-content:space-between;align-content:start}
 .rqHead{grid-area:head;display:flex;align-items:center;gap:8px}.rqHead b{font-size:22px;font-weight:800}.rqX{margin-left:auto;width:44px;height:44px;border:0;border-radius:22px;background:#ffffff21;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}.rqX svg{width:20px;height:20px}
 .rqSlots{grid-area:slots;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .rqSlot{position:relative;height:56px;min-height:56px;padding:0;margin:0;border:1px solid #ffffff55;border-radius:12px;overflow:hidden;background:#000;color:#fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
@@ -512,7 +512,7 @@ button.wide{width:100%}
 .rqStk button{border:0;border-radius:19px;background:none;min-height:0;height:38px;padding:0;margin:0;display:flex;align-items:center;justify-content:center}.rqStk button span{width:22px;height:3px;border-radius:2px;background:#fff}.rqStk button[data-rqw="1"] span{height:7px;border-radius:4px}
 .rqStk button[aria-pressed="true"]{background:var(--gold)}.rqStk button[aria-pressed="true"] span{background:#0B1C36}
 .rqSegV{display:grid;grid-template-rows:44px 44px;padding:4px;border-radius:26px;background:#ffffff1a}.rqSegV button{height:44px;min-height:44px;border:0;border-radius:22px;background:none;color:#fff;font:600 15px Montserrat,sans-serif;margin:0;padding:0}.rqSegV button[aria-pressed="true"]{background:var(--gold);color:#0B1C36;font-weight:700}
-.rqTxtCol{grid-area:txt;display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.rqTxtCol{grid-area:txt;display:flex;flex-direction:column;gap:8px;min-width:0}
 #rqText{flex:1;min-height:96px;width:100%;box-sizing:border-box;border-radius:16px;border:1px solid #ffffff55;background:#ffffff12;color:#fff;padding:10px 14px;font:16px/1.45 Montserrat,sans-serif;resize:none;margin:0}
 .rqCtx,.rqMsgL{max-width:none}.rqMsgL:empty{display:none}.rqBtns{grid-area:btns;margin:0}
 .rqNote{padding:10px 14px;border-radius:18px;background:#F6C3431f;border:1px solid #F6C34366;font-size:14px;line-height:1.45}
@@ -632,10 +632,11 @@ button.rb:disabled{opacity:.35}
 @media (orientation:landscape) and (max-height:520px){#start{justify-content:flex-start;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}#start .startFoot{position:static;margin-top:4px;width:min(100%,460px);flex:none}}
 .bpOnly{display:none!important} /* 3.11: nur im Battleplan-Theme sichtbar (themes/battleplan/theme.css) */
 </style>
+<script>window.AKV='3.14.1'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
 <script>/* 3.11 Theme früh setzen (ohne Aufblitzen): Battleplan gewählt oder automatisch an Tag 19; Feinabgleich später in themeApply() */
 (function(){ try{ var s=localStorage.getItem('ak-theme')||'', c={}; try{ c=JSON.parse(localStorage.getItem('ak-refill')||'{}')||{}; }catch(e){}
   var t=/^\d\d:\d\d$/.test(c.time||'')?c.time.split(':'):['0','0'], n=new Date(), cut=new Date(n); cut.setHours(+t[0],+t[1],0,0); if(n<cut) n.setDate(n.getDate()-1);
-  if(s==='bp'||(s!=='std'&&n.getMonth()===11&&n.getDate()===19)){ document.documentElement.setAttribute('data-theme','battleplan'); document.write('<link rel="stylesheet" href="themes/battleplan/theme.css" id="bpCss">'); }
+  if(s==='bp'||(s!=='std'&&n.getMonth()===11&&n.getDate()===19)){ document.documentElement.setAttribute('data-theme','battleplan'); document.write('<link rel="stylesheet" href="themes/battleplan/theme.css?v='+window.AKV+'" id="bpCss">'); }
 }catch(e){} })();</script>
 </head>
 <body>
@@ -1191,7 +1192,7 @@ function dueDays(){ const T=chosenDay(); if(sel.value!=='auto') return T?[T]:[];
 function workDay(){ const q=dueDays(); return q.find(x=>!plComplete(x))||q[q.length-1]||null; }
 function builtDay(d){ let b=null; try{ b=localStorage.getItem('ak-built'); }catch(e){} return !!d&&(d===chosenDay()?b===dayKey():b===`x|${d}`); }
 function postponedTonight(){ const o=lateMap(), k=tomorrowIso(); return lateKeys(o).filter(x=>o[x].due===k); }
-function lateOpenToday(){ return dueDays().filter(x=>!plComplete(x)); }
+function lateOpenToday(){ return dueDays().filter(x=>!plComplete(x)&&!builtDay(x)); } /* 3.14.1: gebaut, nur Foto fehlt → nicht verschieben; die App erinnert nach dem nächsten Scan ans Foto */
 function postponeOpen(){ const o=lateMap(), k=tomorrowIso(); lateOpenToday().forEach(x=>{ o[x]={due:k,prev:(o[x]&&o[x].due!==k&&o[x].due)||null}; }); lateSet(o); }
 function undoPostpone(){ const o=lateMap(), k=tomorrowIso(); Object.keys(o).forEach(x=>{ if(o[x]&&o[x].due===k){ if(o[x].prev) o[x]={due:o[x].prev,prev:null}; else delete o[x]; } }); lateSet(o); }
 function lateClean(){ const o=lateMap(), k=todayIso(); let ch=false; Object.keys(o).forEach(x=>{ if(o[x]&&o[x].due>k&&plComplete(+x)){ delete o[x]; ch=true; } }); if(ch) lateSet(o); } /* doch noch fertig geworden */
@@ -1389,6 +1390,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.14.1','23.12.2026',['Melde-Blatt: „+“ → „Einfügen“ holt einen iOS-Screenshot aus der Zwischenablage (Screenshot → „Kopieren und löschen“), auch lange ins Textfeld drücken → „Einfügen“','Sperrt Safari die festgehaltene Ansicht, hält die App sie vereinfacht fest und sagt es; der Hinweis nach dem Senden nennt fehlende Bilder','Battleplan: Rahmen des gewählten Bildplatzes gelb','Nächsten Tag vorbereiten: „Auf morgen verschieben“ nur für Tage, die noch nicht gebaut sind','Theme-Dateien passen nach einem Update immer zur neuen Version']],
  ['3.14','22.12.2026',['Request-Modus: bis zu 5 Bilder je Meldung – Folgeansicht festhalten oder Bild aus den Fotos','Werkzeuge: Stift, Rechteck, Pfeil, Nummer, Schwärzen, Radierer, Zurück, Leeren; 4 Farben, fein und dick; Vollbild zum Markieren','Die erste Markierung einer Farbe schreibt „Bild 1 · Rot:“ in den Text','Melde-Blatt passt sich an iPhone, iPad quer und hoch an','Einstellungen hinter dem Zahnrad oben auf der Requests-Seite','Senden zeigt Fehler und schickt notfalls ohne Bild']],
  ['3.13','21.12.2026',['Request-Modus (Requests → Request-Modus): Bildschirm festhalten, Stelle mit dem Finger einkreisen, kurz schreiben, senden – per Knopf am Rand, zweimal Schütteln oder zwei Finger lange drücken','Meldungen liegen nur im privaten Repo „adventskiste-requests“, bis Claude sie abholt; nach 14 Tagen löscht die App sie','Ohne Netz bleibt eine Meldung auf dem Gerät und geht später raus']],
  ['3.12','21.12.2026',['Fotos auf allen Geräten: Das führende Gerät legt seine Tagesfotos in eine private Foto-Ablage auf GitHub, die anderen Geräte holen sie von selbst – kein Import mehr','Wichtelwerkstatt → Geräte und Fotos: neue Gruppe „Foto-Ablage“ mit Stand und dem Knopf für das einmalige Hochladen der bisherigen Tage','Neues Gerät per QR-Code: „Gerät hinzufügen“ zeigt 2 Minuten lang einen Code, das neue Gerät scannt ihn unter „Sync mit GitHub“ und ist eingerichtet','Fotografiert das führende Gerät einen Tag neu, bekommen die anderen das neue Foto; ihr altes bleibt als Vorversion. Eigene Fotos eines Geräts bleiben als Zweitfoto erhalten']],
@@ -2794,7 +2796,7 @@ $('qjCancel').onclick=()=>{ qjStop(); goSub('ghsync'); renderSync(); };
 const RM_REPO='https://api.github.com/repos/Lazo7/adventskiste-requests', RM_API=RM_REPO+'/contents/', RM_DAYS=14;
 const rqCfg=()=>Object.assign({on:false,fab:true,shake:false,press:true},lsJ.get('ak-reqmode')||{});
 function rqSetCfg(c){ try{ localStorage.setItem('ak-reqmode',JSON.stringify(c)); }catch(e){} setSyncSoon(); rqApply(); }
-const RM={busy:false,wait:null,oldest:0,err:null,imgs:[],ci:0,hist:[],lines:new Map(),cur:null,tool:'pen',col:0,thick:1,kind:'fehler',ctx:null,open:false,follow:false,note:'',capErr:'',pw:0,ph:0};
+const RM={capLvl:0,capDiag:'',capBlocked:false,busy:false,wait:null,oldest:0,err:null,imgs:[],ci:0,hist:[],lines:new Map(),cur:null,tool:'pen',col:0,thick:1,kind:'fehler',ctx:null,open:false,follow:false,note:'',capErr:'',pw:0,ph:0};
 function rqView(){ if($('viewer')&&!$('viewer').hidden&&getComputedStyle($('viewer')).display!=='none') return 'Anleitung';
   if(document.body.classList.contains('photo')) return 'Foto vom Tag'; if(mode==='cam'||$('hud').style.display==='block') return 'Kiste scannen';
   if($('gBig')&&$('gBig').style.display!=='none') return 'Galerie (Großansicht)';
@@ -2829,37 +2831,52 @@ document.addEventListener('pointerup',()=>{ const c=rqCfg(); if(c.on&&c.shake&&!
 // --- Festhalten (3.14: bis zu 5 Bilder je Meldung, Werkzeuge, Farben, Stärke, Vollbild) ---
 const RQ_COL=[['Rot','#FF3B4E'],['Orange','#FF9F1C'],['Cyan','#29C7F2'],['Lila','#B46CFF']], RQ_MAX=5;
 const rqCirc=n=>n>=1&&n<=20?String.fromCharCode(0x2460+n-1):'('+n+')';
-async function rqCapture(){ try{ await loadScript([LIB_DIR+'html2canvas.min.js','https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js']); }catch(e){ RM.capErr='html2canvas: '+(e&&e.message||e); return null; }
-  const k=Math.min(2,window.devicePixelRatio||1);
-  try{ const c=await html2canvas(document.body,{backgroundColor:getComputedStyle(document.body).backgroundColor||'#0B1C36',scale:k,useCORS:true,logging:false,width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,x:0,y:0,
-      ignoreElements:el=>el.id==='reqFab'||el.id==='reqSheet'||el.id==='rqToast'||el.id==='rqFull'}); return c; }catch(e){ RM.capErr='Festhalten: '+(e&&e.message||e); return null; } }
+/* 3.14.1: Safari sperrt das Auslesen mancher festgehaltener Ansichten (SecurityError). Deshalb gleich prüfen und notfalls vereinfacht festhalten:
+   Stufe 0 voll · Stufe 1 ohne Hintergrundbilder, Masken und SVG-Bilder (gezeichnete Theme-Formen) · Stufe 2 zusätzlich ohne Bilder, Symbole und Zeichenflächen. */
+const RQ_SIMPLE=['','*,*::before,*::after{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important;filter:none!important}img[src$=".svg"],img[src*=".svg?"],img[src^="data:image/svg"]{visibility:hidden!important}',
+  'svg,img,canvas,video,picture{visibility:hidden!important}'];
+function rqReadable(c){ try{ c.getContext('2d').getImageData(0,0,1,1); return true; }catch(e){ return false; } }
+async function rqCapture(){ RM.capErr=''; RM.capLvl=0;
+  try{ await loadScript([LIB_DIR+'html2canvas.min.js','https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js']); }catch(e){ RM.capErr='html2canvas: '+(e&&e.message||e); return null; }
+  const k=Math.min(2,window.devicePixelRatio||1), diag=[];
+  for(let lvl=0;lvl<RQ_SIMPLE.length;lvl++){
+    try{ const css=RQ_SIMPLE.slice(1,lvl+1).join('');
+      const c=await html2canvas(document.body,{backgroundColor:getComputedStyle(document.body).backgroundColor||'#0B1C36',scale:k,useCORS:true,logging:false,width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,x:0,y:0,
+        ignoreElements:el=>el.id==='reqFab'||el.id==='reqSheet'||el.id==='rqToast'||el.id==='rqFull',
+        onclone:css?(d=>{ const st=d.createElement('style'); st.textContent=css; d.head.appendChild(st); }):undefined});
+      if(rqReadable(c)){ diag.push(`Stufe ${lvl} ok`); RM.capLvl=lvl; RM.capDiag=diag.join(' · '); return c; }
+      diag.push(`Stufe ${lvl} gesperrt`); }
+    catch(e){ diag.push(`Stufe ${lvl}: ${e&&e.message||e}`); } }
+  RM.capDiag=diag.join(' · '); RM.capErr='Festhalten: '+RM.capDiag; RM.capBlocked=true; return null; }
+const RQ_PASTE_HELP='Screenshot machen, Vorschau antippen, „Fertig“ → „Kopieren und löschen“, dann hier „+“ → „Einfügen“.';
+function rqCapNote(lvl){ return lvl===1?'Vereinfacht festgehalten: Safari sperrt die gezeichneten Formen, sie fehlen im Bild. Für ein vollständiges Bild: '+RQ_PASTE_HELP:lvl===2?'Stark vereinfacht festgehalten: Safari sperrt Bilder und Symbole, sie fehlen. Für ein vollständiges Bild: '+RQ_PASTE_HELP:''; }
 function rqCtxNow(){ return {v:VERSIONS[0][0],dev:myDev().name,devId:myDev().id,view:rqView(),day:chosenDay(),theme:(()=>{ try{ return bpOn()?'Battleplan':'Standard'; }catch(e){ return ''; } })(),ts:Date.now(),w:innerWidth,h:innerHeight,ua:navigator.userAgent}; }
 function rqCtxLine(){ const c=RM.ctx, d=new Date(c.ts); return `${c.v} · ${c.dev} · ${c.view} · Tag ${c.day} · ${c.theme} · ${pad(d.getDate())}.${pad(d.getMonth()+1)}. ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
 async function rqStart(){
   if(RM.follow){ RM.follow=false; rqToastHide(); const noPic=rqNoPicture(), view=rqView(), s=await rqCapture();
-    if(s){ RM.imgs.push({src:s,w:s.width,h:s.height,kind:'ansicht',view,noPic,marks:[]}); RM.ci=RM.imgs.length-1; } else rqNote('Die Folgeansicht ließ sich nicht festhalten.'+(RM.capErr?' ('+RM.capErr+')':''));
+    if(s){ RM.imgs.push({src:s,w:s.width,h:s.height,kind:'ansicht',view,noPic,marks:[],lvl:RM.capLvl,diag:RM.capDiag}); RM.ci=RM.imgs.length-1; rqNote(rqCapNote(RM.capLvl)); } else rqNote('Safari lässt diese Ansicht nicht festhalten. '+RQ_PASTE_HELP);
     rqShow(); return; }
   if(RM.open) return; RM.open=true; $('reqFab').hidden=true; RM.capErr='';
   RM.ctx=rqCtxNow(); const noPic=rqNoPicture(), s=await rqCapture();
-  RM.imgs=s?[{src:s,w:s.width,h:s.height,kind:'ansicht',view:RM.ctx.view,noPic,marks:[]}]:[]; RM.ci=0; RM.hist=[]; RM.lines=new Map(); RM.kind='fehler'; RM.cur=null;
+  RM.imgs=s?[{src:s,w:s.width,h:s.height,kind:'ansicht',view:RM.ctx.view,noPic,marks:[],lvl:RM.capLvl,diag:RM.capDiag}]:[]; RM.ci=0; RM.hist=[]; RM.lines=new Map(); RM.kind='fehler'; RM.cur=null;
   $('rqText').value=''; rqKind('fehler'); rqNote(''); $('rqMsg').textContent=''; $('rqSend').disabled=false; $('rqCtx').textContent=rqCtxLine();
-  if(!s) rqNote('Der Bildschirm ließ sich nicht festhalten. Über „+“ → „Bild“ einen Screenshot aus den Fotos hinzufügen.'+(RM.capErr?' ('+RM.capErr+')':''));
+  if(!s) rqNote('Safari lässt diese Ansicht nicht festhalten. '+RQ_PASTE_HELP); else rqNote(rqCapNote(RM.capLvl));
   rqShow(); setTimeout(()=>{ try{ if(innerWidth>=700) $('rqText').focus({preventScroll:true}); }catch(e){} },350); }
 function rqShow(){ $('reqSheet').hidden=false; $('reqFab').hidden=true; $('reqFab').classList.remove('follow'); rqMenu(null); rqLayout(); rqTools(); rqSlots(); rqDraw(); rqCamNote(); }
 function rqNote(t){ RM.note=t; rqCamNote(); }
-function rqCamNote(){ const im=RM.imgs[RM.ci]; let t=RM.note||''; if(!t&&im&&im.noPic&&im.kind==='ansicht') t='Kamerabild und 3D-Schneemann fehlen im festgehaltenen Bild. Bei Bedarf über „+“ → „Bild“ einen Screenshot hinzufügen.'; $('rqCamNote').textContent=t; $('rqCamNote').hidden=!t; }
+function rqCamNote(){ const im=RM.imgs[RM.ci]; let t=RM.note||(im&&im.lvl?rqCapNote(im.lvl):''); if(!t&&im&&im.noPic&&im.kind==='ansicht') t='Kamerabild und 3D-Schneemann fehlen im festgehaltenen Bild. Bei Bedarf über „+“ → „Bild“ einen Screenshot hinzufügen.'; $('rqCamNote').textContent=t; $('rqCamNote').hidden=!t; }
 function rqClose(){ $('reqSheet').hidden=true; $('rqFull').hidden=true; RM.open=false; RM.follow=false; RM.imgs=[]; RM.hist=[]; rqToastHide(); $('reqFab').classList.remove('follow'); rqApply(); }
 function rqKind(k){ RM.kind=k; $('rqKindF').setAttribute('aria-pressed',k==='fehler'?'true':'false'); $('rqKindI').setAttribute('aria-pressed',k==='idee'?'true':'false'); }
 $('rqKindF').onclick=()=>rqKind('fehler'); $('rqKindI').onclick=()=>rqKind('idee');
 // Aufteilung: iPhone hoch · Tablet hoch · quer (Tablet und Handy quer)
 function rqSafe(){ const p=$('rqSafe'); if(!p) return [0,0]; const s=getComputedStyle(p); return [parseFloat(s.paddingTop)||0,parseFloat(s.paddingBottom)||0]; }
-function rqLayout(){ const sh=$('reqSheet'), w=innerWidth, h=innerHeight, im=RM.imgs[RM.ci], ar=im?im.w/im.h:w/h, [sT,sB]=rqSafe();
+function rqLayout(){ rqCamNote(); const sh=$('reqSheet'), w=innerWidth, h=innerHeight, im=RM.imgs[RM.ci], ar=im?im.w/im.h:w/h, [sT,sB]=rqSafe(), nH=$('rqCamNote').hidden?0:$('rqCamNote').offsetHeight+8;
   const land=w>h&&w>=700, tab=!land&&w>=700; sh.classList.toggle('rqL',land); sh.classList.toggle('rqT',tab);
   const BW=148; let W,H;
   if(land){ const cw=Math.min(1132,w-48); const hMax=h-48-48-44-16-16-56-sT-sB, wMax=cw-48-24-BW-24-248; H=Math.max(160,Math.min(hMax,wMax/ar)); W=H*ar; if(W>wMax){ W=wMax; H=W/ar; }
     $('rqPanelIn').style.width=cw+'px'; }
   else if(tab){ H=Math.min(h*.44,640); W=H*ar; const wMax=w-48-48-24-BW; if(W>wMax){ W=wMax; H=W/ar; } $('rqPanelIn').style.width=Math.max(480,Math.round(W)+24+BW+48)+'px'; }
-  else { const wMax=w-32-12-BW, hMax=h-18-sT-sB-14-44-56-110-18-52-16-12*5; H=Math.max(220,Math.min(hMax,wMax/ar)); W=H*ar; if(W>wMax){ W=wMax; H=W/ar; } $('rqPanelIn').style.width=''; }
+  else { const wMax=w-32-12-BW, hMax=h-18-sT-sB-14-44-56-110-18-52-16-12*5-nH; H=Math.max(220,Math.min(hMax,wMax/ar)); W=H*ar; if(W>wMax){ W=wMax; H=W/ar; } $('rqPanelIn').style.width=''; }
   W=Math.round(W); H=Math.round(H); const b=$('rqPrevBox'); b.style.width=W+'px'; b.style.height=H+'px'; $('rqBlock').style.minHeight=Math.max(H,364)+'px'; RM.pw=W; RM.ph=H; }
 addEventListener('resize',()=>{ if(RM.open&&!$('reqSheet').hidden){ rqLayout(); rqDraw(); } if(!$('rqFull').hidden) rqFullDraw(); });
 // Zeichnen
@@ -2930,16 +2947,17 @@ function rqSlots(){ const box=$('rqSlots'); let h='';
       :`<button type="button" class="rqSlot add" data-slot="${i}" aria-label="Bild hinzufügen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`; }
   box.innerHTML=h; RM.imgs.forEach((_,i)=>rqThumb(i)); }
 $('rqSlots').addEventListener('click',e=>{ const b=e.target.closest('[data-slot]'); if(!b) return; const i=+b.dataset.slot;
-  if(!RM.imgs[i]){ rqMenu(b,[['Folgeansicht','follow'],['Bild','file']]); return; }
-  if(i!==RM.ci){ RM.ci=i; rqMenu(null); rqLayout(); rqSlots(); rqDraw(); rqCamNote(); return; }
+  if(!RM.imgs[i]){ rqMenu(b,[['Einfügen','paste'],['Folgeansicht','follow'],['Bild','file']]); return; }
+  if(i!==RM.ci){ RM.ci=i; RM.note=''; rqMenu(null); rqLayout(); rqSlots(); rqDraw(); rqCamNote(); return; }
   rqMenu(b,[['Bild entfernen','del']]); });
 function rqMenu(anchor,items){ const m=$('rqMenu'); if(!anchor){ m.hidden=true; return; }
-  m.innerHTML=items.map(([t,a])=>`<button type="button" role="menuitem" data-ma="${a}">${a==='follow'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>':a==='file'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9.5" r="1.5"/></svg>':'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>'}${t}</button>`).join('');
+  m.innerHTML=items.map(([t,a])=>`<button type="button" role="menuitem" data-ma="${a}">${a==='paste'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9.5 11h5M9.5 15h5"/></svg>':a==='follow'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>':a==='file'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9.5" r="1.5"/></svg>':'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>'}${t}</button>`).join('');
   const P=$('rqPanelIn').getBoundingClientRect(), r=anchor.getBoundingClientRect(); m.hidden=false; const mw=m.offsetWidth;
   m.style.left=Math.max(8,Math.min(P.width-mw-8,r.left-P.left+r.width/2-mw/2))+'px'; m.style.top=(r.bottom-P.top+8+$('rqPanelIn').scrollTop)+'px'; }
 $('rqMenu').addEventListener('click',e=>{ const b=e.target.closest('[data-ma]'); if(!b) return; const a=b.dataset.ma; rqMenu(null);
   if(RM.imgs.length>=RQ_MAX&&a!=='del') return;
-  if(a==='file') $('rqFile').click();
+  if(a==='paste') rqPaste();
+  else if(a==='file') $('rqFile').click();
   else if(a==='follow'){ RM.follow=true; $('reqSheet').hidden=true; const f=$('reqFab'); f.hidden=false; f.classList.add('follow'); rqToast('Folgeansicht','Zur nächsten Ansicht wechseln und auf den gelben Melden-Knopf tippen. Hier tippen: zurück ohne neues Bild.',false,true); }
   else if(a==='del'){ const i=RM.ci; RM.imgs.splice(i,1); RM.hist=RM.hist.filter(h=>RM.imgs.includes(h.im)); rqRenumber(i); RM.ci=Math.max(0,Math.min(i,RM.imgs.length-1)); rqLayout(); rqSlots(); rqDraw(); rqCamNote(); } });
 document.addEventListener('pointerdown',e=>{ const m=$('rqMenu'); if(!m.hidden&&!e.target.closest('#rqMenu,#rqSlots')) m.hidden=true; },true);
@@ -2947,8 +2965,17 @@ document.addEventListener('pointerdown',e=>{ const m=$('rqMenu'); if(!m.hidden&&
 function rqRenumber(i){ const ta=$('rqText'); let L=ta.value.split('\n'); const rm=new RegExp(`^Bild ${i+1} · `);
   L=L.filter(l=>!(rm.test(l)&&/:\s*$/.test(l))).map(l=>l.replace(/^Bild (\d+) · /,(s,k)=>+k>i+1?`Bild ${+k-1} · `:s)); ta.value=L.join('\n'); RM.lines=new Map(); rqLines(); }
 $('rqFile').onchange=async()=>{ const fl=[...$('rqFile').files].filter(f=>/^image\//.test(f.type)||!f.type).slice(0,RQ_MAX-RM.imgs.length); $('rqFile').value='';
-  for(const f of fl){ try{ const c=await rqLoadFile(f); RM.imgs.push({src:c,w:c.width,h:c.height,kind:'bild',view:'Bild aus den Fotos',marks:[]}); RM.ci=RM.imgs.length-1; }catch(e){ rqNote('Ein Bild ließ sich nicht öffnen ('+(e&&e.message||e)+').'); } }
-  rqLayout(); rqSlots(); rqDraw(); rqCamNote(); };
+  RM.note=''; for(const f of fl) await rqAddBlob(f,'Bild aus den Fotos'); rqAfterAdd(); };
+// 3.14.1: Bild aus der Zwischenablage (iOS-Screenshot per „Kopieren und löschen“). Safari zeigt dafür jedes Mal die Blase „Einfügen“.
+function rqPaste(){ RM.note=''; if(!navigator.clipboard||!navigator.clipboard.read){ rqNote('Dieser Browser kann Bilder nicht aus der Zwischenablage holen. Lange ins Textfeld drücken und „Einfügen“ wählen.'); return; }
+  let p; try{ p=navigator.clipboard.read(); }catch(e){ p=Promise.reject(e); }
+  p.then(async items=>{ let n=0; for(const it of items){ const t=(it.types||[]).find(x=>/^image\//.test(x)); if(!t) continue; await rqAddBlob(await it.getType(t),'Bild aus der Zwischenablage'); n++; if(RM.imgs.length>=RQ_MAX) break; }
+      if(!n) rqNote('In der Zwischenablage ist kein Bild. '+RQ_PASTE_HELP); rqAfterAdd(); })
+   .catch(e=>{ rqNote(e&&e.name==='NotAllowedError'?'Einfügen wurde nicht erlaubt. Nochmal „+“ → „Einfügen“ und die Blase „Einfügen“ antippen.':'Die Zwischenablage ließ sich nicht lesen ('+(e&&e.message||e)+').'); rqAfterAdd(); }); }
+async function rqAddBlob(b,view){ try{ const c=await rqLoadFile(b); RM.imgs.push({src:c,w:c.width,h:c.height,kind:'bild',view,marks:[]}); RM.ci=RM.imgs.length-1; }catch(e){ rqNote('Ein Bild ließ sich nicht öffnen ('+(e&&e.message||e)+').'); } }
+function rqAfterAdd(){ rqLayout(); rqSlots(); rqDraw(); rqCamNote(); }
+$('rqText').addEventListener('paste',async e=>{ const fl=[...((e.clipboardData&&e.clipboardData.files)||[])].filter(f=>/^image\//.test(f.type)); if(!fl.length) return; e.preventDefault(); RM.note='';
+  for(const f of fl.slice(0,RQ_MAX-RM.imgs.length)) await rqAddBlob(f,'Bild aus der Zwischenablage'); rqAfterAdd(); });
 async function rqLoadFile(f){ let src; try{ src=await createImageBitmap(f); }catch(e){ src=await new Promise((ok,no)=>{ const u=URL.createObjectURL(f), im=new Image(); im.onload=()=>ok(im); im.onerror=()=>no(new Error('Bildformat')); im.src=u; }); }
   const w=src.width||src.naturalWidth, h=src.height||src.naturalHeight, k=Math.min(1,2000/Math.max(w,h)), c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); c.getContext('2d').drawImage(src,0,0,c.width,c.height); return c; }
 // Vollbild zum Markieren
@@ -2972,14 +2999,14 @@ $('rqSend').onclick=async()=>{ const text=$('rqText').value.trim(), marks=RM.img
   $('rqSend').disabled=true; $('rqMsg').textContent='Wird vorbereitet …';
   try{ const id=Date.now().toString(36)+'-'+myDev().id, files=[], bilder=[], fehler=[];
     for(let i=0;i<RM.imgs.length;i++){ const im=RM.imgs[i]; $('rqMsg').textContent=`Bild ${i+1} von ${RM.imgs.length} wird vorbereitet …`;
-      try{ const b64=await rqCompose(im), p=`meldungen/${id}-${i+1}.jpg`; files.push({path:p,b64}); bilder.push({datei:p,nr:i+1,art:im.kind,ansicht:im.view,markierungen:im.marks.length}); }
+      try{ const b64=await rqCompose(im), p=`meldungen/${id}-${i+1}.jpg`; files.push({path:p,b64}); bilder.push({datei:p,nr:i+1,art:im.kind,ansicht:im.view,markierungen:im.marks.length,...(im.kind==='ansicht'?{vereinfacht:im.lvl||0,festhalten:im.diag||''}:{})}); }
       catch(e){ fehler.push(`Bild ${i+1}: ${e.message||e}`); bilder.push({datei:null,nr:i+1,art:im.kind,ansicht:im.view,markierungen:im.marks.length,fehler:String(e.message||e)}); } }
-    if(RM.capErr) fehler.push(RM.capErr);
+    if(RM.capErr) fehler.push(RM.capErr); if(RM.capDiag) RM.ctx.festhalten=RM.capDiag;
     const meta={id,art:RM.kind,text,ctx:RM.ctx,bilder,fehler,format:2}, item={key:'rq-'+id,meta,files};
     let queued=true; try{ await miscPut(item.key,{meta,files}); }catch(e){ queued=false; fehler.push('Warteschlange: '+(e.message||e)); }
     rqClose(); let ok;
     if(queued) ok=await rqFlush(); else { try{ await rqSendItem(item); ok=true; }catch(e){ ok=false; rqToast('Senden ging nicht',`Die Meldung ließ sich weder senden noch hier speichern (${e.message||e}).`,false); return; } }
-    const part=fehler.length&&bilder.some(b=>!b.datei)?` Ohne ${bilder.filter(b=>!b.datei).length===1?'ein Bild':'einige Bilder'} – der Grund steht in der Meldung.`:'';
+    const miss=bilder.filter(b=>!b.datei).map(b=>b.nr), part=miss.length?` ${miss.length===1?'Bild '+miss[0]+' fehlt':'Bilder '+andList(miss)+' fehlen'} – Safari hat ${miss.length===1?'es':'sie'} gesperrt. Text und übrige Bilder sind angekommen.`:'';
     rqToast(ok?'Gesendet':'Gespeichert – noch nicht gesendet',ok?'Liegt für Claude bereit. Abgeholt wird auf Zuruf oder spätestens nächste Woche.'+part:!ghToken()?'Dieses Gerät hat keinen GitHub-Schlüssel. Die Meldung bleibt hier, bis einer eingerichtet ist.':RM.err==='noaccess'?'Der GitHub-Schlüssel darf „adventskiste-requests“ nicht beschreiben. Die Meldung bleibt hier.':`Geht raus, sobald wieder Netz da ist · ${RM.qn} ${RM.qn===1?'wartet':'warten'}`,ok); }
   catch(e){ $('rqSend').disabled=false; $('rqMsg').textContent='Senden ging nicht: '+(e&&e.message||e)+'. Bitte nochmal versuchen.'; } };
 function rqToast(t,s,ok,stay){ const e=$('rqToast'); e.className='rqToast'+(ok?' ok':''); $('rqToastT').textContent=t; $('rqToastS').textContent=s; e.hidden=false; e._stay=!!stay; clearTimeout(e._t); if(!stay) e._t=setTimeout(()=>{ e.hidden=true; },6000); }
@@ -3131,8 +3158,8 @@ function themeShow(){ const v=themeSelV(); $('themeSel').value=v; $('themeSub').
 let bpLoad=null;
 function themeApply(){ const want=bpOn(), H=document.documentElement;
   if(want){ H.setAttribute('data-theme','battleplan');
-    if(!$('bpCss')){ const l=document.createElement('link'); l.rel='stylesheet'; l.href='themes/battleplan/theme.css'; l.id='bpCss'; document.head.appendChild(l); }
-    if(!bpLoad) bpLoad=(window.rough?Promise.resolve():loadScript([LIB_DIR+'rough.js'])).then(()=>window.BP?0:loadScript([LIB_DIR+'bp-theme.js'])).catch(()=>{ bpLoad=null; });
+    if(!$('bpCss')){ const l=document.createElement('link'); l.rel='stylesheet'; l.href='themes/battleplan/theme.css?v='+window.AKV; l.id='bpCss'; document.head.appendChild(l); }
+    if(!bpLoad) bpLoad=(window.rough?Promise.resolve():loadScript([LIB_DIR+'rough.js'])).then(()=>window.BP?0:loadScript([LIB_DIR+'bp-theme.js?v='+window.AKV])).catch(()=>{ bpLoad=null; });
     bpLoad&&bpLoad.then(()=>{ if(bpOn()&&window.BP) BP.start(); });
   } else { H.removeAttribute('data-theme'); if(window.BP) BP.stop(); }
   $('bvGo').textContent=want?'Battleplan':'Zur Anleitung';
