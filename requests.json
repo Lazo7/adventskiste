@@ -326,7 +326,10 @@
    "id": "mxwg9puwyxuc",
    "t": "Dark & Light Mode für alle Themes",
    "c": "2026-12-20T23:01:12.104Z",
-   "s": "neu"
+   "s": "geplant",
+   "v": "3.15",
+   "n": "23.12. (Lazo): in die Arbeit an den neuen Themes übernommen. Vorschlag: Einstellung „Hell oder dunkel“ (Wie Gerät · Hell · Dunkel) für alle Themes, jedes Theme mit Grundmodus; Mockup „Adventskiste – Themes Maccaroni Noir, Badezimmer, Hell/Dunkel 3.15 (Entwurf)“. Version 3.15 noch nicht bestätigt.",
+   "sm": "2026-12-23T03:40:09.000Z"
   },
   {
    "id": "mxy3ffg2z786",
@@ -417,6 +420,24 @@
    "v": "3.14.1",
    "n": "Lazos Vorschlag 23.12., 02:57, Freigabe 02:58. „+“ → „Einfügen“ (navigator.clipboard.read, Safari-Blase „Einfügen“) und Einfügen ins Textfeld.",
    "sm": "2026-12-23T02:12:29.000Z"
+  },
+  {
+   "id": "mxzthnoir315",
+   "t": "Neues Theme „Maccaroni Noir“ (Kevins Fernsehabend: Schwarz-Weiß-Gangsterfilm und Käsemakkaroni) mit eigenem Wink.",
+   "c": "2026-12-23T03:30:00.000Z",
+   "s": "geplant",
+   "v": "3.15",
+   "n": "Lazos Wunsch 23.12., 04:30 (mit Reddit-Bild als Stimmung). Vorschläge im Mockup: Graustufen mit Filmkorn und Vignette, Hauptaktion käse-orange, Limelight + Courier Prime (OFL), Wink „präsentiert in MACCARONI NOIR“; Modi dunkel „Spätvorstellung“ / hell „Matinee“. Detailarbeit folgt. Szenenbilder und Filmzitate kommen nicht in die App.",
+   "sm": "2026-12-23T03:40:09.000Z"
+  },
+  {
+   "id": "mxzthbad3150",
+   "t": "Neues Theme „Badezimmer“ (Aftershave-Szene) mit eigenem Wink.",
+   "c": "2026-12-23T03:30:00.000Z",
+   "s": "geplant",
+   "v": "3.15",
+   "n": "Lazos Wunsch 23.12., 04:30. Vorschläge im Mockup: weiße Fliesen, Karten wie beschlagener Spiegel mit Chromrand, Aftershave-Blau, Fredoka (OFL), Wink Fläschchen + „mit AFTERSHAVE“; Modi hell „Morgens“ / dunkel „Nachtlicht“; Idee offen: Dampf beim Öffnen. Detailarbeit folgt.",
+   "sm": "2026-12-23T03:40:09.000Z"
   }
  ]
 }
