@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.16 | Themes und 3D-Modelle mit eigener Nummer, ohne App-Update lieferbar; Reiter unter „Versionen“ | – |
+| [3.16](https://github.com/Lazo7/adventskiste/tree/eed18f8a92717037ab0b7bf685eb01e306b460c4) | Themes und 3D-Modelle mit eigener Nummer, ohne App-Update lieferbar; Reiter unter „Versionen“ | [`eed18f8`](https://github.com/Lazo7/adventskiste/commit/eed18f8a92717037ab0b7bf685eb01e306b460c4) |
 | [3.15](https://github.com/Lazo7/adventskiste/tree/12364d4d8470e03fca3fc9dd2e215c691524eeda) | Theme-Schnittstelle: Farb-Rollen, themes.json, Hell/Dunkel | [`12364d4`](https://github.com/Lazo7/adventskiste/commit/12364d4d8470e03fca3fc9dd2e215c691524eeda) |
 | [3.14.1](https://github.com/Lazo7/adventskiste/tree/3d4063f1742cde221172701754102ab7a19130b8) | Einfügen aus der Zwischenablage, Safari-Festhalten, Verschieben-Karte | [`3d4063f`](https://github.com/Lazo7/adventskiste/commit/3d4063f1742cde221172701754102ab7a19130b8) |
 | [3.14](https://github.com/Lazo7/adventskiste/tree/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) | Request-Modus: mehrere Bilder, Werkzeuge, Farben, Layout iPad | [`1d3ac2e`](https://github.com/Lazo7/adventskiste/commit/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) |
