@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.15 | Theme-Schnittstelle: Farb-Rollen, themes.json, Hell/Dunkel | (folgt) |
+| [3.15](https://github.com/Lazo7/adventskiste/tree/12364d4d8470e03fca3fc9dd2e215c691524eeda) | Theme-Schnittstelle: Farb-Rollen, themes.json, Hell/Dunkel | [`12364d4`](https://github.com/Lazo7/adventskiste/commit/12364d4d8470e03fca3fc9dd2e215c691524eeda) |
 | [3.14.1](https://github.com/Lazo7/adventskiste/tree/3d4063f1742cde221172701754102ab7a19130b8) | Einfügen aus der Zwischenablage, Safari-Festhalten, Verschieben-Karte | [`3d4063f`](https://github.com/Lazo7/adventskiste/commit/3d4063f1742cde221172701754102ab7a19130b8) |
 | [3.14](https://github.com/Lazo7/adventskiste/tree/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) | Request-Modus: mehrere Bilder, Werkzeuge, Farben, Layout iPad | [`1d3ac2e`](https://github.com/Lazo7/adventskiste/commit/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) |
 | [3.13](https://github.com/Lazo7/adventskiste/tree/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) | Request-Modus | [`89ca93d`](https://github.com/Lazo7/adventskiste/commit/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) |
@@ -68,7 +68,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-23 (abends)
 
 ### Version 3.15 – Theme-Schnittstelle: Farb-Rollen, themes.json, Hell/Dunkel
-<sub>Commit (folgt)</sub>
+<sub>Commit [`12364d4`](https://github.com/Lazo7/adventskiste/commit/12364d4d8470e03fca3fc9dd2e215c691524eeda)</sub>
 
 Anlass: Lazos Wunsch vom 23.12. nach weiteren Themes (Noir, Maccaroni, Badezimmer) mit eigenem Wink, Request „Dark & Light Mode für alle Themes“ (`mxwg9puwyxuc`) und seine Frage, Themes extern einzubinden (wie die Tonspuren des Schneemanns). Lazo 19:11: „saubere Lösungen sind immer zu suchen … ich plane weitere Themes und will daher die Schnittstelle“; Freigabe 19:13. Entschieden (einzeln): „Hell oder dunkel“ steht nach dem Update auf „Wie Gerät“ und gilt je Gerät. Vorschläge auf der Design-Fläche „Adventskiste – Themes Noir, Maccaroni, Badezimmer, Hell/Dunkel 3.15 (Entwurf)“.
 
