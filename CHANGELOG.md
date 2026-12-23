@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| 3.14.1 | Einfügen aus der Zwischenablage, Safari-Festhalten, Verschieben-Karte | (folgt) |
+| [3.14.1](https://github.com/Lazo7/adventskiste/tree/3d4063f1742cde221172701754102ab7a19130b8) | Einfügen aus der Zwischenablage, Safari-Festhalten, Verschieben-Karte | [`3d4063f`](https://github.com/Lazo7/adventskiste/commit/3d4063f1742cde221172701754102ab7a19130b8) |
 | [3.14](https://github.com/Lazo7/adventskiste/tree/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) | Request-Modus: mehrere Bilder, Werkzeuge, Farben, Layout iPad | [`1d3ac2e`](https://github.com/Lazo7/adventskiste/commit/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) |
 | [3.13](https://github.com/Lazo7/adventskiste/tree/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) | Request-Modus | [`89ca93d`](https://github.com/Lazo7/adventskiste/commit/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) |
 | [3.12](https://github.com/Lazo7/adventskiste/tree/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) | Fotos auf allen Geräten (Foto-Ablage, QR-Beitritt) | [`ac14fb4`](https://github.com/Lazo7/adventskiste/commit/ac14fb4ccf3d0efc9b2e4f45a9925052d275878d) |
@@ -67,7 +67,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-23
 
 ### Version 3.14.1 – Einfügen aus der Zwischenablage, Safari-Festhalten, Verschieben-Karte
-<sub>Commit (folgt)</sub>
+<sub>Commit [`3d4063f`](https://github.com/Lazo7/adventskiste/commit/3d4063f1742cde221172701754102ab7a19130b8)</sub>
 
 Anlass: Meldungen aus dem Request-Modus vom 22.12., 21:07 und 23.12., 02:46 (Requests `mxz5f4i31euc`, `mxzha657d7yb`, `mxzha657etdob`, `mxzha6573fu4c`) und Lazos Vorschlag vom 23.12., 02:57, Screenshots über die Zwischenablage einzufügen. Freigabe 23.12., 02:58.
 
