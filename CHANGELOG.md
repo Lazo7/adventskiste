@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| 3.15 | Theme-Schnittstelle: Farb-Rollen, themes.json, Hell/Dunkel | (folgt) |
 | [3.14.1](https://github.com/Lazo7/adventskiste/tree/3d4063f1742cde221172701754102ab7a19130b8) | Einfügen aus der Zwischenablage, Safari-Festhalten, Verschieben-Karte | [`3d4063f`](https://github.com/Lazo7/adventskiste/commit/3d4063f1742cde221172701754102ab7a19130b8) |
 | [3.14](https://github.com/Lazo7/adventskiste/tree/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) | Request-Modus: mehrere Bilder, Werkzeuge, Farben, Layout iPad | [`1d3ac2e`](https://github.com/Lazo7/adventskiste/commit/1d3ac2e1436fa0ea9209475f8b1940d80ee7d5f5) |
 | [3.13](https://github.com/Lazo7/adventskiste/tree/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) | Request-Modus | [`89ca93d`](https://github.com/Lazo7/adventskiste/commit/89ca93dd73ed0476cc9c9d563ad6c6a33418cff2) |
@@ -63,6 +64,21 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-23 (abends)
+
+### Version 3.15 – Theme-Schnittstelle: Farb-Rollen, themes.json, Hell/Dunkel
+<sub>Commit (folgt)</sub>
+
+Anlass: Lazos Wunsch vom 23.12. nach weiteren Themes (Noir, Maccaroni, Badezimmer) mit eigenem Wink, Request „Dark & Light Mode für alle Themes“ (`mxwg9puwyxuc`) und seine Frage, Themes extern einzubinden (wie die Tonspuren des Schneemanns). Lazo 19:11: „saubere Lösungen sind immer zu suchen … ich plane weitere Themes und will daher die Schnittstelle“; Freigabe 19:13. Entschieden (einzeln): „Hell oder dunkel“ steht nach dem Update auf „Wie Gerät“ und gilt je Gerät. Vorschläge auf der Design-Fläche „Adventskiste – Themes Noir, Maccaroni, Badezimmer, Hell/Dunkel 3.15 (Entwurf)“.
+
+- **Farb-Rollen:** Der Stil der App nennt Farben nach ihrer Aufgabe (`--c-ink`, `--c-gold`, `--c-bg` …, 22 Rollen, Tabelle in `themes/LIESMICH.md`). Einmaliger Umbau mit `tools/farbrollen.py`; Standard dunkel ist danach pixelgleich (Bildvergleich auf zehn Bildschirmen).
+- **themes/themes.json:** Liste der Themes mit Name, Ordner, Version, Modi, Tagen für „Automatisch“, Kopf-Elementen (Wink, Deko), Beschriftungen, Skripten und Schnee-Art. Die App lädt sie beim Start aus dem Netz und merkt sie sich; ein neues Theme braucht keinen App-Code. Anleitung und Vorlage: `themes/LIESMICH.md`.
+- **Hell oder dunkel:** neue Zeile in Einstellungen → Aussehen (Wie Gerät · Hell · Dunkel), je Gerät (`ak-mode`, nicht abgeglichen). „Wie Gerät“ folgt der Einstellung von iPhone und iPad, auch beim Umschalten im Betrieb. Statusleiste und Schnee passen sich an.
+- **Standard hell** („Schneetag“): heller Winterhimmel, dunkle Schrift, Überschriften in dunklerem Gold, blaugrauer Schnee.
+- **Battleplan 2.0:** auf Rollen umgezogen (pixelgleich zu vorher), dazu dunkel „Taschenlampe“: Kreide auf dunklem Karopapier, Wachsmal-Farben bleiben, Formen mit Kreide (zweite Farbpalette in `lib/bp-theme.js`, `BP.refresh()` beim Moduswechsel). `build_theme.py` und `theme_extra.css` entfallen, alles steht in `themes/battleplan/theme.css`.
+- **Request-Modus:** html2canvas versteht `color(srgb …)`, die Form, in der Browser die neuen Rollen-Farben ausgeben (sonst ließ sich keine Ansicht mehr festhalten); Änderung im Code markiert, Hinweis in der Lizenzdatei.
+- **Getestet** lokal in Chrome (iPhone hoch): Standard dunkel und Battleplan hell vorher/nachher pixelgleich (außer der neuen Zeile), Standard hell, Battleplan dunkel, Theme- und Moduswechsel im Betrieb, „Wie Gerät“ beim Umschalten des Geräts, Automatisch an Tag 19, Liste aus dem Netz, Request-Modus in hell und dunkel (Festhalten, Senden, Safari-Sperre nachgestellt); keine Skriptfehler. Offline-Cache v46. **Nicht prüfbar:** Safari auf echtem Gerät (Farbmischung `color-mix` braucht iOS 16.2+), echter Dunkelmodus-Wechsel am iPhone.
 
 ## 2026-12-23
 

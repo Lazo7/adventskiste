@@ -326,10 +326,10 @@
    "id": "mxwg9puwyxuc",
    "t": "Dark & Light Mode für alle Themes",
    "c": "2026-12-20T23:01:12.104Z",
-   "s": "geplant",
+   "s": "umgesetzt",
    "v": "3.15",
-   "n": "23.12. (Lazo): in die Arbeit an den neuen Themes übernommen. Vorschlag: Einstellung „Hell oder dunkel“ (Wie Gerät · Hell · Dunkel) für alle Themes, jedes Theme mit Grundmodus; Mockup „Adventskiste – Themes Maccaroni Noir, Badezimmer, Hell/Dunkel 3.15 (Entwurf)“. Version 3.15 noch nicht bestätigt.",
-   "sm": "2026-12-23T03:40:09.000Z"
+   "n": "23.12. (Lazo): in die Arbeit an den neuen Themes übernommen. Vorschlag: Einstellung „Hell oder dunkel“ (Wie Gerät · Hell · Dunkel) für alle Themes, jedes Theme mit Grundmodus; Mockup „Adventskiste – Themes Maccaroni Noir, Badezimmer, Hell/Dunkel 3.15 (Entwurf)“. Version 3.15 noch nicht bestätigt. 3.15: Einstellung „Hell oder dunkel“ (Wie Gerät · Hell · Dunkel, je Gerät; Lazo 19:14/19:15), Standard hell, Battleplan dunkel; Farb-Rollen als Grundlage.",
+   "sm": "2026-12-23T18:33:18.000Z"
   },
   {
    "id": "mxy3ffg2z786",
@@ -426,27 +426,36 @@
    "t": "Neues Theme „Noir“ (der Schwarz-Weiß-Gangsterfilm, den Kevin im Fernsehen schaut) mit eigenem Wink.",
    "c": "2026-12-23T03:30:00.000Z",
    "s": "geplant",
-   "v": "3.15",
-   "n": "Lazos Wunsch 23.12., 04:30 (mit Reddit-Bild als Stimmung). Vorschläge im Mockup: Graustufen mit Filmkorn und Vignette, Hauptaktion käse-orange, Limelight + Courier Prime (OFL), Wink „präsentiert in MACCARONI NOIR“; Modi dunkel „Spätvorstellung“ / hell „Matinee“. Detailarbeit folgt. Szenenbilder und Filmzitate kommen nicht in die App. 23.12., 04:46 (Lazo): Maccaroni und Noir sind zwei Themes. Noir jetzt ganz ohne Farbe, Hauptaktion weiß im Scheinwerferlicht, Wink „präsentiert in NOIR“.",
-   "sm": "2026-12-23T03:49:51.000Z"
+   "v": "",
+   "n": "Lazos Wunsch 23.12., 04:30 (mit Reddit-Bild als Stimmung). Vorschläge im Mockup: Graustufen mit Filmkorn und Vignette, Hauptaktion käse-orange, Limelight + Courier Prime (OFL), Wink „präsentiert in MACCARONI NOIR“; Modi dunkel „Spätvorstellung“ / hell „Matinee“. Detailarbeit folgt. Szenenbilder und Filmzitate kommen nicht in die App. 23.12., 04:46 (Lazo): Maccaroni und Noir sind zwei Themes. Noir jetzt ganz ohne Farbe, Hauptaktion weiß im Scheinwerferlicht, Wink „präsentiert in NOIR“. 23.12. abends: Voraussetzung (Theme-Schnittstelle) mit 3.15 geliefert; Nummerierung der Theme-Lieferungen noch offen.",
+   "sm": "2026-12-23T18:33:18.000Z"
   },
   {
    "id": "mxzthbad3150",
    "t": "Neues Theme „Badezimmer“ (Aftershave-Szene) mit eigenem Wink.",
    "c": "2026-12-23T03:30:00.000Z",
    "s": "geplant",
-   "v": "3.15",
-   "n": "Lazos Wunsch 23.12., 04:30. Vorschläge im Mockup: weiße Fliesen, Karten wie beschlagener Spiegel mit Chromrand, Aftershave-Blau, Fredoka (OFL), Wink Fläschchen + „mit AFTERSHAVE“; Modi hell „Morgens“ / dunkel „Nachtlicht“; Idee offen: Dampf beim Öffnen. Detailarbeit folgt.",
-   "sm": "2026-12-23T03:40:09.000Z"
+   "v": "",
+   "n": "Lazos Wunsch 23.12., 04:30. Vorschläge im Mockup: weiße Fliesen, Karten wie beschlagener Spiegel mit Chromrand, Aftershave-Blau, Fredoka (OFL), Wink Fläschchen + „mit AFTERSHAVE“; Modi hell „Morgens“ / dunkel „Nachtlicht“; Idee offen: Dampf beim Öffnen. Detailarbeit folgt. 23.12. abends: Voraussetzung (Theme-Schnittstelle) mit 3.15 geliefert; Nummerierung der Theme-Lieferungen noch offen.",
+   "sm": "2026-12-23T18:33:18.000Z"
   },
   {
    "id": "mxzthmac3150",
    "t": "Neues Theme „Maccaroni“ (Kevins Käsemakkaroni) mit eigenem Wink.",
    "c": "2026-12-23T03:46:00.000Z",
    "s": "geplant",
+   "v": "",
+   "n": "Lazo 23.12., 04:46: eigenes Theme neben Noir. Vorschläge im Mockup: Karo-Tischdecke, Käse-Gelb, Lilita One (OFL) für Überschriften, Wink gezeichnete Makkaroni + „mit KÄSEMAKKARONI“; Modi hell „Abendessen“ / dunkel „Mitternachtssnack“. Detailarbeit folgt. 23.12. abends: Voraussetzung (Theme-Schnittstelle) mit 3.15 geliefert; Nummerierung der Theme-Lieferungen noch offen.",
+   "sm": "2026-12-23T18:33:18.000Z"
+  },
+  {
+   "id": "mxzthschnitt",
+   "t": "Themes extern einbinden: Theme-Schnittstelle (Liste + Ordner je Theme), Farben über Rollen – für weitere Themes.",
+   "c": "2026-12-23T18:11:00.000Z",
+   "s": "umgesetzt",
    "v": "3.15",
-   "n": "Lazo 23.12., 04:46: eigenes Theme neben Noir. Vorschläge im Mockup: Karo-Tischdecke, Käse-Gelb, Lilita One (OFL) für Überschriften, Wink gezeichnete Makkaroni + „mit KÄSEMAKKARONI“; Modi hell „Abendessen“ / dunkel „Mitternachtssnack“. Detailarbeit folgt.",
-   "sm": "2026-12-23T03:49:51.000Z"
+   "n": "Lazo 23.12., 04:46 und 19:11. 3.15: themes/themes.json, Farb-Rollen --c-…, Anleitung themes/LIESMICH.md.",
+   "sm": "2026-12-23T18:33:18.000Z"
   }
  ]
 }

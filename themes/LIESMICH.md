@@ -1,0 +1,80 @@
+# Themes der Adventskiste (seit App 3.15)
+
+Ein Theme ändert nur das Aussehen. Seit 3.15 kennt die App **Farb-Rollen**: Jede Stelle im Stil sagt, *welche Aufgabe* eine Farbe hat (z. B. Hauptaktion, Karte, Schrift), nicht *welche* Farbe es ist. Ein Theme legt nur die Farben dieser Rollen fest, je Modus hell und dunkel, und bringt bei Bedarf Schrift, Hintergrund, Wink und eigene Regeln mit.
+
+**Ein neues Theme braucht keinen App-Code:** einen Ordner unter `themes/` und einen Eintrag in `themes/themes.json`. Die App lädt die Liste beim Start aus dem Netz und merkt sie sich für den nächsten Start.
+
+## 1 Eintrag in `themes/themes.json`
+
+```json
+{"key": "noir", "id": "noir", "name": "Noir", "v": "1.0",
+ "css": "themes/noir/theme.css", "modes": ["dunkel", "hell"],
+ "auto": ["12-21"], "schnee": "punkte",
+ "kopf": "<div class=\"thWink\">präsentiert in <b>NOIR</b></div>",
+ "labels": {"anleitung": "Bauanleitung", "zurAnleitung": "Zur Anleitung"},
+ "scripts": [], "global": ""}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `key` | Kurzname, wird in der Einstellung gespeichert und mit GitHub abgeglichen (`theme`). Nie ändern. |
+| `id` | Wert von `data-theme` am `<html>`; alle Regeln des Themes beginnen mit `html[data-theme="<id>"]`. |
+| `name` | So heißt das Theme in der Auswahl. |
+| `v` | Theme-Version. Erhöhen, wenn sich Dateien des Themes ändern (die App lädt sie dann neu). |
+| `css` | Stildatei des Themes. Ohne `css` gilt das Theme als Standard (nur der erste Eintrag). |
+| `modes` | Welche Modi das Theme kann. Der erste ist der Grundmodus, falls ein Modus fehlt. |
+| `auto` | Tage (`MM-TT`), an denen „Automatisch“ dieses Theme wählt. |
+| `schnee` | `punkte` (Schneeflocken) oder `kritzel` (gezeichnete Flocken wie Battleplan). Farbe: Rolle `--c-snow`. |
+| `kopf` | HTML, das auf der Startseite direkt unter „Adventskiste“ eingefügt wird (Wink, Deko). |
+| `labels` | Andere Beschriftungen: `anleitung` (Scan-Karte), `zurAnleitung` (Beutelansicht). |
+| `scripts`, `global` | Optionale Skripte, der Reihe nach geladen. `global` ist ein Objekt mit `start()`, `stop()` und optional `refresh()` (Modus gewechselt), z. B. `BP` für die gezeichneten Formen von Battleplan. |
+
+## 2 Die Farb-Rollen (`--c-…`)
+
+Standard · dunkel steht in `index.html` (`:root`), Standard · hell direkt darunter. Ein Theme setzt alle Rollen für hell und für dunkel:
+
+```css
+html[data-theme="noir"]{ /* Grundwerte, z. B. hell */ }
+html[data-theme="noir"][data-mode="dunkel"]{ /* dunkel */ }
+```
+
+| Rolle | Aufgabe | Standard dunkel |
+|---|---|---|
+| `--c-scheme` | `light` oder `dark` (Formularelemente, Rollbalken) | `dark` |
+| `--c-page` | Hintergrund der Seite (Farbe oder Verlauf) | Nachtblau-Verlauf |
+| `--c-ink` | Schrift | `#FFFFFF` |
+| `--c-surf` | volle helle Flächen (Chips, Tageskarte innen) | `#FFFFFF` |
+| `--c-veil`, `--c-veil-k` | durchscheinende Flächen (Karten, Nebenwege); `-k` verstärkt (>1) oder schwächt (<1) sie | `#FFFFFF`, `1` |
+| `--c-line` | Linien, Rahmen, Ringe | `#FFFFFF` |
+| `--c-on` | Schrift auf Gold und auf hellen Flächen | `#0B1C36` |
+| `--c-bg`, `--c-bg-amin` | Grund von Blättern und Leisten; `-amin` = Mindest-Deckkraft | `#0B1C36`, `0%` |
+| `--c-bgline` | Linien in Grundfarbe | `#0B1C36` |
+| `--c-bg2`, `--c-bg2line` | zweiter Grund (Verlaufsende, Karten) | `#1C3F6B` |
+| `--c-sheet`, `--c-sheet2` | Melde-Blatt (Request-Modus) | `#13284A`, `#1D2A3D` |
+| `--c-head` | Überschriften, Akzent-Schrift | `#F6C343` |
+| `--c-gold`, `--c-goldline` | Nebenaktion („ja, gern“) als Fläche bzw. Linie | `#F6C343` |
+| `--c-shade`, `--c-shade-max` | Schatten; `-max` = höchste Deckkraft | `#05070C`, `100%` |
+| `--c-surf2`, `--c-surf3` | helle Kacheln (Beutel, Steine) | `#E6E8EC`, `#E9EEF5` |
+| `--c-mute` | gedämpfte Schrift auf hellen Flächen | `#3B4A63` |
+| `--c-warn`, `--c-warn2` | Achtung als Schrift (Listen) | `#FF9A9A`, `#FFB3BC` |
+| `--c-snow` | Farbe des Schnees | `#FFFFFF` |
+| `--c-bar` | Farbe der Statusleiste (iPhone/iPad) | `#0B1C36` |
+
+Fest bleiben (Bedeutung in der ganzen App gleich): Hauptaktion `--red` (`#D7263D`), Grün für erledigt, Grau als Übergang im Regler, Kamera, Fotos und 3D-Schneemann.
+
+## 3 Eigene Regeln
+
+Nach den Rollen folgen eigene Regeln, immer mit `html[data-theme="<id>"]` davor, z. B. Schrift (`@font-face` mit Dateien im Ordner, Lizenz dazulegen), Hintergrundbild, Karten, Wink (`.thWink`). Regeln, die Regeln der App überstimmen müssen, mit `:is(#bpx#bpx,*)` verstärken (siehe Battleplan).
+
+Grundsätze: Design-Richtlinien der App gelten (Rollen, Knopfstaffel, 80-%-Regel, Kontrast). Keine Bilder, Figuren oder Zitate aus Filmen; Motive selbst zeichnen. „Bewegung reduzieren“ beachten.
+
+## 4 Offline
+
+Neue Dateien in `sw.js` in `SHELL` eintragen und den Cache-Namen erhöhen. Dateien mit `?v=` in der Adresse holt die App aus dem Netz und nimmt offline die gespeicherte Kopie.
+
+## 5 Vorhandene Themes
+
+| Theme | Ordner | Version | Modi |
+|---|---|---|---|
+| Standard | (in `index.html`) | 1.0 | dunkel, hell |
+| Battleplan | `themes/battleplan/` | 2.0 (3.15: Farb-Rollen, dunkel „Taschenlampe“) | hell, dunkel |

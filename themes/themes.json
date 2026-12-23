@@ -1,0 +1,11 @@
+{
+ "format": 1,
+ "hinweis": "Liste der Themes der Adventskiste (seit App 3.15). Ein Theme = ein Ordner unter themes/ mit theme.css (Farb-Rollen je Modus + eigene Regeln), optional Skripte, Schriften, Bilder. Beschreibung der Felder und Vorlage: themes/LIESMICH.md",
+ "themes": [
+  {"key": "std", "name": "Standard", "v": "1.0", "modes": ["dunkel", "hell"], "schnee": "punkte"},
+  {"key": "bp", "id": "battleplan", "name": "Battleplan", "v": "2.0", "css": "themes/battleplan/theme.css",
+   "scripts": ["lib/rough.js", "lib/bp-theme.js"], "global": "BP", "auto": ["12-19"], "modes": ["hell", "dunkel"], "schnee": "kritzel",
+   "labels": {"anleitung": "Battleplan", "zurAnleitung": "Battleplan"},
+   "kopf": "<span class=\"bpUline bpOnly\" aria-hidden=\"true\"></span><div class=\"bpWink bpOnly\"><span>mit</span>BATTLEPLAN</div><span class=\"bpDeco bpOnly d1\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d2\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d3\" aria-hidden=\"true\"></span>"}
+ ]
+}
