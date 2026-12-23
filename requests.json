@@ -380,6 +380,30 @@
    "s": "neu",
    "n": "Aus dem Request-Modus (Fehler) vom 22.12., 21:07, XV (iPhone), Startseite, Tag 22, Battleplan, Version 3.14 – zugleich erster Sendetest: Senden ging in Safari durch. Bild: iOS-Screenshot des Melde-Blatts – Blatt dunkelblau statt Papier, gewähltes Werkzeug, „Dick“ und „Fehler“ braun-orange, leere Bildplätze hell gestrichelt. Befund folgt.",
    "sm": "2026-12-22T20:20:47.000Z"
+  },
+  {
+   "id": "mxzha657d7yb",
+   "t": "Nächsten Tag vorbereiten: Karte „Noch nicht fertig – Auf morgen verschieben“ ist falsch, wenn Tag 22 gebaut ist und nur das Foto fehlt. Den Tag zu verschieben wäre falsch; stattdessen morgen vor dem nächsten Bauschritt an das Foto erinnern.",
+   "c": "2026-12-23T01:46:52.000Z",
+   "s": "neu",
+   "n": "Aus dem Request-Modus (Fehler) vom 23.12., 02:46, XV (iPhone), Beutelansicht, Tag 22, Battleplan, Version 3.14. Bild 1 (festgehaltene Ansicht, 2 rote Markierungen) kam nicht an (SecurityError); Bild 2 (iOS-Screenshot) zeigt die Beutelansicht mit der Karte „Tag 22 · heute – Noch nicht fertig · Morgen baut ihr erst Tag 22, dann Tag 23 · Auf morgen verschieben“. Befund folgt.",
+   "sm": "2026-12-23T01:52:51.000Z"
+  },
+  {
+   "id": "mxzha657etdob",
+   "t": "Melde-Blatt im Battleplan-Theme: Rahmen des gewählten Bildplatzes ist noch braun.",
+   "c": "2026-12-23T01:46:52.000Z",
+   "s": "neu",
+   "n": "Aus dem Request-Modus (Fehler) vom 23.12., 02:46, XV (iPhone), Beutelansicht, Tag 22, Battleplan, Version 3.14. Bild 2, rot eingekreist: Bildplatz 1 mit braun-orangem Rahmen (Theme-Regel `.rqSlot.on` mit #B8561C). Das übrige Blatt ist inzwischen richtig (Papier, gelb) – das Braun beim ersten Test kam von der alten Theme-Datei.",
+   "sm": "2026-12-23T01:52:51.000Z"
+  },
+  {
+   "id": "mxzha6573fu4c",
+   "t": "Request-Modus: In Safari kommt die festgehaltene Ansicht nicht an (SecurityError „The operation is insecure“), angehängte Fotos schon. Hinweis der App „ohne Bild“ war missverständlich (Lazo erwartete zwei Bilder).",
+   "c": "2026-12-23T01:46:52.000Z",
+   "s": "neu",
+   "n": "Aus dem Request-Modus (Fehler) vom 23.12., 02:46, XV (iPhone), Beutelansicht, Tag 22, Battleplan, Version 3.14. Befund: Das Bild aus html2canvas ist in Safari nicht auslesbar (verunreinigte Zeichenfläche) – die Abfangung aus 3.14 greift, die Meldung ging ohne Bild 1 raus.",
+   "sm": "2026-12-23T01:52:51.000Z"
   }
  ]
 }
