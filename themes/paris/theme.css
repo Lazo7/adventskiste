@@ -1,0 +1,16 @@
+/* Paris – Theme 1.0 (23.12.2026). Farb-Rollen je Modus, danach eigene Regeln. Motive selbst gezeichnet. */
+html[data-theme="paris"]{--c-scheme:light;--c-page:linear-gradient(#FBF6EF,#F1E3E0);--c-ink:#1C2650;--c-surf:#FFFFFF;--c-veil:#1C2650;--c-veil-k:.55;--c-line:#1C2650;--c-on:#1C2650;--c-bg:#FBF6EF;--c-bg-amin:80%;--c-bgline:#1C2650;--c-bg2:#F1E3E0;--c-bg2line:#1C2650;--c-sheet:#FBF6EF;--c-sheet2:#EFE6E4;--c-head:#1F3A93;--c-gold:#F2C879;--c-goldline:#B9852A;--c-shade:#1C2650;--c-shade-max:28%;--c-surf2:#FFFFFF;--c-surf3:#FFFCF8;--c-mute:#6F769A;--c-warn:#B3261E;--c-warn2:#B3261E;--c-snow:#B9A3B8;--c-bar:#FBF6EF}
+html[data-theme="paris"][data-mode="dunkel"]{--c-scheme:dark;--c-page:linear-gradient(#0A0F2C,#2A2458);--c-ink:#F6F0FF;--c-surf:#FFFFFF;--c-veil:#E6DDFF;--c-veil-k:1;--c-line:#E6DDFF;--c-on:#111640;--c-bg:#111640;--c-bg-amin:0%;--c-bgline:#111640;--c-bg2:#2A2458;--c-bg2line:#2A2458;--c-sheet:#181E4A;--c-sheet2:#222853;--c-head:#FFD58A;--c-gold:#F2C879;--c-goldline:#F2C879;--c-shade:#03051A;--c-shade-max:100%;--c-surf2:#ECE7F6;--c-surf3:#F5F1FC;--c-mute:#4A4F7A;--c-warn:#FF9A9A;--c-warn2:#FF9A9A;--c-snow:#FFE7B8;--c-bar:#0A0F2C}
+@font-face{font-family:"TH Script";src:url(parisienne.woff2) format("woff2");font-display:swap}
+html[data-theme="paris"]:is(#bpx#bpx,*) body{background-image:linear-gradient(#FBF6EF,#F1E3E0)!important}
+html[data-theme="paris"][data-mode="dunkel"]:is(#bpx#bpx,*) body{background-image:radial-gradient(1.5px 1.5px at 40px 60px,#fff8 50%,transparent 60%),radial-gradient(1px 1px at 130px 20px,#fff6 50%,transparent 60%),linear-gradient(#0A0F2C,#2A2458)!important;background-size:170px 190px,210px 170px,auto!important}
+html[data-theme="paris"]:is(#bpx#bpx,*) :is(h1,.ptitle){font-family:"TH Script",serif;font-weight:400;color:var(--c-head);letter-spacing:0}
+html[data-theme="paris"]:is(#bpx#bpx,*) #start h1{font-size:58px;line-height:1.15}
+html[data-theme="paris"]:is(#bpx#bpx,*) .todayCard{box-shadow:0 0 0 1px #1C265022,0 8px 24px var(--c-shade)}
+html[data-theme="paris"][data-mode="dunkel"]:is(#bpx#bpx,*) .todayCard{box-shadow:0 0 0 1px #FFD58A55}
+html[data-theme="paris"]:is(#bpx#bpx,*) .thWink{align-self:center;display:flex;align-items:center;gap:8px;margin:4px 0 10px;color:var(--c-ink);font-size:15px;font-weight:700}
+html[data-theme="paris"]:is(#bpx#bpx,*) .thWink b{font-family:"TH Script",serif;font-weight:400;font-size:22px;color:var(--c-head);letter-spacing:.04em}
+html[data-theme="paris"]:is(#bpx#bpx,*) .thWink svg{flex:none}
+html[data-theme="paris"] .ptitle{font-size:44px}
+html[data-theme="paris"] .thWink b{font-size:28px;letter-spacing:0}
+html[data-theme="paris"] body::after{content:"";position:fixed;left:0;right:0;top:env(safe-area-inset-top,0);height:7px;background:repeating-linear-gradient(135deg,#C8392B 0 12px,#F7F2EA 12px 20px,#1F3A93 20px 32px,#F7F2EA 32px 40px);pointer-events:none;z-index:1}

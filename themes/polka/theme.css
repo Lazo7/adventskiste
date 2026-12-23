@@ -1,0 +1,14 @@
+/* Polka – Theme 1.0 (23.12.2026). Farb-Rollen je Modus, danach eigene Regeln. Motive selbst gezeichnet. */
+html[data-theme="polka"]{--c-scheme:light;--c-page:#F4F0DE;--c-ink:#17392F;--c-surf:#FFFFFF;--c-veil:#17392F;--c-veil-k:.6;--c-line:#17392F;--c-on:#17392F;--c-bg:#F8F5E8;--c-bg-amin:80%;--c-bgline:#17392F;--c-bg2:#E3EAD2;--c-bg2line:#17392F;--c-sheet:#F8F5E8;--c-sheet2:#E7EAD8;--c-head:#1E6B52;--c-gold:#F4B63F;--c-goldline:#C98700;--c-shade:#17392F;--c-shade-max:32%;--c-surf2:#FFFFFF;--c-surf3:#FFFEF8;--c-mute:#62806F;--c-warn:#B3261E;--c-warn2:#B3261E;--c-snow:#8FB39E;--c-bar:#E3EAD2}
+html[data-theme="polka"][data-mode="dunkel"]{--c-scheme:dark;--c-page:linear-gradient(#0C241E,#1B4A3A);--c-ink:#F4F1E0;--c-surf:#FFFFFF;--c-veil:#E9F5E4;--c-veil-k:1;--c-line:#E9F5E4;--c-on:#0F2B23;--c-bg:#0F2B23;--c-bg-amin:0%;--c-bgline:#0F2B23;--c-bg2:#1B4A3A;--c-bg2line:#1B4A3A;--c-sheet:#143529;--c-sheet2:#1F3D33;--c-head:#F4C04E;--c-gold:#F4B63F;--c-goldline:#F4B63F;--c-shade:#04110D;--c-shade-max:100%;--c-surf2:#E6EBDD;--c-surf3:#EFF3E8;--c-mute:#3F5C4E;--c-warn:#FF9A9A;--c-warn2:#FF9A9A;--c-snow:#FFF2CC;--c-bar:#0C241E}
+@font-face{font-family:"TH Rye";src:url(rye.woff2) format("woff2");font-display:swap}
+html[data-theme="polka"]:is(#bpx#bpx,*) body{background-image:radial-gradient(#1E6B5218 5px,transparent 5.6px),radial-gradient(#1E6B5218 5px,transparent 5.6px),linear-gradient(#F4F0DE,#F4F0DE)!important;background-size:44px 44px,44px 44px,auto!important;background-position:0 0,22px 22px,0 0!important}
+html[data-theme="polka"][data-mode="dunkel"]:is(#bpx#bpx,*) body{background-image:radial-gradient(#F4B63F14 5px,transparent 5.6px),radial-gradient(#F4B63F14 5px,transparent 5.6px),linear-gradient(#0C241E,#1B4A3A)!important;background-size:44px 44px,44px 44px,auto!important;background-position:0 0,22px 22px,0 0!important}
+html[data-theme="polka"]:is(#bpx#bpx,*) :is(h1,.ptitle){font-family:"TH Rye",serif;font-weight:400;color:var(--c-head);letter-spacing:0}
+html[data-theme="polka"]:is(#bpx#bpx,*) #start h1{font-size:42px;line-height:1.15}
+html[data-theme="polka"]:is(#bpx#bpx,*) .todayCard{box-shadow:0 0 0 3px #1E6B52,0 0 0 6px #F4B63F,0 8px 22px var(--c-shade)}
+html[data-theme="polka"][data-mode="dunkel"]:is(#bpx#bpx,*) .todayCard{box-shadow:0 0 0 2px #F4B63F99}
+html[data-theme="polka"]:is(#bpx#bpx,*) .thWink{align-self:center;display:flex;align-items:center;gap:8px;margin:4px 0 10px;color:var(--c-ink);font-size:15px;font-weight:700}
+html[data-theme="polka"]:is(#bpx#bpx,*) .thWink b{font-family:"TH Rye",serif;font-weight:400;font-size:22px;color:var(--c-head);letter-spacing:.04em}
+html[data-theme="polka"]:is(#bpx#bpx,*) .thWink svg{flex:none}
+

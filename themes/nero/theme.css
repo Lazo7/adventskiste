@@ -1,0 +1,14 @@
+/* Little Nero’s Pizza – Theme 1.0 (23.12.2026). Farb-Rollen je Modus, danach eigene Regeln. Motive selbst gezeichnet. */
+html[data-theme="nero"]{--c-scheme:light;--c-page:#F8ECD2;--c-ink:#3A1F14;--c-surf:#FFFFFF;--c-veil:#3A1F14;--c-veil-k:.6;--c-line:#3A1F14;--c-on:#3A1F14;--c-bg:#FCF4E2;--c-bg-amin:80%;--c-bgline:#3A1F14;--c-bg2:#F1DFB9;--c-bg2line:#3A1F14;--c-sheet:#FCF4E2;--c-sheet2:#F1DFB9;--c-head:#B23A12;--c-gold:#FFC247;--c-goldline:#D98200;--c-shade:#3A1F14;--c-shade-max:34%;--c-surf2:#FFF9EC;--c-surf3:#FFFDF6;--c-mute:#86684F;--c-warn:#B3261E;--c-warn2:#B3261E;--c-snow:#C9A266;--c-bar:#F1DFB9}
+html[data-theme="nero"][data-mode="dunkel"]{--c-scheme:dark;--c-page:linear-gradient(#22100A,#4A1F10);--c-ink:#FFF1DC;--c-surf:#FFFFFF;--c-veil:#FFE2B8;--c-veil-k:.9;--c-line:#FFE2B8;--c-on:#2A130B;--c-bg:#2A130B;--c-bg-amin:0%;--c-bgline:#2A130B;--c-bg2:#4A1F10;--c-bg2line:#4A1F10;--c-sheet:#3A1B10;--c-sheet2:#2F1A14;--c-head:#FFC247;--c-gold:#FFC247;--c-goldline:#FFC247;--c-shade:#0E0502;--c-shade-max:100%;--c-surf2:#F6E7CC;--c-surf3:#FBF0DA;--c-mute:#6B4A36;--c-warn:#FF9A9A;--c-warn2:#FF9A9A;--c-snow:#FFE2B8;--c-bar:#22100A}
+@font-face{font-family:"TH Slab";src:url(alfa-slab-one.woff2) format("woff2");font-display:swap}
+html[data-theme="nero"]:is(#bpx#bpx,*) body{background-image:linear-gradient(90deg,#C4321C12 50%,transparent 50%),linear-gradient(#C4321C12 50%,transparent 50%),linear-gradient(#F8ECD2,#F8ECD2)!important;background-size:36px 36px,36px 36px,auto!important}
+html[data-theme="nero"][data-mode="dunkel"]:is(#bpx#bpx,*) body{background:radial-gradient(90% 40% at 50% 104%,#FF7A2E55,transparent) fixed no-repeat,linear-gradient(#22100A,#4A1F10) fixed no-repeat,#2A130B!important}
+html[data-theme="nero"]:is(#bpx#bpx,*) :is(h1,.ptitle){font-family:"TH Slab",serif;font-weight:400;color:var(--c-head);letter-spacing:0}
+html[data-theme="nero"]:is(#bpx#bpx,*) #start h1{font-size:40px;line-height:1.15}
+html[data-theme="nero"]:is(#bpx#bpx,*) .todayCard{box-shadow:0 0 0 3px #C4321C,0 8px 22px var(--c-shade)}
+html[data-theme="nero"][data-mode="dunkel"]:is(#bpx#bpx,*) .todayCard{box-shadow:0 0 0 2px #FFC247aa}
+html[data-theme="nero"]:is(#bpx#bpx,*) .thWink{align-self:center;display:flex;align-items:center;gap:8px;margin:4px 0 10px;color:var(--c-ink);font-size:15px;font-weight:700}
+html[data-theme="nero"]:is(#bpx#bpx,*) .thWink b{font-family:"TH Slab",serif;font-weight:400;font-size:22px;color:var(--c-head);letter-spacing:.04em}
+html[data-theme="nero"]:is(#bpx#bpx,*) .thWink svg{flex:none}
+
