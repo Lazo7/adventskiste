@@ -1,4 +1,4 @@
-/* Maccaroni – Theme 1.0 (24.12.2026). Farb-Rollen je Modus, danach eigene Regeln. Motive selbst gezeichnet. */
+/* Maccaroni – Theme 2.0 (24.12.2026). Farb-Rollen je Modus, danach eigene Regeln. Motive selbst gezeichnet. */
 html[data-theme="maccaroni"]{--c-scheme:light;--c-page:#FFF4D9;--c-ink:#4A2A12;--c-surf:#FFFFFF;--c-veil:#4A2A12;--c-veil-k:.55;--c-line:#4A2A12;--c-on:#4A2A12;--c-bg:#FFF9EA;--c-bg-amin:80%;--c-bgline:#4A2A12;--c-bg2:#FCE8BC;--c-bg2line:#4A2A12;--c-sheet:#FFFDF6;--c-sheet2:#FCF0D2;--c-head:#C2410C;--c-gold:#FFC72C;--c-goldline:#D99A00;--c-shade:#4A2A12;--c-shade-max:32%;--c-surf2:#FFFDF6;--c-surf3:#FFFEFA;--c-mute:#8A6A48;--c-warn:#B3261E;--c-warn2:#B3261E;--c-snow:#E0B45A;--c-bar:#FFF4D9}
 html[data-theme="maccaroni"][data-mode="dunkel"]{--c-scheme:dark;--c-page:#24160B;--c-ink:#FFF1D6;--c-surf:#FFFFFF;--c-veil:#FFF1D6;--c-veil-k:1;--c-line:#FFF1D6;--c-on:#2A1A0C;--c-bg:#24160B;--c-bg-amin:0%;--c-bgline:#2A1A0C;--c-bg2:#33210F;--c-bg2line:#33210F;--c-sheet:#3A2614;--c-sheet2:#2E1D0F;--c-head:#FFB84D;--c-gold:#FFC72C;--c-goldline:#FFC72C;--c-shade:#000000;--c-shade-max:100%;--c-surf2:#F6E9CF;--c-surf3:#FBF2DF;--c-mute:#6B4D30;--c-warn:#FF9A9A;--c-warn2:#FF9A9A;--c-snow:#FFE3A8;--c-bar:#24160B}
 @font-face{font-family:"Lilita One";src:url(lilita-one-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -20,3 +20,46 @@ html[data-theme="maccaroni"][data-mode="dunkel"]:is(#bpx#bpx,*) :is(.todayCard,.
 html[data-theme="maccaroni"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink{align-self:center;display:flex;align-items:center;gap:8px;margin:0 0 14px;color:#FFE3A8;font:700 14px Montserrat,sans-serif}
 html[data-theme="maccaroni"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink b{font:400 25px 'Lilita One',sans-serif;letter-spacing:.04em;color:#FFC72C}
 html[data-theme="maccaroni"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink svg{width:40px;height:26px;color:#FFC72C}
+
+/* ---- 2.0 (24.12.2026): eigene Karte, Knöpfe, Schritte; Szene hinter der Startseite (szene-*.svg), Motive (motiv*.svg) – selbst gezeichnet ---- */
+html[data-theme="maccaroni"][data-mode="hell"]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard){border-radius:34px!important;border:0!important;background:#FFFDF6!important;box-shadow:0 10px 24px #4A2A1255!important;position:relative;padding-top:60px!important}
+html[data-theme="maccaroni"][data-mode="dunkel"]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard){border-radius:34px!important;border:0!important;background:#3A2614!important;box-shadow:0 10px 24px #4A2A1255!important;position:relative;padding-top:60px!important}
+html[data-theme="maccaroni"][data-mode]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard)::before{content:"";position:absolute;left:-7px;right:-7px;top:-9px;height:64px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%2064%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M34%200H326Q360%200%20360%2030V40q-6%2014-14%200-4-10-10-2-6%2024-18%2018-10-6-6-22-10-12-18%200-6%2010-14%202-8-12-18-4-4%2026-16%2026-13-2-10-26-9-9-18%200-5%209-13%202-10-11-20-2-6%2014-14%2010-8-6-6-12-10-9-20%200-6%2024-17%2021-11-5-8-23-10-10-20%200-5%209-13%202-9-10-17%200-3%2013-11%2011-9-4-9-14-8-8-15%201-5%2012-10%208-6-6-6-16V30Q0%200%2034%200z%22%20fill%3D%22%23FFC72C%22%2F%3E%3Cpath%20d%3D%22M36%207H200M214%207h26%22%20stroke%3D%22%23FFE99A%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 3px 2px #0003)}
+html[data-theme="maccaroni"][data-mode="hell"]:is(#q1#q2#q3,*) .step i{border:7px solid #FFC72C!important;border-right-color:#FBE7B0!important;background:transparent!important;width:46px;height:46px}
+html[data-theme="maccaroni"][data-mode="dunkel"]:is(#q1#q2#q3,*) .step i{border:7px solid #FFC72C!important;border-right-color:#5A3D20!important;background:transparent!important;width:46px;height:46px}
+html[data-theme="maccaroni"][data-mode]:is(#q1#q2#q3,*) .step.now i{border-right-color:#FFC72C!important;box-shadow:0 0 0 2.500px #D7263D}
+html[data-theme="maccaroni"][data-mode]:is(#q1#q2#q3,*) .step.done i{background:#FFC72C!important;border-color:#FFC72C!important;color:#4A2A12!important}
+html[data-theme="maccaroni"][data-mode]:is(#q1#q2#q3,*) :is(button.go,.tcBtns button.gold){border-radius:0!important;box-shadow:none!important;font:400 21px "Lilita One"!important;letter-spacing:.02em;clip-path:polygon(9px 100%,0px 93.75%,9px 87.5%,0px 81.25%,9px 75%,0px 68.75%,9px 62.5%,0px 56.25%,9px 50%,0px 43.75%,9px 37.5%,0px 31.25%,9px 25%,0px 18.75%,9px 12.5%,0px 6.25%,9px 0%,calc(100% - 9px) 0%,calc(100% - 0px) 6.25%,calc(100% - 9px) 12.5%,calc(100% - 0px) 18.75%,calc(100% - 9px) 25%,calc(100% - 0px) 31.25%,calc(100% - 9px) 37.5%,calc(100% - 0px) 43.75%,calc(100% - 9px) 50%,calc(100% - 0px) 56.25%,calc(100% - 9px) 62.5%,calc(100% - 0px) 68.75%,calc(100% - 9px) 75%,calc(100% - 0px) 81.25%,calc(100% - 9px) 87.5%,calc(100% - 0px) 93.75%,calc(100% - 9px) 100%);position:relative}
+html[data-theme="maccaroni"][data-mode]:is(#q1#q2#q3,*) :is(button.go,.tcBtns button.gold)::before{content:"";position:absolute;inset:7px 18px;border:2px solid #FFC72C;border-radius:24px}
+html[data-theme="maccaroni"][data-mode]:is(#q1#q2#q3,*) .tcBtns button.gold::before{border-color:#D7263D}
+html[data-theme="maccaroni"][data-mode]:is(#q1#q2#q3,*) .tcBtns button.gold{color:#4A2A12!important}
+html[data-theme="maccaroni"][data-mode]:is(#q1#q2#q3,*) .tcHead,html[data-theme="maccaroni"][data-mode]:is(#q1#q2#q3,*) .lateCard h3{font-family:"Lilita One"!important;font-weight:400!important;font-size:30px!important}
+html[data-theme="maccaroni"] #szene{--s:1}
+html[data-theme="maccaroni"] #szene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--sz-boden) + 1px);background:#D79C5C}
+html[data-theme="maccaroni"] #szene i{position:absolute;display:block}
+html[data-theme="maccaroni"] #szene .g{left:0;right:0;bottom:var(--sz-boden);height:calc(150px*var(--s));background:url(szene-grund-hell.svg) 50% 100%/calc(40px*var(--s)) 100% repeat-x}
+html[data-theme="maccaroni"] #szene .t0{--k:1;width:calc(122px*var(--s)*var(--k));height:calc(70px*var(--s)*var(--k));background:url(szene-mikrowelle-hell.svg) 50% 100%/100% 100% no-repeat}
+html[data-theme="maccaroni"] #szene .t1{--k:1;width:calc(104px*var(--s)*var(--k));height:calc(76px*var(--s)*var(--k));background:url(szene-schuessel-hell.svg) 50% 100%/100% 100% no-repeat}
+html[data-theme="maccaroni"] #szene .t0{left:44px;bottom:calc(var(--sz-boden) + 5px*var(--s))}
+html[data-theme="maccaroni"] #szene .t1{right:52px;bottom:calc(var(--sz-boden) + 9px*var(--s))}
+@media (min-width:700px) and (min-height:521px) and (orientation:portrait){html[data-theme="maccaroni"] #szene{--s:2}
+html[data-theme="maccaroni"] #szene .t0{left:calc(50% - 280px);bottom:calc(var(--sz-boden) + 5px*var(--s))}
+html[data-theme="maccaroni"] #szene .t1{left:calc(50% + 60px);bottom:calc(var(--sz-boden) + 9px*var(--s))}
+}
+@media (min-width:700px) and (min-height:521px) and (orientation:landscape){html[data-theme="maccaroni"] #szene{--s:2}
+html[data-theme="maccaroni"] #szene .t0{left:5%;bottom:calc(var(--sz-boden) + 5px*var(--s))}
+html[data-theme="maccaroni"] #szene .t1{right:7%;bottom:calc(var(--sz-boden) + 9px*var(--s))}
+}
+@media (orientation:landscape) and (max-height:520px){html[data-theme="maccaroni"] #szene{--s:1.25}
+html[data-theme="maccaroni"] #szene .t0{left:max(16px,env(safe-area-inset-left));bottom:calc(var(--sz-boden) + 5px*var(--s))}
+html[data-theme="maccaroni"] #szene .t1{right:max(24px,env(safe-area-inset-right));bottom:calc(var(--sz-boden) + 9px*var(--s))}
+}
+html[data-theme="maccaroni"][data-mode="dunkel"] #szene::after{background:#5A3517}
+html[data-theme="maccaroni"][data-mode="dunkel"] #szene .g{background-image:url(szene-grund-dunkel.svg)}
+html[data-theme="maccaroni"][data-mode="dunkel"] #szene .t0{background-image:url(szene-mikrowelle-dunkel.svg)}
+html[data-theme="maccaroni"][data-mode="dunkel"] #szene .t1{background-image:url(szene-schuessel-dunkel.svg)}
+html[data-theme="maccaroni"]:is(#q1#q2#q3,*) :is(#progBtn,#setBtn){background:var(--c-sheet);box-shadow:0 1px 3px #0003}
+html[data-theme="maccaroni"]:is(#q1#q2#q3,*) #verBtn{color:var(--c-ink);opacity:.92}
+html[data-theme="maccaroni"]:is(#q1#q2#q3#q4,*) .row>button.go::before{inset:7px 12px}
+@media (max-height:800px) and (orientation:portrait){html[data-theme="maccaroni"]:is(#q1#q2#q3#q4,*) #start{gap:12px}html[data-theme="maccaroni"]:is(#q1#q2#q3#q4,*) .todayCard{padding-top:50px!important}}
+html[data-theme="maccaroni"]:is(#q1#q2#q3#q4,*) .row:not(.gBtns)>button.go{font-size:16px!important;padding-left:14px!important;padding-right:14px!important}

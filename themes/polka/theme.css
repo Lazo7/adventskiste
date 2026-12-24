@@ -1,4 +1,4 @@
-/* Polka – Theme 1.0 (23.12.2026). Farb-Rollen je Modus, danach eigene Regeln. Motive selbst gezeichnet. */
+/* Polka – Theme 2.0 (23.12.2026). Farb-Rollen je Modus, danach eigene Regeln. Motive selbst gezeichnet. */
 html[data-theme="polka"]{--c-scheme:light;--c-page:#F4F0DE;--c-ink:#17392F;--c-surf:#FFFFFF;--c-veil:#17392F;--c-veil-k:.6;--c-line:#17392F;--c-on:#17392F;--c-bg:#F8F5E8;--c-bg-amin:80%;--c-bgline:#17392F;--c-bg2:#E3EAD2;--c-bg2line:#17392F;--c-sheet:#F8F5E8;--c-sheet2:#E7EAD8;--c-head:#1E6B52;--c-gold:#F4B63F;--c-goldline:#C98700;--c-shade:#17392F;--c-shade-max:32%;--c-surf2:#FFFFFF;--c-surf3:#FFFEF8;--c-mute:#62806F;--c-warn:#B3261E;--c-warn2:#B3261E;--c-snow:#8FB39E;--c-bar:#E3EAD2}
 html[data-theme="polka"][data-mode="dunkel"]{--c-scheme:dark;--c-page:linear-gradient(#0C241E,#1B4A3A);--c-ink:#F4F1E0;--c-surf:#FFFFFF;--c-veil:#E9F5E4;--c-veil-k:1;--c-line:#E9F5E4;--c-on:#0F2B23;--c-bg:#0F2B23;--c-bg-amin:0%;--c-bgline:#0F2B23;--c-bg2:#1B4A3A;--c-bg2line:#1B4A3A;--c-sheet:#143529;--c-sheet2:#1F3D33;--c-head:#F4C04E;--c-gold:#F4B63F;--c-goldline:#F4B63F;--c-shade:#04110D;--c-shade-max:100%;--c-surf2:#E6EBDD;--c-surf3:#EFF3E8;--c-mute:#3F5C4E;--c-warn:#FF9A9A;--c-warn2:#FF9A9A;--c-snow:#FFF2CC;--c-bar:#0C241E}
 @font-face{font-family:"TH Rye";src:url(rye.woff2) format("woff2");font-display:swap}
@@ -12,3 +12,40 @@ html[data-theme="polka"]:is(#bpx#bpx,*) .thWink{align-self:center;display:flex;a
 html[data-theme="polka"]:is(#bpx#bpx,*) .thWink b{font-family:"TH Rye",serif;font-weight:400;font-size:22px;color:var(--c-head);letter-spacing:.04em}
 html[data-theme="polka"]:is(#bpx#bpx,*) .thWink svg{flex:none}
 
+/* ---- 2.0 (24.12.2026): eigene Karte, Knöpfe, Schritte; Szene hinter der Startseite (szene-*.svg), Motive (motiv*.svg) – selbst gezeichnet ---- */
+html[data-theme="polka"][data-mode="hell"]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard){border-radius:16px!important;border:0!important;background:#FFFEF8!important;box-shadow:0 0 0 4px #C8392B,0 10px 24px #0004!important;position:relative;padding-left:44px!important;padding-right:44px!important}
+html[data-theme="polka"][data-mode="dunkel"]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard){border-radius:16px!important;border:0!important;background:#143529!important;box-shadow:0 0 0 4px #C8392B,0 10px 24px #0004!important;position:relative;padding-left:44px!important;padding-right:44px!important}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard)::before,html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard)::after{content:"";position:absolute;top:0;bottom:0;width:30px;background:repeating-linear-gradient(90deg,#7E1F16 0 1px,#E0584A 1px 4px,#C8392B 4px 7px,#8E261B 7px 10px),#C8392B}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard)::before{left:0;border-radius:14px 0 0 14px;box-shadow:3px 0 0 #F4B63F}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard)::after{right:0;border-radius:0 14px 14px 0;box-shadow:-3px 0 0 #F4B63F}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) .step{font-size:12.500px}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) .step i{border:0!important;background:radial-gradient(circle at 35% 30%,#fff,#E6E0CE 55%,#B9B199)!important;color:#5B5340!important;box-shadow:0 2px 3px #0005}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) .step.now i{box-shadow:0 0 0 3px #1E6B52,0 0 0 5px #F4B63F;color:#17392F!important}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) .step.done i{background:radial-gradient(circle at 35% 30%,#FFE9A8,#F4B63F 55%,#B87B0C)!important;color:#3B2600!important}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) :is(button.go,.tcBtns button.gold){border-radius:14px!important;background-clip:border-box!important;border:0!important;position:relative;box-shadow:0 0 22px #F4B63F77!important;font:400 19px "TH Rye"!important;letter-spacing:.03em}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) button.go{background:#1E6B52!important}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) :is(button.go,.tcBtns button.gold)::before{content:"";position:absolute;inset:3px;border:7px dotted #FFE9A8;border-radius:12px;filter:drop-shadow(0 0 3px #FFD25E)}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) .tcBtns button.gold::before{border-color:#fff}
+html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) .tcHead,html[data-theme="polka"][data-mode]:is(#q1#q2#q3,*) .lateCard h3{font-family:"TH Rye"!important;font-weight:400!important}
+html[data-theme="polka"] #szene{--s:1}
+html[data-theme="polka"] #szene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--sz-boden) + 1px);background:#FFFFFF}
+html[data-theme="polka"] #szene i{position:absolute;display:block}
+html[data-theme="polka"] #szene .g{left:0;right:0;bottom:var(--sz-boden);height:calc(150px*var(--s));background:url(szene-grund-hell.svg) 50% 100%/calc(400px*var(--s)) 100% repeat-x}
+html[data-theme="polka"] #szene .t0{--k:1;width:calc(172px*var(--s)*var(--k));height:calc(92px*var(--s)*var(--k));background:url(szene-bus-hell.svg) 50% 100%/100% 100% no-repeat}
+html[data-theme="polka"] #szene .t0{right:20px;bottom:calc(var(--sz-boden) + 14px*var(--s))}
+@media (min-width:700px) and (min-height:521px) and (orientation:portrait){html[data-theme="polka"] #szene{--s:2}
+html[data-theme="polka"] #szene .t0{--k:1.2;left:calc(50% - 200px);bottom:calc(var(--sz-boden) + 18px*var(--s))}
+}
+@media (min-width:700px) and (min-height:521px) and (orientation:landscape){html[data-theme="polka"] #szene{--s:2}
+html[data-theme="polka"] #szene .t0{--k:.95;right:1.6%;bottom:calc(var(--sz-boden) + 18px*var(--s))}
+}
+@media (orientation:landscape) and (max-height:520px){html[data-theme="polka"] #szene{--s:1.25}
+html[data-theme="polka"] #szene .t0{--k:.8;right:max(8px,env(safe-area-inset-right));bottom:calc(var(--sz-boden) + 14px*var(--s))}
+}
+html[data-theme="polka"][data-mode="dunkel"] #szene::after{background:#2F6B57}
+html[data-theme="polka"][data-mode="dunkel"] #szene .g{background-image:url(szene-grund-dunkel.svg)}
+html[data-theme="polka"][data-mode="dunkel"] #szene .t0{background-image:url(szene-bus-dunkel.svg)}
+html[data-theme="polka"]:is(#q1#q2#q3,*) :is(#progBtn,#setBtn){background:var(--c-sheet);box-shadow:0 1px 3px #0003}
+html[data-theme="polka"]:is(#q1#q2#q3,*) #verBtn{color:var(--c-ink);opacity:.92}
+@media (max-height:800px) and (orientation:portrait){html[data-theme="polka"]:is(#q1#q2#q3#q4,*) #start{gap:12px}}
+html[data-theme="polka"]:is(#q1#q2#q3#q4,*) .row:not(.gBtns)>button.go{font-size:16px!important;padding-left:14px!important;padding-right:14px!important}

@@ -1,4 +1,4 @@
-/* Noir – Theme 1.0 (24.12.2026). Farb-Rollen je Modus, danach eigene Regeln. Motive selbst gezeichnet. */
+/* Noir – Theme 2.0 (24.12.2026). Farb-Rollen je Modus, danach eigene Regeln. Motive selbst gezeichnet. */
 html[data-theme="noir"]{--c-scheme:light;--c-page:#E8E6E0;--c-ink:#141414;--c-surf:#FFFFFF;--c-veil:#141414;--c-veil-k:.6;--c-line:#141414;--c-on:#141414;--c-bg:#F1EFEA;--c-bg-amin:80%;--c-bgline:#141414;--c-bg2:#DAD7CF;--c-bg2line:#141414;--c-sheet:#F5F4F0;--c-sheet2:#E8E6E0;--c-head:#3A3A3A;--c-gold:#A9A59B;--c-goldline:#5A5853;--c-shade:#000000;--c-shade-max:30%;--c-surf2:#F7F6F2;--c-surf3:#FBFAF7;--c-mute:#6E6B66;--c-warn:#4A4A4A;--c-warn2:#4A4A4A;--c-snow:#8A877F;--c-bar:#E8E6E0}
 html[data-theme="noir"][data-mode="dunkel"]{--c-scheme:dark;--c-page:#0C0C0C;--c-ink:#ECEAE4;--c-surf:#FFFFFF;--c-veil:#FFFFFF;--c-veil-k:1;--c-line:#ECEAE4;--c-on:#121212;--c-bg:#0C0C0C;--c-bg-amin:0%;--c-bgline:#121212;--c-bg2:#1E1E1E;--c-bg2line:#1E1E1E;--c-sheet:#1C1C1C;--c-sheet2:#161616;--c-head:#BEB9AE;--c-gold:#CFCBC1;--c-goldline:#8A877F;--c-shade:#000000;--c-shade-max:100%;--c-surf2:#E4E2DC;--c-surf3:#EFEDE8;--c-mute:#4F4C47;--c-warn:#D8D4CB;--c-warn2:#D8D4CB;--c-snow:#ECEAE4;--c-bar:#0C0C0C}
 @font-face{font-family:"Limelight";src:url(limelight-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -56,3 +56,46 @@ html[data-theme="noir"]:is(#bpx#bpx,*) :is(.lrow,.lrow *,input,select,textarea){
 html[data-theme="noir"]:is(#bpx#bpx,*) button.danger{background:#3A3A3A!important;color:#fff!important}
 /* Korn und Vignette nicht ueber Kamera, 3D-Schneemann und Anleitung (Leistung, klares Bild) */
 html[data-theme="noir"]:is(#bpx#bpx,*):has(#cam.on,#ar.vis,#viewer.open) body::after,html[data-theme="noir"]:is(#bpx#bpx,*):has(#cam.on,#ar.vis,#viewer.open) body::before{display:none!important}
+
+/* ---- 2.0 (24.12.2026): eigene Karte, Knöpfe, Schritte; Szene hinter der Startseite (szene-*.svg), Motive (motiv*.svg) – selbst gezeichnet ---- */
+html[data-theme="noir"][data-mode="hell"]:is(#q1#q2#q3,*) body{background:repeating-linear-gradient(172deg,#0000000d 0 16px,transparent 16px 42px),radial-gradient(120% 80% at 50% 20%,#F6F5F1,#DEDBD3 65%,#C4C0B6) fixed!important}
+html[data-theme="noir"][data-mode="hell"]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard){border-radius:4px!important;border:0!important;background:#141414!important;color:#ECEAE4!important;box-shadow:0 12px 30px #0008!important;position:relative;padding-top:42px!important;padding-bottom:42px!important}
+html[data-theme="noir"][data-mode="hell"]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard)::before,html[data-theme="noir"][data-mode="hell"]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard)::after{content:"";position:absolute;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,transparent 0 9px,#EFEDE7 9px 23px,transparent 23px 32px)}
+html[data-theme="noir"][data-mode="dunkel"]:is(#q1#q2#q3,*) body{background:repeating-linear-gradient(172deg,#ffffff12 0 16px,transparent 16px 42px),radial-gradient(120% 70% at 50% 25%,#343434,#121212 60%,#050505) fixed!important}
+html[data-theme="noir"][data-mode="dunkel"]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard){border-radius:4px!important;border:0!important;background:#0B0B0B!important;color:#ECEAE4!important;box-shadow:0 12px 30px #0008!important;position:relative;padding-top:42px!important;padding-bottom:42px!important}
+html[data-theme="noir"][data-mode="dunkel"]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard)::before,html[data-theme="noir"][data-mode="dunkel"]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard)::after{content:"";position:absolute;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,transparent 0 9px,#D8D4CB 9px 23px,transparent 23px 32px)}
+html[data-theme="noir"][data-mode]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard)::before{top:9px}
+html[data-theme="noir"][data-mode]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard)::after{bottom:9px}
+html[data-theme="noir"][data-mode]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard) :is(.tcKick,.kicker,.step,.tcHint,p,.bvTxt){color:#CFCBC1!important}
+html[data-theme="noir"][data-mode]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard) :is(.tcHead,h3){color:#F4F2EC!important;font-family:Limelight!important;font-weight:400!important;letter-spacing:.04em}
+html[data-theme="noir"][data-mode]:is(#q1#q2#q3,*) .step i{border:2px solid #A9A59B!important;border-radius:50%!important;background:radial-gradient(circle,#0B0B0B 11px,transparent 11.500px),linear-gradient(#A9A59B,#A9A59B) center/100% 1px no-repeat,linear-gradient(#A9A59B,#A9A59B) center/1px 100% no-repeat!important;color:#ECEAE4!important;font-family:Limelight!important}
+html[data-theme="noir"][data-mode]:is(#q1#q2#q3,*) :is(.todayCard,.bvCard,.lateCard) .bvMul{color:#F4F2EC!important}
+html[data-theme="noir"][data-mode]:is(#q1#q2#q3,*) .step.now i{border-color:#fff!important;box-shadow:0 0 0 4px #0B0B0B,0 0 0 5.500px #fff;background:radial-gradient(circle,#0B0B0B 11px,transparent 11.500px),conic-gradient(#ffffff77 0 35%,transparent 35%),linear-gradient(#fff,#fff) center/100% 1px no-repeat,linear-gradient(#fff,#fff) center/1px 100% no-repeat!important}
+html[data-theme="noir"][data-mode]:is(#q1#q2#q3,*) .step.done i{background:#ECEAE4!important;color:#111!important}
+html[data-theme="noir"][data-mode]:is(#q1#q2#q3,*) :is(button.go,.tcBtns button.gold){border-radius:0!important;box-shadow:none!important;clip-path:polygon(14px 0,calc(100% - 14px) 0,calc(100% - 14px) 7px,calc(100% - 7px) 7px,calc(100% - 7px) 14px,100% 14px,100% calc(100% - 14px),calc(100% - 7px) calc(100% - 14px),calc(100% - 7px) calc(100% - 7px),calc(100% - 14px) calc(100% - 7px),calc(100% - 14px) 100%,14px 100%,14px calc(100% - 7px),7px calc(100% - 7px),7px calc(100% - 14px),0 calc(100% - 14px),0 14px,7px 14px,7px 7px,14px 7px)}
+html[data-theme="noir"][data-mode]:is(#q1#q2#q3,*) button.go{background:#F4F2EC!important;color:#121212!important}
+html[data-theme="noir"][data-mode]:is(#q1#q2#q3,*) .tcBtns button.gold{background:#5A5751!important;color:#fff!important}
+html[data-theme="noir"][data-mode="hell"]:is(#q1#q2#q3,*) .bvFoot button.go{background:#141414!important;color:#fff!important}
+html[data-theme="noir"] #szene{--s:1}
+html[data-theme="noir"] #szene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--sz-boden) + 1px);background:#8E8B84}
+html[data-theme="noir"] #szene i{position:absolute;display:block}
+html[data-theme="noir"] #szene .g{left:0;right:0;bottom:var(--sz-boden);height:calc(150px*var(--s));background:url(szene-grund-hell.svg) 50% 100%/calc(420px*var(--s)) 100% repeat-x}
+html[data-theme="noir"] #szene .t0{--k:1;width:calc(62px*var(--s)*var(--k));height:calc(60px*var(--s)*var(--k));background:url(szene-lampe-hell.svg) 50% 100%/100% 100% no-repeat}
+html[data-theme="noir"] #szene .t0{right:26%;bottom:calc(var(--sz-boden) + 4px*var(--s))}
+@media (min-width:700px) and (min-height:521px) and (orientation:portrait){html[data-theme="noir"] #szene{--s:2}
+html[data-theme="noir"] #szene .t0{--k:1.8;left:calc(50% + 40px);bottom:calc(var(--sz-boden) + 4px*var(--s))}
+}
+@media (min-width:700px) and (min-height:521px) and (orientation:landscape){html[data-theme="noir"] #szene{--s:2}
+html[data-theme="noir"] #szene .t0{--k:2;right:11%;bottom:calc(var(--sz-boden) + 4px*var(--s))}
+}
+@media (orientation:landscape) and (max-height:520px){html[data-theme="noir"] #szene{--s:1.25}
+html[data-theme="noir"] #szene .t0{--k:1.6;right:12%;bottom:calc(var(--sz-boden) + 0px*var(--s))}
+}
+html[data-theme="noir"][data-mode="dunkel"] #szene::after{background:#050505}
+html[data-theme="noir"][data-mode="dunkel"] #szene .g{background-image:url(szene-grund-dunkel.svg)}
+html[data-theme="noir"][data-mode="dunkel"] #szene .t0{background-image:url(szene-lampe-dunkel.svg)}
+html[data-theme="noir"]:is(#q1#q2#q3,*) :is(#progBtn,#setBtn){background:var(--c-sheet);box-shadow:0 1px 3px #0003}
+html[data-theme="noir"]:is(#q1#q2#q3,*) #verBtn{color:var(--c-ink);opacity:.92}
+html[data-theme="noir"][data-mode="dunkel"] .bvFoot{filter:drop-shadow(0 0 1.5px #000) drop-shadow(0 4px 10px #000c)}
+@media (max-height:800px) and (orientation:portrait){html[data-theme="noir"]:is(#q1#q2#q3#q4,*) #start{gap:12px}html[data-theme="noir"]:is(#q1#q2#q3#q4,*) .todayCard{padding-top:34px!important;padding-bottom:34px!important}}
+html[data-theme="noir"]:is(#q1#q2#q3#q4,*) .row:not(.gBtns)>button.go{font-size:16px!important;padding-left:14px!important;padding-right:14px!important}
