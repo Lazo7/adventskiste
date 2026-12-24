@@ -1,5 +1,5 @@
 // Adventskiste – einfacher Offline-Cache. HTML immer zuerst aus dem Netz (damit Updates sofort ankommen).
-const CACHE = 'adventskiste-v47';
+const CACHE = 'adventskiste-v48';
 // 3.16: Dateien von Themes und 3D-Modellen liegen in einem eigenen Speicher, den die App nach den Listen füllt; er überlebt App-Updates
 const INHALT = 'ak-inhalt';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'lib/jsQR.js', 'lib/qrcode.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'assets/lid.webp', 'assets/body.webp', 'assets/hat.webp', 'assets/bg.webp',

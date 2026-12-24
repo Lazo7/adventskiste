@@ -66,7 +66,9 @@ button.gold{background:var(--c-gold);color:var(--c-on)}
 #camFail .row{flex-direction:column}#camFail .row button{width:100%}
 #camOff>svg{width:72px;height:72px}
 /* 3.0: Heute-Karte, gruppierte Listen, einheitliche Navigation */
-#start{gap:20px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+#start{gap:20px;padding-bottom:calc(112px + env(safe-area-inset-bottom));z-index:0}
+/* 3.17: Szene des Themes hinter der Startseite (themes.json „szene“); Bodenlinie --sz-boden = Oberkante von „Einstellungen“ + 24 px */
+#szene{--sz-boden:calc(84px + max(8px,env(safe-area-inset-bottom)));position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}#szene:empty{display:none}
 .startHead{display:flex;flex-direction:column;align-items:center;gap:6px}
 .todayCard{width:min(100%,460px);box-sizing:border-box;border-radius:50px;border:1.5px solid color-mix(in srgb, var(--c-goldline) 54.9%, transparent);background:color-mix(in srgb, var(--c-bg) max(54.9%, var(--c-bg-amin)), transparent);padding:20px;display:flex;flex-direction:column;gap:16px}
 .tcTop{display:flex;flex-direction:column;gap:2px}
@@ -644,10 +646,10 @@ button.rb:disabled{opacity:.35}
 @media (prefers-reduced-motion:reduce){#gBig img#gBigImg.snap{transition:none}#gBig .pvPanel{transition:none}#gBig .fsX,#gBig .fsArr{transition:none}}
 #vScroll{touch-action:manipulation}
 /* 3.11.1: iPhone quer – Startseite scrollt, „Einstellungen“ steht unter der Heute-Karte statt darüber */
-@media (orientation:landscape) and (max-height:520px){#start{justify-content:flex-start;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}#start .startFoot{position:static;margin-top:4px;width:min(100%,460px);flex:none}}
+@media (orientation:landscape) and (max-height:520px){#start{justify-content:flex-start;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}#start .startFoot{position:static;margin-top:4px;width:min(100%,460px);flex:none}#szene{--sz-boden:max(18px,env(safe-area-inset-bottom))}}
 .bpOnly{display:none!important} /* 3.11: nur im Battleplan-Theme sichtbar (themes/battleplan/theme.css) */
 </style>
-<script>window.AKV='3.16'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
+<script>window.AKV='3.17'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
 <script>/* 3.15 Theme und Modus früh setzen (ohne Aufblitzen). Liste: zuletzt geladene themes/themes.json, sonst die eingebaute. Feinabgleich in themeApply() */
 window.AK_THEMES_DEF=[{"key":"std","name":"Standard","v":"1.0","modes":["dunkel","hell"],"schnee":"punkte"},{"key":"bp","id":"battleplan","name":"Battleplan","v":"2.0","css":"themes/battleplan/theme.css","scripts":["lib/rough.js","themes/battleplan/bp-theme.js"],"global":"BP","auto":["12-19"],"modes":["hell","dunkel"],"schnee":"kritzel","labels":{"anleitung":"Battleplan","zurAnleitung":"Battleplan"},"kopf":"<span class=\"bpUline bpOnly\" aria-hidden=\"true\"></span><div class=\"bpWink bpOnly\"><span>mit</span>BATTLEPLAN</div><span class=\"bpDeco bpOnly d1\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d2\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d3\" aria-hidden=\"true\"></span>"}];
 window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":"modelle/schneemann/","scripts":["modelle/schneemann/schneemann_modell.js","modelle/schneemann/snowman3d.js"],"ton":"modelle/schneemann/ton/"},{"key":"haus","name":"Das ganze Haus","v":"1.0","base":"modelle/haus/","ar":"modelle/haus/haus.usdz"}];
@@ -688,6 +690,7 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
   <canvas id="fx"></canvas>
 
   <div class="screen" id="start">
+    <div id="szene" aria-hidden="true"></div>
     <div class="startHead">
       <div class="kicker">UNSERE LEGO</div>
       <h1>Adventskiste</h1>
@@ -1413,6 +1416,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.17','24.12.2026',['Themes können jetzt mehr: eigene fallende oder steigende Motive statt Schnee und eine Szene hinter der Startseite, die sich iPhone und iPad anpasst','Bei „Bewegung reduzieren“ stehen die Motive still, über dem Kamerabild fällt nichts','Neue Motive und Szenen kommen künftig mit dem Theme, ohne App-Update']],
  ['3.16','23.12.2026',['Versionen: Reiter Verlauf, Themes und Modelle – mit eigener Nummer je Theme und 3D-Modell','Themes und Modelle kommen ab jetzt ohne App-Update und liegen danach auch offline bereit']],
  ['3.15','23.12.2026',['Hell oder dunkel: Einstellungen → Aussehen, „Wie Gerät“ folgt iPhone und iPad, je Gerät','Standard hell („Schneetag“) und Battleplan dunkel („Taschenlampe“: Kreide auf Tafel)','Themes über eine Liste (themes/themes.json): neue Themes ohne App-Update','Farben nach Rollen – Grundlage für weitere Themes']],
  ['3.14.1','23.12.2026',['Melde-Blatt: „+“ → „Einfügen“ holt einen iOS-Screenshot aus der Zwischenablage (Screenshot → „Kopieren und löschen“), auch lange ins Textfeld drücken → „Einfügen“','Sperrt Safari die festgehaltene Ansicht, hält die App sie vereinfacht fest und sagt es; der Hinweis nach dem Senden nennt fehlende Bilder','Battleplan: Rahmen des gewählten Bildplatzes gelb','Nächsten Tag vorbereiten: „Auf morgen verschieben“ nur für Tage, die noch nicht gebaut sind','Theme-Dateien passen nach einem Update immer zur neuen Version']],
@@ -1569,6 +1573,20 @@ function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight
 addEventListener('resize',resize); resize();
 const bpSnow=()=>mode!=='cam'&&SNOW.kind==='kritzel';
 const snow=Array.from({length:reduce?40:110},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.4,s:.2+Math.random()*.6,w:Math.random()*6}));
+/* 3.17: Motive eines Themes (themes.json „motive“) statt Schnee: fallen, steigen oder flackern; bei „Bewegung reduzieren“ stehen sie. Hinter Texten in der Mitte und auf Unterseiten blasser. */
+const motPrng=n=>{ const x=Math.sin(n*127.1)*43758.5453; return x-Math.floor(x); };
+function drawMotive(t){ const M=SNOW.mot, L=SNOW.pics||[]; if(!M||!L.length) return; const st=$('start').style.display==='none'?.55:1, z=Math.min(snow.length,Math.round(st*(M.zahl||24)*Math.min(2.2,Math.max(1,W*H/330000)))), bew=M.bewegung||'fallen';
+  for(let i=0;i<z;i++){ const f=snow[i], p=L[i%L.length], g=p.g||[14,28]; let x=f.x, y=f.y, a=.6+.4*motPrng(i+3), rot=0; const h=g[0]+(g[1]-g[0])*motPrng(i+1);
+    if(bew==='flackern'){ const T=reduce?0:t*(.35+f.s*.5)+f.w, n=Math.floor(T); if(!reduce&&T-n>.16) continue; x=motPrng(n*7+i*13); y=motPrng(n*3+i*31); if(reduce&&i>9) continue; }
+    else { if(!reduce){ f.y+=(bew==='steigen'?-1:1)*(.35+f.s)/H*1.1; f.x+=Math.sin(t*.8+f.w)*.0004; if(f.y>1.05) f.y=-.05; if(f.y<-.05) f.y=1.05; } x=f.x; y=f.y; if(M.drehen!==false) rot=f.w+(reduce?0:t*(i%2?.35:-.3)); }
+    const m=Math.abs(x-.5)*W; if(m<190) a*=.42+.58*Math.max(0,(m-130)/60);
+    const w=h*p.k; cx.save(); cx.globalAlpha=a*st*snowA; cx.translate(x*W,y*H); if(rot) cx.rotate(rot); cx.drawImage(p.c,-w/2,-h/2,w,h); cx.restore(); } cx.globalAlpha=1; }
+let motKey='';
+function motiveLoad(t){ const M=t.schnee==='motive'&&t.motive, m=document.documentElement.getAttribute('data-mode'); if(!M){ motKey=''; SNOW.mot=null; return; }
+  const src=((M.bilder||{})[m]||(M.bilder||{}).hell||[]).map(f=>t.base+f+'?v='+encodeURIComponent(t.v||'')), k=src.join('|'); if(k===motKey&&motPics.key===k){ SNOW.mot=M; SNOW.pics=motPics; return; }
+  motKey=k; const gr=i=>{ const G=M.groesse||[14,28]; return Array.isArray(G[0])?G[i%G.length]:G; }, dpr=Math.min(3,devicePixelRatio||1); /* groesse: [von,bis] für alle oder je Bild */
+  Promise.all(src.map((u,i)=>new Promise(ok=>{ const im=new Image(), hoch=gr(i)[1]*dpr; im.onload=()=>{ const q=(im.naturalWidth||1)/(im.naturalHeight||1), c=document.createElement('canvas'); c.height=Math.ceil(hoch); c.width=Math.ceil(hoch*q); c.getContext('2d').drawImage(im,0,0,c.width,c.height); ok({c,k:q,g:gr(i)}); }; im.onerror=()=>ok(null); im.src=u; }))).then(L=>{ if(motKey!==k) return; motPics=L.filter(Boolean); motPics.key=k; SNOW.pics=motPics; SNOW.mot=M; }); }
+let motPics=[];
 let sparks=[], target=null, lastSeen=0, celebrating=false, celebrateT=0, mode='idle', special=false, snowA=1;
 let lidTarget=null, lidCur=null, lidSeen=0, arBright=1;
 const COLORS=['#F6C343','#FFFFFF','#D7263D','#7FD1FF','#5BC07F'];
@@ -1614,7 +1632,8 @@ function loop(ts){
   if(mode==='cam' && target && !calOk()){ const age=(performance.now()-lastSeen)/1000, a=Math.max(0,1-Math.max(0,age-.4)/1.2);
     if(a>0){ const q=expand(target,2.3); drawGlow(q,t,a); if(celebrating&&Math.random()<(reduce?.1:.45)){const c=center(q);burst(c.x,c.y,3);} } }
   // Schnee
-  if(snowA>0&&bpSnow()){ /* 3.11 Battleplan: wenige blaue Kritzelflocken; bei „Bewegung reduzieren“ stehen sie */
+  if(SNOW.kind==='motive'){ if(snowA>0&&mode!=='cam') drawMotive(t); } /* 3.17: über dem Kamerabild fällt nichts */
+  else if(snowA>0&&bpSnow()){ /* 3.11 Battleplan: wenige blaue Kritzelflocken; bei „Bewegung reduzieren“ stehen sie */
     cx.strokeStyle=SNOW.c; cx.lineCap='round'; cx.lineWidth=2; cx.globalAlpha=.38*snowA;
     snow.slice(0,16).forEach((f,i)=>{ if(!reduce){ f.y+=f.s/H*1.4; f.x+=Math.sin(t+f.w)*.0003; if(f.y>1)f.y=-.03; } const R=5+f.r*2.2, a0=f.w+(reduce?0:t*.25), X=f.x*W, Y=f.y*H;
       cx.beginPath(); for(let k=0;k<3;k++){ const a=a0+k*Math.PI/3; cx.moveTo(X-R*Math.cos(a),Y-R*Math.sin(a)); cx.lineTo(X+R*Math.cos(a),Y+R*Math.sin(a)); } cx.stroke(); }); cx.globalAlpha=1; }
@@ -3201,7 +3220,7 @@ function themeShow(){ const v=themeSelV(), sel=$('themeSel');
   const p=modePref(); document.querySelectorAll('.modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===p?'true':'false')); }
 /* 3.11.2: eigener Lader entfernt – er hieß wie loadScript(srcs) und überschrieb ihn, dadurch luden jsQR (Scan) und qrcode (QR-Aufkleber) nicht mehr */
 const thLoad={}; let thPrev=null; let SNOW={kind:'punkte',c:'#FFFFFF'};
-function themeVars(){ const cs=getComputedStyle(document.documentElement), t=themeCur(); SNOW={kind:t.schnee||'punkte',c:(cs.getPropertyValue('--c-snow')||'#FFFFFF').trim()||'#FFFFFF'};
+function themeVars(){ const cs=getComputedStyle(document.documentElement), t=themeCur(); SNOW={kind:t.schnee||'punkte',c:(cs.getPropertyValue('--c-snow')||'#FFFFFF').trim()||'#FFFFFF'}; motiveLoad(t);
   const m=document.querySelector('meta[name="theme-color"]'), bar=cs.getPropertyValue('--c-bar').trim(); if(m&&bar) m.content=bar; }
 function themeApply(){ const t=themeCur(), H=document.documentElement, m=themeMode(t), modeChg=H.getAttribute('data-mode')!==m;
   H.setAttribute('data-mode',m);
@@ -3213,7 +3232,8 @@ function themeApply(){ const t=themeCur(), H=document.documentElement, m=themeMo
     const G=t.global; (thLoad[t.key]||Promise.resolve()).then(()=>{ if(themeCur().key!==t.key||!G||!window[G]) return; window[G].start(); if(modeChg&&window[G].refresh) window[G].refresh(); });
   } else { H.removeAttribute('data-theme'); const l=$('thCss'); if(l) l.remove(); }
   /* Kopf der Startseite: Elemente des Themes (Wink, Deko) */
-  if(thPrev!==t.key){ document.querySelectorAll('[data-th]').forEach(e=>e.remove()); if(t.kopf){ const tp=document.createElement('template'); tp.innerHTML=t.kopf; [...tp.content.children].reverse().forEach(e=>{ e.setAttribute('data-th',''); $('thSlot').after(e); }); } }
+  if(thPrev!==t.key){ document.querySelectorAll('[data-th]').forEach(e=>e.remove()); if(t.kopf){ const tp=document.createElement('template'); tp.innerHTML=t.kopf; [...tp.content.children].reverse().forEach(e=>{ e.setAttribute('data-th',''); $('thSlot').after(e); }); }
+    $('szene').innerHTML=t.szene||''; } /* 3.17: Szene hinter der Startseite */
   thPrev=t.key;
   $('bvGo').textContent=(t.labels&&t.labels.zurAnleitung)||'Zur Anleitung';
   themeVars(); requestAnimationFrame(themeVars); }
