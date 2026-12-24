@@ -87,3 +87,6 @@ Fehlt eine Datei beim Holen, bleibt auf dem Gerät die bisherige Fassung (ein ne
 | Little Nero’s Pizza | `themes/nero/` | 1.0 (Wink „Bescherung frei HAUS“) | dunkel, hell |
 | Paris | `themes/paris/` | 1.0 (Wink „Bonjour aus Paris“) | dunkel, hell |
 | Polka | `themes/polka/` | 1.0 (Wink „und eins, zwei, POLKA!“) | dunkel, hell |
+| Noir | `themes/noir/` | 1.0 (Wink „präsentiert in NOIR“) | dunkel, hell |
+| Maccaroni | `themes/maccaroni/` | 1.0 (Wink „mit KÄSEMAKKARONI“) | dunkel, hell |
+| Badezimmer | `themes/badezimmer/` | 1.0 (Wink „mit AFTERSHAVE“) | dunkel, hell |

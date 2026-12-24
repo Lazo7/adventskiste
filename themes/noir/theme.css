@@ -1,0 +1,58 @@
+/* Noir – Theme 1.0 (24.12.2026). Farb-Rollen je Modus, danach eigene Regeln. Motive selbst gezeichnet. */
+html[data-theme="noir"]{--c-scheme:light;--c-page:#E8E6E0;--c-ink:#141414;--c-surf:#FFFFFF;--c-veil:#141414;--c-veil-k:.6;--c-line:#141414;--c-on:#141414;--c-bg:#F1EFEA;--c-bg-amin:80%;--c-bgline:#141414;--c-bg2:#DAD7CF;--c-bg2line:#141414;--c-sheet:#F5F4F0;--c-sheet2:#E8E6E0;--c-head:#3A3A3A;--c-gold:#A9A59B;--c-goldline:#5A5853;--c-shade:#000000;--c-shade-max:30%;--c-surf2:#F7F6F2;--c-surf3:#FBFAF7;--c-mute:#6E6B66;--c-warn:#4A4A4A;--c-warn2:#4A4A4A;--c-snow:#8A877F;--c-bar:#E8E6E0}
+html[data-theme="noir"][data-mode="dunkel"]{--c-scheme:dark;--c-page:#0C0C0C;--c-ink:#ECEAE4;--c-surf:#FFFFFF;--c-veil:#FFFFFF;--c-veil-k:1;--c-line:#ECEAE4;--c-on:#121212;--c-bg:#0C0C0C;--c-bg-amin:0%;--c-bgline:#121212;--c-bg2:#1E1E1E;--c-bg2line:#1E1E1E;--c-sheet:#1C1C1C;--c-sheet2:#161616;--c-head:#BEB9AE;--c-gold:#CFCBC1;--c-goldline:#8A877F;--c-shade:#000000;--c-shade-max:100%;--c-surf2:#E4E2DC;--c-surf3:#EFEDE8;--c-mute:#4F4C47;--c-warn:#D8D4CB;--c-warn2:#D8D4CB;--c-snow:#ECEAE4;--c-bar:#0C0C0C}
+@font-face{font-family:"Limelight";src:url(limelight-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(courier-prime-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(courier-prime-700.woff2) format("woff2");font-weight:500 900;font-display:swap}
+html[data-theme="noir"]{--gold:var(--c-goldline)}
+/* Noir · hell („Matinee“): Silberleinwand, schwarze Schrift, ganz ohne Farbe */
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) body{background:radial-gradient(120% 80% at 50% 20%,#F4F3EF 0%,#E3E1DA 60%,#CFCCC3 100%) fixed!important;font-family:'Courier Prime',ui-monospace,monospace!important}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9000;background:url(grain_l.png) 0 0/160px repeat;opacity:.5;animation:noirGrain .5s steps(4) infinite}
+@keyframes noirGrain{0%{background-position:0 0}25%{background-position:-40px 30px}50%{background-position:30px -50px}75%{background-position:-20px -10px}}
+@media (prefers-reduced-motion:reduce){html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) body::after{animation:none}}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) h1,html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) .ptitle{font-family:Limelight,serif!important;font-weight:400!important;letter-spacing:.04em;color:#111!important}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) #start h1{font-size:46px!important}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) :is(.kicker,.tcKick,.gh,.step,.small,.names){font-family:'Courier Prime',monospace!important}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) :is(.kicker,.tcKick,.gh){letter-spacing:.14em}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) button{font-family:'Courier Prime',monospace!important;font-weight:700!important}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) button:is(.go,.gold){letter-spacing:.08em;text-transform:uppercase}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) button.go{color:#F5F4F0!important;box-shadow:0 0 0 3px #141414,0 0 46px #00000033!important}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) .lcard{box-shadow:inset 0 0 0 1px #8A877F!important}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) :is(.todayCard,.card){background:#F7F6F2!important;box-shadow:inset 0 0 0 1px #141414,inset 0 0 0 5px #F7F6F2,inset 0 0 0 6px #8A877F,0 6px 18px #0000001f!important}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) .thWink{display:flex;align-items:center;gap:10px;justify-content:center;margin:2px 0 14px;color:#3A3A3A;font:400 12px 'Courier Prime',monospace;letter-spacing:.22em;text-transform:uppercase}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) .thWink b{font:400 22px Limelight,serif;letter-spacing:.12em;color:#141414}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) .thWink::before,html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) .thWink::after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,#3A3A3A)}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) .thWink::after{transform:scaleX(-1)}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) .thWink i{font-style:normal;display:block;text-align:center;line-height:1.1}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) button.gold{color:#141414!important;box-shadow:inset 0 0 0 1px #5A5853!important}
+/* Noir · dunkel („Spätvorstellung“): alles Schwarz-Weiß, Hauptaktion wie im Scheinwerferlicht */
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) body{background:radial-gradient(120% 70% at 50% 18%,#303030 0%,#121212 55%,#070707 100%) fixed!important;font-family:'Courier Prime',ui-monospace,monospace!important}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9000;background:url(grain_d.png) 0 0/160px repeat;opacity:.55;mix-blend-mode:screen;animation:noirGrain .5s steps(4) infinite}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:8999;background:radial-gradient(130% 100% at 50% 45%,transparent 55%,#000c 100%)}
+@media (prefers-reduced-motion:reduce){html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) body::after{animation:none}}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) h1,html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) .ptitle{font-family:Limelight,serif!important;font-weight:400!important;letter-spacing:.04em;color:#F2F0EA!important;text-shadow:0 0 18px #ffffff30}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) #start h1{font-size:46px!important}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) :is(.kicker,.tcKick,.gh,.step,.small,.names){font-family:'Courier Prime',monospace!important}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) :is(.kicker,.tcKick,.gh){letter-spacing:.14em}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) .gh{color:#BEB9AE!important}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) button{font-family:'Courier Prime',monospace!important;font-weight:700!important}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) button:is(.go,.gold){letter-spacing:.08em;text-transform:uppercase}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) button.go{color:#121212!important;box-shadow:0 0 0 3px #ECEAE4,0 0 46px #ffffff55!important}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) .lcard{box-shadow:inset 0 0 0 1px #3C3A35!important}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) :is(.todayCard,.card){background:#141414!important;box-shadow:inset 0 0 0 1px #6A665E,inset 0 0 0 5px #141414,inset 0 0 0 6px #3C3A35!important}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink{display:flex;align-items:center;gap:10px;justify-content:center;margin:2px 0 14px;color:#BEB9AE;font:400 12px 'Courier Prime',monospace;letter-spacing:.22em;text-transform:uppercase}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink b{font:400 22px Limelight,serif;letter-spacing:.12em;color:#F4F2EC;text-shadow:0 0 14px #ffffff55}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink::before,html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink::after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,#BEB9AE)}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink::after{transform:scaleX(-1)}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink i{font-style:normal;display:block;text-align:center;line-height:1.1}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) button.gold{color:#ECEAE4!important;box-shadow:inset 0 0 0 1px #8A877F!important}
+html[data-theme="noir"]:is(#bpx#bpx,*) button.go{background:#141414!important}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) button.go{background:#F4F2EC!important}
+html[data-theme="noir"]:is(#bpx#bpx,*) .phsKnob{color:#141414}
+html[data-theme="noir"][data-mode="dunkel"]:is(#bpx#bpx,*) button.gold{background:#3A3936!important}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) button.gold{background:#C9C6BE!important}
+html[data-theme="noir"][data-mode="hell"]:is(#bpx#bpx,*) .lcard{background:#F7F6F2!important}
+html[data-theme="noir"]:is(#bpx#bpx,*) :is(.lrow,.lrow *,input,select,textarea){font-family:'Courier Prime',ui-monospace,monospace}
+html[data-theme="noir"]:is(#bpx#bpx,*) button.danger{background:#3A3A3A!important;color:#fff!important}
+/* Korn und Vignette nicht ueber Kamera, 3D-Schneemann und Anleitung (Leistung, klares Bild) */
+html[data-theme="noir"]:is(#bpx#bpx,*):has(#cam.on,#ar.vis,#viewer.open) body::after,html[data-theme="noir"]:is(#bpx#bpx,*):has(#cam.on,#ar.vis,#viewer.open) body::before{display:none!important}

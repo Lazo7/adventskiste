@@ -1,0 +1,30 @@
+/* Badezimmer – Theme 1.0 (24.12.2026). Farb-Rollen je Modus, danach eigene Regeln. Motive selbst gezeichnet. */
+html[data-theme="badezimmer"]{--c-scheme:light;--c-page:#F2F8F8;--c-ink:#173A41;--c-surf:#FFFFFF;--c-veil:#173A41;--c-veil-k:.55;--c-line:#173A41;--c-on:#173A41;--c-bg:#F7FBFB;--c-bg-amin:80%;--c-bgline:#173A41;--c-bg2:#E3EFEF;--c-bg2line:#173A41;--c-sheet:#FFFFFF;--c-sheet2:#EAF4F4;--c-head:#0F6C90;--c-gold:#7CCBE6;--c-goldline:#1B92BF;--c-shade:#0B2A30;--c-shade-max:30%;--c-surf2:#FFFFFF;--c-surf3:#FAFDFD;--c-mute:#5B787D;--c-warn:#B3261E;--c-warn2:#B3261E;--c-snow:#8FC3CF;--c-bar:#F2F8F8}
+html[data-theme="badezimmer"][data-mode="dunkel"]{--c-scheme:dark;--c-page:#0C2428;--c-ink:#DDF1EF;--c-surf:#FFFFFF;--c-veil:#DDF1EF;--c-veil-k:1;--c-line:#DDF1EF;--c-on:#062024;--c-bg:#0C2428;--c-bg-amin:0%;--c-bgline:#062024;--c-bg2:#123238;--c-bg2line:#123238;--c-sheet:#163A40;--c-sheet2:#113036;--c-head:#5ED6E3;--c-gold:#5ED6E3;--c-goldline:#5ED6E3;--c-shade:#000000;--c-shade-max:100%;--c-surf2:#E2F1F0;--c-surf3:#EEF8F7;--c-mute:#3F6166;--c-warn:#FF9A9A;--c-warn2:#FF9A9A;--c-snow:#DDF1EF;--c-bar:#0C2428}
+@font-face{font-family:"Fredoka";src:url(fredoka-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(fredoka-600.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(fredoka-700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+html[data-theme="badezimmer"]{--gold:var(--c-goldline)}
+/* Badezimmer · hell („Morgens“): weiße Fliesen, beschlagener Spiegel, Chrom, Aftershave-Blau */
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) body{background-color:#F2F8F8!important;background-image:radial-gradient(circle at 30% 25%,#ffffffcc 0 18%,transparent 40%),linear-gradient(#CFE1E1 2px,transparent 2px),linear-gradient(90deg,#CFE1E1 2px,transparent 2px)!important;background-size:56px 56px!important;font-family:Fredoka,system-ui,sans-serif!important}
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) h1,html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) .ptitle{font-family:Fredoka,sans-serif!important;font-weight:700!important;color:#173A41!important;letter-spacing:.01em}
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) #start h1{font-size:46px!important}
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) button{font-family:Fredoka,sans-serif!important;font-weight:600!important}
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) :is(.kicker,.tcKick,.gh){color:#137FA8!important;letter-spacing:.1em}
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) :is(.todayCard,.lcard,.card){background:#ffffffb8!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #B9CCCF,0 8px 24px #0B2A3020!important}
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) button.go{box-shadow:0 0 0 3px #fff,0 0 0 5px #B9CCCF,0 6px 18px #D7263D40!important}
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) button.gold{color:#fff!important}
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) .thWink{align-self:center;display:flex;align-items:center;gap:8px;margin:0 0 14px;color:#137FA8;font:600 15px Fredoka,sans-serif}
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) .thWink b{font:700 26px Fredoka,sans-serif;letter-spacing:.06em;color:#1B92BF}
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) .thWink svg{width:26px;height:36px}
+/* Badezimmer · dunkel („Nachtlicht“): dunkle Fliesen, Nachtlicht-Schein, Glas */
+html[data-theme="badezimmer"][data-mode="dunkel"]:is(#bpx#bpx,*) body{background-color:#0C2428!important;background-image:radial-gradient(90% 45% at 50% 0%,#5ED6E338,transparent 70%),linear-gradient(#183F45 2px,transparent 2px),linear-gradient(90deg,#183F45 2px,transparent 2px)!important;background-size:100% 100%,56px 56px,56px 56px!important;font-family:Fredoka,system-ui,sans-serif!important}
+html[data-theme="badezimmer"][data-mode="dunkel"]:is(#bpx#bpx,*) h1,html[data-theme="badezimmer"][data-mode="dunkel"]:is(#bpx#bpx,*) .ptitle{font-family:Fredoka,sans-serif!important;font-weight:700!important;color:#E9FAF8!important}
+html[data-theme="badezimmer"][data-mode="dunkel"]:is(#bpx#bpx,*) #start h1{font-size:46px!important;text-shadow:0 0 22px #5ED6E355}
+html[data-theme="badezimmer"][data-mode="dunkel"]:is(#bpx#bpx,*) button{font-family:Fredoka,sans-serif!important;font-weight:600!important}
+html[data-theme="badezimmer"][data-mode="dunkel"]:is(#bpx#bpx,*) :is(.todayCard,.lcard,.card){background:#123238cc!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #5ED6E355,0 8px 24px #00000055!important}
+html[data-theme="badezimmer"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink{align-self:center;display:flex;align-items:center;gap:8px;margin:0 0 14px;color:#9FE6EE;font:600 15px Fredoka,sans-serif}
+html[data-theme="badezimmer"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink b{font:700 26px Fredoka,sans-serif;letter-spacing:.06em;color:#5ED6E3;text-shadow:0 0 16px #5ED6E366}
+html[data-theme="badezimmer"][data-mode="dunkel"]:is(#bpx#bpx,*) .thWink svg{width:26px;height:36px}
+html[data-theme="badezimmer"][data-mode="hell"]:is(#bpx#bpx,*) button.gold{background:#17789E!important}
+html[data-theme="badezimmer"]:is(#bpx#bpx,*) :is(.lrow,.lrow *,input,select,textarea){font-family:Fredoka,system-ui,sans-serif}
