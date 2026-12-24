@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| [3.17](https://github.com/Lazo7/adventskiste/tree/903ec07b5e5840f6d7afd117c6de3617b7d474f5) | Theme-Schnittstelle: Motive statt Schnee, Szene hinter der Startseite | [`903ec07`](https://github.com/Lazo7/adventskiste/commit/903ec07b5e5840f6d7afd117c6de3617b7d474f5) |
 | [3.16](https://github.com/Lazo7/adventskiste/tree/eed18f8a92717037ab0b7bf685eb01e306b460c4) | Themes und 3D-Modelle mit eigener Nummer, ohne App-Update lieferbar; Reiter unter „Versionen“ | [`eed18f8`](https://github.com/Lazo7/adventskiste/commit/eed18f8a92717037ab0b7bf685eb01e306b460c4) |
 | [3.15](https://github.com/Lazo7/adventskiste/tree/12364d4d8470e03fca3fc9dd2e215c691524eeda) | Theme-Schnittstelle: Farb-Rollen, themes.json, Hell/Dunkel | [`12364d4`](https://github.com/Lazo7/adventskiste/commit/12364d4d8470e03fca3fc9dd2e215c691524eeda) |
 | [3.14.1](https://github.com/Lazo7/adventskiste/tree/3d4063f1742cde221172701754102ab7a19130b8) | Einfügen aus der Zwischenablage, Safari-Festhalten, Verschieben-Karte | [`3d4063f`](https://github.com/Lazo7/adventskiste/commit/3d4063f1742cde221172701754102ab7a19130b8) |
@@ -65,6 +66,27 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-24
+
+### Themes 2.0 – sechs Themes stärker unterschieden (Inhalts-Lieferung, ohne App-Nummer)
+
+Anlass: Lazo, 24.12., 07:02 („sie sollen etwas differenzierter werden“), Request `mxzzthdiff24`. Mockup „Adventskiste – Themes 2.0, stärker unterschieden (Entwurf)“, Freigabe 11:49.
+
+- Jedes Theme hat eine eigene Karte, Knopfform, Schritte, ein eigenes Motiv, eine Szene hinter der Startseite und ein eigenes Wort für die Anleitung.
+- Little Nero’s Pizza: Karton mit Markise, Wink als Lieferschild „In 24 Tagen gebaut oder Papa zahlt die Pizza!“, Lieferauto und umgefahrene Statue, „Speisekarte“.
+- Paris: Luftpost mit Briefmarke, Papierflieger, Dächer mit Turm, „Reiseführer“. Polka: Akkordeon, Noten, Tourbus, „Notenbuch“.
+- Noir: Filmstreifen, Filmkratzer, Stadt mit Laterne, „Drehbuch“. Maccaroni: Käse, Makkaroni, Mikrowelle und Schüssel, „Rezept“. Badezimmer: Spiegel, Seifenblasen, Ablage mit Ente, „Rasieranleitung“.
+- Standard und Battleplan unverändert.
+
+### Version 3.17 – Theme-Schnittstelle: Motive und Szene
+
+Anlass: Die Themes 2.0 brauchen eigene fallende Motive und eine Szene; die App kannte nur Schneeflocken und Kritzelflocken.
+
+- `themes.json`: `"schnee": "motive"` mit `motive` (Bilder je Modus, Anzahl, Größe, fallen · steigen · flackern) und `szene` (HTML hinter der Startseite, Gestaltung im `theme.css`).
+- Motive werden einmal gezeichnet und zwischengespeichert, stehen bei „Bewegung reduzieren“ still, sind hinter Texten und auf Unterseiten blasser und fallen nicht über dem Kamerabild.
+- Szene: eigener Platz `#szene` mit Bodenlinie `--sz-boden` (über „Einstellungen“, auf dem iPhone quer am unteren Rand).
+- Offline-Cache v48.
 
 ## 2026-12-23 (abends)
 

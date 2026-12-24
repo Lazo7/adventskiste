@@ -143,9 +143,9 @@
    "t": "Gemeinsame Sitzung für alle Geräte: Sobald ein Gerät am ersten Tag startet, beginnt eine Sitzung, an der die anderen Geräte teilnehmen – entweder gleichberechtigt oder mit einem Hauptgerät (Mastersystem). Zu klären: Rollen, wie ein Gerät beitritt, was abgeglichen wird (Scannen, Bauen, Fotos, Einstellungen). Eventuell dabei auch den Austausch der Fotos zwischen den Geräten angehen. Anlass: Das iPad meldete ein fehlendes Foto vom Vortag, obwohl alle Fotos auf dem iPhone aufgenommen wurden.",
    "c": "2026-12-07T20:13:23.000Z",
    "s": "geplant",
-   "v": "3.15",
-   "n": "Vorgemerkt am 07.12. für eines der nächsten Releases. Zwischenlösung in 3.6: Fotoliste je Gerät und „Bauen abgeschlossen“ im Abgleich über settings.json. Ergänzt am 08.12.: Automatischer Fotoaustausch direkt von Gerät zu Gerät (WebRTC, beide Geräte gleichzeitig offen, kurzer Vermittler zum Finden, z. B. über das GitHub-Repo; die Fotos selbst laufen nicht darüber). Die einfache Variante (Sicherung per AirDrop über das Teilen-Menü) kommt vorher mit dem Plan „führendes Foto-Gerät“ (3.7). 08.12.: In 3.7 umgesetzt: führendes Foto-Gerät, Gerätenamen, Fotoliste mit Hersteller, Bildaustausch über Sicherung per AirDrop. Offen bleiben die gemeinsame Sitzung und der automatische Austausch (WebRTC). 19.12.: Konzept „Sitzung und Sync“ mit Lazo entschieden: Fotos in privatem Repo adventskiste-fotos (nur Fotos des führenden Geräts; Zweitgeräte bieten ihre Fotos automatisch an, das führende Gerät übernimmt oder lehnt in der Galerie ab), Beitritt per QR, Zeile „zuletzt auf …“ auf der Heute-Karte, Abgleich-Takt wie bisher. Geplant: 3.11 Foto-Ablage und Beitritt, 3.12 Angebote und Zeile. WebRTC, „Auch offen“ und Live-Mitfolgen verworfen. Teil 1 umgesetzt in 3.12 (21.12.): Foto-Ablage im privaten Repo, Hochladen und Holen, Erst-Upload, Beitritt per QR. Offen für 3.14: Fotos von Zweitgeräten anbieten und übernehmen, Zeile „zuletzt auf …“. 22.12.: Teil 2 rückt auf 3.15 (3.14 = Request-Modus erweitert). Teil 2 rückt auf 3.17 (23.12.).",
-   "sm": "2026-12-23T18:57:13.000Z"
+   "v": "3.18",
+   "n": "Vorgemerkt am 07.12. für eines der nächsten Releases. Zwischenlösung in 3.6: Fotoliste je Gerät und „Bauen abgeschlossen“ im Abgleich über settings.json. Ergänzt am 08.12.: Automatischer Fotoaustausch direkt von Gerät zu Gerät (WebRTC, beide Geräte gleichzeitig offen, kurzer Vermittler zum Finden, z. B. über das GitHub-Repo; die Fotos selbst laufen nicht darüber). Die einfache Variante (Sicherung per AirDrop über das Teilen-Menü) kommt vorher mit dem Plan „führendes Foto-Gerät“ (3.7). 08.12.: In 3.7 umgesetzt: führendes Foto-Gerät, Gerätenamen, Fotoliste mit Hersteller, Bildaustausch über Sicherung per AirDrop. Offen bleiben die gemeinsame Sitzung und der automatische Austausch (WebRTC). 19.12.: Konzept „Sitzung und Sync“ mit Lazo entschieden: Fotos in privatem Repo adventskiste-fotos (nur Fotos des führenden Geräts; Zweitgeräte bieten ihre Fotos automatisch an, das führende Gerät übernimmt oder lehnt in der Galerie ab), Beitritt per QR, Zeile „zuletzt auf …“ auf der Heute-Karte, Abgleich-Takt wie bisher. Geplant: 3.11 Foto-Ablage und Beitritt, 3.12 Angebote und Zeile. WebRTC, „Auch offen“ und Live-Mitfolgen verworfen. Teil 1 umgesetzt in 3.12 (21.12.): Foto-Ablage im privaten Repo, Hochladen und Holen, Erst-Upload, Beitritt per QR. Offen für 3.14: Fotos von Zweitgeräten anbieten und übernehmen, Zeile „zuletzt auf …“. 22.12.: Teil 2 rückt auf 3.15 (3.14 = Request-Modus erweitert). Teil 2 rückt auf 3.17 (23.12.). Teil 2 rückt auf 3.18 (24.12., 3.17 = Motive und Szene für Themes).",
+   "sm": "2026-12-24T11:46:30.000Z"
   },
   {
    "id": "mxkdsxjkar3d",
@@ -506,10 +506,10 @@
    "id": "mxzzthdiff24",
    "t": "Themes gesondert überarbeiten: Sie sollen sich stärker voneinander unterscheiden (differenzierter werden).",
    "c": "2026-12-24T06:07:49.000Z",
-   "s": "neu",
-   "v": "",
-   "n": "Lazo 24.12., 07:02. Betrifft alle Themes; Termin offen, erst Vorschläge und Mockup.",
-   "sm": "2026-12-24T06:07:49.000Z"
+   "s": "umgesetzt",
+   "v": "3.17",
+   "n": "Themes 2.0 (Pizza, Paris, Polka, Noir, Maccaroni, Badezimmer) mit eigener Karte, Knöpfen, Motiven, Szene und eigenem Wort für die Anleitung; App 3.17 erweitert dafür die Theme-Schnittstelle. Freigabe Lazo 24.12., 11:49, ausgeliefert 12:46.",
+   "sm": "2026-12-24T11:46:30.000Z"
   }
  ]
 }
