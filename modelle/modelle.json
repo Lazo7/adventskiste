@@ -2,7 +2,7 @@
  "format": 1,
  "hinweis": "Liste der 3D-Modelle der Adventskiste (seit App 3.16). Felder: modelle/LIESMICH.md",
  "modelle": [
-  {"key": "schneemann", "name": "Schneemann", "v": "1.0", "base": "modelle/schneemann/", "scripts": ["modelle/schneemann/schneemann_modell.js", "modelle/schneemann/snowman3d.js"], "ton": "modelle/schneemann/ton/", "files": ["schneemann_modell.js", "snowman3d.js", "ton/leer_1.m4a", "ton/leer_2.m4a", "ton/tag24_1.m4a", "ton/tag24_2.m4a", "ton/tag24_3.m4a", "ton/tag24_4.m4a", "ton/ton.json", "ton/ungepackt_1.m4a", "ton/ungepackt_2.m4a", "ton/voll_1.m4a", "ton/voll_2.m4a"]},
+  {"key": "schneemann", "name": "Schneemann", "v": "2.0", "base": "modelle/schneemann/", "scripts": ["modelle/schneemann/schneemann_modell.js", "modelle/schneemann/snowman3d.js"], "ton": "modelle/schneemann/ton/", "files": ["schneemann_modell.js", "snowman3d.js", "ton/leer_1.m4a", "ton/leer_2.m4a", "ton/tag24_1.m4a", "ton/tag24_2.m4a", "ton/tag24_3.m4a", "ton/tag24_4.m4a", "ton/ton.json", "ton/ungepackt_1.m4a", "ton/ungepackt_2.m4a", "ton/voll_1.m4a", "ton/voll_2.m4a"]},
   {"key": "haus", "name": "Das ganze Haus", "v": "1.0", "base": "modelle/haus/", "ar": "modelle/haus/haus.usdz", "files": ["haus.webp"], "lazy": ["haus.usdz"]}
  ]
 }

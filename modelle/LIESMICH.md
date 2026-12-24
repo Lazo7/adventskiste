@@ -12,5 +12,5 @@ Liste: `modelle/modelle.json`. Eine neue Fassung eines Modells ändert weder `in
 | `scripts`, `ton` | nur Schneemann: Bauplan und Darstellung, Ordner der Tonspuren |
 | `ar` | nur Haus: Datei für Apple AR Quick Look |
 
-Vorhanden: `schneemann/` (1.0), `haus/` (1.0). Eine neue Fassung des Schneemanns wirkt beim nächsten Öffnen der App.
+Vorhanden: `schneemann/` (2.0), `haus/` (1.0). Der Bauplan des Schneemanns entsteht mit `tools/schneemann/bau.py modelle/schneemann/schneemann_modell.js klein`, danach im Hauptordner `tools/schneemann/innen.py` (merkt sich verdeckte Steine und Noppen, die nach dem Aufbau nicht gezeichnet werden). Eine neue Fassung des Schneemanns wirkt beim nächsten Öffnen der App.
 Ein **neues** Modell (nicht eine neue Fassung) braucht einmal eine Stelle in der App, an der es gezeigt wird.

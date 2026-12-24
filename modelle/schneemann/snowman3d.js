@@ -18,65 +18,46 @@
 
   /* LDConfig Farben (abgeglichen mit Deckelfotos) */
   const COLOR_HEX = {
-    15:  0xF4F4F4, /* Weiss */
-    27:  0xA5CA18, /* Hellgruen (Lime) */
-    85:  0x441A91, /* Dunkellila */
-    29:  0xFF9ECD, /* Rosa (Bright Pink) */
-    25:  0xD67923, /* Orange */
-    4:   0xB40000, /* Rot */
+    15:  0xEDF1F8, /* Weiss */
+    27:  0x8DBB2A, /* Hellgruen (Lime) */
+    85:  0x4B2391, /* Dunkellila */
+    29:  0xF77FA8, /* Rosa (Bright Pink) */
+    25:  0xE96A14, /* Orange */
+    4:   0xC4161C, /* Rot */
     2:   0x00852B, /* Gruen */
     288: 0x184632, /* Dunkelgruen */
     0:   0x1E262E, /* Schwarz (leicht aufgehellt fuer Kunststoff-Glanz) */
     70:  0x5F3109, /* Rotbraun */
-    71:  0x969696, /* Hellblaugrau */
+    10:  0x4FB548, /* Leuchtendes Gruen */
+    323: 0xA8D8EC, /* Eis */
+    14:  0xF6C343,
+    320: 0x8E2A24,
+    1014: 0xFFD070, /* Licht */
+    71:  0x9BA2A8, /* Hellblaugrau */
     72:  0x646464  /* Dunkelblaugrau */
   };
 
   /* Teile-Metadaten: [sx, sy, sz, shapeType, studCoords] (Masse in LDU, lokaler Ursprung = Oberkante Mitte, +Y abwaerts)
    * shapeType: 0=box, 1=cyl, 2=cone, 3=slope30, 4=curved2x1, 5=quarterTile, 6=corner2x2, 7=bar, 8=leaf, 9=ballPlate, 10=socketPlate, 11=clipPlate, 12=hinge, 13=turntableTop */
   const PART_SPEC = {
-    '3958':  [120, 8,120, 0, 'grid:6x6'],
-    '3031':  [ 80, 8, 80, 0, 'grid:4x4'],
-    '3020':  [ 80, 8, 40, 0, 'grid:4x2'],
-    '3021':  [ 60, 8, 40, 0, 'grid:3x2'],
-    '3022':  [ 40, 8, 40, 0, 'grid:2x2'],
-    '3710':  [ 80, 8, 20, 0, 'grid:4x1'],
-    '3623':  [ 60, 8, 20, 0, 'grid:3x1'],
-    '3023':  [ 40, 8, 20, 0, 'grid:2x1'],
-    '3024':  [ 20, 8, 20, 0, 'grid:1x1'],
-    '2420':  [ 40, 8, 40, 6, 'corner'],
-    '15573': [ 40, 8, 20, 0, 'center1'],
-    '3001':  [ 80,24, 40, 0, 'grid:4x2'],
-    '3003':  [ 40,24, 40, 0, 'grid:2x2'],
-    '3010':  [ 80,24, 20, 0, 'grid:4x1'],
-    '3004':  [ 40,24, 20, 0, 'grid:2x1'],
-    '3005':  [ 20,24, 20, 0, 'grid:1x1'],
-    '3068b': [ 40, 8, 40, 0, 'none'],
-    '3069b': [ 40, 8, 20, 0, 'none'],
-    '3070b': [ 20, 8, 20, 0, 'none'],
-    '25269': [ 20, 8, 20, 5, 'none'],
-    '4073':  [ 20, 8, 20, 1, 'center1'],
-    '98138': [ 20, 8, 20, 1, 'none'],
-    '4032':  [ 40, 8, 40, 1, 'grid:2x2'],
-    '14769': [ 40, 8, 40, 1, 'none'],
-    '3062b': [ 20,24, 20, 1, 'center1'],
-    '3941':  [ 40,24, 40, 1, 'grid:2x2'],
-    '4589b': [ 20,24, 20, 2, 'center1'],
-    '54200': [ 20,16, 20, 3, 'none'],
-    '11477': [ 40,16, 20, 4, 'none'],
-    '87087': [ 20,24, 20, 0, 'grid:1x1'],
-    '22885': [ 40,40, 20, 0, 'grid:2x1'],
-    '32607': [ 20, 8, 20, 8, 'center1'],
-    '3680':  [ 40, 8, 40, 0, 'none'],
-    '3679':  [ 39, 8, 39,13, 'grid:2x2'],
-    '3937':  [ 39,16, 19,12, 'none'],
-    '3938':  [ 39,16, 19,12, 'grid:2x1'],
-    '14417': [ 40, 8, 20, 9, 'grid:2x1'],
-    '14704': [ 40, 8, 20,10, 'grid:2x1'],
-    '87994': [  7,60,  7, 7, 'none'],
-    '11090': [ 12,16, 14,11, 'none'],
-    '48729b':[  8,24, 10, 7, 'none'],
-    '4085d': [ 20, 8, 20,11, 'grid:1x1']
+    /* Platten, Steine, Fliesen: [Breite, Hoehe, Tiefe, Form, Noppen] */
+    '3024':[20,8,20,'box','grid:1x1'],'3023':[40,8,20,'box','grid:2x1'],'3623':[60,8,20,'box','grid:3x1'],'3710':[80,8,20,'box','grid:4x1'],'3666':[120,8,20,'box','grid:6x1'],
+    '3022':[40,8,40,'box','grid:2x2'],'3021':[60,8,40,'box','grid:3x2'],'3020':[80,8,40,'box','grid:4x2'],'3795':[120,8,40,'box','grid:6x2'],'3031':[80,8,80,'box','grid:4x4'],'3032':[120,8,80,'box','grid:6x4'],
+    '3001':[80,24,40,'box','grid:4x2'],'2456':[120,24,40,'box','grid:6x2'],'3003':[40,24,40,'box','grid:2x2'],
+    '3070b':[20,8,20,'box','none'],'3069b':[40,8,20,'box','none'],'63864':[60,8,20,'box','none'],'2431':[80,8,20,'box','none'],'3068b':[40,8,40,'box','none'],'26603':[60,8,40,'box','none'],'87079':[80,8,40,'box','none'],
+    '54200':[20,16,20,'keil','none'],'15068':[40,16,40,'woelbung','none'],'25269':[20,8,20,'viertel','none'],
+    '3958':[120,8,120,'box','grid:6x6'],'3035':[160,8,80,'box','grid:8x4'],'3036':[160,8,120,'box','grid:8x6'],'41539':[160,8,160,'box','grid:8x8'],'92438':[320,8,160,'box','grid:16x8'],'91405':[320,8,320,'box','grid:16x16'],
+    '69729':[120,8,40,'box','none'],'1751':[80,8,80,'box','none'],'10202':[120,8,120,'box','none'],
+    '3005':[20,24,20,'box','grid:1x1'],'3004':[40,24,20,'box','grid:2x1'],'3622':[60,24,20,'box','grid:3x1'],'3010':[80,24,20,'box','grid:4x1'],'3009':[120,24,20,'box','grid:6x1'],
+    '3037':[80,24,40,'dach','none'],
+    /* rund */
+    '4073':[20,8,20,'zyl','center1'],'98138':[20,8,20,'zyl','none'],'14769':[40,8,40,'zyl','none'],'4032':[40,8,40,'zyl','grid:2x2'],'60474':[80,8,80,'zyl','none'],'74611':[160,8,160,'hohl','ring'],
+    '3062b':[20,24,20,'zyl','none'],'3941':[40,24,40,'zyl','grid:2x2'],'87081':[80,24,80,'zyl','none'],'4589b':[20,24,20,'kegel','none'],
+    '30374':[8,80,8,'zyl','none'],'87994':[8,60,8,'zyl','none'],'48729b':[7,28,7,'zyl','none'],
+    '48092':[160,24,160,'bogen','none'],'27507':[160,8,160,'bogen','none'],
+    '1746':[80,8,40,'halb','none'],'1748':[40,8,20,'halb','none'],'schlauch':[80,6,40,'schlauch','none'],
+    '44375':[120,16,120,'schirm','none'],'3960':[80,14,80,'schirm','none'],'43898':[60,12,60,'schirm','none'],'4740':[40,10,40,'schirm','none'],'3960i':[80,8,80,'schale','none'],
+    'blatt':[44,4,28,'blatt','none'],'beere':[15,15,15,'kugel','none'],'glanz':[5,1,5,'zyl','none']
   };
 
   /* Eingebettetes, verifiziertes 348-Steine-Modell (exakt identisch zu schneemann.ldr)
@@ -111,6 +92,8 @@
 
   /* Drehpunkte in LDraw-Koordinaten (exakt aus verify_schneemann.py) */
   const PIVOTS_LDU = MODELL.drehpunkte || {};
+  const BIEG = MODELL.biegung || { von: -120, bis: -216, schulter: -172 };
+  const BLASE = MODELL.blase || [42, -370, 0];
 
   /* Hilfsfunktionen */
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
@@ -165,7 +148,7 @@
 
   /* InstancedMesh-Pools (ca. 14 Draw-Calls insgesamt!) */
   let shapePools = [];       /* [{ mesh, entries: [...] }] */
-  let studMesh = null;       /* Ein einziges InstancedMesh fuer alle glatten Noppen! */
+  let studPools = [], ruhe = false;       /* Ein einziges InstancedMesh fuer alle glatten Noppen! */
   let studEntries = [];      /* [{ brickIdx, localMat }] */
   let brickRecords = [];     /* 348 Steine mit Basis-Matrix, Gruppe, Step, Fallzeit */
   let activeMaterials = [];  /* Fuer X-Ray-Modus */
@@ -405,130 +388,109 @@
   /* --------------------------------------------------------------------------
    * Prozedurale LDraw-Geometrie (leichte Fasen, glatte Noppen ohne Logo)
    * -------------------------------------------------------------------------- */
-  function createBeveledUnitBox() {
-    /* Einheitsquader 1x1x1 mit leichter Kunststoff-Kantenfase via ExtrudeGeometry */
-    const s = 0.485, r = 0.035;
-    const shape = new THREE.Shape();
-    shape.moveTo(-s + r, -s);
-    shape.lineTo( s - r, -s);
-    shape.quadraticCurveTo( s, -s,  s, -s + r);
-    shape.lineTo( s,  s - r);
-    shape.quadraticCurveTo( s,  s,  s - r,  s);
-    shape.lineTo(-s + r,  s);
-    shape.quadraticCurveTo(-s,  s, -s,  s - r);
-    shape.lineTo(-s, -s + r);
-    shape.quadraticCurveTo(-s, -s, -s + r, -s);
-    const geo = new THREE.ExtrudeGeometry(shape, {
-      depth: 0.94,
-      bevelEnabled: true,
-      bevelThickness: 0.025,
-      bevelSize: 0.015,
-      bevelSegments: 1,
-      curveSegments: 2
-    });
-    geo.translate(0, 0, -0.47);
-    geo.rotateX(Math.PI / 2);
-    return geo;
-  }
-
-  function createSlope30Geo() {
-    /* Dachstein 30 Grad 1x1x2/3 (54200): 1x1x1 normiert (lokal +Y abwaerts -> in Three.js -Y abwaerts) */
-    const shape = new THREE.Shape();
-    shape.moveTo(-0.49, -0.49);
-    shape.lineTo( 0.49, -0.49);
-    shape.lineTo( 0.49,  0.49);
-    shape.lineTo( 0.20,  0.49);
-    shape.lineTo(-0.49, -0.22);
-    shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.96, bevelEnabled: false });
-    geo.translate(0, 0, -0.48);
-    geo.rotateY(Math.PI / 2);
-    return geo;
-  }
-
-  function createCurvedSlopeGeo() {
-    /* Rundung 2x1 (11477), normiert auf 1x1x1 */
-    const shape = new THREE.Shape();
-    shape.moveTo(-0.49, -0.49);
-    shape.lineTo( 0.49, -0.49);
-    shape.lineTo( 0.49,  0.49);
-    shape.lineTo( 0.05,  0.49);
-    shape.quadraticCurveTo(-0.42, 0.35, -0.49, -0.20);
-    shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.96, bevelEnabled: false, curveSegments: 6 });
-    geo.translate(0, 0, -0.48);
-    return geo;
-  }
-
-  function createQuarterTileGeo() {
-    /* Viertelkreis-Fliese 1x1 (25269), normiert auf 1x1x1 */
-    const shape = new THREE.Shape();
-    shape.moveTo(-0.49, -0.49);
-    shape.lineTo( 0.49, -0.49);
-    shape.absarc(-0.49, -0.49, 0.98, 0, Math.PI / 2, false);
-    shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.96, bevelEnabled: false, curveSegments: 8 });
-    geo.translate(0, 0, -0.48);
-    geo.rotateX(Math.PI / 2);
-    return geo;
-  }
-
-  function createCornerPlateGeo() {
-    /* Winkelplatte 2x2 (2420), L-Form normiert auf 1x1x1 */
-    const shape = new THREE.Shape();
-    shape.moveTo(-0.49, -0.49);
-    shape.lineTo( 0.49, -0.49);
-    shape.lineTo( 0.49,  0.00);
-    shape.lineTo( 0.00,  0.00);
-    shape.lineTo( 0.00,  0.49);
-    shape.lineTo(-0.49,  0.49);
-    shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.94, bevelEnabled: false });
-    geo.translate(0, 0, -0.47);
-    geo.rotateX(Math.PI / 2);
-    return geo;
-  }
-
-  function createLeafClusterGeo() {
-    /* Pflanzen-Rundplatte mit 3 Blaettern (32607) */
-    const shape = new THREE.Shape();
-    const pts = 18;
-    for (let i = 0; i <= pts; i++) {
-      const a = (i / pts) * Math.PI * 2;
-      const r = 0.46 + 0.16 * Math.cos(a * 3);
-      const x = Math.cos(a) * r, y = Math.sin(a) * r;
-      if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+  /* Quader mit Fase in echten Massen: 24 Ecken, 44 Dreiecke; Normalen laufen ueber die Fase weich um */
+  function geoBox(sx, sy, sz) {
+    const b = 0.9, hx = sx / 2 - 0.15, hz = sz / 2 - 0.15, y1 = -0.1, y0 = -sy + 0.1;
+    const hy = (y1 - y0) / 2, cy = (y1 + y0) / 2, pos = [], nor = [], idx = [];
+    const id = function (x, y, z, a) { return ((x + 1) / 2 * 4 + (y + 1) / 2 * 2 + (z + 1) / 2) * 3 + a; };
+    for (let x = -1; x <= 1; x += 2) for (let y = -1; y <= 1; y += 2) for (let z = -1; z <= 1; z += 2) for (let a = 0; a < 3; a++) {
+      pos.push(x * (hx - (a === 0 ? 0 : b)), cy + y * (hy - (a === 1 ? 0 : b)), z * (hz - (a === 2 ? 0 : b)));
+      nor.push(a === 0 ? x : 0, a === 1 ? y : 0, a === 2 ? z : 0);
     }
-    shape.closePath();
-    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.9, bevelEnabled: false });
-    geo.translate(0, 0, -0.45);
-    geo.rotateX(Math.PI / 2);
-    return geo;
-  }
-
-  function buildGeometryBank() {
-    return {
-      0:  createBeveledUnitBox(),
-      1:  new THREE.CylinderGeometry(0.49, 0.49, 0.98, 16),
-      2:  new THREE.CylinderGeometry(0.24, 0.49, 0.98, 16),
-      3:  createSlope30Geo(),
-      4:  createCurvedSlopeGeo(),
-      5:  createQuarterTileGeo(),
-      6:  createCornerPlateGeo(),
-      7:  new THREE.CylinderGeometry(0.42, 0.42, 1.0, 10),
-      8:  createLeafClusterGeo(),
-      9:  new THREE.BoxGeometry(0.98, 0.98, 1.25),
-      10: new THREE.BoxGeometry(0.98, 0.98, 1.25),
-      11: new THREE.BoxGeometry(0.98, 0.98, 1.15),
-      12: new THREE.BoxGeometry(0.98, 0.98, 0.98),
-      13: new THREE.CylinderGeometry(0.48, 0.48, 0.96, 16)
+    const P = function (i) { return [pos[i * 3], pos[i * 3 + 1] - cy, pos[i * 3 + 2]]; };
+    const tri = function (i, j, k) {
+      const A = P(i), B = P(j), C = P(k), u = [B[0]-A[0],B[1]-A[1],B[2]-A[2]], v = [C[0]-A[0],C[1]-A[1],C[2]-A[2]];
+      const n = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]];
+      if (n[0]*(A[0]+B[0]+C[0]) + n[1]*(A[1]+B[1]+C[1]) + n[2]*(A[2]+B[2]+C[2]) < 0) idx.push(i, k, j); else idx.push(i, j, k);
     };
+    const quad = function (a, b2, c, d) { tri(a, b2, c); tri(a, c, d); };
+    for (let s = -1; s <= 1; s += 2) {
+      quad(id(s,-1,-1,0), id(s,1,-1,0), id(s,1,1,0), id(s,-1,1,0));
+      quad(id(-1,s,-1,1), id(1,s,-1,1), id(1,s,1,1), id(-1,s,1,1));
+      quad(id(-1,-1,s,2), id(1,-1,s,2), id(1,1,s,2), id(-1,1,s,2));
+      for (let t = -1; t <= 1; t += 2) {
+        quad(id(s,t,-1,0), id(s,t,1,0), id(s,t,1,1), id(s,t,-1,1));
+        quad(id(s,-1,t,0), id(s,1,t,0), id(s,1,t,2), id(s,-1,t,2));
+        quad(id(-1,s,t,1), id(1,s,t,1), id(1,s,t,2), id(-1,s,t,2));
+        for (let r = -1; r <= 1; r += 2) tri(id(s,t,r,0), id(s,t,r,1), id(s,t,r,2));
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); return g;
+  }
+  /* Drehkoerper aus Profil [r, y]; jede Kante bekommt eine kleine Fase */
+  function geoDreh(prof, seg) {
+    const pts = [];
+    for (let i = 0; i < prof.length; i++) {
+      const p = prof[i], a = prof[i - 1], c = prof[i + 1];
+      if (!a || !c) { pts.push(new THREE.Vector2(p[0], p[1])); continue; }
+      const f = function (q) { const dx = q[0]-p[0], dy = q[1]-p[1], l = Math.hypot(dx, dy) || 1, k = Math.min(0.8, l / 3) / l; return new THREE.Vector2(p[0]+dx*k, p[1]+dy*k); };
+      pts.push(f(a), f(c));
+    }
+    /* harte Normalen je Abschnitt, weich ueber die Fase */
+    const g = new THREE.LatheGeometry(pts, seg); return g;
+  }
+  function geoZyl(d, h, seg) { const r = d / 2 - 0.1; return geoDreh([[0, -h + 0.1], [r, -h + 0.1], [r, -0.1], [0, -0.1]], seg); }
+  function geoPrisma(shape, h, curve) {  /* Umriss in x/z (vorn = +y im Umriss), Dicke nach unten */
+    const g = new THREE.ExtrudeGeometry(shape, { depth: h - 1.4, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.6, bevelOffset: -0.6, bevelSegments: 1, curveSegments: curve || 10 });
+    g.rotateX(-Math.PI / 2); g.translate(0, -h + 0.7, 0); return g;
+  }
+  function verbinde(l) { /* mehrere Formen zu einer */
+    const pos = [], nor = [], idx = []; let o = 0;
+    l.forEach(function (g) {
+      const P = g.attributes.position, N = g.attributes.normal, I = g.index;
+      for (let i = 0; i < P.count; i++) { pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(N.getX(i), N.getY(i), N.getZ(i)); }
+      for (let i = 0; i < I.count; i++) idx.push(I.getX(i) + o);
+      o += P.count; g.dispose();
+    });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx); return g;
+  }
+  function geoFor(spec) {
+    const sx = spec[0], sy = spec[1], sz = spec[2], f = spec[3]; let sh, g;
+    if (f === 'zyl') return geoZyl(sx, sy, sx > 60 ? 48 : (sx > 25 ? 32 : (sx > 12 ? 20 : 10)));
+    if (f === 'hohl') { /* runde Platte von unten offen: Rand, Decke und Roehren zwischen den Noppen (Hutkrempe, beim Salto zu sehen) */
+      const R = sx / 2 - 0.1, D = -2.8, U = -sy + 0.1, teile = [geoDreh([[0, D], [R - 3, D], [R - 3, U], [R, U], [R, -0.1], [0, -0.1]], 64)];
+      for (let a = -60; a <= 60; a += 20) for (let b = -60; b <= 60; b += 20) {
+        if (Math.hypot(a, b) > 64) continue;
+        const t = geoDreh([[6, D], [6, U], [8.1, U], [8.1, D]], 18); t.translate(a, 0, b); teile.push(t);
+      }
+      return verbinde(teile);
+    }
+    if (f === 'kegel') return geoDreh([[0, -sy], [sx / 2 - 0.1, -sy], [sx / 2 - 0.4, -sy + 3], [3.4, -1.5], [2, 0], [0, 0]], 20);
+    if (f === 'kugel') { g = new THREE.SphereGeometry(sx / 2, 20, 14); g.translate(0, -sy / 2, 0); return g; }
+    if (f === 'schirm') { const r = sx / 2; return geoDreh([[0, -sy + 1.5], [r - 2, -sy], [r, -sy + 1.5], [r * 0.72, -sy * 0.55], [r * 0.4, -sy * 0.22], [8, 0], [0, 0]], 40); }
+    if (f === 'schale') { const r = sx / 2; return geoDreh([[0, -sy], [r * 0.9, -sy], [r + 2.5, 0], [r - 2, 0], [r * 0.7, -sy * 0.46], [0, -sy * 0.8]], 48); }
+    if (f === 'keil') { /* hoch hinten, faellt nach vorn (+z) */
+      sh = new THREE.Shape(); sh.moveTo(-9.9, -15.9); sh.lineTo(9.9, -15.9); sh.lineTo(9.9, -12.4); sh.lineTo(-7.6, -0.2); sh.lineTo(-9.9, -0.2); sh.closePath();
+      g = new THREE.ExtrudeGeometry(sh, { depth: 18.6, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.5, bevelOffset: -0.5, bevelSegments: 1 });
+      g.translate(0, 0, -9.3); g.rotateY(-Math.PI / 2); return g; }
+    if (f === 'dach') { /* Dachstein 45 Grad: hinten Absatz, vorn schraeg */
+      sh = new THREE.Shape(); sh.moveTo(-19.9, -23.9); sh.lineTo(19.9, -23.9); sh.lineTo(19.9, -20); sh.lineTo(0, -0.2); sh.lineTo(-19.9, -0.2); sh.closePath();
+      g = new THREE.ExtrudeGeometry(sh, { depth: sx - 1.4, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.5, bevelOffset: -0.5, bevelSegments: 1 });
+      g.translate(0, 0, -sx / 2 + 0.7); g.rotateY(-Math.PI / 2); return g; }
+    if (f === 'woelbung') {
+      sh = new THREE.Shape(); sh.moveTo(-sx / 2, -sy); sh.lineTo(sx / 2, -sy); sh.lineTo(sx / 2, -sy + 5); sh.quadraticCurveTo(sx * 0.3, 0, 0, 0); sh.quadraticCurveTo(-sx * 0.3, 0, -sx / 2, -sy + 5); sh.closePath();
+      g = new THREE.ExtrudeGeometry(sh, { depth: sz - 1.4, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.6, bevelOffset: -0.6, bevelSegments: 1, curveSegments: 10 }); g.translate(0, 0, -sz / 2 + 0.7); return g; }
+    if (f === 'viertel') { /* Bogen zeigt nach +x / +z(LDraw) = -z(Three) */
+      sh = new THREE.Shape(); sh.moveTo(-9.9, -9.9); sh.lineTo(9.9, -9.9); sh.absarc(-9.9, -9.9, 19.8, 0, Math.PI / 2, false); sh.closePath(); return geoPrisma(sh, sy, 10); }
+    if (f === 'bogen') { sh = new THREE.Shape(); const R = 79.8, r = 40.2, e = 0.003; sh.absarc(0, 0, R, e, Math.PI / 2 - e, false); sh.absarc(0, 0, r, Math.PI / 2 - e, e, true); sh.closePath(); return geoPrisma(sh, sy, 18); }
+    if (f === 'halb') { /* gerade Kante oben, Bogen nach unten: Umriss-y zeigt auf dem Gesicht nach oben */
+      sh = new THREE.Shape(); sh.moveTo(sx / 2, 0); sh.lineTo(-sx / 2, 0); sh.absarc(0, 0, sx / 2 - 0.1, Math.PI, Math.PI * 2, false); sh.closePath(); return geoPrisma(sh, sy, 20); }
+    if (f === 'schlauch') {
+      const pts = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * (1.03 + 0.94 * i / 24); pts.push(new THREE.Vector3(Math.cos(a) * 41.5, 0, -Math.sin(a) * 41.5)); }
+      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 3, 8, false); }
+    if (f === 'blatt') { /* Stechpalme: drei Zacken je Seite */
+      sh = new THREE.Shape(); const L = sx / 2, B = sz / 2, z = [[-1,0],[-.72,.78],[-.45,.5],[-.12,1],[.15,.55],[.5,.8],[.62,.35],[1,0],[.62,-.35],[.5,-.8],[.15,-.55],[-.12,-1],[-.45,-.5],[-.72,-.78]];
+      sh.moveTo(z[0][0] * L, 0); for (let i = 1; i <= z.length; i++) { const q = z[i % z.length], v = z[i - 1]; sh.quadraticCurveTo((q[0]+v[0])/2*L*.94, (q[1]+v[1])/2*B*.72, q[0]*L, q[1]*B); }
+      return geoPrisma(sh, sy, 4); }
+    return geoBox(sx, sy, sz);
   }
 
   function studPositionsForSpec(sx, sz, tag) {
     if (!tag || tag === 'none') return [];
     if (tag === 'center1') return [[0, 0]];
-    if (tag === 'corner') return [[-10, -10], [10, -10], [-10, 10]];
+    if (tag === 'ring') { const o = []; for (let x = -70; x <= 70; x += 20) for (let z = -70; z <= 70; z += 20) { const r = Math.hypot(x, z); if (r < 72 && r > 44) o.push([x, z]); } return o; }
     if (tag.indexOf('grid:') === 0) {
       const p = tag.slice(5).split('x');
       const nx = parseInt(p[0], 10), nz = parseInt(p[1], 10);
@@ -551,27 +513,36 @@
     camera = new THREE.PerspectiveCamera(45, 1, 0.02, 5.0);
 
     /* Beleuchtung: Himmelslicht + gerichtetes Licht + leichtes Aufhelllicht */
-    hemiLight = new THREE.HemisphereLight(0xF8FAFF, 0x7A5C6E, 1.05);
+    hemiLight = new THREE.HemisphereLight(0xFFFFFF, 0x9FB2DA, 0.45);
     scene.add(hemiLight);
 
-    dirLight = new THREE.DirectionalLight(0xFFFDF8, 1.35);
+    dirLight = new THREE.DirectionalLight(0xFFF6EA, 1.9);
     dirLight.position.set(0.28, 0.65, 0.42);
     dirLight.castShadow = true;
-    dirLight.shadow.mapSize.set(1024, 1024);
+    dirLight.shadow.mapSize.set(2048, 2048);
     dirLight.shadow.camera.near = 0.1;
     dirLight.shadow.camera.far = 1.6;
-    const d = 0.18;
+    const d = 0.25;
     dirLight.shadow.camera.left = -d;
     dirLight.shadow.camera.right = d;
     dirLight.shadow.camera.top = d;
     dirLight.shadow.camera.bottom = -d;
-    dirLight.shadow.bias = -0.0005;
+    dirLight.shadow.bias = -0.0004;
+    dirLight.shadow.normalBias = 0.0006;
     dirLight.shadow.radius = 3.0;
     scene.add(dirLight);
 
-    fillLight = new THREE.DirectionalLight(0xDCE8FF, 0.35);
+    fillLight = new THREE.DirectionalLight(0xBFD4FF, 0.55);
     fillLight.position.set(-0.35, 0.30, -0.25);
     scene.add(fillLight);
+
+    /* Kleines Studio als Spiegelung: heller Himmel, zwei Lichtfelder – Kunststoff glaenzt statt grau zu wirken */
+    const st = new THREE.Scene(), kugel = new THREE.SphereGeometry(5, 24, 12), farben = [];
+    for (let i = 0; i < kugel.attributes.position.count; i++) { const y = kugel.attributes.position.getY(i) / 5, k = clamp(y * 0.5 + 0.5, 0, 1); farben.push(lerp(0.50, 0.92, k), lerp(0.52, 0.96, k), lerp(0.46, 1.05, k)); }
+    kugel.setAttribute('color', new THREE.Float32BufferAttribute(farben, 3));
+    st.add(new THREE.Mesh(kugel, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+    [[2.6, 3.2, 2.4, 2.4, 1.6, 7], [-3.4, 1.6, 1.6, 1.0, 2.4, 3]].forEach(function (f) { const m = new THREE.Mesh(new THREE.PlaneGeometry(f[3], f[4]), new THREE.MeshBasicMaterial({ color: new THREE.Color(f[5], f[5], f[5]), side: THREE.DoubleSide })); m.position.set(f[0], f[1], f[2]); m.lookAt(0, 0, 0); st.add(m); });
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(st, 0.02).texture; scene.environmentIntensity = 0.46; pm.dispose();
 
     /* Wurzel-Gruppe (liegt auf dem Deckel bei Y=0) */
     rootGroup = new THREE.Group();
@@ -580,13 +551,12 @@
     /* Transparente Schattenebene auf dem Deckel */
     const spGeo = new THREE.PlaneGeometry(LID_W_MM * 0.001, LID_H_MM * 0.001);
     spGeo.rotateX(-Math.PI / 2);
-    const spMat = new THREE.ShadowMaterial({ opacity: 0.32 });
+    const spMat = new THREE.ShadowMaterial({ opacity: 0.30 });
     shadowPlane = new THREE.Mesh(spGeo, spMat);
     shadowPlane.receiveShadow = true;
     rootGroup.add(shadowPlane);
 
     /* Modell-Steine parsen & nach Shape-Typ gruppieren */
-    const geoBank = buildGeometryBank();
     const byShape = Object.create(null);
     brickRecords = [];
     studEntries = [];
@@ -601,8 +571,8 @@
       const row = MODEL_DATA[i];
       const part = row[0], colId = row[1], lx = row[2], ly = row[3], lz = row[4];
       const m = row[5], grp = row[6], step = row[7];
-      const spec = PART_SPEC[part] || [20, 8, 20, 0, 'grid:1x1'];
-      const sx = spec[0], sy = spec[1], sz = spec[2], shapeType = spec[3], studTag = spec[4];
+      const spec = PART_SPEC[part] || [20, 8, 20, 'box', 'grid:1x1'];
+      const sx = spec[0], sy = spec[1], sz = spec[2], shapeType = part, studTag = spec[4];
 
       /* Basis-Transformationsmatrix in Three.js-Metern (Weltkoordinaten in Grundstellung) */
       const tm = lduMatToThree(m);
@@ -615,9 +585,7 @@
       const p3 = lduToThreePt(lx, ly, lz);
 
       /* LDraw Ursprung ist Oberkante Mitte (y=0..+sy abwaerts -> Three.js 0..-sy*LDU) */
-      const centerOffset = new THREE.Vector3(0, -sy * 0.5 * LDU, 0);
-      if (part === '87994') centerOffset.set(0, 0, 0);
-      if (part === '48729b') centerOffset.set(0, -2 * LDU, 0);
+      const centerOffset = new THREE.Vector3(0, 0, 0); /* Formen haben ihren Ursprung wie LDraw: Oberkante Mitte */
       centerOffset.applyMatrix4(rotMat4);
 
       const baseWorldMat = new THREE.Matrix4().makeTranslation(
@@ -626,7 +594,7 @@
         p3[2] + centerOffset.z
       );
       baseWorldMat.multiply(rotMat4);
-      scaleMat4.makeScale(sx * LDU, sy * LDU, sz * LDU);
+      scaleMat4.makeScale(LDU, LDU, LDU);
       baseWorldMat.multiply(scaleMat4);
 
       /* Unskalierte Teil-Matrix (fuer Noppen-Berechnung) */
@@ -652,23 +620,29 @@
       };
       brickRecords.push(rec);
 
-      if (!byShape[shapeType]) byShape[shapeType] = [];
-      byShape[shapeType].push(rec);
+      const pk = shapeType + (grp <= 2 ? '|s' : '|d');
+      if (!byShape[pk]) byShape[pk] = [];
+      byShape[pk].push(rec);
 
       /* Glatte Noppen (ohne Logo!) einsammeln */
       const sp = studPositionsForSpec(sx, sz, studTag);
       for (let k = 0; k < sp.length; k++) {
-        localOff.makeTranslation(sp[k][0] * LDU, 1.8 * LDU, -sp[k][1] * LDU);
+        localOff.makeTranslation(sp[k][0] * LDU, 2 * LDU, -sp[k][1] * LDU);
         const studWorldMat = partFrameMat.clone().multiply(localOff);
         studEntries.push({ brickIdx: i, baseMat: studWorldMat, colorHex: rec.colorHex, group: grp, lduY: ly });
       }
     }
 
+    /* Verdecktes steht im Bauplan (innen: Steine, noppen: je Noppe 0/1) und liegt in den Pools hinten */
+    const INNEN = new Set(MODELL.innen || []), NZ = MODELL.noppen || '';
+    brickRecords.forEach(function (r, i) { r.innen = INNEN.has(i); r.statisch = r.group <= 2; });
+    studEntries.forEach(function (se, k) { se.verdeckt = NZ.charAt(k) === '1' || brickRecords[se.brickIdx].innen; });
+
     /* Zeitplan fuer Aufbau berechnen (Erst-Scan: fast jeder Stein einzeln; Schnell: 13 Schritt-Gruppen) */
-    const nBricks = brickRecords.length;
+    const nBricks = brickRecords.length, nL = brickRecords.filter(function (q) { return q.statisch; }).length;
     for (let i = 0; i < nBricks; i++) {
       const r = brickRecords[i];
-      r.tStartSlow = (i / nBricks) * 0.93;
+      r.tStartSlow = r.statisch ? (i / nL) * 0.36 : 0.32 + ((i - nL) / (nBricks - nL)) * 0.61;
       r.tStartFast = ((r.step - 1) / 13) * 0.85;
     }
 
@@ -676,8 +650,8 @@
     shapePools = [];
     const basePlasticMat = new THREE.MeshStandardMaterial({
       color: 0xFFFFFF,
-      roughness: 0.28,
-      metalness: 0.03
+      roughness: 0.24,
+      metalness: 0.0
     });
     activeMaterials.push(basePlasticMat);
 
@@ -685,8 +659,9 @@
     const tmpCol = new THREE.Color();
     for (let s = 0; s < shapeKeys.length; s++) {
       const key = shapeKeys[s];
-      const list = byShape[key];
-      const geo = geoBank[key] || geoBank[0];
+      const list = byShape[key].filter(function (r) { return !r.innen; }), nSicht = list.length;
+      byShape[key].forEach(function (r) { if (r.innen) list.push(r); });
+      const geo = geoFor(PART_SPEC[key.split('|')[0]] || [20, 8, 20, 'box']);
       const mesh = new THREE.InstancedMesh(geo, basePlasticMat, list.length);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
@@ -697,30 +672,26 @@
         rec.poolIdx = shapePools.length;
         rec.instIdx = j;
         mesh.setMatrixAt(j, rec.baseMat);
-        tmpCol.setHex(rec.colorHex);
+        tmpCol.setHex(rec.colorHex); if (rec.colorId === 1014) tmpCol.multiplyScalar(2.4); /* leuchtet */
         mesh.setColorAt(j, tmpCol);
       }
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
       rootGroup.add(mesh);
-      shapePools.push({ mesh: mesh, list: list });
+      shapePools.push({ mesh: mesh, list: list, nSicht: nSicht, statisch: key.slice(-1) === 's' });
     }
 
     /* Ein einziges InstancedMesh fuer alle glatten zylindrischen Noppen (1 Draw-Call!) */
-    const studGeo = new THREE.CylinderGeometry(4.8 * LDU, 4.8 * LDU, 3.6 * LDU, 10);
-    studMesh = new THREE.InstancedMesh(studGeo, basePlasticMat, studEntries.length);
-    studMesh.castShadow = false;
-    studMesh.receiveShadow = true;
-    studMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    studMesh.frustumCulled = false;
-    for (let k = 0; k < studEntries.length; k++) {
-      studMesh.setMatrixAt(k, studEntries[k].baseMat);
-      tmpCol.setHex(studEntries[k].colorHex);
-      studMesh.setColorAt(k, tmpCol);
-    }
-    studMesh.instanceMatrix.needsUpdate = true;
-    if (studMesh.instanceColor) studMesh.instanceColor.needsUpdate = true;
-    rootGroup.add(studMesh);
+    const studGeo = new THREE.CylinderGeometry(6 * LDU, 6 * LDU, 4 * LDU, 14);
+    studPools = [true, false].map(function (stat) {
+      const l = studEntries.filter(function (s) { return brickRecords[s.brickIdx].statisch === stat; });
+      l.sort(function (a, b) { return (a.verdeckt ? 1 : 0) - (b.verdeckt ? 1 : 0); });
+      const m = new THREE.InstancedMesh(studGeo, basePlasticMat, Math.max(1, l.length));
+      m.castShadow = false; m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      l.forEach(function (s, k) { m.setMatrixAt(k, s.baseMat); tmpCol.setHex(s.colorHex); m.setColorAt(k, tmpCol); });
+      m.count = l.length; rootGroup.add(m);
+      return { mesh: m, list: l, nSicht: l.filter(function (s) { return !s.verdeckt; }).length, statisch: stat };
+    });
 
     /* Schneestaub-Partikelsystem (1 Draw-Call, InstancedMesh kleiner weisser Schneeflocken) */
     const dustGeo = new THREE.DodecahedronGeometry(0.0022, 0);
@@ -790,8 +761,8 @@
 
   /* Sanfte Biegung des Oberkoerpers ueber seine Hoehe (Y = -120..-216 LDU -> 0..1) */
   function makeTorsoBendMat(lduY, bendX, bendZ) {
-    const frac = clamp((-lduY - 120) / 96, 0, 1);
-    const p = lduToThreePt(0, -120, 0);
+    const frac = clamp((BIEG.von - lduY) / (BIEG.von - BIEG.bis), 0, 1);
+    const p = lduToThreePt(0, BIEG.von, 0);
     const m = new THREE.Matrix4().makeTranslation(p[0], p[1], p[2]);
     const e = new THREE.Euler(bendX * frac, 0, bendZ * frac, 'XYZ');
     m.multiply(_mTmp.makeRotationFromEuler(e));
@@ -906,7 +877,7 @@
     }
 
     /* Hierarchische Gelenkmatrizen berechnen */
-    _mTorso.copy(makeTorsoBendMat(-216, rig.torsoX, rig.torsoZ));
+    _mTorso.copy(makeTorsoBendMat(BIEG.bis, rig.torsoX, rig.torsoZ));
     _mYaw.copy(_mTorso).multiply(makePivotRot(PIVOTS_LDU.neck_yaw, 0, rig.headYaw, 0));
     _mHead.copy(_mYaw).multiply(makePivotRot(PIVOTS_LDU.head, rig.headPitch, 0, 0));
     _mMouth.copy(_mHead).multiply(makePivotRot(PIVOTS_LDU.mouth, rig.mouthX, 0, 0));
@@ -920,16 +891,21 @@
       _mHat.multiply(makePivotRot(PIVOTS_LDU.hat_flip, rig.hatFlipX, 0, 0));
     }
 
-    const torsoShoulder = makeTorsoBendMat(-172, rig.torsoX, rig.torsoZ);
+    const torsoShoulder = makeTorsoBendMat(BIEG.schulter, rig.torsoX, rig.torsoZ);
     _mArmL.copy(torsoShoulder).multiply(makePivotRot(PIVOTS_LDU.arm_L, 0, rig.armLY, rig.armLZ));
     _mArmR.copy(torsoShoulder).multiply(makePivotRot(PIVOTS_LDU.arm_R, 0, rig.armRY, rig.armRZ));
 
     const zeroMat = new THREE.Matrix4().makeScale(0, 0, 0);
     const brickAnimMat = new Array(brickRecords.length);
 
+    /* Nach dem Aufbau: Verdecktes gar nicht mehr zeichnen, die Landschaft steht still */
+    const sparen = !isBuild && !state.allesZeichnen, fest = sparen && ruhe;
+    shapePools.concat(studPools).forEach(function (p) { p.mesh.count = sparen ? p.nSicht : p.list.length; });
+
     /* 1) Steine aktualisieren */
     for (let i = 0; i < brickRecords.length; i++) {
       const r = brickRecords[i];
+      if (sparen && (r.innen || (fest && r.statisch))) continue;
       let vis = 1.0, fallY = 0.0, scaleF = 1.0;
 
       if (isBuild) {
@@ -985,7 +961,7 @@
         _mWork.premultiply(_mFall);
       }
 
-      brickAnimMat[i] = _mWork.clone();
+      brickAnimMat[i] = _mWork.clone(); r.groesse = scaleF;
       _mTmp.copy(_mWork).multiply(r.baseMat);
       if (scaleF !== 1.0) {
         _mTmp.scale(_vTmp.set(scaleF, scaleF, scaleF));
@@ -994,22 +970,29 @@
     }
 
     for (let s = 0; s < shapePools.length; s++) {
-      shapePools[s].mesh.instanceMatrix.needsUpdate = true;
+      if (!(fest && shapePools[s].statisch)) shapePools[s].mesh.instanceMatrix.needsUpdate = true;
     }
 
     /* 2) Noppen synchronisieren (bei Tier 0 nur obere/sichtbare Noppen) */
     const hideInnerStuds = (state.tier === 0);
-    for (let k = 0; k < studEntries.length; k++) {
-      const se = studEntries[k];
-      const bm = brickAnimMat[se.brickIdx];
-      if (!bm || (hideInnerStuds && (k % 2 === 1))) {
-        studMesh.setMatrixAt(k, zeroMat);
-      } else {
-        _mTmp.copy(bm).multiply(se.baseMat);
-        studMesh.setMatrixAt(k, _mTmp);
+    studPools.forEach(function (p) {
+      if (fest && p.statisch) return;
+      for (let k = 0; k < p.mesh.count; k++) {
+        const se = p.list[k], bm = brickAnimMat[se.brickIdx];
+        if (!bm || (hideInnerStuds && (k % 2 === 1))) p.mesh.setMatrixAt(k, zeroMat);
+        else {
+          const r = brickRecords[se.brickIdx], g = r.groesse;
+          _mTmp.copy(bm);
+          if (g !== 1) { /* Stein waechst beim Fallen: Noppe waechst um denselben Punkt mit, sonst schwebt sie daneben */
+            const q = r.baseMat.elements;
+            _mFall.makeScale(g, g, g).setPosition(q[12] * (1 - g), q[13] * (1 - g), q[14] * (1 - g)); _mTmp.multiply(_mFall);
+          }
+          _mTmp.multiply(se.baseMat); p.mesh.setMatrixAt(k, _mTmp);
+        }
       }
-    }
-    studMesh.instanceMatrix.needsUpdate = true;
+      p.mesh.instanceMatrix.needsUpdate = true;
+    });
+    ruhe = sparen;
 
     return rig;
   }
@@ -1108,7 +1091,7 @@
 
     /* Sprechblase (exakter App-Stil: weiss, dunkelblauer Rahmen #0B1C36, Montserrat 800) */
     if (rig.bubAlpha > 0.02 && state.speechText) {
-      const hp = lduToThreePt(42, -370, 0);
+      const hp = lduToThreePt(BLASE[0], BLASE[1], BLASE[2]);
       const anchor = project3DToScreen(hp[0], hp[1], hp[2]);
       if (anchor[2] < 1.0) {
         const dpr = renderer.getPixelRatio();
@@ -1442,8 +1425,8 @@
 
       renderer = new THREE.WebGLRenderer({ canvas: glCanvas, context: ctx, alpha: true, antialias: true });
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.04;
+      renderer.toneMapping = THREE.NeutralToneMapping;
+      renderer.toneMappingExposure = 1.0;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.setClearColor(0x000000, 0);
@@ -1586,10 +1569,11 @@
       const cb = clamp(b / Math.max(0.2, lum), 0.75, 1.25);
 
       hemiLight.color.setRGB(clamp(0.97 * cr, 0, 1), clamp(0.98 * cg, 0, 1), clamp(1.0 * cb, 0, 1));
-      hemiLight.intensity = 1.05 * lum;
+      hemiLight.intensity = 0.45 * lum;
+      if (scene) scene.environmentIntensity = 0.46 * lum;
       dirLight.color.setRGB(clamp(1.0 * cr, 0, 1), clamp(0.99 * cg, 0, 1), clamp(0.96 * cb, 0, 1));
-      dirLight.intensity = 1.35 * lum;
-      if (fillLight) fillLight.intensity = 0.35 * lum;
+      dirLight.intensity = 1.9 * lum;
+      if (fillLight) fillLight.intensity = 0.55 * lum;
     },
 
     previewTag24: function (nr) {
