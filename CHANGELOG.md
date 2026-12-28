@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| [3.18](https://github.com/Lazo7/adventskiste/tree/c59ddfecd80a4596b81df708b569b7b4042eb4d5) | PIN über eine Karte mit Zahlenfeld, keine zweite Abfrage in der Werkstatt | [`c59ddfe`](https://github.com/Lazo7/adventskiste/commit/c59ddfecd80a4596b81df708b569b7b4042eb4d5) |
 | [3.17](https://github.com/Lazo7/adventskiste/tree/903ec07b5e5840f6d7afd117c6de3617b7d474f5) | Theme-Schnittstelle: Motive statt Schnee, Szene hinter der Startseite | [`903ec07`](https://github.com/Lazo7/adventskiste/commit/903ec07b5e5840f6d7afd117c6de3617b7d474f5) |
 | [3.16](https://github.com/Lazo7/adventskiste/tree/eed18f8a92717037ab0b7bf685eb01e306b460c4) | Themes und 3D-Modelle mit eigener Nummer, ohne App-Update lieferbar; Reiter unter „Versionen“ | [`eed18f8`](https://github.com/Lazo7/adventskiste/commit/eed18f8a92717037ab0b7bf685eb01e306b460c4) |
 | [3.15](https://github.com/Lazo7/adventskiste/tree/12364d4d8470e03fca3fc9dd2e215c691524eeda) | Theme-Schnittstelle: Farb-Rollen, themes.json, Hell/Dunkel | [`12364d4`](https://github.com/Lazo7/adventskiste/commit/12364d4d8470e03fca3fc9dd2e215c691524eeda) |
@@ -66,6 +67,20 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1.1](https://github.com/Lazo7/adventskiste/tree/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) | iOS-Korrekturen | [`0279a1f`](https://github.com/Lazo7/adventskiste/commit/0279a1f043854e27ad8a7b7893c65e11f72ebf2a) |
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
+
+## 2026-12-28
+
+### Version 3.18 – PIN über eine Karte mit Zahlenfeld
+
+Anlass: Request vom 05.12. (PIN-Abfrage ohne Eingabefeld). Bisher ein kleines Textfeld plus Handytastatur, das mitten in der Seite aufklappte.
+
+- Karte von unten mit vier Punkten und Zifferntasten (52 px, wie die mittleren Knöpfe), in allen Themes; auf dem iPhone quer Text links, Tasten rechts. Nach der letzten Ziffer geht es ohne „OK“ weiter, eine falsche PIN zeigt rote Punkte.
+- Drei Stellen: Werkstatt öffnen, „PIN ändern“ (die eigene Seite entfällt) und Einführung. Am Computer geht auch die Tastatur (Ziffern, Löschen, Esc).
+- Neue PINs haben immer 4 Ziffern; eine bisherige PIN mit 5 oder 6 Ziffern gilt weiter.
+- Vorbereiten, Verschieben und Zurücknehmen fragen nicht noch einmal nach der PIN; die Rückfrage beim Zurücknehmen bleibt.
+- Schließt sich die Werkstatt nach 10 Minuten ohne Tippen, schließt sich auch „Nächsten Tag vorbereiten“.
+- Text berichtigt: Mit eingerichtetem Sync gilt die PIN auf allen Geräten.
+- Offline-Cache v49.
 
 ## 2026-12-24
 
