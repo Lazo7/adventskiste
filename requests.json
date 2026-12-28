@@ -264,9 +264,10 @@
    "id": "mxt0kntext1",
    "t": "Kamera: Knöpfe „Geisterbild aus“ und „Abbrechen“ im Battleplan-Theme wegen der Schraffur kaum lesbar.",
    "c": "2026-12-20T21:30:00.000Z",
-   "s": "neu",
-   "n": "Mit aktueller Version gut lesbar (Papier unter der Schraffur seit 3.11.1); Screenshot vermutlich noch mit 3.11. Lazo prüft nochmal.",
-   "sm": "2026-12-20T23:10:00.000Z"
+   "s": "umgesetzt",
+   "n": "Behoben seit 3.11.1 (Papier unter der Schraffur). Lazo hat am 28.12. bestätigt: geschlossen.",
+   "sm": "2026-12-28T15:19:44.000Z",
+   "v": "3.11.1"
   },
   {
    "id": "mxt0reqmode",
