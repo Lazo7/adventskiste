@@ -124,6 +124,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 | `modelle/` | 3D-Modelle mit Liste `modelle.json` und `LIESMICH.md`: `schneemann/` (Bauplan, Darstellung, `ton/`), `haus/` (AR-Modell) |
 | `lib/` | jsQR, qrcode-generator, PDF.js, three.js r170 (`three.module.min.js`, MIT) |
 | `modell/` | Bauplan des 3D-Schneemanns als LDraw-Datei, Stückliste, Drehpunkte, Prüfskript |
+| `tools/test/pruefen.py` | Browser-Test (Playwright): Bedienwege, alle Themes, Geräteformate, Skriptfehler |
 | `anleitungen/` | 24 Bauanleitungen als PDF (`Tag_XX_Beutel_Y.pdf`), jeweils mit Titelseite |
 
 ### Hinweise
