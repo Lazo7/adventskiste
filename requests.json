@@ -15,9 +15,10 @@
    "id": "mx6qit29z1q4",
    "t": "3d Visaualisierung des Baufortschritt. Brickbuilder Modell kann auf der Kiste dargestellt werden in AR. Lidar Zugriff auf iPhone?",
    "c": "2026-12-02T23:06:11.745Z",
-   "s": "geparkt",
-   "n": "Nach Weihnachten: Safari auf dem iPhone hat kein WebXR-AR, LiDAR ist für Web-Apps nicht erreichbar. Weg über Apples AR-Ansicht (USDZ) prüfen.",
-   "sm": "2026-12-03T22:30:00.000Z"
+   "s": "geplant",
+   "n": "28.12. mit Lazo entschieden: nach 3.19 als nächste große Lieferung, auf Grundlage der 3D-Ansicht. Voraussetzung: Lazo erstellt das Hausmodell je Beutel (Studio-Dateien „Beutel NN.io“). LiDAR ist für Web-Apps nicht erreichbar, Safari hat kein WebXR.",
+   "sm": "2026-12-28T15:36:21.000Z",
+   "v": "3.20"
   },
   {
    "id": "mx6qkqyw5rti",
@@ -105,14 +106,19 @@
    "id": "mxaek6olq8rc",
    "t": "Pinabfrage ohne Eingabefeld. Zahlen Feld einblenden oder andere Möglichkeiten abwägen.",
    "c": "2026-12-05T12:42:25.365Z",
-   "s": "neu"
+   "s": "geplant",
+   "sm": "2026-12-28T15:36:21.000Z",
+   "v": "3.18",
+   "n": "28.12. mit Lazo entschieden: Zahlenfeld-Karte von unten mit Punkten und großen Zifferntasten im Theme-Design, öffnet ohne „OK“, überall gleich (Werkstatt, Vorbereiten, Verschieben, PIN ändern, Einführung). Kein Face ID. Nächster Schritt: Mockup."
   },
   {
    "id": "mxars718vk07",
    "t": "Ganzes Haus in AR auch auf Android und Windows: auf Geräten ohne Apple Quick Look eine passende 3D- oder AR-Ansicht anbieten (z. B. Scene Viewer auf Android mit GLB-Datei, auf Windows/Mac eine drehbare 3D-Ansicht in der App).",
    "c": "2026-12-05T18:45:00.000Z",
-   "s": "neu",
-   "n": "Vorgemerkt bei Phase B (3.3): vorerst nur Apple-Geräte."
+   "s": "geplant",
+   "n": "28.12. mit Lazo entschieden: drehbare 3D-Ansicht für Haus und Schneemann auf allen Geräten, dazu Android-AR über Scene Viewer (GLB). Eine Lieferung mit mxkdsxjkar3d. Android-AR ist nur an einem echten Gerät prüfbar.",
+   "sm": "2026-12-28T15:36:21.000Z",
+   "v": "3.19"
   },
   {
    "id": "mxb2eg5afbk2",
@@ -144,24 +150,26 @@
    "id": "mxdpju4xkq0m",
    "t": "Gemeinsame Sitzung für alle Geräte: Sobald ein Gerät am ersten Tag startet, beginnt eine Sitzung, an der die anderen Geräte teilnehmen – entweder gleichberechtigt oder mit einem Hauptgerät (Mastersystem). Zu klären: Rollen, wie ein Gerät beitritt, was abgeglichen wird (Scannen, Bauen, Fotos, Einstellungen). Eventuell dabei auch den Austausch der Fotos zwischen den Geräten angehen. Anlass: Das iPad meldete ein fehlendes Foto vom Vortag, obwohl alle Fotos auf dem iPhone aufgenommen wurden.",
    "c": "2026-12-07T20:13:23.000Z",
-   "s": "geplant",
-   "v": "3.18",
-   "n": "Vorgemerkt am 07.12. für eines der nächsten Releases. Zwischenlösung in 3.6: Fotoliste je Gerät und „Bauen abgeschlossen“ im Abgleich über settings.json. Ergänzt am 08.12.: Automatischer Fotoaustausch direkt von Gerät zu Gerät (WebRTC, beide Geräte gleichzeitig offen, kurzer Vermittler zum Finden, z. B. über das GitHub-Repo; die Fotos selbst laufen nicht darüber). Die einfache Variante (Sicherung per AirDrop über das Teilen-Menü) kommt vorher mit dem Plan „führendes Foto-Gerät“ (3.7). 08.12.: In 3.7 umgesetzt: führendes Foto-Gerät, Gerätenamen, Fotoliste mit Hersteller, Bildaustausch über Sicherung per AirDrop. Offen bleiben die gemeinsame Sitzung und der automatische Austausch (WebRTC). 19.12.: Konzept „Sitzung und Sync“ mit Lazo entschieden: Fotos in privatem Repo adventskiste-fotos (nur Fotos des führenden Geräts; Zweitgeräte bieten ihre Fotos automatisch an, das führende Gerät übernimmt oder lehnt in der Galerie ab), Beitritt per QR, Zeile „zuletzt auf …“ auf der Heute-Karte, Abgleich-Takt wie bisher. Geplant: 3.11 Foto-Ablage und Beitritt, 3.12 Angebote und Zeile. WebRTC, „Auch offen“ und Live-Mitfolgen verworfen. Teil 1 umgesetzt in 3.12 (21.12.): Foto-Ablage im privaten Repo, Hochladen und Holen, Erst-Upload, Beitritt per QR. Offen für 3.14: Fotos von Zweitgeräten anbieten und übernehmen, Zeile „zuletzt auf …“. 22.12.: Teil 2 rückt auf 3.15 (3.14 = Request-Modus erweitert). Teil 2 rückt auf 3.17 (23.12.). Teil 2 rückt auf 3.18 (24.12., 3.17 = Motive und Szene für Themes).",
-   "sm": "2026-12-24T11:46:30.000Z"
+   "s": "geparkt",
+   "n": "Vorgemerkt am 07.12. für eines der nächsten Releases. Zwischenlösung in 3.6: Fotoliste je Gerät und „Bauen abgeschlossen“ im Abgleich über settings.json. Ergänzt am 08.12.: Automatischer Fotoaustausch direkt von Gerät zu Gerät (WebRTC, beide Geräte gleichzeitig offen, kurzer Vermittler zum Finden, z. B. über das GitHub-Repo; die Fotos selbst laufen nicht darüber). Die einfache Variante (Sicherung per AirDrop über das Teilen-Menü) kommt vorher mit dem Plan „führendes Foto-Gerät“ (3.7). 08.12.: In 3.7 umgesetzt: führendes Foto-Gerät, Gerätenamen, Fotoliste mit Hersteller, Bildaustausch über Sicherung per AirDrop. Offen bleiben die gemeinsame Sitzung und der automatische Austausch (WebRTC). 19.12.: Konzept „Sitzung und Sync“ mit Lazo entschieden: Fotos in privatem Repo adventskiste-fotos (nur Fotos des führenden Geräts; Zweitgeräte bieten ihre Fotos automatisch an, das führende Gerät übernimmt oder lehnt in der Galerie ab), Beitritt per QR, Zeile „zuletzt auf …“ auf der Heute-Karte, Abgleich-Takt wie bisher. Geplant: 3.11 Foto-Ablage und Beitritt, 3.12 Angebote und Zeile. WebRTC, „Auch offen“ und Live-Mitfolgen verworfen. Teil 1 umgesetzt in 3.12 (21.12.): Foto-Ablage im privaten Repo, Hochladen und Holen, Erst-Upload, Beitritt per QR. Offen für 3.14: Fotos von Zweitgeräten anbieten und übernehmen, Zeile „zuletzt auf …“. 22.12.: Teil 2 rückt auf 3.15 (3.14 = Request-Modus erweitert). Teil 2 rückt auf 3.17 (23.12.). Teil 2 rückt auf 3.18 (24.12., 3.17 = Motive und Szene für Themes). 28.12. mit Lazo entschieden: Teil 2 geparkt bis Herbst, Nummer erst beim Start; 3.18 ist jetzt das PIN-Zahlenfeld.",
+   "sm": "2026-12-28T15:36:21.000Z"
   },
   {
    "id": "mxkdsxjkar3d",
    "t": "AR-Ansicht für alle 3D-Modelle: In der Galerie bei „Das ganze Haus – In AR auf den Tisch stellen“ (Apple AR Quick Look) auswählen können, dass man auch den 3D-Schneemann einzeln auf dem Tisch ansieht. Grundsatz für die Zukunft: Jedes 3D-Modell, das in die App kommt, lässt sich über Apple AR einfach auf den Tisch stellen.",
    "c": "2026-12-12T12:18:00.000Z",
-   "s": "neu",
-   "n": "Angelegt am 12.12. bei 3.8.1. Zusammenhang mit mxars718vk07 (AR auf Android und Windows)."
+   "s": "geplant",
+   "n": "28.12. mit Lazo entschieden: Haus und Schneemann in der Galerie wählbar, auf iPhone und iPad per Apple AR. Eine Lieferung mit mxars718vk07.",
+   "sm": "2026-12-28T15:36:21.000Z",
+   "v": "3.19"
   },
   {
    "id": "mxm1k6wnab8v",
    "t": "Neuer Menüpunkt zur Vorbereitung der Adventskiste (Name noch offen, z. B. „Planung“ oder „Vorbereitung“ – wird während der Umsetzung entschieden). Dort wird die Kiste vorbereitet, unter anderem mit den richtigen Maßen.",
    "c": "2026-12-13T16:11:44.000Z",
-   "s": "neu",
-   "n": "Angelegt am 13.12. Anlass: Die Kiste ist zu flach, das Modell passt im aktuellen Baustand nicht mehr hinein. Endhöhe des Hauses laut 3D-Modell 27,1 cm (LEGO: über 27 cm hoch, 34 cm breit, 37 cm tief) → Innenhöhe mindestens 29–30 cm. Lazos Notiz: 37,3 cm ist das Maß, das er für seine Behelfskiste braucht."
+   "s": "geparkt",
+   "n": "Angelegt am 13.12. Anlass: Die Kiste ist zu flach, das Modell passt im aktuellen Baustand nicht mehr hinein. Endhöhe des Hauses laut 3D-Modell 27,1 cm (LEGO: über 27 cm hoch, 34 cm breit, 37 cm tief) → Innenhöhe mindestens 29–30 cm. Lazos Notiz: 37,3 cm ist das Maß, das er für seine Behelfskiste braucht. 28.12. mit Lazo entschieden: Maße und Erfahrungen jetzt im Projektdokument „Kiste-Vorbereitung“ sammeln, Menüpunkt im Herbst bauen.",
+   "sm": "2026-12-28T15:36:21.000Z"
   },
   {
    "id": "mxp9late3n9x",
