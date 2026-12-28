@@ -139,14 +139,11 @@ button.gold{background:var(--c-gold);color:var(--c-on)}
 .wsCard{border-radius:16px;border:1.5px solid color-mix(in srgb, var(--c-goldline) 60%, transparent);background:color-mix(in srgb, var(--c-gold) 7.8%, transparent);padding:16px;display:flex;flex-direction:column;gap:12px}
 .wsCard[hidden],.wsOpen[hidden],#lockBtn[hidden]{display:none}
 .wsCard p{margin:0;font-size:15px;line-height:1.4}
-.wsCard .pinbox{justify-content:flex-start}
 button.wide{width:100%}
 .wsOpen{font-size:13px;line-height:1.4;padding:0 16px;color:var(--c-head)}
 .syncline{display:flex;flex-direction:column;gap:2px}.syncline .small{max-width:none;opacity:.85}
 .subbox{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px}
 .subbox input:not([type=checkbox]){font:600 16px Montserrat,sans-serif;min-height:48px;border-radius:12px;border:1px solid color-mix(in srgb, var(--c-line) 33.3%, transparent);background:color-mix(in srgb, var(--c-veil) calc(9.4% * var(--c-veil-k)), transparent);color:var(--c-ink);padding:0 12px}
-.subbox .pinbox{flex-direction:column;align-items:stretch}
-.subbox .pinbox input{width:auto;letter-spacing:.2em}
 .reqgroups{display:flex;flex-direction:column;gap:24px}
 .reqgroups .reqitem{position:relative;border-top:0}
 .reqgroups .lcard>*+*::before{left:12px}
@@ -163,6 +160,29 @@ button.wide{width:100%}
 .vl{display:none;margin:0;padding-left:1.1em;font-size:14px}
 .vl li{margin:3px 0}
 .vrow[aria-expanded="true"] .vl{display:block}.vrow[aria-expanded="true"] .vt{display:none}
+/* 3.18: PIN-Karte mit Zahlenfeld (pinCard) – Werkstatt öffnen, PIN ändern, Einführung */
+#pinDlg{position:fixed;inset:0;z-index:60}
+#pinDlg[hidden]{display:none}
+#pinDlg .scanCard{box-sizing:border-box;padding:20px;background-color:var(--c-bg);outline:none}
+#pinDlg .scanCard .bag{margin:4px 0 0}
+#pinDots{display:flex;gap:16px;justify-content:center;height:16px;margin-top:16px}
+#pinDots i{width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:2px solid var(--c-ink);opacity:.55}
+#pinDots i.on{background:var(--c-ink);opacity:1}
+#pinDots.err i{border-color:var(--c-warn2);background:var(--c-warn2);opacity:1}
+#pinDots.ok i{border-color:#2E9E5B;background:#2E9E5B;opacity:1}
+#pinDots.err{animation:pinNo .16s 3}
+@keyframes pinNo{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#pinDlg #pinSub{font-size:14px;line-height:20px;min-height:20px;margin:12px 0 16px}
+#pinDlg #pinSub.err{color:var(--c-warn2);font-weight:700}
+#pinDlg #pinSub.ok{font-weight:700}
+.pinKeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pinKeys button{height:52px;min-height:52px;min-width:0;padding:0;margin:0;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pinKeys button:active{filter:brightness(1.35)}
+.pinKeys button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pinKeys .pkT{background:none;box-shadow:none;border:0;color:var(--c-ink);font-size:15px}
+.pinKeys svg{width:26px;height:26px}
+@media (max-width:359px){.pinKeys .pkT{font-size:13px}}
+@media (max-height:500px){#pinDlg .scanCard{width:min(92vw,640px);display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:20px;align-items:center;bottom:max(12px,env(safe-area-inset-bottom))}#pinDlg .pinKeys{gap:8px 12px}#pinDlg #pinSub{margin-bottom:0}}
 #ask{position:fixed;inset:0;z-index:60}
 #ask[hidden]{display:none}
 .askBg{position:absolute;inset:0;background:color-mix(in srgb, var(--c-shade) min(70.2%, var(--c-shade-max)), transparent)}
@@ -217,10 +237,6 @@ button.danger{background:var(--red);color:#fff}
 #calUI button{pointer-events:auto}
 #calUI.dim{opacity:.12}
 #card{max-height:72vh;overflow-y:auto}
-.pinbox{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
-.pinbox input{font:700 18px Montserrat,sans-serif;width:7.5em;min-height:48px;border-radius:999px;border:1px solid color-mix(in srgb, var(--c-line) 33.3%, transparent);background:color-mix(in srgb, var(--c-veil) calc(9.4% * var(--c-veil-k)), transparent);color:var(--c-ink);text-align:center;letter-spacing:.3em}
-.pinbox input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.pinbox .small{flex-basis:100%;min-height:1.2em;color:var(--c-warn2)}
 #cList{text-align:left;margin:0 0 12px;padding-left:1.2em;font-size:15px}
 #cList li{margin:3px 0}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:700 17px Montserrat,sans-serif;border-radius:999px;min-height:48px;padding:0 26px;color:var(--c-ink)}
@@ -242,9 +258,6 @@ button.linkish{background:none;color:var(--c-ink);opacity:.7;text-decoration:und
 .pdfGrid button{min-height:52px;padding:4px;font-size:14px;line-height:1.2;background:color-mix(in srgb, var(--c-veil) calc(11% * var(--c-veil-k)), transparent);color:var(--c-ink)}
 .pdfGrid button small{display:block;font-weight:600;opacity:.7;font-size:12px}
 .pdfGrid button.today{box-shadow:0 0 0 2px var(--gold)}
-.pinchg[hidden]{display:none}
-.pinchg input{width:9em}
-.pinchg input::placeholder{letter-spacing:0}
 #intro{gap:18px;padding:max(28px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
 .introCard{width:min(88vw,400px);background:color-mix(in srgb, var(--c-bg) max(80%, var(--c-bg-amin)), transparent);border:1.5px solid color-mix(in srgb, var(--c-goldline) 53.3%, transparent);border-radius:46px;padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .introIcon{font-size:64px;line-height:1}
@@ -328,7 +341,6 @@ body.photo #fx{display:none}
 .fsArr{position:absolute;z-index:3;top:calc(max(20px,calc(env(safe-area-inset-top) + 16px)) + min(100vw,calc(100dvh - 290px))/2 - 24px);margin:0}
 #gBigPrev{left:12px}#gBigNext{right:12px}
 .fsArr:disabled{opacity:.25}
-.pinSlot:empty{display:none}
 #refillMode{width:100%;max-width:340px;padding:0 16px;font-size:15px}
 #refillTime{font:700 16px Montserrat,sans-serif;min-height:40px;border-radius:12px;border:1px solid color-mix(in srgb, var(--c-line) 33.3%, transparent);background:color-mix(in srgb, var(--c-veil) calc(9.4% * var(--c-veil-k)), transparent);color:var(--c-ink);padding:0 10px;color-scheme:var(--c-scheme);margin-left:6px}
 .prepDone{width:min(92vw,460px);display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -473,7 +485,7 @@ button.wide{width:100%}
 #card.mini .row{margin-top:8px}
 #card.mini a.btn,#card.mini button{min-height:40px;font-size:15px;padding:0 18px}
 #fx{touch-action:none}
-@media (prefers-reduced-motion:reduce){#card{transition:none}.scanCard{animation:none}}
+@media (prefers-reduced-motion:reduce){#card{transition:none}.scanCard,#pinDots.err{animation:none}}
 
 /* 3.7 Führendes Foto-Gerät: Foto-Regler, Kamera-Symbol in der Galerie, Geräte und Fotos, Namensdialog */
 .phSlide{position:relative;width:100%;height:64px;border-radius:999px;background:#D7263D;overflow:hidden;touch-action:none;box-shadow:0 0 0 3px var(--c-line),0 0 40px color-mix(in srgb, var(--c-goldline) 53.3%, transparent);flex:none}
@@ -649,7 +661,7 @@ button.rb:disabled{opacity:.35}
 @media (orientation:landscape) and (max-height:520px){#start{justify-content:flex-start;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}#start .startFoot{position:static;margin-top:4px;width:min(100%,460px);flex:none}#szene{--sz-boden:max(18px,env(safe-area-inset-bottom))}}
 .bpOnly{display:none!important} /* 3.11: nur im Battleplan-Theme sichtbar (themes/battleplan/theme.css) */
 </style>
-<script>window.AKV='3.17'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
+<script>window.AKV='3.18'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
 <script>/* 3.15 Theme und Modus früh setzen (ohne Aufblitzen). Liste: zuletzt geladene themes/themes.json, sonst die eingebaute. Feinabgleich in themeApply() */
 window.AK_THEMES_DEF=[{"key":"std","name":"Standard","v":"1.0","modes":["dunkel","hell"],"schnee":"punkte"},{"key":"bp","id":"battleplan","name":"Battleplan","v":"2.0","css":"themes/battleplan/theme.css","scripts":["lib/rough.js","themes/battleplan/bp-theme.js"],"global":"BP","auto":["12-19"],"modes":["hell","dunkel"],"schnee":"kritzel","labels":{"anleitung":"Battleplan","zurAnleitung":"Battleplan"},"kopf":"<span class=\"bpUline bpOnly\" aria-hidden=\"true\"></span><div class=\"bpWink bpOnly\"><span>mit</span>BATTLEPLAN</div><span class=\"bpDeco bpOnly d1\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d2\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d3\" aria-hidden=\"true\"></span>"}];
 window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":"modelle/schneemann/","scripts":["modelle/schneemann/schneemann_modell.js","modelle/schneemann/snowman3d.js"],"ton":"modelle/schneemann/ton/"},{"key":"haus","name":"Das ganze Haus","v":"1.0","base":"modelle/haus/","ar":"modelle/haus/haus.usdz"}];
@@ -786,7 +798,6 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
         <span class="psKnob" id="lsKnob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
         <input type="range" id="lsRange" min="0" max="100" value="100" aria-label="Verschieben zurücknehmen: Regler nach links schieben">
       </div>
-      <div class="pinSlot" id="latePin"></div>
     </div>
     <div class="bvWrap">
       <div class="bvBag">
@@ -819,7 +830,6 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
           <span class="psKnob" id="psKnob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
           <input type="range" id="psRange" min="0" max="100" value="100" aria-label="Vorbereitung zurücksetzen: Regler nach links schieben">
         </div>
-        <div class="pinSlot" id="prepPin"></div>
         <div class="small" id="prepDoneMsg" role="status"></div>
       </div>
     </div>
@@ -829,12 +839,7 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
       <div class="introIcon" id="introIcon" aria-hidden="true"></div>
       <h2 id="introTitle"></h2>
       <p id="introText"></p>
-      <form class="pinbox pinchg" id="introPin" hidden>
-        <input id="introPin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="PIN" autocomplete="off">
-        <input id="introPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Wiederholen" aria-label="PIN wiederholen" autocomplete="off">
-        <button class="ghost" type="submit">PIN festlegen</button>
-        <div class="small" id="introPinMsg" role="status"></div>
-      </form>
+      <div id="introPin" hidden><button class="gold" id="introPinBtn" type="button">PIN festlegen</button></div>
     </div>
     <div class="introDots" id="introDots" aria-hidden="true"></div>
     <div class="row introNav"><button class="ghost" id="introPrev">Zurück</button><button class="go" id="introNext">Weiter</button></div>
@@ -896,11 +901,6 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
       <div class="wsCard" id="wsCard">
         <p>Hier bereiten die Wichtel die Kiste vor. Mit PIN für Erwachsene.</p>
         <button class="gold wide" id="dayBtn">Werkstatt öffnen</button>
-        <form class="pinbox" id="pinBox" style="display:none">
-          <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="PIN eingeben" autocomplete="off">
-          <button class="ghost" id="pinOk" type="submit">Öffnen</button>
-          <div class="small" id="pinMsg" role="status"></div>
-        </form>
       </div>
       <div class="wsOpen" id="wsOpen" hidden>Werkstatt offen · schließt sich nach 10 Minuten ohne Tippen von selbst.</div>
     </div>
@@ -1002,21 +1002,6 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
     <div class="pdfGrid" id="pdfGrid"></div>
   </div></div>
 
-  <div class="screen list" id="pinchgS" style="display:none"><div class="page">
-    <button class="navBack" id="pinChgBack" type="button" data-to="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
-    <h2 class="ptitle">PIN ändern</h2>
-    <div class="grp"><div class="gh">NEUE PIN</div>
-      <div class="lcard"><div class="subbox">
-        <form class="pinbox pinchg" id="pinChg">
-          <input id="pinNew1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Neue PIN" aria-label="Neue PIN" autocomplete="off">
-          <input id="pinNew2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Wiederholen" aria-label="Neue PIN wiederholen" autocomplete="off">
-          <button class="gold" type="submit">Speichern</button>
-          <div class="small" id="pinChgMsg" role="status"></div>
-        </form>
-      </div></div>
-      <div class="gnote">4 bis 6 Ziffern. Die PIN gilt nur auf diesem Gerät.</div>
-    </div>
-  </div></div>
 
   <div class="screen list" id="ghsync" style="display:none"><div class="page">
     <button class="navBack" id="ghBack" type="button" data-to="settings"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Einstellungen</button>
@@ -1145,6 +1130,7 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
 </div>
 
 <div id="nameDlg" hidden><div class="askBg"></div><div class="scanCard" role="dialog" aria-modal="true" aria-labelledby="nameTitle"><div class="day" id="nameKick">ERSTES FOTO</div><div class="bag" id="nameTitle">Wie heißt dieses Gerät?</div><p id="nameText"></p><label class="nameLbl" for="nameIn">GERÄTENAME</label><input id="nameIn" type="text" maxlength="30" autocomplete="off" enterkeyhint="done"><span class="nameHint" id="nameHint"></span><div class="row"><button class="ghost" id="nameNo">Abbrechen</button><button class="go" id="nameYes">Weiter zum Foto</button></div></div></div>
+<div id="pinDlg" hidden><div class="askBg" id="pinBg"></div><div class="scanCard" id="pinSheet" role="dialog" aria-modal="true" aria-labelledby="pinTitle" tabindex="-1"><div><div class="day" id="pinKick"></div><div class="bag" id="pinTitle"></div><div id="pinDots" role="img"></div><p id="pinSub" role="status"></p></div><div class="pinKeys" id="pinKeys"><button class="ghost" type="button" data-z="1">1</button><button class="ghost" type="button" data-z="2">2</button><button class="ghost" type="button" data-z="3">3</button><button class="ghost" type="button" data-z="4">4</button><button class="ghost" type="button" data-z="5">5</button><button class="ghost" type="button" data-z="6">6</button><button class="ghost" type="button" data-z="7">7</button><button class="ghost" type="button" data-z="8">8</button><button class="ghost" type="button" data-z="9">9</button><button class="pkT" id="pinNo" type="button">Abbrechen</button><button class="ghost" type="button" data-z="0">0</button><button class="pkT" id="pinDel" type="button" aria-label="Letzte Ziffer löschen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5H20a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19H8.5L2.5 12z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/></svg></button></div></div></div>
 <div id="ask" hidden><div class="askBg"></div><div class="scanCard" role="dialog" aria-modal="true" aria-labelledby="askTitle"><div class="day">SICHER?</div><div class="bag" id="askTitle"></div><p id="askText"></p><div class="row"><button class="ghost" id="askNo">Abbrechen</button><button class="danger" id="askYes"></button></div></div></div>
 
 <button type="button" id="reqFab" aria-label="Melden" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.5v.5"/></svg></button>
@@ -1375,7 +1361,7 @@ function setZoom(dir){ const S=$('vScroll'); let i=ZOOMS.indexOf(vZoom)+dir; i=M
 $('vPlus').onclick=e=>{ e.stopPropagation(); setZoom(1); };
 $('vMinus').onclick=e=>{ e.stopPropagation(); setZoom(-1); };
 addEventListener('resize',()=>{ if($('viewer').classList.contains('open')&&vDoc){ vToken++; $('vScroll').querySelectorAll('.pw').forEach(freePage); layoutPages(); if(vObs) $('vScroll').querySelectorAll('.pw').forEach(p=>{vObs.unobserve(p);vObs.observe(p);}); } });
-// ---------- Einstellungen (PIN nur für "Tag wählen") ----------
+// ---------- Einstellungen (PIN für die Wichtelwerkstatt) ----------
 const PIN_HASH='9e1ec162f773c04318ed5c3cb6a22854e4e75e712cc391b9343c47809562bd77'; // Standard, bis auf dem Gerät eine eigene PIN festgelegt ist (ak-pin)
 async function pinHash(v){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('adventskiste:'+v)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
 const ownPin=()=>{ try{ return localStorage.getItem('ak-pin'); }catch(e){ return null; } };
@@ -1386,12 +1372,12 @@ function showScreen(id){ const se=$('settings'); if(se.style.display==='flex') s
   if(id==='start'&&(mode!=='idle'&&mode!=='photo'||$('hud').style.display==='block')){ scanGen++; clearTimeout(window._camWait); stopAll(); $('hud').style.display='none'; $('camFail').hidden=true; $('missBar').hidden=true; } // 3.6
   if(id==='start'){ try{ pollArm(); }catch(e){} } /* 3.9.1 */
   try{ if(id!=='qrJoin') qjStop(); if(id!=='qrAdd') qaStop(); }catch(e){} /* 3.12 */
-  ['start','settings','labelView','changelog','bags','bagv','gallery','requests','intro','music','refillS','allpdf','pinchgS','ghsync','phm','devs','qrAdd','qrJoin'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
+  ['start','settings','labelView','changelog','bags','bagv','gallery','requests','intro','music','refillS','allpdf','ghsync','phm','devs','qrAdd','qrJoin'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
   if(id==='settings') se.scrollTop=setScroll; else if(id&&$(id)&&$(id).classList.contains('list')) $(id).scrollTop=0; }
 function calStatusText(){ $('calVal').textContent=lidQ?'Eingemessen':'Noch nicht'; $('calStatus').textContent=lidQ?'':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetBtn').hidden=!(HAS_PDF&&lidQ); }
 function dayValText(){ const o=sel.options[sel.selectedIndex]; $('dayVal').textContent=o?o.textContent:''; }
 function wsRender(){ const open=dayUnlocked; $('ws').classList.toggle('locked',!open); $('wsCard').hidden=open; $('wsOpen').hidden=!open; $('lockBtn').hidden=!open;
-  $('ws').querySelectorAll('button.lrow,select,input,.modeSeg button').forEach(el=>{ el.disabled=!open; }); $('pinBox').style.display='none'; $('dayBtn').style.display=''; }
+  $('ws').querySelectorAll('button.lrow,select,input,.modeSeg button').forEach(el=>{ el.disabled=!open; }); }
 function openSettings(){ ['grpKiste','phItem','musItem','ghBtn','allPdfBtn'].forEach(k=>$(k).hidden=!HAS_PDF); $('printedChk').checked=printed(); $('arChk').checked=arOn(); phStatusText(); bkFile=null; $('bkLb').textContent='Fotos sichern'; $('devsVal').textContent=myDev().name;
   calStatusText(); refillInfo(); dayValText(); eveShow(); themeShow(); $('scanResetMsg').textContent=''; $('allPdfVal').textContent='24'; wsRender(); showScreen('settings'); syncSettings(); }
 $('setBtn').onclick=()=>{ setScroll=0; openSettings(); };
@@ -1400,12 +1386,41 @@ function goSub(id){ showScreen(id); }
 // Werkstatt schließt sich nach 10 Minuten ohne Tippen (und mit der App, über sessionStorage)
 let wsLast=Date.now();
 addEventListener('pointerdown',()=>{ wsLast=Date.now(); },{passive:true,capture:true});
-function wsIdleCheck(){ if(dayUnlocked&&Date.now()-wsLast>600000){ dayUnlocked=false; try{ sessionStorage.removeItem('ak-day-unlocked'); }catch(e){} if($('settings').style.display==='flex') wsRender(); } }
+function wsIdleCheck(){ if(dayUnlocked&&Date.now()-wsLast>600000){ dayUnlocked=false; try{ sessionStorage.removeItem('ak-day-unlocked'); }catch(e){} if($('settings').style.display==='flex') wsRender();
+  else if($('bagv').style.display==='flex'&&bvFrom==='prep'){ if(!$('ask').hidden) $('askNo').click(); openSettings(); } /* 3.18: „Nächsten Tag vorbereiten“ schließt mit der Werkstatt */
+  if(!$('pinDlg').hidden) $('pinNo').click(); } }
 setInterval(wsIdleCheck,15000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) wsIdleCheck(); });
 // Rückfrage als Karte im App-Stil
 function askInfo(title,text){ const h=document.querySelector('#ask .day'); $('askNo').hidden=true; h.textContent='HINWEIS'; return askConfirm(title,text,'OK','gold').then(v=>{ $('askNo').hidden=false; h.textContent='SICHER?'; return v; }); }
 function askConfirm(title,text,yes,kind){ return new Promise(res=>{ $('askTitle').textContent=title; $('askText').textContent=text; $('askYes').textContent=yes; $('askYes').className=kind||'danger'; $('ask').hidden=false;
   const done=v=>{ $('ask').hidden=true; $('askYes').onclick=null; $('askNo').onclick=null; res(v); }; $('askYes').onclick=()=>done(true); $('askNo').onclick=()=>done(false); $('askNo').focus(); }); }
+// 3.18: PIN-Karte mit Zahlenfeld. o = {k: Kopfzeile, t: Titel, s: Satz, n: Ziffern, max, check(PIN) → {ok} | {txt} | {next}}
+// ok = Karte zu, Ergebnis true (mit txt als Bestätigung); txt allein = Fehler (rot, dann leer); next = nächster Schritt; max>n: Länge unbekannt, Punkte wachsen mit
+let pinRun=null;
+function pinCard(o){ if(pinRun) pinRun.end(false); return new Promise(res=>{ const back=document.activeElement, max=o.max||o.n; let v='', st='', busy=false, won=false, tm=0, sub=o.s;
+  const draw=()=>{ const c=st==='err'||st==='ok'?v.length:Math.max(o.n,Math.min(max,v.length)); $('pinDots').className=st; $('pinDots').innerHTML='<i></i>'.repeat(c); [...$('pinDots').children].forEach((e,i)=>e.classList.toggle('on',i<v.length));
+    $('pinDots').setAttribute('aria-label',`${v.length} von ${c} Ziffern`); $('pinTitle').textContent=o.t; $('pinSub').className=st; $('pinSub').textContent=sub; };
+  const end=r=>{ clearTimeout(tm); if(pinRun!==me) return; pinRun=null; $('pinDlg').hidden=true; document.removeEventListener('keydown',key,true); try{ if(back&&back.focus) back.focus({preventScroll:true}); }catch(e){} res(r||won); };
+  const reset=()=>{ clearTimeout(tm); v=''; st=''; sub=o.s; busy=false; draw(); };
+  const fail=txt=>{ st='err'; sub=txt; busy=false; draw(); tm=setTimeout(reset,1400); };
+  const test=async()=>{ const x=v; busy=x.length>=max; const r=await o.check(x); if(pinRun!==me||v!==x) return;
+    if(r.ok){ busy=won=true; st=r.txt?'ok':''; if(r.txt) sub=r.txt; draw(); clearTimeout(tm); tm=setTimeout(()=>end(true),r.txt?900:180); }
+    else if(r.next){ busy=true; tm=setTimeout(()=>{ Object.assign(o,r.next); reset(); },180); }
+    else if(x.length>=max) tm=setTimeout(()=>fail(r.txt),180); else tm=setTimeout(()=>{ if(v===x) fail(r.txt); },1500); };
+  const add=z=>{ if(st==='err') reset(); if(busy||st==='ok'||v.length>=max) return; clearTimeout(tm); v+=z; draw(); if(v.length>=o.n) test(); };
+  const del=()=>{ if(st==='err'){ reset(); return; } if(busy||st==='ok') return; clearTimeout(tm); v=v.slice(0,-1); draw(); };
+  const key=e=>{ if(e.ctrlKey||e.metaKey||e.altKey) return; if(/^[0-9]$/.test(e.key)) add(e.key); else if(e.key==='Backspace') del(); else if(e.key==='Escape') end(false);
+    else if(e.key==='Tab'){ const B=[...$('pinKeys').children], i=B.indexOf(document.activeElement); B[(i+(e.shiftKey?-1+B.length:1)+(i<0&&e.shiftKey?1:0))%B.length].focus(); } else return; e.preventDefault(); e.stopPropagation(); };
+  const me=pinRun={end}; $('pinKick').textContent=o.k; $('pinKeys').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>add(b.dataset.z)); $('pinDel').onclick=del; $('pinNo').onclick=()=>end(false); $('pinBg').onclick=()=>end(false);
+  document.addEventListener('keydown',key,true); $('pinDlg').hidden=false; draw(); $('pinSheet').focus({preventScroll:true}); }); }
+// Länge der eigenen PIN merken (nur auf dem Gerät, gehört zum Prüfwert): neue PINs haben 4 Ziffern, ältere bis zu 6
+const pinLen=()=>{ const h=ownPin(); if(!h) return 4; try{ const [n,x]=(localStorage.getItem('ak-pin-len')||'').split(':'); return x===h.slice(0,12)?+n:0; }catch(e){ return 0; } };
+const pinLenSet=(n,h)=>{ try{ if(h) localStorage.setItem('ak-pin-len',n+':'+h.slice(0,12)); }catch(e){} };
+function pinAsk(k,s){ const L=pinLen(); return pinCard({k,t:'PIN eingeben',s,n:L||4,max:L||6,check:async v=>{ const ok=await pinOk(v); if(ok) pinLenSet(v.length,ownPin()); return ok?{ok}:{txt:'Falsche PIN'}; }}); }
+// Neue PIN: zweimal vier Ziffern, bei Abweichung von vorn
+function pinNew(k,t){ let a=null; const s='4 Ziffern eurer Wahl.', o={k,t,s,n:4,check:async v=>{ if(a===null){ a=v; return {next:{t:'Nochmal eingeben',s:'Zur Kontrolle.'}}; }
+    if(a!==v){ a=null; o.t=t; o.s=s; return {txt:'Nicht gleich, bitte von vorn.'}; }
+    try{ const h=await pinHash(v); localStorage.setItem('ak-pin',h); pinLenSet(4,h); }catch(e){ a=null; o.t=t; o.s=s; return {txt:'Speichern nicht möglich.'}; } return {ok:true,txt:'PIN gespeichert'}; }}; return pinCard(o); }
 // 3.7: Gerätename – beim ersten eigenen Foto und in der Wichtelwerkstatt (Geräte und Fotos)
 function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId(), dlg=$('nameDlg'), inp=$('nameIn');
   $('nameKick').textContent=first?'ERSTES FOTO':'DIESES GERÄT'; $('nameHint').textContent=first?'Zum Beispiel „Papas iPhone“. Änderbar in der Wichtelwerkstatt.':'Zum Beispiel „Papas iPhone“.'; $('nameTitle').textContent=first?'Wie heißt dieses Gerät?':'Name ändern';
@@ -1416,6 +1431,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.18','28.12.2026',['PIN mit eigenem Zahlenfeld: Karte von unten mit großen Tasten, im Aussehen des Themes; nach der vierten Ziffer geht es von selbst weiter','Gleich beim Öffnen der Werkstatt, bei „PIN ändern“ und in der Einführung; am Computer geht auch die Tastatur','Neue PINs haben 4 Ziffern, eine längere bisherige PIN gilt weiter','Vorbereiten, Verschieben und Zurücknehmen fragen nicht noch einmal nach der PIN','Schließt sich die Werkstatt nach 10 Minuten, schließt sich auch „Nächsten Tag vorbereiten“']],
  ['3.17','24.12.2026',['Themes können jetzt mehr: eigene fallende oder steigende Motive statt Schnee und eine Szene hinter der Startseite, die sich iPhone und iPad anpasst','Bei „Bewegung reduzieren“ stehen die Motive still, über dem Kamerabild fällt nichts','Neue Motive und Szenen kommen künftig mit dem Theme, ohne App-Update']],
  ['3.16','23.12.2026',['Versionen: Reiter Verlauf, Themes und Modelle – mit eigener Nummer je Theme und 3D-Modell','Themes und Modelle kommen ab jetzt ohne App-Update und liegen danach auch offline bereit']],
  ['3.15','23.12.2026',['Hell oder dunkel: Einstellungen → Aussehen, „Wie Gerät“ folgt iPhone und iPad, je Gerät','Standard hell („Schneetag“) und Battleplan dunkel („Taschenlampe“: Kreide auf Tafel)','Themes über eine Liste (themes/themes.json): neue Themes ohne App-Update','Farben nach Rollen – Grundlage für weitere Themes']],
@@ -1479,11 +1495,8 @@ $('verBtn').onclick=()=>{ verShow(0);
   renderReqBtn(); showScreen('changelog'); };
 $('clogBack').onclick=()=>{ showScreen('start'); renderToday(); };
 $('setBack').onclick=()=>{ renderToday(); showScreen('start'); };
-$('dayBtn').onclick=()=>{ if(dayUnlocked){ wsRender(); return; } $('dayBtn').style.display='none';
-  $('pinBox').style.display='flex'; $('pinIn').value=''; $('pinMsg').textContent=''; $('pinIn').focus(); };
-$('pinBox').addEventListener('submit',async ev=>{ ev.preventDefault();
-  if(await pinOk($('pinIn').value.trim())){ dayUnlocked=true; wsLast=Date.now(); try{sessionStorage.setItem('ak-day-unlocked','1')}catch(e){} wsRender(); }
-  else { $('pinMsg').textContent='Falsche PIN'; $('pinIn').value=''; $('pinIn').focus(); } });
+$('dayBtn').onclick=async()=>{ if(!dayUnlocked){ if(!(await pinAsk('WICHTELWERKSTATT','Öffnet die Werkstatt.'))) return;
+  dayUnlocked=true; wsLast=Date.now(); try{sessionStorage.setItem('ak-day-unlocked','1')}catch(e){} } wsRender(); };
 // ---------- Eltern-Bereich: Tag wählen, Scan zurücksetzen, alle Anleitungen, PIN ändern ----------
 function refillInfo(){ const c=refillCfg(); $('refillMode').value=c.mode; $('refillTime').value=c.time; $('refillVal').textContent=c.time+(c.mode==='manual'?' · manuell':''); $('refillModeVal').textContent=c.mode==='auto'?'Automatisch':'Nach Bestätigung';
   $('refillInfo').textContent=c.mode==='auto'?`Um ${c.time} Uhr beginnt der neue Tag und die Kiste gilt wieder als voll.`:`Um ${c.time} Uhr beginnt der neue Tag. Voll ist die Kiste erst, wenn ihr in „Nächsten Tag vorbereiten“ die Vorbereitung bestätigt habt.`; }
@@ -1500,20 +1513,17 @@ $('scanResetBtn').onclick=async()=>{ if(!(await askConfirm('Scan zurücksetzen?'
 $('allPdfBtn').onclick=()=>{ const g=$('pdfGrid'); goSub('allpdf'); g.innerHTML='';
   const today=chosenDay(); for(let d=1;d<=24;d++){ const b=document.createElement('button'); b.type='button'; b.textContent=`Tag ${d}`; const sm=document.createElement('small'); sm.textContent=`Beutel ${bagFor(d)}`; b.appendChild(sm);
     if(d===today) b.classList.add('today'); b.onclick=()=>openViewer(pdfFor(d)); g.appendChild(b); } };
-async function setPin(a,b,msgEl){ a=a.trim(); b=b.trim(); msgEl.style.color=''; if(!/^\d{4,6}$/.test(a)){ msgEl.textContent='Bitte 4 bis 6 Ziffern.'; return false; } if(a!==b){ msgEl.textContent='Die beiden Eingaben sind verschieden.'; return false; }
-  try{ localStorage.setItem('ak-pin',await pinHash(a)); }catch(e){ msgEl.textContent='Speichern nicht möglich.'; return false; } msgEl.textContent='PIN gespeichert – gilt auf diesem Gerät.'; msgEl.style.color='#B9F3CF'; return true; }
-$('pinChgBtn').onclick=()=>{ $('pinNew1').value=''; $('pinNew2').value=''; $('pinChgMsg').textContent=''; goSub('pinchgS'); $('pinNew1').focus(); };
-$('pinChg').addEventListener('submit',async ev=>{ ev.preventDefault(); if(await setPin($('pinNew1').value,$('pinNew2').value,$('pinChgMsg'))){ $('pinNew1').value=''; $('pinNew2').value=''; } });
+$('pinChgBtn').onclick=()=>pinNew('PIN ÄNDERN','Neue PIN');
 // ---------- Einführung beim ersten Start (wieder aufrufbar in den Einstellungen) ----------
 const INTRO=[['🎄','Willkommen!','Eure Adventskiste: Jeden Tag ein Beutel – nach 24 Tagen steht euer Haus. Hier kurz, wie die App funktioniert.'],
  ['📦','Kiste scannen','„Kiste scannen“ tippen und die Kamera auf den QR-Aufkleber am Deckel halten. Der Schneemann zeigt euch, ob heute schon etwas in der Kiste ist.'],
  ['📖','Weiter bauen','Nach dem Scan öffnet „Weiter bauen“ auf der Startseite genau die Seiten für heute – mit Zoom zum Heranholen.'],
  ['🎁','Nächsten Tag vorbereiten','Zeigt, welche Beutel und Sticker für morgen in die Kiste kommen. Zu finden in den Einstellungen in der Wichtelwerkstatt.'],
  ['📸','Foto vom Tag','Nach dem Bauen „Foto vom Tag“ tippen und zwei Fotos machen. In der Galerie wird daraus am Ende ein Video vom ganzen Aufbau.'],
- ['🔒','Wichtelwerkstatt','Mit der PIN öffnet ihr in den Einstellungen die Wichtelwerkstatt: Tag wählen, Vorbereitung, Einmessen, Zurücksetzen. Die PIN gilt nur auf diesem Gerät.']];
+ ['🔒','Wichtelwerkstatt','Mit der PIN öffnet ihr in den Einstellungen die Wichtelwerkstatt: Tag wählen, Vorbereitung, Einmessen, Zurücksetzen. Mit eingerichtetem „Sync mit GitHub“ gilt die PIN auf allen Geräten.']];
 let introI=0, introFirst=false;
 function renderIntro(){ const [ic,t,x]=INTRO[introI], last=introI===INTRO.length-1; $('introIcon').textContent=ic; $('introTitle').textContent=t; $('introText').textContent=x;
-  const pinStep=last&&!ownPin(); $('introPin').hidden=!pinStep; $('introPinMsg').textContent=''; if(last&&ownPin()) $('introText').textContent=x+' Eine eigene PIN ist schon eingerichtet – ändern könnt ihr sie in der Wichtelwerkstatt.';
+  const pinStep=last&&!ownPin(); $('introPin').hidden=!pinStep; if(last&&ownPin()) $('introText').textContent=x+' Eine eigene PIN ist schon eingerichtet – ändern könnt ihr sie in der Wichtelwerkstatt.';
   $('introPrev').style.visibility=introI?'visible':'hidden'; $('introNext').textContent=last?(pinStep?'Später':'Los geht’s'):'Weiter'; $('introSkip').style.visibility=last?'hidden':'visible';
   $('introDots').innerHTML=INTRO.map((_,i)=>`<i class="${i===introI?'on':''}"></i>`).join(''); }
 function openIntro(first){ introFirst=!!first; introI=0; renderIntro(); showScreen('intro'); }
@@ -1521,7 +1531,7 @@ function closeIntro(){ try{ localStorage.setItem('ak-intro','1'); }catch(e){} if
 $('introNext').onclick=()=>{ if(introI<INTRO.length-1){ introI++; renderIntro(); } else closeIntro(); };
 $('introPrev').onclick=()=>{ if(introI>0){ introI--; renderIntro(); } };
 $('introSkip').onclick=()=>{ introI=INTRO.length-1; renderIntro(); };
-$('introPin').addEventListener('submit',async ev=>{ ev.preventDefault(); if(await setPin($('introPin1').value,$('introPin2').value,$('introPinMsg'))){ $('introNext').textContent='Los geht’s'; $('introPin').querySelectorAll('input,button').forEach(e=>e.disabled=true); } });
+$('introPinBtn').onclick=async()=>{ if(await pinNew('EINFÜHRUNG','PIN festlegen')) renderIntro(); };
 $('introBtn').onclick=()=>openIntro(false);
 (()=>{ let x0=null; $('intro').addEventListener('pointerdown',e=>{ x0=e.clientX; }); $('intro').addEventListener('pointerup',e=>{ if(x0==null) return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)>60&&!e.target.closest('input,button')){ if(dx<0) $('introNext').onclick(); else $('introPrev').onclick(); } }); })();
 try{ if(!localStorage.getItem('ak-intro')) setTimeout(()=>{ if($('start').style.display!=='none') openIntro(true); },300); }catch(e){}
@@ -2849,7 +2859,7 @@ const RM={capLvl:0,capDiag:'',capBlocked:false,busy:false,wait:null,oldest:0,err
 function rqView(){ if($('viewer')&&!$('viewer').hidden&&getComputedStyle($('viewer')).display!=='none') return 'Anleitung';
   if(document.body.classList.contains('photo')) return 'Foto vom Tag'; if(mode==='cam'||$('hud').style.display==='block') return 'Kiste scannen';
   if($('gBig')&&$('gBig').style.display!=='none') return 'Galerie (Großansicht)';
-  const N={start:'Startseite',settings:'Einstellungen',gallery:'Galerie',bagv:'Beutelansicht',bags:'Beutelzuordnung',devs:'Geräte und Fotos',requests:'Requests',ghsync:'Sync mit GitHub',changelog:'Versionen',intro:'Einführung',music:'Musik',refillS:'Neuer Tag und volle Kiste',allpdf:'Alle Anleitungen',pinchgS:'Einstellungen',phm:'Fotos verwalten',labelView:'QR-Aufkleber',qrAdd:'Gerät hinzufügen',qrJoin:'QR-Code scannen'};
+  const N={start:'Startseite',settings:'Einstellungen',gallery:'Galerie',bagv:'Beutelansicht',bags:'Beutelzuordnung',devs:'Geräte und Fotos',requests:'Requests',ghsync:'Sync mit GitHub',changelog:'Versionen',intro:'Einführung',music:'Musik',refillS:'Neuer Tag und volle Kiste',allpdf:'Alle Anleitungen',phm:'Fotos verwalten',labelView:'QR-Aufkleber',qrAdd:'Gerät hinzufügen',qrJoin:'QR-Code scannen'};
   const s=Object.keys(N).find(k=>$(k)&&getComputedStyle($(k)).display!=='none'); return s?N[s]:'Startseite'; }
 function rqNoPicture(){ return document.body.classList.contains('photo')||mode==='cam'||($('ar3d')&&$('ar3d').style.display!=='none'&&$('ar3d').offsetParent!==null); }
 // --- Auslöser ---
@@ -3137,12 +3147,12 @@ function bagCounts(){ let o={}; try{ o=JSON.parse(localStorage.getItem('ak-bags'
 function setBagCount(b,n){ const o=bagCounts(); o[b]=Math.max(1,Math.min(9,n)); try{ localStorage.setItem('ak-bags',JSON.stringify(o)); }catch(e){} }
 const bagN=b=>bagCounts()[b]||1;
 function nextDay(){ const d=chosenDay(); if(!d) return (m===11&&dd>24)?null:1; return d<24?d+1:null; }
-function renderPrepDone(d,isToday){ const box=$('prepDone'), b=$('prepConfirm'); $('prepPin').innerHTML='';
+function renderPrepDone(d,isToday){ const box=$('prepDone'), b=$('prepConfirm'); 
   box.hidden=!(d&&!isToday&&refillCfg().mode==='manual'); if(box.hidden) return; const done=preparedDays().includes(d), t=refillCfg().time;
   b.hidden=done; $('prepSlide').hidden=!done; b.textContent='Vorbereitung abgeschlossen'; psSet(100,true);
   const LPd=postponedTonight().filter(x=>x<d); /* 3.9.1 */
   $('prepDoneMsg').textContent=done?`Die Kiste für Tag ${[...LPd,d].join(' + ')} ist gepackt. Ab dem Tageswechsel um ${t} Uhr zeigt der Schneemann: Heute ist was drin. Zum Zurücksetzen den Regler nach links schieben.`:(bagN(bagFor(d))+LPd.length>1?'Erst bestätigen, wenn die Beutel in der Kiste liegen.':'Erst bestätigen, wenn der Beutel in der Kiste liegt.'); /* 3.11.3 */
-  b.onclick=()=>needPin('prepPin',()=>{ setPrepared(d,true); prepRedraw(d); });
+  b.onclick=()=>{ setPrepared(d,true); prepRedraw(d); }; /* 3.18: ohne zweite PIN – die Ansicht liegt in der Werkstatt */
   psDay=d; }
 // 3.4: Schieberegler „Vorbereitung abgeschlossen“ – nach links schieben: Grün → Grau (bis 42 %), Grau hält bis 50 %, dann → Rot (bis 90 %); am Anschlag Rückfrage
 let psDay=null, psBusy=false;
@@ -3155,7 +3165,7 @@ function psSet(v,snap){ const el=$('prepSlide'), w=100-v, f=(v/100).toFixed(4);
   $('psDone').style.opacity=1-psSs(w/38); $('psUndo').style.opacity=psSs((w-50)/25); $('psUndo').style.width=`calc((100% - 64px) * ${(1-v/100).toFixed(4)} + 4px)`; $('psRange').value=v; }
 $('psRange').addEventListener('input',async()=>{ const v=+$('psRange').value; psSet(v,false); if(v>2||psBusy||!psDay) return; psBusy=true;
   const d=psDay, ok=await askConfirm('Vorbereitung zurücksetzen?',`Die Kiste für Tag ${d} gilt dann wieder als nicht gepackt. Der Schneemann zeigt keine volle Kiste.`,'Zurücksetzen');
-  psBusy=false; if(ok) needPin('prepPin',()=>{ setPrepared(d,false); prepRedraw(d); }); psSet(100,true); });
+  psBusy=false; if(ok){ setPrepared(d,false); prepRedraw(d); } psSet(100,true); });
 function prepRedraw(d){ if(bvFrom==='prep'&&bvDay===d&&$('bagv').style.display!=='none') renderBagView(); else renderPrepDone(d,false); } /* 3.9.1 */
 ['pointerup','touchend','mouseup','pointercancel'].forEach(ev=>$('psRange').addEventListener(ev,()=>{ if(!psBusy) psSet(100,true); }));
 // 3.7: Foto-Regler – Schloss → offen → Kamera; Farbe Rot (nächster Schritt, gesperrt) → Grau → Grün (freigegeben)
@@ -3280,12 +3290,6 @@ $('arRow').addEventListener('click',e=>{ if(e.target.id!=='arChk'&&!$('arChk').d
 $('printedChk').checked=printed();
 $('printedChk').onchange=()=>{ try{ localStorage.setItem('ak-printed',$('printedChk').checked?'1':'0'); }catch(e){} };
 $('printedRow').addEventListener('click',e=>{ if(e.target.id!=='printedChk'&&!$('printedChk').disabled){ e.preventDefault(); $('printedChk').click(); } });
-// PIN-Abfrage an Ort und Stelle (öffnet die Eltern-Sitzung wie im Eltern-Bereich)
-function needPin(slot,onOk){ if(dayUnlocked){ onOk(); return; } const box=$(slot); box.innerHTML='';
-  const f=document.createElement('form'); f.className='pinbox'; f.innerHTML='<input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="PIN" autocomplete="off"><button class="ghost" type="submit">OK</button><div class="small" role="status"></div>';
-  const inp=f.querySelector('input'), msg=f.querySelector('.small');
-  f.addEventListener('submit',async ev=>{ ev.preventDefault(); if(await pinOk(inp.value.trim())){ dayUnlocked=true; try{ sessionStorage.setItem('ak-day-unlocked','1'); }catch(e){} box.innerHTML=''; onOk(); } else { msg.textContent='Falsche PIN'; inp.value=''; inp.focus(); } });
-  box.appendChild(f); inp.focus(); }
 // 3.2 Beutelzuordnung: Liste der 24 Tage, heute hervorgehoben, erledigte Tage ausgegraut
 const pad2=n=>String(n).padStart(2,'0');
 function stkImg(img){ const m=String(img).match(/^(\d+)([ab]?)$/), n=pad2(m[1]); return `assets/3d/teile/stk${n}${m[2]||(n==='32'?'a':'')}.webp`; }
@@ -3354,20 +3358,20 @@ $('bvDone').onclick=()=>{ bvEdit=false; renderBagView(); };
 // 3.9: Tag nicht geschafft – Karte oben in „Nächsten Tag vorbereiten“, danach Regler zum Zurücknehmen
 function renderLate(){ const box=$('lateBox'), on=bvFrom==='prep'&&HAS_PDF&&sel.value==='auto'&&!!chosenDay();
   const P=on?postponedTonight():[], O=on&&!P.length?lateOpenToday():[];
-  box.hidden=!(P.length||O.length); $('latePin').innerHTML=''; $('bagv').classList.toggle('lateOpen',!!O.length);
+  box.hidden=!(P.length||O.length);  $('bagv').classList.toggle('lateOpen',!!O.length);
   $('lateCard').hidden=!O.length; $('lateSlide').hidden=!P.length;
   if(P.length){ $('lsTxt').textContent=`${dayWord(P)} auf morgen verschoben`; lsSet(100,true); }
   if(O.length){ const T=chosenDay(), nd=T<24?T+1:null, built=O.some(builtDay);
     $('lateKick').textContent=`TAG ${O.join(' + ')} · HEUTE`; $('lateTitle').textContent=built?'Noch nicht fertig':'Noch nicht gebaut';
     $('lateTxt').textContent=(built?'':`${O.length>1?`Beutel ${andList(O.map(bagFor))} bleiben`:`Beutel ${bagFor(O[0])} bleibt`} in der Kiste. `)+(nd?`Morgen baut ihr erst ${dayWord(O)}, dann Tag ${nd}.`:`Morgen baut ihr ${dayWord(O)} fertig.`); } }
-$('lateBtn').onclick=()=>needPin('latePin',()=>{ postponeOpen(); renderBagView(); });
+$('lateBtn').onclick=()=>{ postponeOpen(); renderBagView(); };
 function lsSet(v,snap){ const el=$('lateSlide'), w=100-v, f=(v/100).toFixed(4), c=psColor(v);
   el.classList.toggle('snap',!!snap); $('lsKnob').style.left=`calc(4px + (100% - 64px) * ${f})`; el.style.background=c; $('lsKnob').style.color=c;
   $('lsDone').style.opacity=1-psSs(w/38); $('lsUndo').style.opacity=psSs((w-50)/25); $('lsUndo').style.width=`calc((100% - 64px) * ${(1-v/100).toFixed(4)} + 4px)`; $('lsRange').value=v; }
 let lsBusy=false;
 $('lsRange').addEventListener('input',async()=>{ const v=+$('lsRange').value; lsSet(v,false); if(v>2||lsBusy) return; lsBusy=true;
   const P=postponedTonight(), ok=await askConfirm('Verschieben zurücknehmen?',`${dayWord(P)} ${P.length>1?'werden':'wird'} dann nicht auf morgen verschoben.`,'Zurücknehmen');
-  lsBusy=false; if(ok) needPin('latePin',()=>{ undoPostpone(); renderBagView(); }); lsSet(100,true); });
+  lsBusy=false; if(ok){ undoPostpone(); renderBagView(); } lsSet(100,true); });
 ['pointerup','touchend','mouseup','pointercancel'].forEach(ev=>$('lsRange').addEventListener(ev,()=>{ if(!lsBusy) lsSet(100,true); }));
 let vRet=null; // 3.7.1: Beutelansicht beim Öffnen der Anleitung ausblenden; nur „X“ (ohne „Bauen abgeschlossen“) bringt sie zurück
 $('bvGo').onclick=()=>{ if(bvDay&&HAS_PDF){ vRet='bagv'; $('bagv').style.display='none'; openViewer(pdfFor(bvDay),{buildDay:bvDay}); } };
@@ -3389,7 +3393,7 @@ function updMus(){ $('musVal').textContent=ownMusicUrl?'Eigene':'Standard'; $('m
 loadOwnMusic();
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&mode!=='cam'&&mode!=='photo'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } });
 // 3.0: Wischen vom linken Rand nach rechts wirkt wie „Zurück“ oben links
-function swipeBack(){ if(!$('reqSheet').hidden||!$('rqFull').hidden) return; if(!$('ask').hidden){ $('askNo').click(); return; } if($('viewer').classList.contains('open')){ closeViewer(); return; }
+function swipeBack(){ if(!$('reqSheet').hidden||!$('rqFull').hidden) return; if(!$('pinDlg').hidden){ $('pinNo').click(); return; } if(!$('ask').hidden){ $('askNo').click(); return; } if($('viewer').classList.contains('open')){ closeViewer(); return; }
   const scr=[...document.querySelectorAll('.screen')].find(x=>x.style.display==='flex');
   if(scr){ const b=[...scr.querySelectorAll('.navBack')].find(x=>x.offsetParent!==null); if(b){ b.click(); return; } }
   if($('hud').style.display==='block'){ const x=$('scanX'); if(x&&x.offsetParent!==null) x.click(); } }

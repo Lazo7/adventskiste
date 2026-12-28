@@ -106,10 +106,10 @@
    "id": "mxaek6olq8rc",
    "t": "Pinabfrage ohne Eingabefeld. Zahlen Feld einblenden oder andere Möglichkeiten abwägen.",
    "c": "2026-12-05T12:42:25.365Z",
-   "s": "geplant",
-   "sm": "2026-12-28T15:57:28.000Z",
+   "s": "umgesetzt",
+   "sm": "2026-12-28T16:07:19.000Z",
    "v": "3.18",
-   "n": "28.12. mit Lazo entschieden: Zahlenfeld-Karte von unten mit Punkten und Kapsel-Tasten im Theme-Design (Variante A), öffnet ohne „OK“. Drei Stellen: Werkstatt öffnen, PIN ändern, Einführung. Vorbereiten, Verschieben und Zurücknehmen fragen nicht mehr nach der PIN, sie liegen schon in der Werkstatt. Kein Face ID. Mockup liegt vor, Freigabe offen."
+   "n": "Umgesetzt in 3.18 (28.12.): Zahlenfeld-Karte von unten, öffnet ohne „OK“; drei Stellen: Werkstatt öffnen, PIN ändern, Einführung. Vorbereiten, Verschieben und Zurücknehmen fragen nicht mehr nach der PIN, sie liegen schon in der Werkstatt (Lazo). Kein Face ID."
   },
   {
    "id": "mxars718vk07",
