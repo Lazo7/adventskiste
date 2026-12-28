@@ -16,9 +16,9 @@
    "t": "3d Visaualisierung des Baufortschritt. Brickbuilder Modell kann auf der Kiste dargestellt werden in AR. Lidar Zugriff auf iPhone?",
    "c": "2026-12-02T23:06:11.745Z",
    "s": "geplant",
-   "n": "28.12. mit Lazo entschieden: nach 3.19 als nächste große Lieferung, auf Grundlage der 3D-Ansicht. Voraussetzung: Lazo erstellt das Hausmodell je Beutel (Studio-Dateien „Beutel NN.io“). LiDAR ist für Web-Apps nicht erreichbar, Safari hat kein WebXR.",
-   "sm": "2026-12-28T15:36:21.000Z",
-   "v": "3.20"
+   "n": "28.12. mit Lazo entschieden: nach 3.20 als nächste große Lieferung, auf Grundlage der 3D-Ansicht. Voraussetzung: Lazo erstellt das Hausmodell je Beutel (Studio-Dateien „Beutel NN.io“). LiDAR ist für Web-Apps nicht erreichbar, Safari hat kein WebXR. Rückt am 28.12. auf 3.21 (3.19 = Jahreswechsel).",
+   "sm": "2026-12-28T16:37:09.000Z",
+   "v": "3.21"
   },
   {
    "id": "mx6qkqyw5rti",
@@ -116,9 +116,9 @@
    "t": "Ganzes Haus in AR auch auf Android und Windows: auf Geräten ohne Apple Quick Look eine passende 3D- oder AR-Ansicht anbieten (z. B. Scene Viewer auf Android mit GLB-Datei, auf Windows/Mac eine drehbare 3D-Ansicht in der App).",
    "c": "2026-12-05T18:45:00.000Z",
    "s": "geplant",
-   "n": "28.12. mit Lazo entschieden: drehbare 3D-Ansicht für Haus und Schneemann auf allen Geräten, dazu Android-AR über Scene Viewer (GLB). Eine Lieferung mit mxkdsxjkar3d. Android-AR ist nur an einem echten Gerät prüfbar.",
-   "sm": "2026-12-28T15:36:21.000Z",
-   "v": "3.19"
+   "n": "28.12. mit Lazo entschieden: drehbare 3D-Ansicht für Haus und Schneemann auf allen Geräten, dazu Android-AR über Scene Viewer (GLB). Eine Lieferung mit mxkdsxjkar3d. Android-AR ist nur an einem echten Gerät prüfbar. Rückt am 28.12. auf 3.20 (3.19 = Jahreswechsel).",
+   "sm": "2026-12-28T16:37:09.000Z",
+   "v": "3.20"
   },
   {
    "id": "mxb2eg5afbk2",
@@ -159,9 +159,9 @@
    "t": "AR-Ansicht für alle 3D-Modelle: In der Galerie bei „Das ganze Haus – In AR auf den Tisch stellen“ (Apple AR Quick Look) auswählen können, dass man auch den 3D-Schneemann einzeln auf dem Tisch ansieht. Grundsatz für die Zukunft: Jedes 3D-Modell, das in die App kommt, lässt sich über Apple AR einfach auf den Tisch stellen.",
    "c": "2026-12-12T12:18:00.000Z",
    "s": "geplant",
-   "n": "28.12. mit Lazo entschieden: Haus und Schneemann in der Galerie wählbar, auf iPhone und iPad per Apple AR. Eine Lieferung mit mxars718vk07.",
-   "sm": "2026-12-28T15:36:21.000Z",
-   "v": "3.19"
+   "n": "28.12. mit Lazo entschieden: Haus und Schneemann in der Galerie wählbar, auf iPhone und iPad per Apple AR. Eine Lieferung mit mxars718vk07. Rückt am 28.12. auf 3.20 (3.19 = Jahreswechsel).",
+   "sm": "2026-12-28T16:37:09.000Z",
+   "v": "3.20"
   },
   {
    "id": "mxm1k6wnab8v",
@@ -527,8 +527,9 @@
    "t": "HÖCHSTE DRINGLICHKEIT – Jahreswechsel: Was passiert mit den Fotos und Häkchen von 2026, wenn im Dezember 2027 wieder Tag 1 beginnt? Der Jahrgang 2026 soll erhalten bleiben und ein neues Jahr sauber starten. Dazu Anpassungen an der Galerie: Rundherum-Aufnahme und ein Storymode.",
    "c": "2026-12-28T16:33:17.000Z",
    "s": "geplant",
-   "sm": "2026-12-28T16:33:17.000Z",
-   "n": "Lazo, 28.12.: höchste Dringlichkeit, Beginn am 29.12., fertig vor dem 31.12.2026. Erster Befund (Code und Probelauf mit Datum 01.01. und 01.12.2027): Am 01.01. geht nichts verloren, die Startseite zählt nur bis zum nächsten 1. Dezember. Fotos sind aber nur nach Tag abgelegt, ohne Jahr – im Dezember 2027 ersetzt jedes neue Foto das von 2026, das alte bleibt nur als eine Vorversion. „Vorbereitung bestätigt“ gilt noch für alle 24 Tage. Ein nach dem 24. verschobener Tag verschwindet am 01.01. aus der Heute-Karte. Offen: was sich an der Rundherum-Aufnahme ändern soll und was der Storymode zeigt. Versionsnummer noch nicht festgelegt."
+   "sm": "2026-12-28T16:37:09.000Z",
+   "n": "Lazo, 28.12.: höchste Dringlichkeit, Beginn am 29.12., fertig vor dem 31.12.2026. Erster Befund (Code und Probelauf mit Datum 01.01. und 01.12.2027): Am 01.01. geht nichts verloren, die Startseite zählt nur bis zum nächsten 1. Dezember. Fotos sind aber nur nach Tag abgelegt, ohne Jahr – im Dezember 2027 ersetzt jedes neue Foto das von 2026, das alte bleibt nur als eine Vorversion. „Vorbereitung bestätigt“ gilt noch für alle 24 Tage. Ein nach dem 24. verschobener Tag verschwindet am 01.01. aus der Heute-Karte. Offen: was sich an der Rundherum-Aufnahme ändern soll und was der Storymode zeigt.",
+   "v": "3.19"
   }
  ]
 }
