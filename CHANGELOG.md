@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| [3.19](https://github.com/Lazo7/adventskiste/tree/@C@) | Jahrgänge und neue Galerie: Übersicht, Rundherum, Im Haus mit GIFs, Story | [`@K@`](https://github.com/Lazo7/adventskiste/commit/@C@) |
 | [3.18](https://github.com/Lazo7/adventskiste/tree/c59ddfecd80a4596b81df708b569b7b4042eb4d5) | PIN über eine Karte mit Zahlenfeld, keine zweite Abfrage in der Werkstatt | [`c59ddfe`](https://github.com/Lazo7/adventskiste/commit/c59ddfecd80a4596b81df708b569b7b4042eb4d5) |
 | [3.17](https://github.com/Lazo7/adventskiste/tree/903ec07b5e5840f6d7afd117c6de3617b7d474f5) | Theme-Schnittstelle: Motive statt Schnee, Szene hinter der Startseite | [`903ec07`](https://github.com/Lazo7/adventskiste/commit/903ec07b5e5840f6d7afd117c6de3617b7d474f5) |
 | [3.16](https://github.com/Lazo7/adventskiste/tree/eed18f8a92717037ab0b7bf685eb01e306b460c4) | Themes und 3D-Modelle mit eigener Nummer, ohne App-Update lieferbar; Reiter unter „Versionen“ | [`eed18f8`](https://github.com/Lazo7/adventskiste/commit/eed18f8a92717037ab0b7bf685eb01e306b460c4) |
@@ -69,6 +70,18 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-28
+
+### Version 3.19 – Jahrgänge und neue Galerie
+<sub>30.12.2026 · Commit [`@K@`](https://github.com/Lazo7/adventskiste/commit/@C@)</sub>
+
+Anlass: Request `my7hxogcbhra` (28.12.2026). Fotos waren nur nach Tag abgelegt, im Dezember 2027 hätte jedes neue Foto das von 2026 ersetzt. Die Rundherum-Aufnahme ließ sich nach dem 24. nur über die Werkstatt nachholen.
+
+- **Jahrgänge:** Eine Saison beginnt am 1. November. 2026 behält alle Speicher und Pfade; spätere Jahre bekommen eigene (Datenbank `ak-fotos-2027`, Listen `plist2027`, `prepared2027`, `late2027`, Ordner `2027/` in der Foto-Ablage und in der Sicherung). Umschalter in der Galerie, sobald es zwei Jahrgänge gibt.
+- **Übersicht:** Die Galerie öffnet mit der Story und vier Kacheln. „Tag für Tag“ ist die bisherige Galerie; nach dem Tagesfoto öffnet sie sich direkt.
+- **Rundherum:** 36 Bilder, alle 10° löst die App über den Bewegungssensor aus. Ohne Sensor oder Freigabe von Hand. Mit dem Finger drehen, als GIF teilen. Die alte Aufnahme bleibt, bis die neue fertig ist. Tag 24 ist auch ohne Rundherum geschafft.
+- **Im Haus:** Plus-Kachel, frei aufnehmen oder Vorschlag wählen, Foto oder Bewegung (bis 6 Sekunden, oder Video vom Gerät), Name, Ausschnitt, Tempo, hin und zurück; umbenennen, teilen, neu aufnehmen, löschen. Speicher `ak-haus`, Abgleich über `haus/index.json` von jedem Gerät mit Schlüssel.
+- **Story:** je Tag Foto, Beutel und Satz, läuft von selbst; rechts weiter, links zurück, Halten pausiert.
+- **Technik:** `lib/gifenc.esm.js` (MIT), Offline-Cache v50, neuer Test `tools/test/galerie.py`.
 
 ### Version 3.18 – PIN über eine Karte mit Zahlenfeld
 

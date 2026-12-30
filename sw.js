@@ -1,9 +1,9 @@
 // Adventskiste – einfacher Offline-Cache. HTML immer zuerst aus dem Netz (damit Updates sofort ankommen).
-const CACHE = 'adventskiste-v49';
+const CACHE = 'adventskiste-v50';
 // 3.16: Dateien von Themes und 3D-Modellen liegen in einem eigenen Speicher, den die App nach den Listen füllt; er überlebt App-Updates
 const INHALT = 'ak-inhalt';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'lib/jsQR.js', 'lib/qrcode.js', 'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'assets/lid.webp', 'assets/body.webp', 'assets/hat.webp', 'assets/bg.webp',
-  'lib/three.module.min.js', 'lib/rough.js', 'lib/html2canvas.min.js',
+  'lib/three.module.min.js', 'lib/rough.js', 'lib/html2canvas.min.js', 'lib/gifenc.esm.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== INHALT).map(k => caches.delete(k))))); self.clients.claim(); });

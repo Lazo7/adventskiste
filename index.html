@@ -301,7 +301,7 @@ body.photo #fx{display:none}
 .gPlay{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -28px;fill:#fff;stroke:#fff;stroke-width:10;stroke-linejoin:round;filter:drop-shadow(0 2px 6px #0007)}
 .gCap{position:absolute;left:16px;bottom:12px;font-weight:800;font-size:15px;color:#fff;text-shadow:0 1px 4px #000c}
 .gDayBox{position:relative;width:var(--sq);height:var(--sq);flex:none;display:flex;align-items:center}
-.gBtns,.arCard{width:var(--w)!important}
+.gBtns{width:var(--w)!important}
 .gDay{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:color-mix(in srgb, var(--c-veil) calc(6.3% * var(--c-veil-k)), transparent);touch-action:pan-y;cursor:pointer}
 .gDay img{width:100%;height:100%;object-fit:cover;display:block}
 .gDay img:not([src]){display:none}
@@ -312,15 +312,6 @@ body.photo #fx{display:none}
 .gLbl{position:absolute;left:12px;top:12px;z-index:2;max-width:calc(100% - 24px);padding:6px 12px;border-radius:999px;background:color-mix(in srgb, var(--c-bg) max(80%, var(--c-bg-amin)), transparent);font-weight:800;font-size:14px;pointer-events:none}
 .gLbl:empty{display:none}
 .gBtns button{flex:1}
-#gallery.withAr{--g:min(calc(100vw - 32px),460px,calc((100dvh - 320px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.475))}
-.arCard{position:relative;width:var(--w);min-height:72px;box-sizing:border-box;padding:8px 14px 8px 104px;border:1.5px solid color-mix(in srgb, var(--c-goldline) 54.9%, transparent);border-radius:24px;background:color-mix(in srgb, var(--c-bg) max(60%, var(--c-bg-amin)), transparent);display:flex;align-items:center;gap:12px;text-align:left;flex:none}
-.arCard[hidden]{display:none}
-.arCard a{position:absolute;inset:0;border-radius:24px;z-index:1}
-.arCard a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.arCard img{position:absolute;left:8px;top:8px;bottom:8px;width:84px;height:calc(100% - 16px);object-fit:contain;background:var(--c-surf3);border-radius:16px}
-.arTx{flex:1;display:flex;flex-direction:column;gap:2px;pointer-events:none}
-.arTx b{font-weight:800;font-size:16px}.arTx small{font-size:13px;opacity:.8}
-.arCard .chev{width:18px;height:18px;flex:none;opacity:.6;pointer-events:none}
 .lrow .lb small{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:1px}
 .phmRow{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;min-height:64px;border-top:1px solid color-mix(in srgb, var(--c-line) 12.2%, transparent);text-align:left}
 .phmRow:first-child{border-top:0}
@@ -616,13 +607,7 @@ button.rb:disabled{opacity:.35}
 .phSlide.ghost .phsKnob{color:var(--c-on)}
 .gBtns .phSlide,.bigRow .phSlide{flex:1;min-width:0}
 /* 3.10 AR-Knopf als Kapsel wie der Foto-Regler */
-.arCard{min-height:64px;height:64px;padding:0 48px 0 76px;border:0;border-radius:999px;background:color-mix(in srgb, var(--c-veil) calc(13.3% * var(--c-veil-k)), transparent);box-shadow:0 0 0 3px var(--c-line)}
-.arCard a{border-radius:999px}
-.arCard img{left:4px;top:4px;bottom:auto;width:56px;height:56px;border-radius:50%;background:none;object-fit:contain;box-shadow:0 2px 6px #0005}
-.arTx b{font-size:16px;line-height:1.2}.arTx small{font-size:12px;font-weight:600;opacity:.92;line-height:1.2}
-.arCard .chev{position:absolute;right:22px;top:22px;width:20px;height:20px;opacity:.7}
 #gallery{--g:min(calc(100vw - 32px),460px,calc((100dvh - 252px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.475))}
-#gallery.withAr{--g:min(calc(100vw - 32px),460px,calc((100dvh - 328px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.475))}
 /* 3.10 Galerie quer (Variante B): oben Zurück · Galerie · Vorne/Hinten, darunter Tagesfoto links und Sequenz rechts,
    darunter Foto-Regler unter dem Foto und AR-Knopf unter der Sequenz. iPad: Foto quadratisch; iPhone: zwei gleiche Spalten. */
 @media (orientation:landscape) and (min-width:600px){
@@ -636,7 +621,6 @@ button.rb:disabled{opacity:.35}
   #gallery .gDayBox{order:4;width:var(--gL);height:var(--gHt)}
   #gallery .gSeq{order:5;width:var(--gR);height:var(--gHt)}
   #gallery .gBtns{order:7;width:var(--gL)!important;margin:0}
-  #gallery .arCard{order:8;width:var(--gR)!important}
 }
 @media (orientation:landscape) and (min-width:600px) and (max-height:520px){
   #gallery{--gg:16px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));
@@ -657,11 +641,87 @@ button.rb:disabled{opacity:.35}
 .bigRow .phsTx b{font-size:15px}.bigRow .phsTx small{font-size:11px}.bigRow .phsTx{left:70px;right:10px}
 @media (prefers-reduced-motion:reduce){#gBig img#gBigImg.snap{transition:none}#gBig .pvPanel{transition:none}#gBig .fsX,#gBig .fsArr{transition:none}}
 #vScroll{touch-action:manipulation}
+/* 3.19 Galerie: Übersicht (B), Rundherum, Im Haus, Aufnahme, Story */
+.gx{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;gap:12px;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));--w:min(calc(100vw - 32px),460px)}
+.gx>*{flex:none}.gx>.navBack{align-self:flex-start;margin-bottom:4px}
+.gx h2{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0}.gx .gHead{min-height:44px}
+.gx [hidden],#capUI [hidden],#story [hidden]{display:none!important}
+.gxCols{width:var(--w);display:flex;flex-direction:column;gap:12px}
+.gxHero,.gxT{position:relative;overflow:hidden;padding:0;border:0;color:#fff;text-align:left;display:block;width:100%;background:#0B1526;min-height:0}
+.gxHero{aspect-ratio:16/10;border-radius:22px;box-shadow:0 0 0 2px var(--c-goldline)}
+.gxT{aspect-ratio:1;border-radius:18px}
+.gxHero>img,.gxT img{width:100%;height:100%;object-fit:cover;display:block}
+.gxHero .gPlay{top:44%}
+.gxCap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(transparent,rgba(5,7,12,.84));display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.gxCap b{font-weight:800;font-size:15px;line-height:1.2}.gxCap small{font-size:13px;font-weight:600;opacity:.92}
+.gxHero .gxCap{padding:42px 16px 14px}.gxHero .gxCap b{font-size:18px}.gxHero .gxCap small{font-size:14px}
+.gx2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gx2:has(#arTile[hidden]) #ghHaus{grid-column:1/-1;aspect-ratio:2.1}
+.gx3{width:var(--w);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gx3 .gxT{border-radius:14px}.gx3 .gxCap{padding:24px 9px 8px}.gx3 .gxCap b{font-size:12.5px;overflow-wrap:break-word;hyphens:auto}
+.gxLeer{background:color-mix(in srgb,var(--c-veil) calc(9% * var(--c-veil-k)),transparent);border:2px dashed color-mix(in srgb,var(--c-line) 45%,transparent);color:var(--c-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;font:700 15px/1.2 Montserrat,sans-serif;padding:8px;box-sizing:border-box}
+.gxLeer small{font-weight:600;font-size:13px;color:var(--c-head)}.gxLeer svg{width:46px;height:46px}
+.gx3 .gxLeer{font-size:12.5px}.gx3 .gxLeer svg{width:30px;height:30px}.gxLeer:disabled{opacity:.6}
+.gxHero.gxLeer{box-shadow:none}
+.gxGif{position:absolute;right:7px;top:7px;font:800 11px/1 Montserrat,sans-serif;background:var(--c-gold);color:var(--c-on);border-radius:99px;padding:5px 8px;pointer-events:none}
+.gxAr a{position:absolute;inset:0}.gxAr img{background:var(--c-surf3)}
+.gxBox{position:relative;width:min(var(--w),max(240px,calc(100dvh - 330px)));aspect-ratio:1;border-radius:22px;overflow:hidden;background:#0B1526;color:#fff}
+.gxBox img,.gxBox canvas{width:100%;height:100%;object-fit:cover;display:block}
+#grCv{touch-action:pan-y;cursor:grab;outline-offset:-4px}
+.gxDreh{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:9px;align-items:center;background:rgba(11,28,54,.86);border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none}.gxDreh svg{width:22px;height:22px}
+.gxPlan{color:var(--c-ink);background:color-mix(in srgb,var(--c-veil) calc(9% * var(--c-veil-k)),transparent);display:flex;align-items:center;justify-content:center}.gxPlan svg{width:74%}
+.gxNote{width:var(--w);font-size:15px;line-height:1.45;text-wrap:balance;text-align:center;box-sizing:border-box;padding:0 10%}.gxNote:empty{display:none}
+.gxBtns{width:var(--w);display:flex;flex-wrap:nowrap;gap:12px;justify-content:center;margin:4px 0 0}.gxBtns button{flex:1;padding:0 14px;line-height:1.15}.gxBtns button.ghost{min-height:52px;font-size:16px}.gxBtns button.go{font-size:18px}
+.gxChips{display:flex;flex-wrap:wrap;gap:8px}.gxChips button{min-height:44px;padding:0 15px;font:700 15px Montserrat,sans-serif;background:color-mix(in srgb,var(--c-veil) calc(12% * var(--c-veil-k)),transparent);color:var(--c-ink);border:1px solid color-mix(in srgb,var(--c-line) 27%,transparent);border-radius:99px}
+.gxIn{width:100%;height:52px;box-sizing:border-box;padding:0 20px;border-radius:26px;border:1.5px solid color-mix(in srgb,var(--c-line) 35%,transparent);background:color-mix(in srgb,var(--c-veil) calc(10% * var(--c-veil-k)),transparent);color:var(--c-ink);font:700 17px Montserrat,sans-serif}.gxIn::placeholder{color:var(--c-ink);opacity:.6}
+.haddCard{display:flex;flex-direction:column;gap:12px;text-align:left;box-sizing:border-box;padding:22px 16px 16px;background-color:var(--c-bg);max-height:calc(100dvh - 32px);overflow-y:auto}.haddCard .gh{margin:2px 0 8px;padding-left:8px}.haddCard>.gh{margin-bottom:-4px}.haddCard>button{width:100%;min-height:52px;font-size:17px}.haddCard>.ghost{margin-top:6px}
+#haddDlg{position:fixed;inset:0;z-index:60}#haddDlg[hidden]{display:none}
+.heCols{width:var(--w);display:flex;flex-direction:column;align-items:center;gap:12px}.heForm{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left}.heForm .gh{margin-bottom:8px;padding-left:4px}
+.heBox{width:min(var(--w),max(150px,calc(100dvh - 470px)))}.heBox.gif{width:min(var(--w),max(200px,calc(100dvh - 540px)))}
+#heGif:not([hidden]){display:flex;flex-direction:column;gap:12px}
+.heStrip{position:relative;height:60px;touch-action:none;margin:0 2px}.heStrip canvas{width:100%;height:100%;border-radius:12px;display:block}
+.heTrim{position:absolute;top:-3px;bottom:-3px;box-sizing:border-box;border:4px solid var(--c-gold);border-left-width:0;border-right-width:0;box-shadow:0 0 0 0 transparent}
+.heTrim button{position:absolute;top:-4px;bottom:-4px;width:18px;min-height:0;padding:0;background:var(--c-gold);border-radius:12px 0 0 12px;touch-action:none}.heTrim button::before{content:"";position:absolute;inset:-6px -14px}.heTrim button::after{content:"";position:absolute;left:8px;top:28%;bottom:28%;width:2px;background:var(--c-on);opacity:.6}
+#heA{left:-4px}#heE{right:-4px;border-radius:0 12px 12px 0}
+.heSec{display:flex;justify-content:space-between;font-size:14px;font-weight:600;padding:0 4px}
+.heForm .lcard>*+*::before{left:16px}.heForm .gxBtns,.heForm .gxNote{width:100%}
+#capUI{position:absolute;inset:0;z-index:6;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}#capUI button{pointer-events:auto}
+#capRing{position:absolute;pointer-events:none}
+#capTitle{font-weight:800;font-size:17px}#capHint{font-size:14px;opacity:.85;margin-top:4px;text-wrap:balance}
+#capModes{margin-bottom:8px;background:color-mix(in srgb,var(--c-bg) max(85%,var(--c-bg-amin)),transparent)}
+.capRow{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;width:min(100%,460px)}.capRow .ghost{min-height:52px;font-size:15px;padding:0 10px;line-height:1.15}
+#capShut{width:78px;height:78px;min-height:78px;padding:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #0B1C36aa,0 0 0 8px #fff;grid-column:2}#capShut:active{transform:scale(.94)}#capShut.gif{background:#D7263D}#capShut.rec{border-radius:50%;background:radial-gradient(#D7263D 0 34%,#fff 36%)}
+#capX{grid-column:3}#capDone{width:min(100%,460px);margin-top:6px}
+#hview,#story{position:absolute;inset:0;z-index:8;background:#05070C;overflow:hidden;color:#fff}
+.gxBlur{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(24px) brightness(.5)}
+.gxMid{position:absolute;left:50%;top:calc((100dvh - 190px)/2);width:min(100vw,calc(100dvh - 270px));aspect-ratio:1;transform:translate(-50%,-50%);object-fit:cover}
+#hvName{font-weight:800;font-size:18px;color:var(--c-ink);margin-bottom:4px}.hvBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hvBtns button{min-height:52px;padding:0 8px}.dzTx{color:var(--c-warn)!important}
+.stBars{position:absolute;left:12px;right:12px;top:max(12px,calc(env(safe-area-inset-top) + 6px));display:flex;gap:3px;z-index:2}.stBars i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.35);overflow:hidden}.stBars i::before{content:"";display:block;height:100%;width:var(--p,0%);background:#fff}
+#story .fsX{top:max(30px,calc(env(safe-area-inset-top) + 24px))}
+#stMid img,#stMid canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#stMid img{transition:opacity .45s}
+.stTx{position:absolute;left:0;right:0;bottom:0;padding:110px 24px max(34px,calc(env(safe-area-inset-bottom) + 20px));background:linear-gradient(transparent,rgba(5,7,12,.92) 45%);text-align:left;pointer-events:none}.stTx em{font-style:normal;display:inline-block;background:#F6C343;color:#0B1C36;font-weight:800;font-size:14px;border-radius:99px;padding:6px 13px;margin-bottom:12px}.stTx b{display:block;font:400 32px/1.1 "Archivo Black",sans-serif}.stTx p{font-size:18px;line-height:1.4;margin:10px 0 0;text-wrap:balance;max-width:560px}
+.stTap{position:absolute;inset:0;touch-action:none;-webkit-touch-callout:none;user-select:none}
+.stNav{position:absolute;left:-9999px;top:40%;z-index:3}.stNav:focus-visible{left:16px;background:#fff;color:#0B1C36;min-height:44px}#stNext:focus-visible{left:auto;right:16px}
+#story .fsX,#hview .fsX{z-index:4}
+@media (orientation:landscape) and (min-width:600px){
+  .gx{--w:min(calc(100vw - 80px),1040px);padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right))}
+  .gxCols{display:grid;grid-template-columns:1.18fr 1fr;height:min(640px,max(280px,calc(100dvh - 176px)))}.gxHero{height:100%;aspect-ratio:auto}.gx2{height:100%;grid-template-rows:1fr 1fr;min-height:0}.gx2 .gxT,.gx2:has(#arTile[hidden]) #ghHaus{aspect-ratio:auto;height:100%;min-height:0}
+  .gx3{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+  .gxBtns{width:min(100%,460px)}
+  .heCols{flex-direction:row;align-items:flex-start;justify-content:center;gap:24px}.heBox,.heBox.gif,#grund .gxBox{width:min(42vw,max(200px,calc(100dvh - 150px)))}#grund .heForm{align-self:center}.gx>.navBack{margin-left:calc((100% - var(--w))/2)}.heForm{width:min(44vw,460px)}
+  .stTx{padding:60px 40px 28px}.gxMid{top:50%;width:min(100vw,100dvh)}#hview .gxMid{left:30%;width:min(56vw,calc(100dvh - 40px))}#hview .pvPanel{left:auto;right:24px;transform:none;bottom:50%;translate:0 50%;width:min(38vw,360px)}
+}
+@media (orientation:landscape) and (min-width:600px) and (max-height:520px){.gx3{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.gxCols{height:max(250px,calc(100dvh - 150px))}.gx{gap:8px}}
+@media (orientation:landscape) and (max-width:760px){.hvBtns button{font-size:13px;padding:0 4px}}
+#gallery .gHead{width:min(calc(100vw - 32px),460px)}#gallery h2{white-space:nowrap}
+@media (max-width:400px){#gallery h2{font-size:25px}#gallery .gSeg button{padding:0 14px}}
+@media (max-width:350px){#gallery h2{font-size:21px}.gx3 .gxCap{padding:22px 6px 6px}.gx3 .gxCap b{font-size:10.5px}.gx2 .gxCap{padding:28px 10px 8px}.gx2 .gxCap b{font-size:14px}.gx2 .gxCap small{font-size:11px}.hvBtns button{font-size:14px}}
+@media (max-height:760px) and (orientation:portrait){.gxHero{aspect-ratio:16/8}.gx2 .gxT{aspect-ratio:1.18}}
+@media (prefers-reduced-motion:reduce){#stMid img{transition:none}}
 /* 3.11.1: iPhone quer – Startseite scrollt, „Einstellungen“ steht unter der Heute-Karte statt darüber */
 @media (orientation:landscape) and (max-height:520px){#start{justify-content:flex-start;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}#start .startFoot{position:static;margin-top:4px;width:min(100%,460px);flex:none}#szene{--sz-boden:max(18px,env(safe-area-inset-bottom))}}
 .bpOnly{display:none!important} /* 3.11: nur im Battleplan-Theme sichtbar (themes/battleplan/theme.css) */
 </style>
-<script>window.AKV='3.18'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
+<script>window.AKV='3.19'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
 <script>/* 3.15 Theme und Modus früh setzen (ohne Aufblitzen). Liste: zuletzt geladene themes/themes.json, sonst die eingebaute. Feinabgleich in themeApply() */
 window.AK_THEMES_DEF=[{"key":"std","name":"Standard","v":"1.0","modes":["dunkel","hell"],"schnee":"punkte"},{"key":"bp","id":"battleplan","name":"Battleplan","v":"2.0","css":"themes/battleplan/theme.css","scripts":["lib/rough.js","themes/battleplan/bp-theme.js"],"global":"BP","auto":["12-19"],"modes":["hell","dunkel"],"schnee":"kritzel","labels":{"anleitung":"Battleplan","zurAnleitung":"Battleplan"},"kopf":"<span class=\"bpUline bpOnly\" aria-hidden=\"true\"></span><div class=\"bpWink bpOnly\"><span>mit</span>BATTLEPLAN</div><span class=\"bpDeco bpOnly d1\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d2\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d3\" aria-hidden=\"true\"></span>"}];
 window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":"modelle/schneemann/","scripts":["modelle/schneemann/schneemann_modell.js","modelle/schneemann/snowman3d.js"],"ton":"modelle/schneemann/ton/"},{"key":"haus","name":"Das ganze Haus","v":"1.0","base":"modelle/haus/","ar":"modelle/haus/haus.usdz"}];
@@ -730,9 +790,58 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
       <button class="verlink" id="verBtn" aria-label="Versionen und Requests anzeigen"></button>
     </div>
   </div>
+  <!-- 3.19: Galerie-Übersicht, Rundherum, Im Haus -->
+  <div class="screen gx" id="ghome" style="display:none">
+    <button class="navBack" id="ghmBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button>
+    <div class="gHead"><h2 id="ghTitle">Galerie</h2><div class="gSeg" id="ghYears" role="group" aria-label="Jahrgang" hidden></div></div>
+    <div class="gxCols">
+      <button class="gxHero" id="ghStory" type="button"><img alt=""><svg class="gPlay" aria-hidden="true" viewBox="0 0 64 64"><path d="M16 9 L54 32 L16 55 Z"/></svg><span class="gxCap"><b></b><small></small></span></button>
+      <div class="gx2">
+        <button class="gxT" id="ghDays" type="button"></button>
+        <button class="gxT" id="ghRund" type="button"></button>
+        <button class="gxT" id="ghHaus" type="button"></button>
+        <div class="gxT gxAr" id="arTile" hidden><a rel="ar" id="arLink" href="modelle/haus/haus.usdz" aria-label="Das ganze Haus in AR auf den Tisch stellen"><img src="modelle/haus/haus.webp" alt=""></a><span class="gxCap" aria-hidden="true"><b>Das ganze Haus</b><small>In AR auf den Tisch</small></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen gx" id="grund" style="display:none">
+    <button class="navBack" id="grBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Galerie</button>
+    <div class="gHead"><h2>Rundherum</h2></div>
+    <div class="heCols">
+      <div class="gxBox" id="grBox" hidden><canvas id="grCv" width="560" height="560" tabindex="0" role="slider" aria-label="Haus drehen" aria-valuemin="1"></canvas><span class="gxDreh"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c0-2.2 3.6-4 8-4s8 1.8 8 4-3.6 4-8 4"/><path d="M14.5 13l-3 3 3 3"/></svg>Mit dem Finger drehen</span></div>
+      <div class="gxBox gxPlan" id="grPlan"></div>
+      <div class="heForm">
+        <div class="gxNote" id="grNote" role="status"></div>
+        <div class="row gxBtns" id="grBtns"><button class="go" id="grGo" type="button">Rundherum aufnehmen</button><button class="ghost" id="grNeu" type="button">Neu aufnehmen</button><button class="ghost" id="grGif" type="button">Als GIF teilen</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="screen gx" id="ghaus" style="display:none">
+    <button class="navBack" id="haBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Galerie</button>
+    <div class="gHead"><h2>Im Haus</h2></div>
+    <div class="gx3" id="haGrid"></div>
+    <div class="gxNote" id="haNote" role="status"></div>
+  </div>
+  <div class="screen gx" id="hedit" style="display:none">
+    <button class="navBack" id="heBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>Verwerfen</span></button>
+    <div class="heCols">
+      <div class="gxBox heBox"><img id="heImg" alt=""><canvas id="heCv" width="480" height="480" hidden></canvas><span class="gxGif" id="heBadge" hidden>GIF</span></div>
+      <div class="heForm">
+        <div><label class="gh" for="heName">NAME</label><input id="heName" class="gxIn" type="text" maxlength="30" autocomplete="off" enterkeyhint="done" placeholder="Wie heißt die Aufnahme?"></div>
+        <div id="heSugG"><div class="gh">VORSCHLÄGE</div><div class="gxChips" id="heSug"></div></div>
+        <div id="heGif" hidden>
+          <div class="heStrip" id="heStrip"><canvas id="heFilm" width="720" height="96"></canvas><span class="heTrim" id="heTrim"><button type="button" id="heA" role="slider" aria-label="Anfang"></button><button type="button" id="heE" role="slider" aria-label="Ende"></button></span></div>
+          <div class="heSec"><span>Ausschnitt ziehen</span><span id="heDur"></span></div>
+          <div class="lcard"><label class="lrow"><span class="lb">Hin und zurück</span><input class="sw" type="checkbox" id="hePing"></label><div class="lrow"><span class="lb">Tempo</span><span class="val" id="heTempoV">Normal</span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg><select id="heTempo" aria-label="Tempo"><option value="180">Langsam</option><option value="100" selected>Normal</option><option value="60">Schnell</option></select></div></div>
+        </div>
+        <div class="gxNote" id="heMsg" role="status"></div>
+        <div class="row gxBtns"><button class="ghost" id="heAgain" type="button">Nochmal</button><button class="go" id="heSave" type="button">Speichern</button></div>
+      </div>
+    </div>
+  </div>
   <div class="screen" id="gallery" style="display:none">
-    <button class="navBack" id="gBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button>
-    <div class="gHead"><h2>Galerie</h2><div class="gSeg" id="gSeg" role="group" aria-label="Ansicht"></div></div>
+    <button class="navBack" id="gBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Galerie</button>
+    <div class="gHead"><h2>Tag für Tag</h2><div class="gSeg" id="gSeg" role="group" aria-label="Ansicht"></div></div>
     <button class="gSeq" id="gSeq" aria-label="Sequenz abspielen"><img id="gSeqImg" alt=""><svg class="gPlay" aria-hidden="true" viewBox="0 0 64 64"><path d="M16 9 L54 32 L16 55 Z"/></svg><span class="gCap" id="gSeqCap"></span></button>
     <div class="gDayBox">
       <button class="gArrow rb onph" id="gPrev" aria-label="Vorheriger Tag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6L9 12L15 18"/></svg></button>
@@ -741,10 +850,6 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
       <button class="gSrc rb onph" id="gSrc" type="button" hidden aria-label="Von welchem Gerät ist dieses Foto?" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
       <div class="gSrcTip" id="gSrcTip" role="status" hidden></div>
       <button class="gArrow rb onph" id="gNext" aria-label="Nächster Tag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18"/></svg></button>
-    </div>
-    <div class="arCard" id="arCard" hidden>
-      <a rel="ar" id="arLink" href="modelle/haus/haus.usdz" aria-label="Das ganze Haus in AR auf den Tisch stellen"><img src="assets/3d/ar-knopf.svg" alt=""></a>
-      <span class="arTx" aria-hidden="true"><b>Das ganze Haus</b><small>In AR auf den Tisch stellen</small></span><svg class="chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
     </div>
     <div class="row gBtns"><button class="ghost" id="gShoot"></button><div class="phSlide" id="gShootSl" hidden><span class="phsTx"><b></b><small></small></span><span class="phsEnd">Kamera</span><span class="phsKnob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><input type="range" min="0" max="100" value="0"></div></div>
   </div>
@@ -857,7 +962,7 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
       <div class="gnote" id="clogNote">Antippen zeigt alle Änderungen einer Version.</div>
     </div>
     <div class="grp"><div class="gh">QUELLEN</div>
-      <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). 3D-Schneemann (seit 3.8): Modell und Animation mit Gemini erstellt, Darstellung mit three.js (threejs.org, MIT-Lizenz), Maße der Steine nach LDraw, Stimme mit der Gemini-Sprachausgabe (Google AI Studio). Battleplan-Theme (seit 3.11): Formen gezeichnet mit Rough.js (roughjs.com, MIT-Lizenz), html2canvas (html2canvas.hertzen.com, MIT-Lizenz) für den Request-Modus, Schrift Patrick Hand (SIL Open Font License). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
+      <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). 3D-Schneemann (seit 3.8): Modell und Animation mit Gemini erstellt, Darstellung mit three.js (threejs.org, MIT-Lizenz), Maße der Steine nach LDraw, Stimme mit der Gemini-Sprachausgabe (Google AI Studio). Battleplan-Theme (seit 3.11): Formen gezeichnet mit Rough.js (roughjs.com, MIT-Lizenz), html2canvas (html2canvas.hertzen.com, MIT-Lizenz) für den Request-Modus, GIFs (seit 3.19) mit gifenc (Matt DesLauriers, MIT-Lizenz), Schrift Patrick Hand (SIL Open Font License). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
     </div>
   </div></div>
   <!-- Requests: Ideen und Wünsche für die App sammeln -->
@@ -1050,15 +1155,35 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
         <button id="shutBtn" aria-label="Foto aufnehmen"></button>
         <button class="ghost" id="shotCancel">Abbrechen</button>
       </div>
-      <div class="row" id="roundRow" style="display:none">
-        <button class="ghost" id="roundUndo">Letztes wiederholen</button>
-        <button class="go" id="roundDone">Fertig</button>
-      </div>
       <div class="row" id="shotReview" style="display:none">
         <button class="go" id="shotKeep">Übernehmen</button>
         <button class="ghost" id="shotRetake">Wiederholen</button>
       </div>
     </div>
+  </div>
+  <!-- 3.19: Aufnahme (Rundherum, Im Haus), Großansicht, Story -->
+  <div id="capUI" style="display:none">
+    <svg id="capRing" aria-hidden="true" viewBox="0 0 200 200" hidden></svg>
+    <div class="shotTop"><div id="capTitle"></div><div id="capHint" role="status"></div></div>
+    <div class="shotBottom">
+      <div class="gSeg" id="capModes" role="group" aria-label="Art der Aufnahme" hidden><button type="button" data-m="foto">Foto</button><button type="button" data-m="gif">Bewegung</button></div>
+      <div class="capRow"><button class="ghost" id="capL" type="button"></button><button id="capShut" type="button" aria-label="Auslösen"></button><button class="ghost" id="capX" type="button">Abbrechen</button></div>
+      <button class="go" id="capDone" type="button" hidden>Fertig</button>
+    </div>
+    <input type="file" id="capFile" accept="video/*" hidden>
+  </div>
+  <div id="hview" style="display:none">
+    <img class="gxBlur" id="hvBg" alt=""><img class="gxMid" id="hvImg" alt="">
+    <button class="fsX rb onph" id="hvX" type="button" aria-label="Schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7L17 17M17 7L7 17"/></svg></button>
+    <div class="pvPanel"><div id="hvName"></div><div class="hvBtns"><button class="ghost" id="hvRen" type="button">Umbenennen</button><button class="ghost" id="hvShare" type="button">Teilen</button><button class="ghost" id="hvNeu" type="button">Neu aufnehmen</button><button class="ghost dzTx" id="hvDel" type="button">Löschen</button></div></div>
+  </div>
+  <div id="story" style="display:none">
+    <img class="gxBlur" id="stBg" alt=""><div class="gxMid" id="stMid"><img id="stA" alt=""><img id="stB" alt=""><canvas id="stCv" width="560" height="560" hidden></canvas></div>
+    <div class="stBars" id="stBars" aria-hidden="true"></div>
+    <div class="stTx" id="stTx" role="status"><em></em><b></b><p></p></div>
+    <div class="stTap" id="stTap"></div>
+    <button class="stNav" id="stPrev" type="button">Zurück</button><button class="stNav" id="stNext" type="button">Weiter</button>
+    <button class="fsX rb onph" id="stX" type="button" aria-label="Story schließen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7L17 17M17 7L7 17"/></svg></button>
   </div>
   <div id="gBig" style="display:none">
     <div id="gBigStage"><img id="gBigImg" alt=""></div>
@@ -1129,6 +1254,7 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
   </div>
 </div>
 
+<div id="haddDlg" hidden><div class="askBg" id="haddBg"></div><div class="scanCard haddCard" role="dialog" aria-modal="true" aria-label="Neue Aufnahme"><div class="gh">NEUE AUFNAHME</div><button class="gold" id="haddFree" type="button">Frei aufnehmen</button><div id="haddR"><div class="gh">ODER EIN VORSCHLAG: RÄUME</div><div class="gxChips"></div></div><div id="haddF"><div class="gh">FUNKTIONEN</div><div class="gxChips"></div></div><button class="ghost" id="haddNo" type="button">Abbrechen</button></div></div>
 <div id="nameDlg" hidden><div class="askBg"></div><div class="scanCard" role="dialog" aria-modal="true" aria-labelledby="nameTitle"><div class="day" id="nameKick">ERSTES FOTO</div><div class="bag" id="nameTitle">Wie heißt dieses Gerät?</div><p id="nameText"></p><label class="nameLbl" for="nameIn">GERÄTENAME</label><input id="nameIn" type="text" maxlength="30" autocomplete="off" enterkeyhint="done"><span class="nameHint" id="nameHint"></span><div class="row"><button class="ghost" id="nameNo">Abbrechen</button><button class="go" id="nameYes">Weiter zum Foto</button></div></div></div>
 <div id="pinDlg" hidden><div class="askBg" id="pinBg"></div><div class="scanCard" id="pinSheet" role="dialog" aria-modal="true" aria-labelledby="pinTitle" tabindex="-1"><div><div class="day" id="pinKick"></div><div class="bag" id="pinTitle"></div><div id="pinDots" role="img"></div><p id="pinSub" role="status"></p></div><div class="pinKeys" id="pinKeys"><button class="ghost" type="button" data-z="1">1</button><button class="ghost" type="button" data-z="2">2</button><button class="ghost" type="button" data-z="3">3</button><button class="ghost" type="button" data-z="4">4</button><button class="ghost" type="button" data-z="5">5</button><button class="ghost" type="button" data-z="6">6</button><button class="ghost" type="button" data-z="7">7</button><button class="ghost" type="button" data-z="8">8</button><button class="ghost" type="button" data-z="9">9</button><button class="pkT" id="pinNo" type="button">Abbrechen</button><button class="ghost" type="button" data-z="0">0</button><button class="pkT" id="pinDel" type="button" aria-label="Letzte Ziffer löschen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5H20a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 20 19H8.5L2.5 12z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/></svg></button></div></div></div>
 <div id="ask" hidden><div class="askBg"></div><div class="scanCard" role="dialog" aria-modal="true" aria-labelledby="askTitle"><div class="day">SICHER?</div><div class="bag" id="askTitle"></div><p id="askText"></p><div class="row"><button class="ghost" id="askNo">Abbrechen</button><button class="danger" id="askYes"></button></div></div></div>
@@ -1180,6 +1306,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Neuer Tag und volle Kiste: automatisch zur Uhrzeit (Standard 00:00) oder manuell nach „Vorbereitung abgeschlossen“ (ak-refill)
 function refillCfg(){ let c={}; try{ c=JSON.parse(localStorage.getItem('ak-refill')||'{}')||{}; }catch(e){} return {mode:c.mode==='manual'?'manual':'auto',time:/^\d\d:\d\d$/.test(c.time||'')?c.time:'00:00'}; }
 function logicalDate(){ const n=new Date(), [h,mi]=refillCfg().time.split(':').map(Number), cut=new Date(n); cut.setHours(h,mi,0,0); if(n<cut) n.setDate(n.getDate()-1); return n; }
+// 3.19: Jahrgänge – eine Saison beginnt am 1. November (dann wird für Tag 1 vorbereitet) und gilt, bis die nächste beginnt.
+//       2026 behält seine bisherigen Speicher und Schlüssel, jedes spätere Jahr bekommt eigene (ak-fotos-2027, ak-plist-2027 …, in der Foto-Ablage der Ordner 2027/).
+const Y0=2026;
+function seasonY(){ const n=logicalDate(); return Math.max(Y0,n.getMonth()>=10?n.getFullYear():n.getFullYear()-1); }
+const yk=(k,y)=>{ y=y||seasonY(); return y===Y0?k:`${k}-${y}`; };
+const allYears=()=>Array.from({length:seasonY()-Y0+1},(_,i)=>Y0+i);
 let m=0, dd=0, autoDay=null, pre="";
 function computeDay(){ const now=logicalDate(); m=now.getMonth(); dd=now.getDate(); autoDay=null; pre="";
   if(m===11&&dd<=24) autoDay=dd;
@@ -1195,8 +1327,8 @@ function chosenDay(){return sel.value==='auto'?autoDay:+sel.value}
 const isoDay=n=>`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;
 function todayIso(){ return isoDay(logicalDate()); }
 function tomorrowIso(){ const n=logicalDate(); n.setDate(n.getDate()+1); return isoDay(n); }
-function lateMap(){ try{ const o=JSON.parse(localStorage.getItem('ak-late')||'{}'); return o&&typeof o==='object'&&!Array.isArray(o)?o:{}; }catch(e){ return {}; } }
-function lateSet(o){ try{ localStorage.setItem('ak-late',JSON.stringify(o)); }catch(e){} setSyncSoon(); }
+function lateMap(){ try{ const o=JSON.parse(localStorage.getItem(yk('ak-late'))||'{}'); return o&&typeof o==='object'&&!Array.isArray(o)?o:{}; }catch(e){ return {}; } }
+function lateSet(o){ try{ localStorage.setItem(yk('ak-late'),JSON.stringify(o)); }catch(e){} setSyncSoon(); }
 const lateKeys=o=>Object.keys(o).map(Number).filter(x=>x>=1&&x<=24&&o[x]&&typeof o[x].due==='string').sort((a,b)=>a-b);
 function lateAfter(){ const o=lateMap(), k=todayIso(); return lateKeys(o).filter(x=>o[x].due===k||(o[x].due<k&&!plComplete(x))); }
 function dueDays(){ const T=chosenDay(); if(sel.value!=='auto') return T?[T]:[]; const o=lateMap(), k=todayIso();
@@ -1213,12 +1345,12 @@ const dayWord=a=>`Tag ${andList(a)}`;
 function setPdf(a,d){ if(HAS_PDF&&d){a.href=pdfFor(d);a.style.display='';a.onclick=e=>{e.preventDefault();openBag(d,'card');};} else a.style.display='none'; }
 // 3.0: Heute-Karte – Scannen · Bauen · Foto; der Hauptknopf zeigt den nächsten Schritt
 let tcLastSt=null;
-async function renderToday(){ computeDay(); themeApply(); const T=chosenDay(); let st=0, other='', q=T?[T]:[], d=T;
+async function renderToday(){ computeDay(); themeApply(); const T=chosenDay(); let st=0, other='', q=T?[T]:[], d=T, rundOk=true;
   if(T&&HAS_PDF){ let all=[]; try{ all=await phAll(); await notePhotos(all); }catch(e){}
     lateClean(); q=dueDays(); d=workDay()||T; // 3.9: an Doppeltagen erst der verschobene Tag
     let scanned=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); }catch(e){} const built=builtDay(d);
-    const has=k=>all.some(r=>r.key===phKey(d,k)), rund=()=>all.some(r=>r.day===24&&r.kind==='rund');
-    const localDone=has('vorne')&&has('hinten')&&(d!==24||rund()), syncDone=plComplete(d);
+    const has=k=>all.some(r=>r.key===phKey(d,k)); rundOk=all.some(r=>r.kind==='rund')||plHas(24,'rund');
+    const localDone=has('vorne')&&has('hinten'), syncDone=plComplete(d);
     if(scanned) st=built?2:1;
     if(scanned||built||localDone||syncDone){ if(localDone||syncDone){ st=3; if(!localDone) other=plWho(d); } } }
   if(T!==chosenDay()) return;
@@ -1243,7 +1375,7 @@ async function renderToday(){ computeDay(); themeApply(); const T=chosenDay(); l
   const lead=leadId(), slide=st===2&&!!lead&&lead!==myDev().id, phs=$('phSlide'); phs.hidden=!slide;
   if(slide){ pb.hidden=true; $('phsWho').textContent=`Fotos macht meist ${devName(lead)}`; tcB.insertBefore(phs,bb); if(!phsBusy) phsSet(0,false); }
   const nd=T&&T<24?T+1:null; $('tcDone').hidden=st!==3;
-  $('tcDone').textContent=(other?`Foto auf dem ${other} gemacht. `:'')+(nd?`Morgen geht es mit Beutel ${bagFor(nd)} weiter.`:'Alle 24 Tage gebaut – frohe Weihnachten!');
+  $('tcDone').textContent=(other?`Foto auf dem ${other} gemacht. `:'')+(nd?`Morgen geht es mit Beutel ${bagFor(nd)} weiter.`:'Alle 24 Tage gebaut – frohe Weihnachten!'+(rundOk?'':' In der Galerie könnt ihr das fertige Haus jetzt rundherum aufnehmen.'));
   $('albumBtn').hidden=st!==3; $('progBtn').hidden=!HAS_PDF; $('progBtn').classList.toggle('gone',st===3); $('progBtn').setAttribute('aria-hidden',st===3?'true':'false'); $('progBtn').tabIndex=st===3?-1:0; }
 // 3.6: „Bauen abgeschlossen“ (unter der letzten Seite der Anleitung), wird über GitHub abgeglichen
 function markBuilt(d){ if(!d) return; try{ localStorage.setItem('ak-built',d===chosenDay()?dayKey():`x|${d}`); }catch(e){} setSyncSoon(); }
@@ -1262,7 +1394,7 @@ const leadId=()=>{ try{ return localStorage.getItem('ak-lead')||''; }catch(e){ r
 function setLead(id){ try{ localStorage.setItem('ak-lead',id); }catch(e){} setSyncSoon(); }
 function setMyName(n){ const v=myDev(); v.name=n; v.named=true; lsJ.set('ak-dev',v); const d=devsGet(); d[v.id]=n; devsSet(d); setSyncSoon(); }
 const PL_KEY='ak-plist', SAME_MS=3000;
-const plGet=()=>{ try{ return JSON.parse(localStorage.getItem(PL_KEY)||'{}')||{}; }catch(e){ return {}; } };
+const plGet=y=>{ try{ return JSON.parse(localStorage.getItem(yk(PL_KEY,y))||'{}')||{}; }catch(e){ return {}; } };
 // Gleiche Aufnahmezeit (± 3 s) heißt: dasselbe Foto. Es bleibt ein Eintrag; Hersteller ist das führende Gerät, sonst das frühere.
 function plCanon(L,lead){ for(const d of Object.keys(L)){ const o=L[d]; if(!o||typeof o!=='object'){ delete L[d]; continue; }
     for(const k of Object.keys(o)){ const S=o[k]; if(!S||typeof S!=='object'){ delete o[k]; continue; }
@@ -1282,18 +1414,18 @@ function plMerge(L,R,me,lead){ const out=JSON.parse(JSON.stringify(R||{}));
 (()=>{ try{ if(localStorage.getItem(PL_KEY)!=null) return; const old=JSON.parse(localStorage.getItem('ak-photos')||'null'); if(!old) return; const out={}, d0=devsGet();
   Object.entries(old).forEach(([d,o])=>Object.entries(o||{}).forEach(([k,e])=>{ if(!e||!e.id) return; ((out[d]=out[d]||{})[k]=out[d][k]||{})[e.id]={t:e.t||0,on:{[e.id]:1}}; if(e.d&&!d0[e.id]) d0[e.id]=e.d; }));
   devsSet(d0); localStorage.setItem(PL_KEY,JSON.stringify(plCanon(out,leadId()))); }catch(e){} })();
-async function notePhotos(all){ let loc=[]; try{ loc=await locAll(); }catch(e){} const me=myDev().id, lead=leadId(); devsEnsure();
+async function notePhotos(all,y){ let loc=[]; try{ loc=await locAll(y); }catch(e){} const me=myDev().id, lead=leadId(); devsEnsure();
   const mine={}; [...(all||[]),...loc].forEach(r=>{ const m=r.by||me, S=((mine[r.day]=mine[r.day]||{})[r.kind]=mine[r.day][r.kind]||{}), e=S[m]; if(!e||r.ts>e.t) S[m]={t:r.ts,on:{[me]:1}}; });
-  const cur=plGet(), next=plMerge(mine,cur,me,lead), sNext=JSON.stringify(next);
+  const cur=plGet(y), next=plMerge(mine,cur,me,lead), sNext=JSON.stringify(next);
   // eigene Fotos, die als dasselbe Foto eines anderen Geräts erkannt wurden, bekommen dessen Hersteller
   for(const [st,L] of [[PH_STORE,all||[]],[LOC_STORE,loc]]){ const fix=[];
     L.forEach(r=>{ if(r.kind==='rund'||(r.by&&r.by!==me)) return; const S=(next[r.day]||{})[r.kind]||{}; if(S[me]) return;
       const m=Object.keys(S).find(x=>x!==me&&Math.abs((S[x].t||0)-r.ts)<=SAME_MS); if(m){ r.by=m; fix.push(r); } });
-    if(fix.length){ try{ await stPut(st,fix); }catch(e){} } }
-  if(sNext!==JSON.stringify(cur)){ try{ localStorage.setItem(PL_KEY,sNext); }catch(e){} setSyncSoon(); } }
+    if(fix.length){ try{ await stPut(st,fix,y); }catch(e){} } }
+  if(sNext!==JSON.stringify(cur)){ try{ localStorage.setItem(yk(PL_KEY,y),sNext); }catch(e){} setSyncSoon(); } }
 const plSlot=(d,k)=>(plGet()[String(d)]||{})[k]||null;
 const plHas=(d,k)=>{ const S=plSlot(d,k); return !!(S&&Object.keys(S).length); };
-const plComplete=d=>plHas(d,'vorne')&&plHas(d,'hinten')&&(d!==24||plHas(d,'rund'));
+const plComplete=d=>plHas(d,'vorne')&&plHas(d,'hinten'); /* 3.19: Rundherum hat keine Frist mehr, Tag 24 zählt mit Vorne und Hinten als geschafft */
 function plWho(d){ const me=myDev().id, o=plGet()[String(d)]||{}, ids=new Set(); Object.values(o).forEach(S=>Object.keys(S||{}).forEach(m=>{ if(m!==me) ids.add(m); }));
   return [...ids].map(devName).join(' und ')||'anderen Gerät'; }
 const missingKnown=d=>galMissing(d).filter(k=>!plHas(d,k));
@@ -1372,7 +1504,7 @@ function showScreen(id){ const se=$('settings'); if(se.style.display==='flex') s
   if(id==='start'&&(mode!=='idle'&&mode!=='photo'||$('hud').style.display==='block')){ scanGen++; clearTimeout(window._camWait); stopAll(); $('hud').style.display='none'; $('camFail').hidden=true; $('missBar').hidden=true; } // 3.6
   if(id==='start'){ try{ pollArm(); }catch(e){} } /* 3.9.1 */
   try{ if(id!=='qrJoin') qjStop(); if(id!=='qrAdd') qaStop(); }catch(e){} /* 3.12 */
-  ['start','settings','labelView','changelog','bags','bagv','gallery','requests','intro','music','refillS','allpdf','ghsync','phm','devs','qrAdd','qrJoin'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
+  ['start','settings','labelView','changelog','bags','bagv','ghome','grund','ghaus','hedit','gallery','requests','intro','music','refillS','allpdf','ghsync','phm','devs','qrAdd','qrJoin'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
   if(id==='settings') se.scrollTop=setScroll; else if(id&&$(id)&&$(id).classList.contains('list')) $(id).scrollTop=0; }
 function calStatusText(){ $('calVal').textContent=lidQ?'Eingemessen':'Noch nicht'; $('calStatus').textContent=lidQ?'':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetBtn').hidden=!(HAS_PDF&&lidQ); }
 function dayValText(){ const o=sel.options[sel.selectedIndex]; $('dayVal').textContent=o?o.textContent:''; }
@@ -1431,6 +1563,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.19','30.12.2026',['Galerie mit Übersicht: oben eure Geschichte, darunter „Tag für Tag“, „Rundherum“, „Im Haus“ und das ganze Haus in AR','Rundherum: einmal ums Haus gehen, die App löst von selbst aus; danach dreht ihr das Haus mit dem Finger. Nachholen geht jederzeit in der Galerie, ohne Werkstatt','Im Haus: Räume als Foto und Bewegliches als GIF aufnehmen, frei benennen oder einen Vorschlag wählen; auch ein Video vom Gerät geht','Story: alle Tage zum Durchtippen, mit Beutel und Satz der Tageskarte; am Ende dreht sich das Haus','Jahrgänge: 2026 bleibt vollständig erhalten, ab November 2027 beginnt ein neues, leeres Album. Umschalten oben in der Galerie','Tag 24 gilt mit dem Foto von vorne und hinten als geschafft','Aufnahmen aus „Im Haus“ gehen über die Foto-Ablage auf alle Geräte und sind in der Sicherung']],
  ['3.18','28.12.2026',['PIN mit eigenem Zahlenfeld: Karte von unten mit großen Tasten, im Aussehen des Themes; nach der vierten Ziffer geht es von selbst weiter','Gleich beim Öffnen der Werkstatt, bei „PIN ändern“ und in der Einführung; am Computer geht auch die Tastatur','Neue PINs haben 4 Ziffern, eine längere bisherige PIN gilt weiter','Vorbereiten, Verschieben und Zurücknehmen fragen nicht noch einmal nach der PIN','Schließt sich die Werkstatt nach 10 Minuten, schließt sich auch „Nächsten Tag vorbereiten“']],
  ['3.17','24.12.2026',['Themes können jetzt mehr: eigene fallende oder steigende Motive statt Schnee und eine Szene hinter der Startseite, die sich iPhone und iPad anpasst','Bei „Bewegung reduzieren“ stehen die Motive still, über dem Kamerabild fällt nichts','Neue Motive und Szenen kommen künftig mit dem Theme, ohne App-Update']],
  ['3.16','23.12.2026',['Versionen: Reiter Verlauf, Themes und Modelle – mit eigener Nummer je Theme und 3D-Modell','Themes und Modelle kommen ab jetzt ohne App-Update und liegen danach auch offline bereit']],
@@ -1786,8 +1919,8 @@ function smStop(){ SM.run=false; cancelAnimationFrame(SM.raf); smDraw(0); }
 let sessionMood=null;
 function dayKey(){ const n=logicalDate(); return `${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}|${chosenDay()||0}`; }
 // Manuell: Die Kiste gilt erst als voll, wenn die Vorbereitung für diesen Tag bestätigt wurde (ak-prepared = Liste der Tage)
-function preparedDays(){ try{ const v=JSON.parse(localStorage.getItem('ak-prepared')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
-function setPrepared(d,on){ const s=new Set(preparedDays()); if(on) s.add(d); else s.delete(d); try{ localStorage.setItem('ak-prepared',JSON.stringify([...s].sort((a,b)=>a-b))); }catch(e){} }
+function preparedDays(){ try{ const v=JSON.parse(localStorage.getItem(yk('ak-prepared'))||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function setPrepared(d,on){ const s=new Set(preparedDays()); if(on) s.add(d); else s.delete(d); try{ localStorage.setItem(yk('ak-prepared'),JSON.stringify([...s].sort((a,b)=>a-b))); }catch(e){} }
 function scanMood(){ if(sessionMood) return sessionMood; let last=null; try{ last=localStorage.getItem('ak-opened'); }catch(e){}
   const key=dayKey(), d=chosenDay();
   if(last===key) sessionMood='empty';
@@ -2123,26 +2256,26 @@ $('calCancel').onclick=()=>{ setLabelCover(lidQ); stopAll(); openSettings(); };
 $('againBtn').onclick=()=>{ unlockAudio(); celebrating=false; $('card').classList.remove('show'); celebrate(); };
 // Direkt aus dem QR-Code geöffnet: Hinweis anzeigen
 // ---------- Baufortschritt: Fotos, Diashow, Video, Sicherung ----------
-const PH_DB='ak-fotos', PH_STORE='fotos', ALT_STORE='vorversionen', LOC_STORE='lokal', ROUND_N=12; // 3.7: lokal = zweites Foto desselben Tags (eigenes oder vom führenden Gerät)
-let phDB=null;
-function phOpen(){ if(phDB) return Promise.resolve(phDB); return new Promise((res,rej)=>{ const r=indexedDB.open(PH_DB,4); r.onupgradeneeded=()=>{ const db=r.result; if(!db.objectStoreNames.contains(LOC_STORE)) db.createObjectStore(LOC_STORE,{keyPath:'key'}); if(!db.objectStoreNames.contains(PH_STORE)) db.createObjectStore(PH_STORE,{keyPath:'key'}); if(!db.objectStoreNames.contains('misc')) db.createObjectStore('misc',{keyPath:'key'}); if(!db.objectStoreNames.contains(ALT_STORE)) db.createObjectStore(ALT_STORE,{keyPath:'key'}); }; r.onsuccess=()=>{ phDB=r.result; res(phDB); }; r.onerror=()=>rej(r.error); }); }
-async function phAll(){ const db=await phOpen(); return new Promise((res,rej)=>{ const q=db.transaction(PH_STORE).objectStore(PH_STORE).getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
-async function phPut(rec){ const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); t.objectStore(PH_STORE).put(rec); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
-async function phDel(keys){ if(!keys.length) return; const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); keys.forEach(k=>t.objectStore(PH_STORE).delete(k)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+const PH_DB='ak-fotos', PH_STORE='fotos', ALT_STORE='vorversionen', LOC_STORE='lokal', ROUND_N=36; // 3.7: lokal = zweites Foto desselben Tags (eigenes oder vom führenden Gerät)
+const phDBs={}; // 3.19: je Jahrgang eine eigene Datenbank; ohne Angabe gilt die laufende Saison
+function phOpen(y){ y=y||seasonY(); if(phDBs[y]) return Promise.resolve(phDBs[y]); return new Promise((res,rej)=>{ const r=indexedDB.open(yk(PH_DB,y),4); r.onupgradeneeded=()=>{ const db=r.result; if(!db.objectStoreNames.contains(LOC_STORE)) db.createObjectStore(LOC_STORE,{keyPath:'key'}); if(!db.objectStoreNames.contains(PH_STORE)) db.createObjectStore(PH_STORE,{keyPath:'key'}); if(!db.objectStoreNames.contains('misc')) db.createObjectStore('misc',{keyPath:'key'}); if(!db.objectStoreNames.contains(ALT_STORE)) db.createObjectStore(ALT_STORE,{keyPath:'key'}); }; r.onsuccess=()=>{ phDBs[y]=r.result; res(r.result); }; r.onerror=()=>rej(r.error); }); }
+async function phAll(y){ const db=await phOpen(y); return new Promise((res,rej)=>{ const q=db.transaction(PH_STORE).objectStore(PH_STORE).getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
+async function phPut(rec,y){ const db=await phOpen(y); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); t.objectStore(PH_STORE).put(rec); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+async function phDel(keys,y){ if(!keys.length) return; const db=await phOpen(y); return new Promise((res,rej)=>{ const t=db.transaction(PH_STORE,'readwrite'); keys.forEach(k=>t.objectStore(PH_STORE).delete(k)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
 // 3.5: Vorversionen – pro Foto-Schlüssel die zuletzt ersetzte Version (eigener Speicher, damit Galerie und Diashow sie nicht sehen)
-async function stAll(st){ const db=await phOpen(); return new Promise((res,rej)=>{ const q=db.transaction(st).objectStore(st).getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
-async function stPut(st,recs){ const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(st,'readwrite'); recs.forEach(r=>t.objectStore(st).put(r)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
-async function stDel(st,keys){ if(!keys.length) return; const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction(st,'readwrite'); keys.forEach(k=>t.objectStore(st).delete(k)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
-const altAll=()=>stAll(ALT_STORE);
-const locAll=()=>stAll(LOC_STORE);
-async function keepAlt(recs){ if(!recs.length) return; const alts=await altAll(); // eine Vorversion pro Tag und Ansicht: ältere gleicher Art fallen weg
+async function stAll(st,y){ const db=await phOpen(y); return new Promise((res,rej)=>{ const q=db.transaction(st).objectStore(st).getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>rej(q.error); }); }
+async function stPut(st,recs,y){ const db=await phOpen(y); return new Promise((res,rej)=>{ const t=db.transaction(st,'readwrite'); recs.forEach(r=>t.objectStore(st).put(r)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+async function stDel(st,keys,y){ if(!keys.length) return; const db=await phOpen(y); return new Promise((res,rej)=>{ const t=db.transaction(st,'readwrite'); keys.forEach(k=>t.objectStore(st).delete(k)); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+const altAll=y=>stAll(ALT_STORE,y);
+const locAll=y=>stAll(LOC_STORE,y);
+async function keepAlt(recs,y){ if(!recs.length) return; const alts=await altAll(y); // eine Vorversion pro Tag und Ansicht: ältere gleicher Art fallen weg
   const drop=alts.filter(a=>recs.some(r=>a.day===r.day&&a.kind===r.kind)).map(a=>a.key);
-  await stDel(ALT_STORE,drop); await stPut(ALT_STORE,recs.map(r=>({...r,replacedAt:Date.now()}))); }
+  await stDel(ALT_STORE,drop,y); await stPut(ALT_STORE,recs.map(r=>({...r,replacedAt:Date.now()})),y); }
 const phKey=(d,kind,nr)=>`tag-${pad(d)}-${kind}${kind==='rund'?'-'+pad(nr):''}`;
 const phName=r=>`Adventskiste_Tag${pad(r.day)}_Beutel${pad(bagFor(r.day))}_${r.kind==='vorne'?'1-vorne':r.kind==='hinten'?'2-hinten':'3-rund-'+pad(r.nr)}.jpg`;
-const phDesc=r=>`Adventskiste;Tag=${pad(r.day)};Beutel=${pad(bagFor(r.day))};Ansicht=${r.kind};Nr=${pad(r.nr||0)}`;
+const phDesc=(r,y)=>`Adventskiste;Tag=${pad(r.day)};Beutel=${pad(bagFor(r.day))};Ansicht=${r.kind};Nr=${pad(r.nr||0)};Jahr=${y||seasonY()}`;
 function parseId(str){ if(!str) return null;
-  let m=/Tag=(\d{1,2});.*Ansicht=(vorne|hinten|rund);Nr=(\d{1,2})/.exec(str); if(m) return {day:+m[1],kind:m[2],nr:+m[3]};
+  let m=/Tag=(\d{1,2});.*Ansicht=(vorne|hinten|rund);Nr=(\d{1,2})/.exec(str); if(m) { const j=/;Jahr=(20\d\d)/.exec(str); return {day:+m[1],kind:m[2],nr:+m[3],y:j?+j[1]:0}; }
   m=/Tag(\d{2})_Beutel\d{2}_(?:\d-)?(vorne|hinten|rund)(?:-(\d{2}))?/i.exec(str); if(m) return {day:+m[1],kind:m[2].toLowerCase(),nr:m[3]?+m[3]:0};
   return null; }
 // --- EXIF: Beschreibung + Datum ins JPEG schreiben bzw. lesen (damit die Reihenfolge auch ohne Dateinamen rekonstruierbar ist)
@@ -2199,63 +2332,58 @@ function layoutShot(){ const v=$('cam'), b=shotBox(), f=$('shotFrame'); f.style.
   if(v.videoWidth){ const k=b.T/Math.min(v.videoWidth,v.videoHeight), w=v.videoWidth*k, h=v.videoHeight*k; const L=b.cx-w/2, T0=b.cy-h/2; Object.assign(v.style,{inset:'auto',left:L+'px',top:T0+'px',width:w+'px',height:h+'px',objectFit:'fill',clipPath:`inset(${b.y-T0}px ${L+w-b.x-b.T}px ${T0+h-b.y-b.T}px ${b.x-L}px round 6px)`}); } else v.style.clipPath='inset(50%)'; /* 3.11.3: nur im Rahmen sichtbar */
   const r=devRot(); $('shotRot').style.display=r?'block':'none'; $('ghost').style.transform=`rotate(${r}deg)`; }
 let shotTick=0;
-let shot={day:0,steps:[],i:0,nr:0,blob:null,ghostOn:true,roundCleared:false};
+let shot={day:0,steps:[],i:0,nr:0,blob:null,ghostOn:true,y:0};
 const KIND_TXT={vorne:'schräg von vorne',hinten:'schräg von hinten'};
 async function camOn(){ const live=stream&&stream.getVideoTracks().some(t=>t.readyState==='live');
   if(!live){ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false}); }
   const v=$('cam'); if(v.srcObject!==stream) v.srcObject=stream; v.classList.add('on'); if(v.paused) await v.play(); }
-async function setGhost(kind){ const g=$('ghost'); if(g.dataset.url){ URL.revokeObjectURL(g.dataset.url); g.dataset.url=''; } g.hidden=true; if(kind==='rund'){ $('ghostBtn').style.display='none'; return; }
-  const all=await phAll().catch(()=>[]), prev=all.filter(r=>r.kind===kind&&r.day<shot.day).sort((a,b)=>b.day-a.day)[0];
+async function setGhost(kind){ const g=$('ghost'); if(g.dataset.url){ URL.revokeObjectURL(g.dataset.url); g.dataset.url=''; } g.hidden=true;
+  const all=await phAll(shot.y).catch(()=>[]), prev=all.filter(r=>r.kind===kind&&r.day<shot.day).sort((a,b)=>b.day-a.day)[0];
   $('ghostBtn').style.display=prev?'':'none'; if(!prev||!shot.ghostOn) return; const u=URL.createObjectURL(prev.blob); g.dataset.url=u; g.src=u; g.hidden=false; }
-function shotScreen(){ const kind=shot.steps[shot.i], d=shot.day, total=shot.steps.filter(k=>k!=='rund').length;
+function shotScreen(){ const kind=shot.steps[shot.i], d=shot.day;
   $('shotReview').style.display='none'; $('shotLive').style.display='flex'; $('shotPrev').hidden=true;
-  if(kind==='rund'){ $('shotTitle').textContent=`Tag ${d} · Finale: rundherum, Foto ${shot.nr+1} von ${ROUND_N}`; $('shotHint').textContent='Das Modell bleibt stehen. Geht nach jedem Foto ein Stück weiter um das Modell herum – immer mit gleichem Abstand.';
-    $('roundRow').style.display='flex'; $('roundUndo').style.display=shot.nr>0?'':'none'; $('roundDone').style.display=shot.nr>=6?'':'none'; $('ghostBtn').style.display='none'; }
-  else { $('shotTitle').textContent=`Tag ${d} · Foto ${shot.i+1} von ${total}: ${KIND_TXT[kind]}`;
-    $('shotHint').textContent='Schön wird das Video, wenn ihr jeden Tag von derselben Stelle fotografiert – richtet das Bild am Geisterbild vom Vortag aus.'; $('roundRow').style.display='none'; }
+  $('shotTitle').textContent=`Tag ${d} · Foto ${shot.i+1} von ${shot.steps.length}: ${KIND_TXT[kind]}`;
+  $('shotHint').textContent='Schön wird das Video, wenn ihr jeden Tag von derselben Stelle fotografiert – richtet das Bild am Geisterbild vom Vortag aus.';
   setGhost(kind); $('ghostBtn').textContent=shot.ghostOn?'Geisterbild aus':'Geisterbild an'; }
 async function startShots(d,steps,opt={}){ motionOn(); if(!myDev().named) await askName(true); // 3.7: Gerät beim ersten eigenen Foto benennen
   document.body.classList.add('photo'); showScreen(''); $('hud').style.display='none';
-  shot={day:d,steps,i:0,nr:0,blob:null,ghostOn:shot.ghostOn!==false,roundCleared:false,ret:opt.ret||''};
+  shot={day:d,steps,i:0,nr:0,blob:null,ghostOn:shot.ghostOn!==false,ret:opt.ret||'',y:opt.y||seasonY()};
   $('shotUI').style.display='flex'; try{ await camOn(); mode='photo'; shotScreen(); layoutShot(); clearInterval(shotTick); shotTick=setInterval(layoutShot,200); }
-  catch(e){ endShots(); mode='idle'; if(shot.ret==='start'){ showScreen('start'); renderToday(); } else openGallery({day:d}); // 3.6: nicht im Schnee stecken bleiben
+  catch(e){ endShots(); mode='idle'; if(shot.ret==='start'){ showScreen('start'); renderToday(); } else openGallery({day:d,y:shot.y}); // 3.6: nicht im Schnee stecken bleiben
     const r=camReason(e,true); askInfo(r.t,r.p+' Fotos gehen nur mit Kamera.'); } }
 function endShots(){ clearInterval(shotTick); $('shotFrame').style.display='none'; $('cam').removeAttribute('style'); ['ghost','shotPrev'].forEach(id=>$(id).removeAttribute('style'));
   $('shotUI').style.display='none'; $('ghost').hidden=true; $('shotPrev').hidden=true; document.body.classList.remove('photo');
   $('cam').classList.remove('on'); if(mode==='photo') mode='idle'; }
 async function grabFrame(){ const v=$('cam'), k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight)), c=document.createElement('canvas'); c.width=Math.round(v.videoWidth*k); c.height=Math.round(v.videoHeight*k);
   c.getContext('2d').drawImage(v,0,0,c.width,c.height); const rot=devRot(); return {blob:await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),rot}; }
-async function saveShot(blob,kind,nr){ const me=myDev().id, rec={key:phKey(shot.day,kind,nr),day:shot.day,kind,nr:nr||0,ts:Date.now(),by:me};
-  const u8=new Uint8Array(await blob.arrayBuffer()); rec.blob=new Blob([withExif(u8,phDesc(rec),exifDate(rec.ts))],{type:'image/jpeg'});
-  if(kind!=='rund'){ const old=(await phAll()).find(r=>r.key===rec.key);
-    if(old&&old.by&&old.by!==me){ const lo=(await locAll()).find(r=>r.key===rec.key); if(lo) await keepAlt([lo]); await stPut(LOC_STORE,[old]); } // 3.7: Foto eines anderen Geräts bleibt als Zweitfoto
-    else if(old) await keepAlt([old]); }
-  await phPut(rec); phAll().then(notePhotos).catch(()=>{}); try{ fsSoon(3000); }catch(e){} /* 3.12 */
-  if(!leadId()) (async()=>{ try{ await syncSettings(); }catch(e){} if(!leadId()) setLead(me); })(); // 3.7: erstes Gerät mit eigenem Foto wird führend – vorher abgleichen, ob schon eines führt
+async function saveShot(blob,kind,nr,y,day){ y=y||shot.y||seasonY(); const me=myDev().id, d=day||shot.day, rec={key:phKey(d,kind,nr),day:d,kind,nr:nr||0,ts:Date.now(),by:me};
+  const u8=new Uint8Array(await blob.arrayBuffer()); rec.blob=new Blob([withExif(u8,phDesc(rec,y),exifDate(rec.ts))],{type:'image/jpeg'});
+  if(kind!=='rund'){ const old=(await phAll(y)).find(r=>r.key===rec.key);
+    if(old&&old.by&&old.by!==me){ const lo=(await locAll(y)).find(r=>r.key===rec.key); if(lo) await keepAlt([lo],y); await stPut(LOC_STORE,[old],y); } // 3.7: Foto eines anderen Geräts bleibt als Zweitfoto
+    else if(old) await keepAlt([old],y); }
+  await phPut(rec,y); if(kind!=='rund') afterSave(y); }
+function afterSave(y){ phAll(y).then(a=>notePhotos(a,y)).catch(()=>{}); try{ fsSoon(3000); }catch(e){} /* 3.12 */
+  if(!leadId()) (async()=>{ try{ await syncSettings(); }catch(e){} if(!leadId()) setLead(myDev().id); })(); // 3.7: erstes Gerät mit eigenem Foto wird führend – vorher abgleichen, ob schon eines führt
   try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} }
-async function nextStep(){ shot.i++; shot.nr=0; if(shot.i>=shot.steps.length){ endShots(); const st=shot.steps; if(shot.ret==='start'){ showScreen('start'); renderToday(); return; } openGallery({day:shot.day,side:st.includes('vorne')?'vorne':st[0],msg:`Gespeichert! Tag ${shot.day} ist in der Galerie.`}); return; } shotScreen(); }
-$('shutBtn').onclick=async()=>{ const kind=shot.steps[shot.i]; const g=await grabFrame(), blob=g.blob; if(!blob) return;
-  if(kind==='rund'){ if(!shot.roundCleared){ const all=await phAll(), old=all.filter(r=>r.day===shot.day&&r.kind==='rund'); await keepAlt(old); await phDel(old.map(r=>r.key)); shot.roundCleared=true; }
-    await saveShot(await rotBlob(blob,g.rot),'rund',shot.nr+1); shot.nr++; flash(); if(shot.nr>=ROUND_N) nextStep(); else shotScreen(); return; }
+async function nextStep(){ shot.i++; shot.nr=0; if(shot.i>=shot.steps.length){ endShots(); const st=shot.steps; if(shot.ret==='start'){ showScreen('start'); renderToday(); return; } openGallery({day:shot.day,y:shot.y,side:st.includes('vorne')?'vorne':st[0],msg:`Gespeichert! Tag ${shot.day} ist in der Galerie.`}); return; } shotScreen(); }
+$('shutBtn').onclick=async()=>{ const g=await grabFrame(), blob=g.blob; if(!blob) return;
   shot.blob=blob; shot.rot=g.rot; const p=$('shotPrev'); if(p.dataset.url) URL.revokeObjectURL(p.dataset.url); p.dataset.url=URL.createObjectURL(blob); p.src=p.dataset.url; p.hidden=false; $('ghost').hidden=true;
   $('shotLive').style.display='none'; $('shotReview').style.display='flex'; $('shotHint').textContent='Gefällt euch das Foto? Sonst einfach wiederholen.'; };
 function flash(){ const f=document.createElement('div'); f.style.cssText='position:absolute;inset:0;background:#fff;opacity:.7;z-index:8;transition:opacity .25s;pointer-events:none'; $('stage').appendChild(f); requestAnimationFrame(()=>{ f.style.opacity='0'; }); setTimeout(()=>f.remove(),300); }
 $('shotKeep').onclick=async()=>{ await saveShot(await rotBlob(shot.blob,shot.rot||0),shot.steps[shot.i]); shot.blob=null; nextStep(); };
 $('shotRetake').onclick=()=>{ shot.blob=null; shotScreen(); };
-$('roundUndo').onclick=async()=>{ if(shot.nr>0){ await phDel([phKey(shot.day,'rund',shot.nr)]); shot.nr--; shotScreen(); } };
-$('roundDone').onclick=()=>nextStep();
 $('ghostBtn').onclick=()=>{ shot.ghostOn=!shot.ghostOn; setGhost(shot.steps[shot.i]); $('ghostBtn').textContent=shot.ghostOn?'Geisterbild aus':'Geisterbild an'; };
-$('shotCancel').onclick=()=>{ endShots(); if(shot.ret==='start'){ showScreen('start'); renderToday(); } else openGallery({day:shot.day}); };
+$('shotCancel').onclick=()=>{ endShots(); if(shot.ret==='start'){ showScreen('start'); renderToday(); } else openGallery({day:shot.day,y:shot.y}); };
 // 3.5: Rückfrage, bevor vorhandene Fotos ersetzt werden (die alten bleiben als Vorversion)
-async function startShotsSafe(d,steps,opt){ let all=[]; try{ all=await phAll(); }catch(e){}
-  const has=steps.some(k=>k==='rund'?all.some(r=>r.day===d&&r.kind==='rund'):all.some(r=>r.key===phKey(d,k)));
-  if(has&&!(await askConfirm(`Fotos von Tag ${d} ersetzen?`,'Die bisherigen Fotos bleiben als Vorversion erhalten. Zurückholen geht in der Wichtelwerkstatt unter Fotos → Fotos verwalten.','Ersetzen','gold'))) return false;
+async function startShotsSafe(d,steps,opt){ let all=[]; const y=(opt&&opt.y)||seasonY(); try{ all=await phAll(y); }catch(e){}
+  const has=steps.some(k=>all.some(r=>r.key===phKey(d,k)));
+  if(has&&!(await askConfirm(`Fotos von Tag ${d} ersetzen?`,'Die bisherigen Fotos bleiben als Vorversion erhalten.'+(y===seasonY()?' Zurückholen geht in der Wichtelwerkstatt unter Fotos → Fotos verwalten.':''),'Ersetzen','gold'))) return false;
   startShots(d,steps,opt); return true; }
 // 3.5: Ein Foto gehört zum gescannten und gebauten Tag ohne Foto – nicht zur Uhrzeit. Ist heute noch nicht gescannt und fehlt beim zuletzt gescannten Tag das Foto, gilt dieser Tag.
-function lastOpenedDay(){ try{ return +((localStorage.getItem('ak-opened')||'').split('|')[1])||0; }catch(e){ return 0; } }
+function lastOpenedDay(){ try{ const o=localStorage.getItem('ak-opened')||''; return parseInt(o,10)===logicalDate().getFullYear()?+(o.split('|')[1])||0:0; }catch(e){ return 0; } } /* 3.19: ein Scan aus dem Vorjahr zählt nicht */
 function photoTarget(){ const d=chosenDay(); if(!d||sel.value!=='auto') return d; let scanned=false; try{ scanned=localStorage.getItem('ak-opened')===dayKey(); }catch(e){}
   if(scanned) return workDay()||d; /* 3.9: Doppeltag */ const p=lastOpenedDay(); return p&&p<d&&missingKnown(p).length?p:d; }
-const shotSteps=(d,miss)=>miss.length?miss:(d===24?['vorne','hinten','rund']:['vorne','hinten']);
+const shotSteps=(d,miss)=>miss.length?miss:['vorne','hinten'];
 // --- 3.5: Fotos verwalten – anderem Tag zuordnen, Vorversionen zurückholen ---
 const fmtWhen=t=>{ const d=new Date(t); return isNaN(d)?'':`${pad(d.getDate())}.${pad(d.getMonth()+1)}., ${pad(d.getHours())}:${pad(d.getMinutes())} Uhr`; };
 const kindsTxt=L=>{ const k=['vorne','hinten','rund'].filter(x=>L.some(r=>r.kind===x)); return k.map(x=>SIDE_WORD[x]).join(', ')+(k.includes('rund')?` (${L.filter(r=>r.kind==='rund').length})`:''); };
@@ -2266,7 +2394,7 @@ async function renderPhm(){ phmUrls.forEach(u=>URL.revokeObjectURL(u)); phmUrls=
   const byDay=L=>{ const m=new Map(); L.forEach(r=>{ if(!m.has(r.day)) m.set(r.day,[]); m.get(r.day).push(r); }); return [...m.entries()].sort((a,b)=>a[0]-b[0]); };
   const pick=L=>L.find(r=>r.kind==='vorne')||L[0];
   const days=$('phmDays'); days.innerHTML='';
-  const dl=byDay(all); if(!dl.length){ days.innerHTML='<div class="phmEmpty">Noch keine Fotos auf diesem Gerät.</div>'; }
+  const dl=byDay(all.filter(r=>r.kind!=='rund')); if(!dl.length){ days.innerHTML='<div class="phmEmpty">Noch keine Fotos auf diesem Gerät.</div>'; }
   dl.forEach(([d,L])=>{ const row=document.createElement('div'); row.className='phmRow'; row.innerHTML='<img alt=""><span class="lb"></span><button class="ghost" type="button">Verschieben</button>';
     row.querySelector('img').src=phmThumb(pick(L)); row.querySelector('.lb').innerHTML=`Tag ${d} · Beutel ${bagFor(d)}<small>${kindsTxt(L)}</small>`;
     const btn=row.querySelector('button'); btn.setAttribute('aria-expanded',phmOpen===d?'true':'false'); btn.setAttribute('aria-label',`Fotos von Tag ${d} einem anderen Tag zuordnen`); btn.onclick=()=>{ phmOpen=phmOpen===d?0:d; renderPhm(); }; days.appendChild(row);
@@ -2285,7 +2413,7 @@ async function renderPhm(){ phmUrls.forEach(u=>URL.revokeObjectURL(u)); phmUrls=
       await restoreAlt(d); renderPhm(); };
     box.appendChild(row); }); }
 async function retag(r,day){ const n={...r,day,key:phKey(day,r.kind,r.nr)}; try{ const u8=new Uint8Array(await r.blob.arrayBuffer()); n.blob=new Blob([withExif(u8,phDesc(n),exifDate(r.ts))],{type:'image/jpeg'}); }catch(e){} delete n.replacedAt; return n; }
-async function movePhotos(from,to){ const all=await phAll(), src=all.filter(r=>r.day===from); if(!src.length) return;
+async function movePhotos(from,to){ const all=await phAll(), src=all.filter(r=>r.day===from&&r.kind!=='rund'); if(!src.length) return;
   const kinds=new Set(src.map(r=>r.kind)), hit=all.filter(r=>r.day===to&&kinds.has(r.kind));
   await keepAlt(hit); await phDel(hit.map(r=>r.key));
   const moved=[]; for(const r of src) moved.push(await retag(r,to)); await stPut(PH_STORE,moved); await phDel(src.map(r=>r.key)); phAll().then(notePhotos).catch(()=>{}); }
@@ -2297,22 +2425,22 @@ async function restoreAlt(day){ const alts=(await altAll()).filter(r=>r.day===da
 $('phmBtn').onclick=()=>openPhm();
 $('phmBack').onclick=()=>{ phmUrls.forEach(u=>URL.revokeObjectURL(u)); phmUrls=[]; openSettings(); };
 // --- Galerie ---
-const gal={side:'vorne',idx:0,all:[],seqUrl:null,dayUrl:null,msg:''};
+const gal={y:0,side:'vorne',idx:0,all:[],seqUrl:null,dayUrl:null,msg:''};
 const SIDE_TXT={vorne:'von vorne',hinten:'von hinten',rund:'rundherum'}, SIDE_WORD={vorne:'Vorne',hinten:'Hinten',rund:'Rundherum'};
 const setUrl=(slot,img,blob)=>{ if(gal[slot]) URL.revokeObjectURL(gal[slot]); gal[slot]=blob?URL.createObjectURL(blob):null; if(gal[slot]) img.src=gal[slot]; else img.removeAttribute('src'); };
-function galSides(){ const k=['vorne','hinten']; if(gal.all.some(r=>r.kind==='rund')) k.push('rund'); return k; }
+function galSides(){ return ['vorne','hinten']; }
 function galList(){ return gal.all.filter(r=>r.kind===gal.side).sort((a,b)=>a.day-b.day||a.nr-b.nr); }
-function galMissing(d){ const has=k=>gal.all.some(r=>r.key===k); const s=['vorne','hinten'].filter(k=>!has(phKey(d,k))); if(d===24&&!gal.all.some(r=>r.day===24&&r.kind==='rund')) s.push('rund'); return s; }
-function galPick(day){ const list=galList(); if(!list.length) return 0; if(gal.side==='rund') return 0; let i=day?list.findIndex(r=>r.day===day):-1;
+function galMissing(d){ const has=k=>gal.all.some(r=>r.key===k); const s=['vorne','hinten'].filter(k=>!has(phKey(d,k))); return s; }
+function galPick(day){ const list=galList(); if(!list.length) return 0; let i=day?list.findIndex(r=>r.day===day):-1;
   if(i<0&&day){ for(let k=0;k<list.length;k++) if(list[k].day<=day) i=k; } return i<0?list.length-1:i; }
-async function openGallery(opt={}){ if(!opt.keepPlayer) $('player').style.display='none'; $('gBig').style.display='none'; document.body.classList.remove('photo'); showScreen('gallery'); updateArCard();
-  try{ gal.all=await phAll(); }catch(e){ gal.all=[]; $('camNote').textContent='Fotos können auf diesem Gerät nicht gespeichert werden.'; }
+async function openGallery(opt={}){ if(!opt.keepPlayer) $('player').style.display='none'; $('gBig').style.display='none'; document.body.classList.remove('photo'); showScreen('gallery'); gal.y=opt.y||gal.y||galYear();
+  try{ gal.all=await phAll(gal.y); }catch(e){ gal.all=[]; $('camNote').textContent='Fotos können auf diesem Gerät nicht gespeichert werden.'; }
   if(opt.side) gal.side=opt.side; if(!galSides().includes(gal.side)) gal.side='vorne';
-  gal.idx=galPick(opt.day||chosenDay()); gal.msg=opt.msg||''; renderSeq(); renderDay(); renderShoot(); }
+  gal.idx=galPick(opt.day||(gal.y===seasonY()?chosenDay():0)); gal.msg=opt.msg||''; renderSeq(); renderDay(); renderShoot(); }
 function renderSeq(){ const list=galList(), days=new Set(list.map(r=>r.day)).size;
   const seg=$('gSeg'); seg.replaceChildren(...galSides().map(k=>{ const b=document.createElement('button'); b.type='button'; b.textContent=SIDE_WORD[k]; b.setAttribute('aria-pressed',k===gal.side?'true':'false'); b.onclick=()=>galSetSide(k); return b; }));
   setUrl('seqUrl',$('gSeqImg'),list.length?list[list.length-1].blob:null); $('gSeq').disabled=!list.length;
-  $('gSeqCap').textContent=!list.length?'Noch keine Sequenz':gal.side==='rund'?`Finale rundherum · ${list.length} Fotos`:`Sequenz · ${days} ${days===1?'Tag':'Tage'}`; }
+  $('gSeqCap').textContent=!list.length?'Noch keine Sequenz':`Sequenz · ${days} ${days===1?'Tag':'Tage'}`; }
 function dayLabel(r,n,big){ return r.kind==='rund'?`Tag 24 · Finale · Foto ${r.nr} von ${n}`:`Tag ${r.day} · Beutel ${bagFor(r.day)}`+(big?` · ${SIDE_WORD[r.kind]}`:''); }
 function renderDay(){ const list=galList(), r=list[gal.idx];
   setUrl('dayUrl',$('gDayImg'),r?r.blob:null);
@@ -2321,7 +2449,7 @@ function renderDay(){ const list=galList(), r=list[gal.idx];
   const by=r&&r.by, other=!!(by&&by!==myDev().id); $('gSrc').hidden=!other; $('gSrcTip').hidden=true; $('gSrc').setAttribute('aria-expanded','false'); clearTimeout(gSrcT);
   if(other){ const b=document.createElement('b'); b.textContent=devName(by); $('gSrcTip').replaceChildren('Dieses Foto hat ',b,' gemacht.'); }
   $('gPrev').disabled=gal.idx<=0; $('gNext').disabled=gal.idx>=list.length-1; $('gPrev').style.visibility=$('gNext').style.visibility=list.length>1?'':'hidden'; }
-function renderShoot(){ const d=photoTarget(), b=$('gShoot'), sl=$('gShootSl'); if(!d){ b.style.display='none'; sl.hidden=true; return; }
+function renderShoot(){ const d=gal.y===seasonY()?photoTarget():null, b=$('gShoot'), sl=$('gShootSl'); if(!d){ b.style.display='none'; sl.hidden=true; return; }
   const miss=galMissing(d), today=d===chosenDay(); b.className=miss.length?'go':'ghost'; b.textContent=today?(miss.length?'Heute fotografieren':'Heute neu fotografieren'):(miss.length?`Tag ${d} fotografieren`:`Tag ${d} neu fotografieren`);
   const lock=lockedPhoto(); b.style.display=lock?'none':''; sl.hidden=!lock; /* 3.10: nicht führendes Gerät → Schloss-Regler */
   if(lock) gShootLS.show(b.textContent,`Fotos macht meist ${devName(leadId())}`,!miss.length); }
@@ -2342,7 +2470,7 @@ function zoomClose(el,to){ const done=()=>{ el.style.display='none'; }; if(reduc
 $('gSeq').onclick=()=>{ unlockAudio(); if(galList().length) openPlayer('',gal.side,$('gSeq')); };
 $('gShoot').onclick=()=>{ const d=photoTarget(); if(!d) return; startShotsSafe(d,shotSteps(d,galMissing(d))); };
 const gShootLS=lockSlide($('gShootSl'),()=>$('gShoot').onclick()), gBigLS=lockSlide($('gBigSl'),()=>$('gBigRetake').onclick());
-$('gBack').onclick=()=>{ setUrl('seqUrl',$('gSeqImg'),null); setUrl('dayUrl',$('gDayImg'),null); showScreen('start'); renderToday(); };
+$('gBack').onclick=()=>{ setUrl('seqUrl',$('gSeqImg'),null); setUrl('dayUrl',$('gDayImg'),null); openHome(); };
 (()=>{ const el=$('gDay'); let p=null;
   el.addEventListener('pointerdown',e=>{ p={x:e.clientX,y:e.clientY}; });
   el.addEventListener('pointerup',e=>{ if(!p) return; const dx=e.clientX-p.x, dy=e.clientY-p.y; p=null;
@@ -2390,19 +2518,19 @@ const bigZ=(()=>{ const st=$('gBigStage'), im=$('gBigImg'), G=$('gBig'), pts=new
   st.addEventListener('pointerup',end); st.addEventListener('pointercancel',end);
   return { reset(){ pts.clear(); pinch=null; one=null; z={s:1,tx:0,ty:0}; apply(false); ui(true); }, get s(){ return z.s; } }; })();
 $('gBigRot').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; const b=$('gBigRot'); b.disabled=true;
-  try{ const nb=await rotBlob(r.blob,270), u8=new Uint8Array(await nb.arrayBuffer()); const rec={...r,blob:new Blob([withExif(u8,phDesc(r),exifDate(r.ts))],{type:'image/jpeg'})};
-    await phPut(rec); gal.all=await phAll(); renderSeq(); renderDay(); $('gBigImg').src=gal.dayUrl; bigZ.reset(); fsSoon(3000); }catch(e){} b.disabled=false; };
+  try{ const nb=await rotBlob(r.blob,270), u8=new Uint8Array(await nb.arrayBuffer()); const rec={...r,blob:new Blob([withExif(u8,phDesc(r,gal.y),exifDate(r.ts))],{type:'image/jpeg'})};
+    await phPut(rec,gal.y); gal.all=await phAll(gal.y); renderSeq(); renderDay(); $('gBigImg').src=gal.dayUrl; bigZ.reset(); fsSoon(3000); }catch(e){} b.disabled=false; };
 $('gBigClose').onclick=()=>{ zoomClose($('gBig'),$('gDay')); };
-$('gBigRetake').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; if(await startShotsSafe(r.day,[r.kind])) $('gBig').style.display='none'; };
-$('progBtn').onclick=()=>{ unlockAudio(); openGallery(); };
-$('albumBtn').onclick=()=>{ unlockAudio(); openGallery(); };
+$('gBigRetake').onclick=async()=>{ const r=galList()[gal.idx]; if(!r) return; if(await startShotsSafe(r.day,[r.kind],{y:gal.y})) $('gBig').style.display='none'; };
+$('progBtn').onclick=()=>{ unlockAudio(); gal.y=0; openHome(); };
+$('albumBtn').onclick=()=>{ unlockAudio(); gal.y=0; openHome(); };
 $('buildBtn').onclick=()=>{ const d=workDay()||chosenDay(); if(d&&HAS_PDF) openBag(d,'build'); }; /* 3.9: Doppeltag – der Tag, der gerade dran ist */
 $('photoBtn').onclick=async()=>{ unlockAudio(); try{ gal.all=await phAll(); }catch(e){ gal.all=[]; } const d=photoTarget(); if(!d) return; startShotsSafe(d,shotSteps(d,galMissing(d)),{ret:'start'}); };
 
 // --- Diashow ---
 let pv={frames:[],t0:0,raf:0,playing:false,rec:null,video:null,side:'vorne'};
-async function loadFrames(side){ const all=await phAll(), out=[]; const by=k=>all.filter(r=>r.kind===k).sort((a,b)=>a.day-b.day||a.nr-b.nr);
-  const plan=[['vorne','von vorne',.8],['hinten','von hinten',.8],['rund','Finale',.28]].filter(([k])=>!side||k===side||k==='rund');
+async function loadFrames(side){ const all=await phAll(gal.y), out=[]; const by=k=>all.filter(r=>r.kind===k).sort((a,b)=>a.day-b.day||a.nr-b.nr);
+  const plan=[['vorne','von vorne',.8],['hinten','von hinten',.8],['rund','Finale',Math.min(.28,4/Math.max(1,by('rund').length))]].filter(([k])=>!side||k===side||k==='rund');
   for(const [k,label,hold] of plan){ const list=by(k);
     for(const r of list){ try{ const img=await createImageBitmap(r.blob); out.push({img,day:r.day,kind:k,label,hold,first:r===list[0]}); }catch(e){} } }
   return out; }
@@ -2456,58 +2584,63 @@ async function bkRun(lb,st,idle){ // 1. Tipp: Sicherung erstellen, 2. Tipp: teil
   if(bkFile){ const f=bkFile; bkFile=null; lb.textContent=idle;
     if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:'Adventskiste Fotos'}).catch(()=>{}); return; }
     const u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); return; }
-  const all=(await phAll()).sort((a,b)=>phName(a).localeCompare(phName(b))), reqs=getReqs(); if(!all.length&&!reqs.length){ st.textContent='Noch keine Fotos zum Sichern.'; return; }
+  const all=[], alts=[], loc=[], reqs=getReqs(); for(const y of allYears()){ const p=y===Y0?'':y+'/', T=L=>L.map(r=>({...r,_n:p})); try{ all.push(...T(await phAll(y))); alts.push(...T(await altAll(y))); loc.push(...T(await locAll(y))); }catch(e){} } /* 3.19: alle Jahrgänge, 2026 wie bisher ohne Ordner */
+  all.sort((a,b)=>(a._n+phName(a)).localeCompare(b._n+phName(b))); const haus=(await hausAll().catch(()=>[])).filter(h=>!h.d&&h.blob);
+  if(!all.length&&!reqs.length&&!haus.length){ st.textContent='Noch keine Fotos zum Sichern.'; return; }
   st.textContent='Sicherung wird erstellt …'; const me=myDev(), files=[], man={app:'adventskiste',v:1,device:{id:me.id,name:me.name},lead:leadId(),devs:devsGet(),photos:{}};
-  for(const r of all){ files.push({name:phName(r),ts:r.ts,data:new Uint8Array(await r.blob.arrayBuffer())}); man.photos[phName(r)]={by:r.by||me.id,ts:r.ts}; }
-  let alts=[]; try{ alts=await altAll(); }catch(e){} for(const r of alts){ const n='Vorversionen/'+phName(r); files.push({name:n,ts:r.replacedAt||r.ts,data:new Uint8Array(await r.blob.arrayBuffer())}); man.photos[n]={by:r.by||me.id,ts:r.ts}; } // 3.5
-  let loc=[]; try{ loc=await locAll(); }catch(e){} for(const r of loc){ const n='Zweitfotos/'+phName(r); files.push({name:n,ts:r.ts,data:new Uint8Array(await r.blob.arrayBuffer())}); man.photos[n]={by:r.by||me.id,ts:r.ts}; } // 3.7
+  for(const r of all){ const n=r._n+phName(r); files.push({name:n,ts:r.ts,data:new Uint8Array(await r.blob.arrayBuffer())}); man.photos[n]={by:r.by||me.id,ts:r.ts}; }
+  if(haus.length) man.haus=[]; for(const h of haus){ const n=`Im Haus/${h.y}/${hausFile(h)}`; files.push({name:n,ts:h.f,data:new Uint8Array(await h.blob.arrayBuffer())}); const {blob,...x}=h; man.haus.push({...x,path:n}); } // 3.19
+  for(const r of alts){ const n=r._n+'Vorversionen/'+phName(r); files.push({name:n,ts:r.replacedAt||r.ts,data:new Uint8Array(await r.blob.arrayBuffer())}); man.photos[n]={by:r.by||me.id,ts:r.ts}; } // 3.5
+  for(const r of loc){ const n=r._n+'Zweitfotos/'+phName(r); files.push({name:n,ts:r.ts,data:new Uint8Array(await r.blob.arrayBuffer())}); man.photos[n]={by:r.by||me.id,ts:r.ts}; } // 3.7
   files.push({name:'Adventskiste_Geraete.json',ts:Date.now(),data:new TextEncoder().encode(JSON.stringify(man,null,1))}); // 3.7: wer hat welches Foto gemacht
   if(reqs.length) files.push({name:'Adventskiste_Requests.json',ts:Date.now(),data:new TextEncoder().encode(JSON.stringify({app:'adventskiste',requests:reqs},null,1))});
   const d=new Date(); bkFile=new File([makeZip(files)],`Adventskiste_Fotos_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.zip`,{type:'application/zip'});
-  lb.textContent='Jetzt teilen'; st.textContent=`${all.length} Fotos${alts.length?` (+${alts.length} Vorversionen)`:''}${loc.length?` (+${loc.length} Zweitfotos)`:''}${reqs.length?` und ${reqs.length} Requests`:''} bereit – jetzt „Jetzt teilen“ tippen, z. B. AirDrop oder „In Dateien sichern“.`; }
+  lb.textContent='Jetzt teilen'; st.textContent=`${all.length} Fotos${alts.length?` (+${alts.length} Vorversionen)`:''}${loc.length?` (+${loc.length} Zweitfotos)`:''}${haus.length?` (+${haus.length} aus „Im Haus“)`:''}${reqs.length?` und ${reqs.length} Requests`:''} bereit – jetzt „Jetzt teilen“ tippen, z. B. AirDrop oder „In Dateien sichern“.`; }
 $('bkBtn').onclick=()=>bkRun($('bkLb'),$('phStatus'),'Fotos sichern');
 $('imBtn').onclick=()=>$('imFile').click();
 $('imFile').onchange=async()=>{ const fl=[...$('imFile').files]; $('imFile').value=''; if(!fl.length) return; const inDevs=$('devs').style.display==='flex';
   await importFiles(fl,inDevs?$('dvStatus'):$('phStatus')); if(inDevs) renderDevs(); };
-async function importFiles(fl,st){ st.textContent='Importiere …'; const me=myDev().id, lead=leadId(); let skip=0, rq=0, alt=0, ok=0, dup=0, man=null; const items=[];
+async function importFiles(fl,st){ st.textContent='Importiere …'; const me=myDev().id, lead=leadId(); let skip=0, rq=0, alt=0, ok=0, dup=0, hn=0, man=null; const items=[], hausIn=[];
   for(const f of fl){ const u8=new Uint8Array(await f.arrayBuffer());
     if(u8[0]===0x50&&u8[1]===0x4B){ for(const e of await readZip(u8)){
-        if(/\.jpe?g$/i.test(e.name)) items.push({path:e.name,name:e.name.split('/').pop(),u8:e.data,ts:e.ts,isAlt:/(^|\/)Vorversionen\//i.test(e.name),isLoc:/(^|\/)Zweitfotos\//i.test(e.name)});
+        if(/(^|\/)Im Haus\//i.test(e.name)) hausIn.push(e);
+        else if(/\.jpe?g$/i.test(e.name)) items.push({path:e.name,name:e.name.split('/').pop(),u8:e.data,ts:e.ts,isAlt:/(^|\/)Vorversionen\//i.test(e.name),isLoc:/(^|\/)Zweitfotos\//i.test(e.name)});
         else if(/Requests\.json$/i.test(e.name)){ try{ rq+=mergeReqs(JSON.parse(new TextDecoder().decode(e.data)).requests); }catch(err){} }
         else if(/Geraete\.json$/i.test(e.name)){ try{ man=JSON.parse(new TextDecoder().decode(e.data)); }catch(err){} } } }
     else if(u8[0]===0xFF&&u8[1]===0xD8) items.push({path:f.name,name:f.name,u8,ts:f.lastModified}); else skip++; }
-  const pl=plGet(), recs=[];
-  for(const it of items){ const id=parseId(readExifDesc(it.u8))||parseId(it.name); if(!id||id.day<1||id.day>24){ skip++; continue; }
+  const recs=[], H={}, LO={}; // 3.19: je Jahrgang; Sicherungen und Fotos ohne Jahr stammen von 2026
+  const yOf=(it,id)=>{ const p=/(?:^|\/)(20\d\d)\//.exec(it.path||''), y=p?+p[1]:id.y||Y0; return y>=Y0&&y<=seasonY()?y:0; };
+  for(const it of items){ const id=parseId(readExifDesc(it.u8))||parseId(it.name); const y=id?yOf(it,id):0; if(!id||id.day<1||id.day>24||!y){ skip++; continue; }
     const mi=man&&man.photos&&man.photos[it.path], ts=(mi&&mi.ts)||it.ts||Date.now(); let by=mi&&mi.by;
-    if(!by){ const S=(pl[String(id.day)]||{})[id.kind]||{}; by=Object.keys(S).find(m=>Math.abs((S[m].t||0)-ts)<=SAME_MS)||(lead&&lead!==me?lead:me); } // ältere Sicherungen: über die Aufnahmezeit
-    recs.push({key:phKey(id.day,id.kind,id.nr),day:id.day,kind:id.kind,nr:id.kind==='rund'?(id.nr||1):0,ts,by,blob:new Blob([it.u8],{type:'image/jpeg'}),isAlt:!!it.isAlt,isLoc:!!it.isLoc}); }
-  let have=[], locs=[]; try{ have=await phAll(); locs=await locAll(); }catch(e){}
+    if(!by){ const S=(plGet(y)[String(id.day)]||{})[id.kind]||{}; by=Object.keys(S).find(m=>Math.abs((S[m].t||0)-ts)<=SAME_MS)||(lead&&lead!==me?lead:me); } // ältere Sicherungen: über die Aufnahmezeit
+    recs.push({_y:y,key:phKey(id.day,id.kind,id.nr),day:id.day,kind:id.kind,nr:id.kind==='rund'?(id.nr||1):0,ts,by,blob:new Blob([it.u8],{type:'image/jpeg'}),isAlt:!!it.isAlt,isLoc:!!it.isLoc}); }
+  for(const y of new Set(recs.map(r=>r._y))){ H[y]=[]; LO[y]=[]; try{ H[y]=await phAll(y); LO[y]=await locAll(y); }catch(e){} }
   const src=man&&man.device&&man.device.id;
-  if(src&&src!==me){ const main=recs.filter(r=>!r.isAlt&&!r.isLoc), neu=main.filter(r=>!have.some(x=>x.key===r.key)).length;
-    const own=main.filter(r=>{ if(r.kind==='rund') return false; const c=have.find(x=>x.key===r.key); return c&&(c.by||me)===me&&r.by!==me&&c.blob.size!==r.blob.size; });
+  if(src&&src!==me){ const main=recs.filter(r=>!r.isAlt&&!r.isLoc), neu=main.filter(r=>!H[r._y].some(x=>x.key===r.key)).length;
+    const own=main.filter(r=>{ if(r.kind==='rund') return false; const c=H[r._y].find(x=>x.key===r.key); return c&&(c.by||me)===me&&r.by!==me&&c.blob.size!==r.blob.size; });
     const nm=man.device.name||'anderem Gerät', ownTx=own.length?` Bei ${own.slice(0,3).map(r=>`Tag ${r.day} ${SIDE_WORD[r.kind]}`).join(', ')}${own.length>3?' und weiteren':''} gibt es ein eigenes Foto. Es bleibt erhalten und lässt sich in „Geräte und Fotos“ im Chip auf „lokal“ umschalten.`:'';
     const hd=document.querySelector('#ask .day'); hd.textContent='SICHERUNG IMPORTIEREN';
     const yes=await askConfirm(`Fotos von ${nm} übernehmen?`,`Die Sicherung kommt ${src===lead?'vom führenden Gerät':`von ${nm}`}: ${main.length} Fotos, davon ${neu} neu für dieses Gerät.${ownTx}`,'Übernehmen','gold'); hd.textContent='SICHER?'; if(!yes){ st.textContent='Import abgebrochen.'; return; } }
   if(man&&man.devs){ const d0=devsGet(); Object.entries(man.devs).forEach(([i,n])=>{ if(i!==me&&n&&!d0[i]) d0[i]=n; }); devsSet(d0); }
   const up=(L,r)=>{ const i=L.findIndex(x=>x.key===r.key); if(i>=0) L[i]=r; else L.push(r); }, rm=(L,k)=>{ const i=L.findIndex(x=>x.key===k); if(i>=0) L.splice(i,1); };
   recs.sort((a,b)=>(a.isAlt-b.isAlt)||(a.isLoc-b.isLoc));
-  for(const r of recs){ const {isAlt,isLoc,...rec}=r;
-    if(isAlt){ await stPut(ALT_STORE,[{...rec,replacedAt:rec.ts}]); alt++; continue; } // 3.5: Vorversionen aus der Sicherung
+  for(const r of recs){ const {isAlt,isLoc,_y:y,...rec}=r, have=H[y], locs=LO[y];
+    if(isAlt){ await stPut(ALT_STORE,[{...rec,replacedAt:rec.ts}],y); alt++; continue; } // 3.5: Vorversionen aus der Sicherung
     const cur=have.find(x=>x.key===rec.key), lo=locs.find(x=>x.key===rec.key), same=x=>x&&x.blob.size===rec.blob.size;
-    if(same(cur)){ if((cur.by||me)!==rec.by&&rec.by!==me){ const n={...cur,by:rec.by,ts:rec.ts}; await phPut(n); up(have,n); } dup++; continue; } // dasselbe Foto: Hersteller übernehmen
+    if(same(cur)){ if((cur.by||me)!==rec.by&&rec.by!==me){ const n={...cur,by:rec.by,ts:rec.ts}; await phPut(n,y); up(have,n); } dup++; continue; } // dasselbe Foto: Hersteller übernehmen
     if(same(lo)){ dup++; continue; }
-    if(!cur){ if(isLoc&&rec.kind!=='rund'){ await stPut(LOC_STORE,[rec]); up(locs,rec); } else { await phPut(rec); up(have,rec); } ok++; continue; }
+    if(!cur){ if(isLoc&&rec.kind!=='rund'){ await stPut(LOC_STORE,[rec],y); up(locs,rec); } else { await phPut(rec,y); up(have,rec); } ok++; continue; }
     const curBy=cur.by||me;
-    if(rec.kind==='rund'||curBy===rec.by){ await keepAlt([cur]); await phPut(rec); up(have,rec); ok++; continue; } // gleiches Gerät, neueres Foto: das alte wird Vorversion
+    if(rec.kind==='rund'||curBy===rec.by){ await keepAlt([cur],y); await phPut(rec,y); up(have,rec); ok++; continue; } // gleiches Gerät, neueres Foto: das alte wird Vorversion
     // 3.7: zwei Geräte, zwei Fotos – das Foto des führenden Geräts wird gezeigt, das andere bleibt als Zweitfoto
-    if(lo){ await keepAlt([lo]); rm(locs,lo.key); }
-    if(!isLoc&&rec.by===lead&&curBy!==lead){ await stPut(LOC_STORE,[cur]); up(locs,cur); await phPut(rec); up(have,rec); }
-    else { await stPut(LOC_STORE,[rec]); up(locs,rec); }
+    if(lo){ await keepAlt([lo],y); rm(locs,lo.key); }
+    if(!isLoc&&rec.by===lead&&curBy!==lead){ await stPut(LOC_STORE,[cur],y); up(locs,cur); await phPut(rec,y); up(have,rec); }
+    else { await stPut(LOC_STORE,[rec],y); up(locs,rec); }
     ok++; }
-  if(src&&src!==me){ const L=plGet(); recs.forEach(r=>{ if(r.isAlt) return; const S=((L[r.day]=L[r.day]||{})[r.kind]=L[r.day][r.kind]||{}), e=S[r.by]||(S[r.by]={t:r.ts,on:{}}); e.on=e.on||{}; e.on[src]=1; }); // das Quellgerät hat diese Fotos auch
-    try{ localStorage.setItem(PL_KEY,JSON.stringify(plCanon(L,lead))); }catch(e){} }
-  await notePhotos(await phAll()); await phStatusText();
-  const msg=`${ok} Fotos importiert${dup?`, ${dup} schon vorhanden`:''}${alt?`, ${alt} Vorversionen`:''}${rq?`, ${rq} Requests übernommen`:''}${skip?`, ${skip} nicht erkannt`:''}.`;
+  if(src&&src!==me) for(const y of Object.keys(H).map(Number)){ const L=plGet(y); recs.forEach(r=>{ if(r.isAlt||r._y!==y) return; const S=((L[r.day]=L[r.day]||{})[r.kind]=L[r.day][r.kind]||{}), e=S[r.by]||(S[r.by]={t:r.ts,on:{}}); e.on=e.on||{}; e.on[src]=1; }); // das Quellgerät hat diese Fotos auch
+    try{ localStorage.setItem(yk(PL_KEY,y),JSON.stringify(plCanon(L,lead))); }catch(e){} }
+  for(const y of Object.keys(H).map(Number)) await notePhotos(await phAll(y),y); hn=await hausImport(hausIn,man); await phStatusText();
+  const msg=`${ok} Fotos importiert${dup?`, ${dup} schon vorhanden`:''}${alt?`, ${alt} Vorversionen`:''}${hn?`, ${hn} aus „Im Haus“`:''}${rq?`, ${rq} Requests übernommen`:''}${skip?`, ${skip} nicht erkannt`:''}.`;
   st.textContent=st===$('phStatus')?msg+' '+$('phStatus').textContent:msg; }
 
 // 3.7: Geräte und Fotos (Wichtelwerkstatt)
@@ -2541,6 +2674,196 @@ $('dvNameBtn').onclick=async()=>{ if(await askName(false)) renderDevs(); };
 $('dvLeadBtn').onclick=async()=>{ if(!(await askConfirm('Dieses Gerät führend machen?',`Die anderen Geräte zeigen dann „Fotos macht meist ${myDev().name}“.`,'Führend machen','gold'))) return; setLead(myDev().id); renderDevs(); renderToday(); };
 $('dvImBtn').onclick=()=>$('imFile').click();
 $('dvShareBtn').onclick=()=>bkRun($('dvShareLb'),$('dvStatus'),'Sicherung teilen');
+
+// ---------- 3.19: Galerie-Übersicht, Rundherum, Im Haus, Story ----------
+const gxI=(p,w)=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2.2}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const GX={cam:gxI('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',1.8),turn:gxI('<path d="M4 12c0-2.2 3.6-4 8-4s8 1.8 8 4-3.6 4-8 4"/><path d="M14.5 13l-3 3 3 3"/>'),plus:gxI('<path d="M12 5v14M5 12h14"/>')};
+const gxShown=id=>$(id).style.display!=='none'&&$(id).style.display!=='';
+let gxUrls=[]; const gxUrl=b=>{ const u=URL.createObjectURL(b); gxUrls.push(u); return u; }, gxFree=()=>{ gxUrls.forEach(u=>URL.revokeObjectURL(u)); gxUrls=[]; };
+function gxTile(b,o){ b.replaceChildren(); b.className='gxT'+(o.img?'':' gxLeer'); b.disabled=!!o.off;
+  if(o.img){ const i=document.createElement('img'); i.alt=''; i.src=o.img; const c=document.createElement('span'); c.className='gxCap'; const t=document.createElement('b'); t.textContent=o.t; c.appendChild(t); if(o.s){ const s=document.createElement('small'); s.textContent=o.s; c.appendChild(s); } b.append(i,c);
+    if(o.gif){ const g=document.createElement('span'); g.className='gxGif'; g.textContent='GIF'; b.appendChild(g); } }
+  else { b.innerHTML=o.ic; const t=document.createElement('span'); t.textContent=o.t; b.appendChild(t); if(o.s){ const s=document.createElement('small'); s.textContent=o.s; b.appendChild(s); } } return b; }
+const roundOpen=y=>{ const n=logicalDate(); return y<seasonY()||n.getMonth()<10||(n.getMonth()===11&&n.getDate()>=24)||chosenDay()===24; }; // ab Tag 24, danach ohne Frist
+let galFull={}; // Jahrgänge mit Fotos
+function galYear(){ const y=seasonY(); if(logicalDate().getMonth()===11||galFull[y]) return y; const L=allYears().filter(k=>galFull[k]); return L.length?L[L.length-1]:y; }
+async function openHome(){ $('player').style.display='none'; document.body.classList.remove('photo');
+  const A={}; for(const y of allYears()){ try{ A[y]=await phAll(y); }catch(e){ A[y]=[]; } galFull[y]=A[y].length>0; }
+  if(!gal.y||!A[gal.y]) gal.y=galYear(); const y=gal.y, all=A[y]||[]; let haus=[]; try{ haus=await hausList(y); }catch(e){}
+  gxFree(); showScreen('ghome'); updateArCard();
+  const ys=allYears().filter(k=>galFull[k]||k===y||(k===seasonY()&&logicalDate().getMonth()===11)), sg=$('ghYears'); sg.hidden=ys.length<2; $('ghTitle').textContent=ys.length<2?`Galerie ${y}`:'Galerie';
+  sg.replaceChildren(...ys.slice(-3).map(k=>{ const b=document.createElement('button'); b.type='button'; b.textContent=k; b.setAttribute('aria-pressed',k===y?'true':'false'); b.onclick=()=>{ gal.y=k; openHome(); }; return b; }));
+  const by=k=>all.filter(r=>r.kind===k).sort((a,b)=>a.day-b.day||a.nr-b.nr), v=by('vorne'), h=by('hinten'), rd=by('rund'), tag=v.concat(h), days=new Set(tag.map(r=>r.day)).size, st=$('ghStory'), last=v[v.length-1]||h[h.length-1];
+  st.disabled=!last; st.classList.toggle('gxLeer',!last); const im=st.querySelector('img'); im.hidden=!last; if(last) im.src=gxUrl(last.blob); st.querySelector('.gPlay').style.display=last?'':'none';
+  st.querySelector('b').textContent=`Unsere Geschichte ${y}`; st.querySelector('small').textContent=last?`${days} ${days===1?'Tag':'Tage'} zum Durchtippen`:'Beginnt mit dem ersten Foto';
+  const mid=h[h.length-1]||v[v.length-1]; gxTile($('ghDays'),mid?{img:gxUrl(mid.blob),t:'Tag für Tag',s:`${tag.length} ${tag.length===1?'Foto':'Fotos'}`}:{ic:GX.cam,t:'Tag für Tag',s:'Noch keine Fotos'});
+  gxTile($('ghRund'),rd.length?{img:gxUrl(rd[0].blob),t:'Rundherum',s:'Mit dem Finger drehen'}:roundOpen(y)?{ic:GX.turn,t:'Rundherum',s:'Noch aufnehmen'}:{ic:GX.turn,t:'Rundherum',s:'Ab Tag 24',off:true});
+  const H0=haus[haus.length-1]; gxTile($('ghHaus'),H0?{img:gxUrl(H0.blob),t:'Im Haus',s:`${haus.length} ${haus.length===1?'Aufnahme':'Aufnahmen'}`}:{ic:GX.cam,t:'Im Haus',s:'Räume und Bewegliches'}); }
+$('ghmBack').onclick=()=>{ gxFree(); showScreen('start'); renderToday(); };
+$('ghDays').onclick=()=>openGallery({y:gal.y}); $('ghRund').onclick=()=>openRund(); $('ghHaus').onclick=()=>openHaus(); $('ghStory').onclick=()=>{ unlockAudio(); openStory(); };
+async function galRefresh(){ try{ if(gxShown('gallery')){ gal.all=await phAll(gal.y); renderSeq(); renderDay(); } else if(gxShown('ghome')) await openHome(); else if(gxShown('ghaus')&&!gxShown('hview')) await openHaus(); else if(gxShown('grund')&&!GR.c.length) await openRund(); }catch(e){} }
+const wait0=()=>new Promise(r=>setTimeout(r,0));
+function shareFile(f,title){ if(navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title}).catch(()=>{}); return; }
+  const u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); }
+// --- GIF (gifenc, MIT): eine gemeinsame Farbtafel, nur geänderte Bildpunkte werden geschrieben – das hält die Datei klein
+let gifMod=null; const gifLib=()=>gifMod||(gifMod=import('./lib/gifenc.esm.js').catch(e=>{ gifMod=null; throw e; }));
+async function gifMake(fr,delay,S,onP){ const {GIFEncoder,quantize,applyPalette}=await gifLib(), px=S*S, N=fr.length, uniq=[...new Set(fr)];
+  const pick=uniq.filter((_,i)=>i%Math.max(1,Math.ceil(uniq.length/12))===0), step=5, smp=new Uint8Array(pick.length*Math.ceil(px/step)*4); let o=0;
+  pick.forEach(f=>{ for(let i=0;i<px;i+=step){ const p=i*4; smp[o]=f[p]; smp[o+1]=f[p+1]; smp[o+2]=f[p+2]; smp[o+3]=255; o+=4; } });
+  const pal=quantize(smp.subarray(0,o),255,{format:'rgb565'}); while(pal.length<255) pal.push([0,0,0]); const full=pal.concat([[0,0,0]]), enc=GIFEncoder(), shown=new Uint8ClampedArray(px*4), cache=new Map();
+  for(let k=0;k<N;k++){ const f=fr[k]; let ix=cache.get(f); if(!ix){ ix=applyPalette(f,pal,'rgb565'); cache.set(f,ix); } let out=ix;
+    if(k){ out=new Uint8Array(px); for(let i=0;i<px;i++){ const p=i*4, d=Math.abs(f[p]-shown[p])+Math.abs(f[p+1]-shown[p+1])+Math.abs(f[p+2]-shown[p+2]); if(d<30) out[i]=255; else { out[i]=ix[i]; shown[p]=f[p]; shown[p+1]=f[p+1]; shown[p+2]=f[p+2]; } } }
+    else shown.set(f);
+    enc.writeFrame(out,S,S,k?{delay,transparent:true,transparentIndex:255,dispose:1}:{palette:full,delay,repeat:0,dispose:1}); if(onP) onP((k+1)/N); if(k%2) await wait0(); }
+  enc.finish(); return new Blob([enc.bytes()],{type:'image/gif'}); }
+// --- Aufnahme-Ansicht (für Rundherum und Im Haus), Bildausschnitt wie beim Foto vom Tag
+let cap={kind:'',on:false};
+function sqGrab(S,rot){ const v=$('cam'), a=Math.min(v.videoWidth,v.videoHeight), c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d',{willReadFrequently:S<=480}); x.translate(S/2,S/2); x.rotate(-rot*Math.PI/180);
+  x.drawImage(v,(v.videoWidth-a)/2,(v.videoHeight-a)/2,a,a,-S/2,-S/2,S,S); x.setTransform(1,0,0,1,0,0); return {c,x}; }
+const jpg=(c,q)=>new Promise(r=>c.toBlob(r,'image/jpeg',q||.88));
+async function capOpen(kind,back){ motionOn(); if(!myDev().named) await askName(true); cap={kind,back,on:false}; shot.ghostOn=shot.ghostOn!==false; document.body.classList.add('photo'); showScreen(''); $('hud').style.display='none'; $('ghost').hidden=true;
+  $('capUI').style.display='flex'; $('capRing').toggleAttribute('hidden',kind!=='rund'); /* SVG kennt .hidden nicht */ $('capModes').hidden=kind!=='haus'; $('capDone').hidden=kind!=='rund'; $('capDone').style.visibility='hidden'; $('capShut').className=''; $('capShut').style.visibility=''; $('capL').hidden=true;
+  try{ await camOn(); if(cap.kind!==kind||!gxShown('capUI')) return false; mode='photo'; layoutShot(); capLay(); clearInterval(shotTick); shotTick=setInterval(()=>{ layoutShot(); capLay(); },200); return true; }
+  catch(e){ capClose(); back(); const r=camReason(e,true); askInfo(r.t,r.p+' Aufnahmen gehen nur mit Kamera.'); return false; } }
+function capLay(){ const b=shotBox(), r=$('capRing').style; r.left=b.x+'px'; r.top=b.y+'px'; r.width=r.height=b.T+'px'; }
+function capClose(){ cap.on=false; oriOff(); clearInterval(HK.t); endShots(); $('capUI').style.display='none'; clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&mode!=='photo'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },15000); }
+$('capX').onclick=async()=>{ if(cap.kind==='rund'&&rk.n>5&&!(await askConfirm('Aufnahme verwerfen?',`${rk.n} Bilder sind schon gemacht. Eine frühere Rundherum-Aufnahme bleibt erhalten.`,'Verwerfen'))) return; const b=cap.back; capClose(); b(); };
+$('capShut').onclick=()=>cap.kind==='rund'?rkShut():hkShut(); $('capL').onclick=()=>cap.kind==='rund'?rkManual():$('capFile').click(); $('capDone').onclick=()=>rkSave();
+// --- Rundherum: einmal ums Haus gehen, alle 10° löst die App aus (Blickrichtung der Kamera aus dem Lagesensor)
+let rk={y:0,n:0,fr:[],auto:true,go:false,h0:0,busy:false,seen:false};
+const camHead=e=>{ if(e.alpha==null||e.beta==null) return null; const r=Math.PI/180, a=e.alpha*r, b=e.beta*r, g=e.gamma*r; return Math.atan2(-(Math.cos(a)*Math.sin(g)+Math.sin(a)*Math.sin(b)*Math.cos(g)),-(Math.sin(a)*Math.sin(g)-Math.cos(a)*Math.sin(b)*Math.cos(g)))*180/Math.PI; };
+let oriL=null; function oriOff(){ if(oriL){ removeEventListener('deviceorientation',oriL); oriL=null; } }
+function oriOn(){ oriOff(); oriL=e=>{ const h=camHead(e); if(h==null) return; rk.seen=true; rk.h=h; rkTick(h); }; addEventListener('deviceorientation',oriL); }
+function rkAsk(){ try{ if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function') return DeviceOrientationEvent.requestPermission().catch(()=>'denied'); }catch(e){} return Promise.resolve('granted'); }
+function rkRing(){ let o=''; for(let i=0;i<ROUND_N;i++){ const a=(i*10-90)*Math.PI/180, on=!!rk.fr[i], now=i===rk.cur&&rk.go; o+=`<circle cx="${(100+90*Math.cos(a)).toFixed(1)}" cy="${(100+90*Math.sin(a)).toFixed(1)}" r="${now?6.2:4.4}" fill="${on?'#F6C343':now?'#fff':'rgba(255,255,255,.55)'}" stroke="rgba(5,7,12,.45)" stroke-width="1"/>`; } $('capRing').innerHTML=o; }
+function rkText(x){ $('capTitle').textContent=!rk.go&&rk.auto?'Rundherum':`Rundherum · ${rk.n} ${rk.auto?`von ${ROUND_N}`:rk.n===1?'Foto':'Fotos'}`;
+  $('capHint').textContent=x||(!rk.auto?'Nach jedem Foto ein Stück weiter ums Haus gehen, immer mit gleichem Abstand.':!rk.go?'Nehmt das Haus in die Mitte. Dann auslösen und langsam einmal herumgehen.':'Langsam ums Haus gehen, das Haus bleibt in der Mitte. Die App löst von selbst aus.');
+  $('capShut').style.visibility=rk.auto&&rk.go?'hidden':''; $('capL').hidden=!rk.auto; $('capL').textContent='Von Hand auslösen'; $('capDone').style.visibility=rk.n<(rk.auto?12:6)?'hidden':''; $('capDone').textContent='Fertig'; $('capDone').disabled=false; rkRing(); }
+async function startRund(){ const y=gal.y||seasonY(), p=rkAsk(); let old=0; try{ old=(await phAll(y)).filter(r=>r.kind==='rund').length; }catch(e){}
+  const ok=await p; rk={y,n:0,fr:[],auto:ok==='granted',go:false,h0:0,busy:false,seen:false,cur:0,old}; if(!(await capOpen('rund',()=>openRund()))) return; oriOn(); rkText(rk.auto?'':'Ohne Freigabe für den Bewegungssensor löst ihr nach jedem Schritt von Hand aus.'); }
+function rkManual(){ rk.auto=false; rk.go=false; rk.fr=rk.fr.filter(Boolean); rk.n=rk.fr.length; rk.cur=-1; rkText(); }
+async function rkTake(i){ if(rk.busy||!$('cam').videoWidth) return; rk.busy=true; const me=rk; try{ const b=await jpg(sqGrab(1080,devRot()).c,.86); if(b&&me===rk&&cap.kind==='rund'&&gxShown('capUI')){ if(!rk.fr[i]) rk.n++; rk.fr[i]=b; try{ navigator.vibrate&&navigator.vibrate(12); }catch(e){} } }catch(e){} me.busy=false; if(me!==rk||!gxShown('capUI')) return; rkText(); if(rk.n>=ROUND_N) rkSave(); }
+function rkShut(){ if(rk.auto){ if(!rk.seen){ rkManual(); rkText('Dieses Gerät meldet keine Drehung. Löst nach jedem Schritt von Hand aus.'); return; } rk.h0=rk.h; rk.go=true; rk.lt=0; rk.cur=0; rkTake(0); return; } flash(); rkTake(rk.n); }
+function rkTick(h){ if(!rk.go||!rk.auto||cap.kind!=='rund') return; const t=performance.now(), a=((h-rk.h0)%360+360)%360, i=Math.round(a/10)%ROUND_N, off=Math.abs(a-Math.round(a/10)*10);
+  if(rk.lt){ const dt=t-rk.lt; if(dt>=120){ let d=Math.abs(h-rk.lh); if(d>180) d=360-d; rk.sp=d/dt*1000; rk.lt=t; rk.lh=h; const fast=rk.sp>55; if(fast!==rk.fast){ rk.fast=fast; rkText(fast?'Etwas langsamer, dann werden die Bilder scharf.':''); } } } else { rk.lt=t; rk.lh=h; }
+  if(i!==rk.cur){ rk.cur=i; rkRing(); } if(!rk.fr[i]&&off<=4&&!rk.busy&&!(rk.sp>90)) rkTake(i); }
+async function rkSave(){ if(rk.saving) return; const L=rk.fr.filter(Boolean), y=rk.y; if(!L.length) return; rk.saving=true; rk.go=false; oriOff(); $('capDone').disabled=true; $('capDone').style.visibility=''; $('capDone').textContent='Wird gespeichert …'; $('capTitle').textContent=`Rundherum · ${L.length} Bilder`; $('capHint').textContent='Einen Moment, die Bilder werden gespeichert.'; $('capShut').style.visibility='hidden'; $('capL').hidden=true;
+  try{ const old=(await phAll(y)).filter(r=>r.kind==='rund'); if(old.length){ await keepAlt(old,y); await phDel(old.map(r=>r.key),y); }
+    for(let i=0;i<L.length;i++) await saveShot(L[i],'rund',i+1,y,24); afterSave(y); capClose(); openRund(); }
+  catch(e){ rk.saving=false; rkText('Speichern hat nicht geklappt. Tippt nochmal auf „Fertig“.'); } }
+const GR={c:[],i:0,x:null,raf:0,gif:null}; // fertige Aufnahme: Bilder klein im Speicher, Ziehen dreht
+async function rundLoad(y,S){ const L=(await phAll(y)).filter(r=>r.kind==='rund').sort((a,b)=>a.nr-b.nr), out=[]; for(const r of L){ try{ const bm=await createImageBitmap(r.blob), c=document.createElement('canvas'), a=Math.min(bm.width,bm.height); c.width=c.height=S; c.getContext('2d').drawImage(bm,(bm.width-a)/2,(bm.height-a)/2,a,a,0,0,S,S); bm.close&&bm.close(); out.push(c); }catch(e){} } return out; }
+function grDraw(){ const n=GR.c.length; if(!n) return; const i=((Math.round(GR.i)%n)+n)%n; $('grCv').getContext('2d').drawImage(GR.c[i],0,0); $('grCv').setAttribute('aria-valuenow',i+1); $('grCv').setAttribute('aria-valuemax',n); $('grCv').setAttribute('aria-valuetext',`Bild ${i+1} von ${n}`); }
+function grSpin(){ cancelAnimationFrame(GR.raf); if(reduceMotion()) return; const n=GR.c.length, t0=performance.now(), i0=GR.i; const f=t=>{ if(!gxShown('grund')||GR.x!==null) return; const u=Math.min(1,(t-t0)/3600); GR.i=i0+n*(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2); grDraw(); if(u<1) GR.raf=requestAnimationFrame(f); }; GR.raf=requestAnimationFrame(f); }
+const PLAN=`<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="66" y="78" width="68" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M66 100h68M84 78l-18 22 18 22M116 78l18 22-18 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>${Array.from({length:23},(_,k)=>{ const i=k+1, a=(i*15+90)*Math.PI/180; return `<circle cx="${(100+80*Math.cos(a)).toFixed(1)}" cy="${(100+80*Math.sin(a)).toFixed(1)}" r="3.4" fill="currentColor" ${i<7?'style="fill:var(--c-head)"':'opacity=".45"'}/>`; }).join('')}<g transform="translate(86 166)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="0" width="18" height="30" rx="4" style="fill:var(--c-bg)"/><path d="M12 25h4"/></g></svg>`;
+async function openRund(){ showScreen('grund'); GR.gif=null; GR.x=null; $('grGif').textContent='Als GIF teilen'; $('grGif').disabled=false; $('grPlan').innerHTML=PLAN; $('grBox').hidden=true; $('grPlan').hidden=false; $('grBtns').style.visibility='hidden'; $('grNote').textContent='';
+  try{ GR.c=await rundLoad(gal.y||seasonY(),560); }catch(e){ GR.c=[]; } if(!gxShown('grund')) return; const n=GR.c.length; $('grBtns').style.visibility=''; $('grBox').hidden=!n; $('grPlan').hidden=!!n; $('grGo').hidden=!!n; $('grNeu').hidden=$('grGif').hidden=!n;
+  $('grNote').textContent=n?'':`Einmal langsam ums Haus gehen. Die App macht dabei von selbst ${ROUND_N} Fotos.`; if(n){ GR.i=0; grDraw(); grSpin(); } }
+$('grBack').onclick=()=>{ GR.c=[]; cancelAnimationFrame(GR.raf); openHome(); };
+async function rundStart(neu){ if(lockedPhoto()&&!(await askConfirm('Auf diesem Gerät aufnehmen?',`Fotos macht meist ${devName(leadId())}. Die anderen Geräte bekommen nur dessen Rundherum-Aufnahme.`,'Trotzdem aufnehmen','gold'))) return;
+  if(neu&&!(await askConfirm('Rundherum neu aufnehmen?','Die jetzige Aufnahme bleibt, bis die neue fertig ist. Danach liegt sie als Vorversion auf diesem Gerät.','Neu aufnehmen','gold'))) return; startRund(); }
+$('grGo').onclick=()=>rundStart(false); $('grNeu').onclick=()=>rundStart(true);
+$('grGif').onclick=async()=>{ if(GR.gif){ shareFile(GR.gif,'Unser Haus rundherum'); return; } const b=$('grGif'); b.disabled=true; try{ const S=400, fr=GR.c.map(c=>{ const k=document.createElement('canvas'); k.width=k.height=S; const x=k.getContext('2d',{willReadFrequently:true}); x.drawImage(c,0,0,S,S); return x.getImageData(0,0,S,S).data; });
+    const g=await gifMake(fr,110,S,p=>{ b.textContent=`GIF … ${Math.round(p*100)} %`; }); GR.gif=new File([g],`Adventskiste_Rundherum_${gal.y||seasonY()}.gif`,{type:'image/gif'}); b.textContent='Jetzt teilen'; }catch(e){ b.textContent='Als GIF teilen'; $('grNote').textContent='Das GIF ließ sich nicht erstellen. Beim ersten Mal braucht es Netz.'; } b.disabled=false; };
+{ const el=$('grCv'); el.addEventListener('pointerdown',e=>{ GR.x=e.clientX; GR.i0=GR.i; cancelAnimationFrame(GR.raf); try{ el.setPointerCapture(e.pointerId); }catch(_){} });
+  el.addEventListener('pointermove',e=>{ if(GR.x===null) return; GR.i=GR.i0-(e.clientX-GR.x)*GR.c.length/(el.clientWidth*1.05); grDraw(); }); const up=()=>{ GR.x=null; }; el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+  el.addEventListener('keydown',e=>{ const k={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key]; if(!k) return; e.preventDefault(); cancelAnimationFrame(GR.raf); GR.i+=k; grDraw(); }); }
+// --- Im Haus: freie Aufnahmen. ak-haus/aufnahmen = {id, y: Jahrgang, n: Name, k: foto|gif, c: angelegt, u: zuletzt geändert, f: Stand der Datei, by: Gerät, blob, d: gelöscht}
+let hausDB=null; const hausOpen=()=>hausDB?Promise.resolve(hausDB):new Promise((ok,no)=>{ const r=indexedDB.open('ak-haus',1); r.onupgradeneeded=()=>r.result.createObjectStore('aufnahmen',{keyPath:'id'}); r.onsuccess=()=>{ hausDB=r.result; ok(hausDB); }; r.onerror=()=>no(r.error); });
+async function hausAll(){ const db=await hausOpen(); return new Promise((ok,no)=>{ const q=db.transaction('aufnahmen').objectStore('aufnahmen').getAll(); q.onsuccess=()=>ok(q.result||[]); q.onerror=()=>no(q.error); }); }
+async function hausPut(h){ const db=await hausOpen(); return new Promise((ok,no)=>{ const t=db.transaction('aufnahmen','readwrite'); t.objectStore('aufnahmen').put(h); t.oncomplete=()=>ok(); t.onerror=()=>no(t.error); }); }
+const hausList=async y=>(await hausAll()).filter(h=>h.y===y&&!h.d&&h.blob).sort((a,b)=>a.c-b.c||(a.id<b.id?-1:1));
+const hausFile=h=>`${(h.n||'').replace(/[^0-9A-Za-zÄÖÜäöüß -]+/g,'').trim()||'Aufnahme'}_${h.id}.${h.k==='gif'?'gif':'jpg'}`;
+const VR=['Wohnzimmer','Esszimmer','Küche','Treppenhaus','Kinderzimmer','Elternzimmer','Bad','Dachboden','Keller','Baumhaus'], VF=['Seilrutsche','Heizkessel','Farbeimer','Bügeleisen','Regale','Treppe'];
+const nmK=s=>String(s||'').trim().toLowerCase();
+let HL=[]; const HK={y:0,id:null,n:'',k:'foto',fr:[],rec:false,t:0,blob:null,cur:null};
+async function openHaus(msg){ const y=gal.y||seasonY(); try{ HL=await hausList(y); }catch(e){ HL=[]; msg='Aufnahmen können auf diesem Gerät nicht gespeichert werden.'; } gxFree(); showScreen('ghaus');
+  const g=$('haGrid'); g.replaceChildren(...HL.map(h=>{ const b=gxTile(document.createElement('button'),{img:gxUrl(h.blob),t:h.n,gif:h.k==='gif'}); b.type='button'; b.setAttribute('aria-label',h.n+(h.k==='gif'?', GIF':'')); b.onclick=()=>openHv(h); return b; }));
+  const p=gxTile(document.createElement('button'),{ic:GX.plus,t:'Neue Aufnahme'}); p.type='button'; p.id='haPlus'; p.onclick=hausAdd; g.appendChild(p); $('haNote').textContent=msg||(HL.length?'':'Zeigt euer Haus von innen: Räume als Foto, Bewegliches als GIF.'); }
+$('haBack').onclick=()=>openHome();
+const vChips=(box,L,go)=>box.replaceChildren(...L.map(n=>{ const b=document.createElement('button'); b.type='button'; b.textContent=n; b.onclick=()=>go(n); return b; }));
+const vFree=L=>L.filter(n=>!HL.some(h=>nmK(h.n)===nmK(n)));
+function hausAdd(){ const r=vFree(VR), f=vFree(VF); $('haddR').hidden=!r.length; $('haddF').hidden=!f.length; vChips($('haddR').querySelector('.gxChips'),r,n=>hausCap({n})); vChips($('haddF').querySelector('.gxChips'),f,n=>hausCap({n,k:'gif'})); $('haddDlg').hidden=false; $('haddFree').focus({preventScroll:true}); }
+const haddZu=()=>{ $('haddDlg').hidden=true; }; $('haddNo').onclick=$('haddBg').onclick=haddZu; $('haddFree').onclick=()=>hausCap({}); $('haddDlg').addEventListener('keydown',e=>{ if(e.key==='Escape') haddZu(); });
+async function hausCap(o){ haddZu(); Object.assign(HK,{y:gal.y||seasonY(),id:o.id||null,n:o.n||'',k:o.k||'foto',fr:[],rec:false,blob:null}); hkOpen(); }
+async function hkOpen(){ if(await capOpen('haus',()=>openHaus())) hkMode(HK.k); }
+function hkMode(k){ if(HK.rec) return; HK.k=k; $('capModes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k?'true':'false')); $('capShut').className=k==='gif'?'gif':''; $('capShut').setAttribute('aria-label',k==='gif'?'Aufnahme starten':'Foto aufnehmen'); $('capL').hidden=k!=='gif'; $('capL').textContent='Video wählen';
+  $('capTitle').textContent=HK.n||'Neue Aufnahme'; $('capHint').textContent=(k==='gif'?'Auslösen, bewegen, nochmal tippen. Spätestens nach 6 Sekunden ist Schluss.':'Nah herangehen und ruhig halten.')+(HK.n?'':' Den Namen vergebt ihr danach.'); }
+$('capModes').querySelectorAll('button').forEach(b=>b.onclick=()=>hkMode(b.dataset.m));
+const GS=480, GMAX=60;
+async function hkShut(){ if(!$('cam').videoWidth) return; if(HK.k==='foto'){ const c=sqGrab(1080,devRot()).c; flash(); HK.blob=await jpg(c,.9); capClose(); openHe(); return; }
+  if(HK.rec){ hkStop(); return; } HK.rec=true; HK.fr=[]; $('capShut').className='gif rec'; $('capShut').setAttribute('aria-label','Aufnahme beenden'); $('capL').hidden=true; $('capModes').hidden=true; const rot=devRot(), t0=performance.now(); let n=0;
+  const go=()=>{ if(!HK.rec) return; const t=performance.now()-t0; if(t>=n*100){ try{ HK.fr.push(sqGrab(GS,rot).x.getImageData(0,0,GS,GS).data); }catch(e){} n=Math.floor(t/100)+1; $('capTitle').textContent=`${HK.n||'Neue Aufnahme'} · ${Math.floor(t/1000)} ${Math.floor(t/1000)===1?'Sekunde':'Sekunden'}`; } if(HK.fr.length>=GMAX||t>6400) hkStop(); }; go(); HK.t=setInterval(go,25); }
+function hkStop(){ clearInterval(HK.t); HK.rec=false; if(HK.fr.length<4){ hkMode('gif'); $('capModes').hidden=false; $('capHint').textContent='Das war sehr kurz. Nochmal auslösen und die Bewegung ganz zeigen.'; return; } capClose(); openHe(); }
+// Video vom Gerät: bis zu 6 Sekunden Einzelbilder herausziehen (bei längeren Videos ab dem Anfang)
+$('capFile').onchange=async()=>{ const f=$('capFile').files[0]; $('capFile').value=''; if(!f) return; $('capTitle').textContent='Video wird gelesen …'; $('capHint').textContent=''; const v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='auto'; const u=URL.createObjectURL(f);
+  try{ await new Promise((ok,no)=>{ v.onloadeddata=ok; v.onerror=()=>no(new Error('video')); setTimeout(()=>no(new Error('video')),12000); v.src=u; v.load(); }); const D=Math.min(6,v.duration||6), n=Math.max(4,Math.min(GMAX,Math.floor(D*10))), a=Math.min(v.videoWidth,v.videoHeight), c=document.createElement('canvas'); c.width=c.height=GS; const x=c.getContext('2d',{willReadFrequently:true}), fr=[];
+    for(let i=0;i<n;i++){ await new Promise(ok=>{ const z=setTimeout(ok,1500); v.onseeked=()=>{ clearTimeout(z); ok(); }; v.currentTime=Math.max(.001,i*D/n); }); x.drawImage(v,(v.videoWidth-a)/2,(v.videoHeight-a)/2,a,a,0,0,GS,GS); fr.push(x.getImageData(0,0,GS,GS).data); $('capHint').textContent=`${Math.round((i+1)/n*100)} %`; if(!gxShown('capUI')) return; }
+    HK.fr=fr; HK.lang=(v.duration||0)>6.3; capClose(); openHe(); }
+  catch(e){ hkMode('gif'); $('capHint').textContent='Dieses Video lässt sich nicht lesen. Probiert ein anderes oder filmt direkt hier.'; } finally{ URL.revokeObjectURL(u); v.removeAttribute('src'); } };
+// Benennen, Ausschnitt, Speichern
+const HE={a:0,e:0,t:0,ren:null,busy:false};
+function openHe(ren){ HE.ren=ren||null; HE.busy=false; const gif=!ren&&HK.k==='gif'; showScreen('hedit'); $('heBack').querySelector('span').textContent=ren?'Abbrechen':'Verwerfen'; $('heName').value=ren?ren.n:HK.n; $('heGif').hidden=!gif; $('heCv').hidden=!gif; $('heImg').hidden=gif; $('heBadge').hidden=!(gif||(ren&&ren.k==='gif')); document.querySelector('.heBox').classList.toggle('gif',gif); $('heAgain').hidden=!!ren; $('heSave').textContent='Speichern'; $('heSave').disabled=$('heAgain').disabled=false;
+  $('heMsg').textContent=gif&&HK.lang?'Das Video ist länger. Genommen sind die ersten 6 Sekunden.':''; HK.lang=false; heSug(); if(gif){ HE.a=0; HE.e=HK.fr.length-1; $('hePing').checked=false; $('heTempo').value='100'; $('heTempoV').textContent='Normal'; heFilm(); hePlay(); } else { gxFree(); $('heImg').src=gxUrl(ren?ren.blob:HK.blob); } }
+function heSug(){ const L=vFree(HE.ren||HK.k==='gif'?VF.concat(VR):VR.concat(VF)).slice(0,6), v=nmK($('heName').value); $('heSugG').hidden=!L.length||(!!v&&!L.some(n=>nmK(n)===v)&&!HE.ren)||(!HE.ren&&HK.k==='gif'&&!!v); vChips($('heSug'),L,n=>{ $('heName').value=n; }); }
+$('heName').oninput=heSug; $('heName').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('heName').blur(); } };
+const idCv=(d,S)=>{ const c=document.createElement('canvas'); c.width=c.height=S; c.getContext('2d').putImageData(new ImageData(d,S,S),0,0); return c; };
+function heFilm(){ const c=$('heFilm'), x=c.getContext('2d'), n=8, w=c.width/n, F=HK.fr; for(let i=0;i<n;i++){ const k=idCv(F[Math.round(i*(F.length-1)/(n-1))],GS), sh=GS*c.height/w; x.drawImage(k,0,(GS-Math.min(GS,sh))/2,GS,Math.min(GS,sh),i*w,0,w,c.height); } heTrim(); }
+function heTrim(){ const n=HK.fr.length, L=HE.a/n*100, Rr=(n-1-HE.e)/n*100; $('heTrim').style.left=L+'%'; $('heTrim').style.right=Rr+'%'; $('heFilm').style.background='#000'; $('heDur').textContent=`${((HE.e-HE.a+1)*(+$('heTempo').value)*($('hePing').checked?2:1)/1000).toFixed(1).replace('.',',')} Sekunden`;
+  for(const [b,v] of [['heA',HE.a],['heE',HE.e]]){ $(b).setAttribute('aria-valuemin',1); $(b).setAttribute('aria-valuemax',n); $(b).setAttribute('aria-valuenow',v+1); } }
+const heSeq=()=>{ const L=HK.fr.slice(HE.a,HE.e+1); return $('hePing').checked?L.concat(L.slice(1,-1).reverse()):L; };
+function hePlay(){ clearInterval(HE.t); let i=0; const x=$('heCv').getContext('2d'), f=()=>{ if(!gxShown('hedit')){ clearInterval(HE.t); return; } const L=heSeq(); if(!L.length) return; x.putImageData(new ImageData(L[i%L.length],GS,GS),0,0); i++; }; f(); HE.t=setInterval(f,+$('heTempo').value); }
+$('hePing').onchange=()=>{ heTrim(); hePlay(); }; $('heTempo').onchange=()=>{ $('heTempoV').textContent=$('heTempo').selectedOptions[0].textContent; heTrim(); hePlay(); };
+{ const st=$('heStrip'); let d=null; const set=(w,i)=>{ const n=HK.fr.length; if(w==='a') HE.a=Math.max(0,Math.min(HE.e-3,i)); else HE.e=Math.min(n-1,Math.max(HE.a+3,i)); heTrim(); };
+  st.addEventListener('pointerdown',e=>{ if(HE.busy) return; const r=st.getBoundingClientRect(), n=HK.fr.length, i=(e.clientX-r.left)/r.width*n; d=e.target.id==='heA'?'a':e.target.id==='heE'?'e':Math.abs(i-HE.a)<Math.abs(i-HE.e)?'a':'e'; try{ st.setPointerCapture(e.pointerId); }catch(_){} e.preventDefault(); });
+  st.addEventListener('pointermove',e=>{ if(!d) return; const r=st.getBoundingClientRect(); set(d,Math.round((e.clientX-r.left)/r.width*HK.fr.length-(d==='e'?1:0))); }); const up=()=>{ if(d){ d=null; hePlay(); } }; st.addEventListener('pointerup',up); st.addEventListener('pointercancel',up);
+  for(const [b,w] of [['heA','a'],['heE','e']]) $(b).addEventListener('keydown',e=>{ const k={ArrowLeft:-1,ArrowRight:1}[e.key]; if(!k) return; e.preventDefault(); set(w,HE[w]+k); hePlay(); }); }
+const heEnd=()=>{ clearInterval(HE.t); HK.fr=[]; HK.blob=null; $('heImg').removeAttribute('src'); };
+$('heBack').onclick=async()=>{ if(HE.busy) return; if(!HE.ren&&!(await askConfirm('Aufnahme verwerfen?',HK.id?'Die bisherige Aufnahme bleibt, wie sie ist.':'Sie ist noch nicht gespeichert.','Verwerfen'))) return; heEnd(); openHaus(); };
+$('heAgain').onclick=()=>{ HK.n=$('heName').value.trim(); heEnd(); hkOpen(); };
+$('heSave').onclick=async()=>{ if(HE.busy) return; const now=Date.now(), L=HL, nm=$('heName').value.trim().slice(0,30);
+  if(HE.ren){ if(nm&&nm!==HE.ren.n) await hausPut({...HE.ren,n:nm,u:now}); heEnd(); fsSoon(2500); openHaus(); return; }
+  HE.busy=true; $('heSave').disabled=$('heAgain').disabled=true; clearInterval(HE.t); let blob=HK.blob;
+  try{ if(HK.k==='gif') blob=await gifMake(heSeq(),+$('heTempo').value,GS,p=>{ $('heMsg').textContent=`GIF wird erstellt … ${Math.round(p*100)} %`; });
+    const alt=HK.id&&L.find(h=>h.id===HK.id), h={id:HK.id||now.toString(36)+Math.random().toString(36).slice(2,6),y:HK.y,n:nm||(alt&&alt.n)||`Aufnahme ${L.length+1}`,k:HK.k,c:alt?alt.c:now,u:now,f:now,by:myDev().id,blob};
+    await hausPut(h); try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} HE.busy=false; heEnd(); fsSoon(2500); openHaus(); }
+  catch(e){ HE.busy=false; $('heSave').disabled=$('heAgain').disabled=false; $('heMsg').textContent=HK.k==='gif'?'Das GIF ließ sich nicht speichern. Beim ersten Mal braucht es Netz, sonst hilft ein kürzerer Ausschnitt.':'Speichern hat nicht geklappt. Vielleicht ist der Speicher voll.'; if(HK.k==='gif') hePlay(); } };
+// Groß ansehen
+let hvUrl=null; function openHv(h){ HK.cur=h; if(hvUrl) URL.revokeObjectURL(hvUrl); hvUrl=URL.createObjectURL(h.blob); $('hvImg').src=$('hvBg').src=hvUrl; $('hvImg').alt=h.n; $('hvName').textContent=h.n; $('hview').style.display='block'; if(!reduceMotion()&&$('hview').animate) $('hview').animate([{opacity:0},{opacity:1}],{duration:200}); }
+function hvZu(){ $('hview').style.display='none'; $('hvImg').removeAttribute('src'); $('hvBg').removeAttribute('src'); if(hvUrl){ URL.revokeObjectURL(hvUrl); hvUrl=null; } }
+$('hvX').onclick=hvZu; $('hvRen').onclick=()=>{ const h=HK.cur; hvZu(); openHe(h); }; $('hvShare').onclick=()=>{ const h=HK.cur; shareFile(new File([h.blob],'Adventskiste_'+hausFile(h).replace(/_[^_]+(\.\w+)$/,'$1').replace(/ +/g,'-'),{type:h.k==='gif'?'image/gif':'image/jpeg'}),h.n); };
+$('hvNeu').onclick=async()=>{ const h=HK.cur; if(!(await askConfirm(`„${h.n}“ neu aufnehmen?`,'Die neue Aufnahme ersetzt die alte, sobald ihr sie speichert.','Neu aufnehmen','gold'))) return; hvZu(); hausCap({id:h.id,n:h.n,k:h.k}); };
+$('hvDel').onclick=async()=>{ const h=HK.cur; if(!(await askConfirm(`„${h.n}“ löschen?`,'Die Aufnahme verschwindet auf allen Geräten und lässt sich nicht zurückholen.','Löschen'))) return; const {blob,...x}=h; await hausPut({...x,d:1,u:Date.now()}); hvZu(); fsSoon(2500); openHaus(); };
+// Abgleich über die Foto-Ablage: haus/index.json {haus: {id: {y,n,k,c,u,f,by,p: Pfad,size,sha,d}}}; jedes Gerät mit Schlüssel lädt hoch und holt, je Aufnahme gilt die jüngste Änderung
+async function hausIdx(){ const r=fsAuth(await fetch(`${FS_API}haus/index.json?ref=main&_=${Date.now()}`,{headers:fsH(),cache:'no-store'})); if(r.status===404) return {sha:null,L:{}}; if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(), d=JSON.parse(b64dec(j.content||'')||'{}'); return {sha:j.sha,L:(d&&d.haus)||{}}; }
+async function hausSync(){ let loc; try{ loc=await hausAll(); }catch(e){ return false; } let neu=false, ch={}; const del=[]; let g=await hausIdx();
+  for(const [id,e] of Object.entries(g.L)){ const l=loc.find(h=>h.id===id); if(l&&l.u>=e.u) continue; if(e.d){ if(l&&!l.d){ const {blob,...x}=l; await hausPut({...x,d:1,u:e.u}); neu=true; } continue; }
+    let blob=l&&l.f===e.f?l.blob:null; if(!blob){ const r=fsAuth(await fetch(`${FS_API}${e.p}?ref=main&_=${e.sha||e.f}`,{headers:fsH(true),cache:'no-store'})); if(!r.ok) continue; blob=new Blob([await r.blob()],{type:e.k==='gif'?'image/gif':'image/jpeg'}); }
+    await hausPut({id,y:e.y,n:e.n,k:e.k,c:e.c,u:e.u,f:e.f,by:e.by,blob}); neu=true; }
+  for(const h of loc){ const e=g.L[h.id]; if(e&&e.u>=h.u) continue; if(h.d){ if(e&&!e.d){ if(e.p) del.push([e.p,e.sha]); ch[h.id]={y:h.y,d:1,u:h.u}; } continue; } const m={y:h.y,n:h.n,k:h.k,c:h.c,u:h.u,f:h.f,by:h.by,size:h.blob.size};
+    if(e&&e.f===h.f&&e.p){ m.p=e.p; m.sha=e.sha; } else { m.p=`haus/${h.id}-${h.f}.${h.k==='gif'?'gif':'jpg'}`; m.sha=await fsPutFile(m.p,h.blob,null,'Im Haus: '+h.n); if(e&&e.p) del.push([e.p,e.sha]); } ch[h.id]=m; }
+  if(Object.keys(ch).length) for(let i=0;;i++){ for(const [id,m] of Object.entries(ch)) if(!g.L[id]||m.u>g.L[id].u) g.L[id]=m;
+    const r=await fsPut('haus/index.json',b64enc(JSON.stringify({app:'adventskiste',hinweis:'Wird von der App geschrieben (3.19): Aufnahmen aus „Im Haus“. p: Pfad, u: letzte Änderung, f: Stand der Datei, d: gelöscht.',haus:g.L},null,1)+'\n'),g.sha,'Im Haus: Inhaltsverzeichnis'); if(r.ok) break; if((r.status===409||r.status===422)&&i<4){ g=await hausIdx(); continue; } throw new Error(r.status===404?'noaccess':'HTTP '+r.status); }
+  for(const [p,sha] of del){ try{ await fetch(FS_API+p,{method:'DELETE',headers:{...fsH(),'Content-Type':'application/json'},body:JSON.stringify({message:'Im Haus: alte Datei entfernt',sha:sha||await fsShaOf(p),branch:'main'})}); }catch(e){} }
+  return neu; }
+async function hausImport(files,man){ let n=0; if(!files.length||!man||!Array.isArray(man.haus)) return 0; let have=[]; try{ have=await hausAll(); }catch(e){ return 0; }
+  for(const m of man.haus){ const f=files.find(x=>x.name===m.path), l=have.find(h=>h.id===m.id); if(!f||!m.id||!(m.y>=Y0)||(l&&l.u>=m.u)) continue; const {path,...x}=m; await hausPut({...x,blob:new Blob([f.data],{type:m.k==='gif'?'image/gif':'image/jpeg'})}); n++; } if(n) fsSoon(3000); return n; }
+// --- Story: je Tag Foto, Beutel und Satz der Tageskarte; läuft von selbst, rechts weiter, links zurück, Halten pausiert, am Ende dreht sich das Haus
+const STO={L:[],i:0,t:0,last:0,hold:false,raf:0,urls:[],rd:[],on:false};
+async function openStory(){ const y=gal.y||seasonY(), all=await phAll(y), D=[...new Set(all.filter(r=>r.kind!=='rund').map(r=>r.day))].sort((a,b)=>a-b); if(!D.length) return; STO.urls.forEach(u=>URL.revokeObjectURL(u)); STO.urls=[]; STO.y=y;
+  STO.L=D.map(d=>{ const r=all.find(x=>x.day===d&&x.kind==='vorne')||all.find(x=>x.day===d&&x.kind==='hinten'), u=URL.createObjectURL(r.blob); STO.urls.push(u); return {d,u}; }); STO.rd=[]; STO.on=true; if(D.includes(24)) STO.L.push({end:true,u:STO.L[STO.L.length-1].u});
+  $('stBars').replaceChildren(...STO.L.map(()=>document.createElement('i'))); $('stA').removeAttribute('src'); $('stB').removeAttribute('src'); $('story').style.display='block'; document.body.classList.add('photo'); if(!reduceMotion()&&$('story').animate) $('story').animate(zoomFrames($('ghStory')),{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'}); stShow(0);
+  rundLoad(y,560).then(c=>{ STO.rd=c; }).catch(()=>{}); const m=showTrack(); if(m){ player.loop=true; playUrl(m); } STO.last=performance.now(); cancelAnimationFrame(STO.raf); STO.raf=requestAnimationFrame(stTick); }
+function stShow(i){ STO.i=i; STO.t=0; const x=STO.L[i], a=$('stA'), b=$('stB'), top=STO.top===a?b:a, un=top===a?b:a; STO.top=top; top.src=x.u; top.style.opacity=1; un.style.opacity=0; $('stBg').src=x.u; $('stCv').hidden=!x.end||!STO.rd.length;
+  const T=$('stTx'); T.querySelector('em').textContent=x.end?`${STO.L.length-1} Tage, ${STO.L.length-1} Beutel`:`Beutel ${bagFor(x.d)}`; T.querySelector('b').textContent=x.end?`Unser Haus ${STO.y}`:`Tag ${x.d}`; T.querySelector('p').textContent=x.end?'Fertig gebaut.':MOMENTS[x.d-1]; stBar(); }
+function stBar(){ const du=stDur(); [...$('stBars').children].forEach((e,k)=>e.style.setProperty('--p',k<STO.i?'100%':k>STO.i?'0%':(reduceMotion()?100:Math.min(100,STO.t/du*100))+'%')); }
+const stDur=()=>STO.L[STO.i]&&STO.L[STO.i].end?9000:4200;
+function stTick(now){ if(!STO.on) return; const dt=Math.min(100,now-STO.last); STO.last=now; if(!STO.hold&&!document.hidden&&!reduceMotion()){ STO.t+=dt; const x=STO.L[STO.i]; if(x.end&&STO.rd.length){ $('stCv').hidden=false; $('stCv').getContext('2d').drawImage(STO.rd[Math.floor(STO.t/125)%STO.rd.length],0,0); } if(STO.t>=stDur()) stStep(1); else stBar(); } if(STO.on) STO.raf=requestAnimationFrame(stTick); }
+function stStep(k){ const n=STO.i+k; if(n>=STO.L.length){ stZu(); return; } stShow(Math.max(0,n)); }
+function stZu(){ STO.on=false; cancelAnimationFrame(STO.raf); player.loop=false; try{ player.pause(); }catch(e){} document.body.classList.remove('photo'); zoomClose($('story'),$('ghStory')).then(()=>{ STO.urls.forEach(u=>URL.revokeObjectURL(u)); STO.urls=[]; STO.rd=[]; ['stA','stB','stBg'].forEach(i=>$(i).removeAttribute('src')); }); }
+$('stX').onclick=stZu; $('stPrev').onclick=()=>stStep(-1); $('stNext').onclick=()=>stStep(1);
+{ const el=$('stTap'); let p=null; el.addEventListener('pointerdown',e=>{ p={x:e.clientX,t:Date.now()}; STO.hold=true; }); const up=e=>{ STO.hold=false; if(p&&e.type==='pointerup'&&Date.now()-p.t<320) stStep(e.clientX<innerWidth/3?-1:1); p=null; }; el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up); el.addEventListener('contextmenu',e=>e.preventDefault()); }
+addEventListener('keydown',e=>{ if(gxShown('story')){ if(e.key==='Escape') stZu(); else if(e.key==='ArrowRight') stStep(1); else if(e.key==='ArrowLeft') stStep(-1); } else if(gxShown('hview')&&$('ask').hidden&&e.key==='Escape') hvZu(); });
 
 // ---------- Requests (wie in der Arbeitszeit-App) + Sync über GitHub ----------
 // ak-requests = [{ id, t:Text, c:angelegt, u:geändert, d:gelöscht (Löschmarke), s:Status neu|geplant|umgesetzt|geparkt, v:Version, n:Notiz, sm:Status geändert }]
@@ -2649,8 +2972,9 @@ renderReqBtn(); setTimeout(syncReqs,1500);
 const SET_API='https://api.github.com/repos/Lazo7/adventskiste/contents/settings.json';
 const SKEYS={eve:'ak-eve',refill:'ak-refill',printed:'ak-printed',ar:'ak-ar',bags:'ak-bags',lblFmt:'ak-lbl-fmt',prepared:'ak-prepared',lid:'ak-lid-v2',opened:'ak-opened',pin:'ak-pin',built:'ak-built',lead:'ak-lead',devs:'ak-devs',plist:'ak-plist',late:'ak-late',theme:'ak-theme',reqmode:'ak-reqmode'}; // 3.7: alte Fotoliste photos (3.6) wird nicht mehr geschrieben
 const lsRaw=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+function seasonKeys(){ for(const y of allYears()) if(y>Y0&&!(('plist'+y) in SKEYS)) for(const n of ['prepared','late','plist']) SKEYS[n+y]=yk('ak-'+n,y); } // 3.19: ab 2027 eigene Einträge, z. B. plist2027
 // Meta: t = Zeitpunkt der letzten lokalen Änderung, v = zuletzt gesehener Wert (zum Erkennen von Änderungen)
-function setNote(){ const m=lsJ.get('ak-set-meta')||{}; m.t=m.t||{}; m.v=m.v||{}; let ch=false;
+function setNote(){ seasonKeys(); const m=lsJ.get('ak-set-meta')||{}; m.t=m.t||{}; m.v=m.v||{}; let ch=false;
   for(const [n,k] of Object.entries(SKEYS)){ const v=lsRaw(k); if(!(n in m.v)){ m.v[n]=v; m.t[n]=m.t[n]||0; ch=true; } else if(m.v[n]!==v){ m.v[n]=v; m.t[n]=Date.now(); m.dirty=true; ch=true; } }
   if(ch) lsJ.set('ak-set-meta',m); return m; }
 async function setGet(){ const h={'Accept':'application/vnd.github+json'}, t=ghToken(); if(t) h.Authorization='Bearer '+t;
@@ -2672,10 +2996,10 @@ function setAfterApply(list){
   if(list.includes('opened')&&mode!=='cam') sessionMood=null;
   renderToday();
   if($('settings').style.display==='flex'){ $('printedChk').checked=printed(); $('arChk').checked=arOn(); calStatusText(); refillInfo(); }
-  if($('gallery').style.display==='flex') updateArCard();
+  if($('ghome').style.display==='flex') updateArCard();
   if($('bags').style.display==='flex') renderBags();
   if($('bagv').style.display==='flex') renderBagView();
-  if($('gallery').style.display==='flex'&&(list.includes('plist')||list.includes('devs'))) renderDay();
+  if($('gallery').style.display==='flex'&&list.some(n=>n==='devs'||n.startsWith('plist'))) renderDay();
   if($('devs').style.display==='flex') renderDevs(); }
 const SS={busy:false,again:false,err:null,last:lsJ.get('ak-set-last'),local:lsJ.get('ak-set-local')||0,t:0,p:null};
 function setSyncSoon(){ clearTimeout(SS.t); SS.t=setTimeout(syncSettings,1200); }
@@ -2684,9 +3008,9 @@ function syncSettings(){ if(!HAS_PDF) return Promise.resolve(); if(SS.busy){ SS.
   SS.busy=true; renderSync();
   SS.p=(async()=>{ try{ for(let i=0;i<4;i++){ const {sha,s:remote}=await setGet(), m=setNote(), out=Object.assign({},remote), applied=[]; let pend=0;
         for(const n of Object.keys(SKEYS)){ const r=remote[n]&&typeof remote[n].t==='number'?remote[n]:null, lt=m.t[n]||0, lv=m.v[n]==null?null:m.v[n];
-          if(n==='plist'||n==='devs'){ // 3.6/3.7: Fotoliste und Gerätenamen zusammenführen statt überschreiben – Einträge mehrerer Geräte gehen nicht verloren
+          if(n==='devs'||n.startsWith('plist')){ // 3.6/3.7: Fotoliste und Gerätenamen zusammenführen statt überschreiben – Einträge mehrerer Geräte gehen nicht verloren
             let L={}, R={}; try{ L=JSON.parse(lv||'{}')||{}; }catch(e){} try{ R=JSON.parse((r&&r.v)||'{}')||{}; }catch(e){}
-            const me=myDev().id, mv=JSON.stringify(n==='plist'?plMerge(L,R,me,leadId()):devMerge(L,R,me)), rv=r?r.v:null;
+            const me=myDev().id, mv=JSON.stringify(n!=='devs'?plMerge(L,R,me,leadId()):devMerge(L,R,me)), rv=r?r.v:null;
             if(mv!==lv){ setApplyRaw(n,mv); applied.push(n); } m.v[n]=mv;
             if(mv!==rv&&mv!=='{}'){ const t=Math.max(Date.now(),(r&&r.t||0)+1); out[n]={v:mv,t}; m.t[n]=t; pend++; } else m.t[n]=r?r.t:m.t[n];
             continue; }
@@ -2718,11 +3042,12 @@ setTimeout(syncSettings,1800);
 const FS_REPO='https://api.github.com/repos/Lazo7/adventskiste-fotos', FS_API=FS_REPO+'/contents/';
 const FS={busy:false,again:false,err:null,phase:'',done:0,total:0,cur:'',last:lsJ.get('ak-fs-last'),idx:null,sha:null,localN:0,pend:0,t:0,p:null};
 const fsInit=()=>lsRaw('ak-fs-init')==='1';
-const fsPath=r=>`tag-${pad(r.day)}/${r.kind==='rund'?'rund-'+pad(r.nr||1):r.kind}.jpg`;
+const fsDir=y=>y===Y0?'':y+'/'; // 3.19: je Jahrgang ein eigener Ordner mit eigenem Inhaltsverzeichnis
+const fsPath=(r,y)=>`${fsDir(y)}tag-${pad(r.day)}/${r.kind==='rund'?'rund-'+pad(r.nr||1):r.kind}.jpg`;
 const fsH=raw=>({'Accept':raw?'application/vnd.github.raw':'application/vnd.github+json','Authorization':'Bearer '+ghToken()});
 const fsKOrd=k=>k==='vorne'?0:k==='hinten'?1:2;
 function fsAuth(r){ if(r.status===401||r.status===403) throw new Error('auth'); return r; }
-async function fsGetIdx(){ const r=fsAuth(await fetch(`${FS_API}index.json?ref=main&_=${Date.now()}`,{headers:fsH(),cache:'no-store'}));
+async function fsGetIdx(y){ const r=fsAuth(await fetch(`${FS_API}${fsDir(y)}index.json?ref=main&_=${Date.now()}`,{headers:fsH(),cache:'no-store'}));
   if(r.status===404){ const q=fsAuth(await fetch(FS_REPO,{headers:fsH(),cache:'no-store'})); if(q.status===404) throw new Error('noaccess'); if(!q.ok) throw new Error('HTTP '+q.status); return {sha:null,fotos:{}}; }
   if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(), d=JSON.parse(b64dec(j.content||'')||'{}');
   return {sha:j.sha,fotos:(d&&typeof d.fotos==='object'&&d.fotos)||{}}; }
@@ -2733,42 +3058,42 @@ const blob64=b=>new Promise((ok,no)=>{ const f=new FileReader(); f.onload=()=>ok
 async function fsPutFile(path,blob,sha,msg){ const c=await blob64(blob); let r=await fsPut(path,c,sha,msg);
   if(r.status===409||r.status===422){ r=await fsPut(path,c,await fsShaOf(path),msg); } // Datei schon da (z. B. Abbruch vor dem Inhaltsverzeichnis)
   if(r.status===404) throw new Error('noaccess'); if(!r.ok) throw new Error('HTTP '+r.status); return ((await r.json()).content||{}).sha||null; }
-async function fsPutIdx(){ for(let i=0;i<4;i++){
+async function fsPutIdx(y){ for(let i=0;i<4;i++){
     const body=b64enc(JSON.stringify({app:'adventskiste',hinweis:'Wird von der App geschrieben (3.12): Tagesfotos des führenden Geräts. p: Pfad, ts: Aufnahmezeit, by: Hersteller, up: hochgeladen von.',fotos:FS.idx},null,1)+'\n');
-    const r=await fsPut('index.json',body,FS.sha,'Foto-Ablage: Inhaltsverzeichnis');
+    const r=await fsPut(fsDir(y)+'index.json',body,FS.sha,'Foto-Ablage: Inhaltsverzeichnis');
     if(r.ok){ FS.sha=((await r.json()).content||{}).sha||null; return; }
-    if(r.status===409||r.status===422){ const rem=await fsGetIdx(); FS.idx={...rem.fotos,...FS.idx}; FS.sha=rem.sha; continue; }
+    if(r.status===409||r.status===422){ const rem=await fsGetIdx(y); FS.idx={...rem.fotos,...FS.idx}; FS.sha=rem.sha; continue; }
     if(r.status===404) throw new Error('noaccess'); throw new Error('HTTP '+r.status); }
   throw new Error('conflict'); }
 function fsSoon(ms){ clearTimeout(FS.t); FS.t=setTimeout(fsSync,ms||1500); }
 // Holen: wie ein Import vom führenden Gerät (Regeln aus 3.7) – nichts geht verloren
-async function fsStore(e,blob,me,lead){ const rec={key:e.k,day:e.day,kind:e.kind,nr:e.kind==='rund'?(e.nr||1):0,ts:e.ts,by:e.by||lead||me,blob};
-  const cur=(await phAll()).find(x=>x.key===rec.key), lo=(await locAll()).find(x=>x.key===rec.key);
-  if(!cur){ await phPut(rec); return; }
+async function fsStore(e,blob,me,lead,y){ const rec={key:e.k,day:e.day,kind:e.kind,nr:e.kind==='rund'?(e.nr||1):0,ts:e.ts,by:e.by||lead||me,blob};
+  const cur=(await phAll(y)).find(x=>x.key===rec.key), lo=(await locAll(y)).find(x=>x.key===rec.key);
+  if(!cur){ await phPut(rec,y); return; }
   const curBy=cur.by||me;
-  if(rec.kind==='rund'||curBy===rec.by){ await keepAlt([cur]); await phPut(rec); return; } // 3.12: neueres Foto desselben Geräts – das alte wird Vorversion
-  if(lo) await keepAlt([lo]);
-  if(rec.by===lead&&curBy!==lead){ await stPut(LOC_STORE,[cur]); await phPut(rec); } // eigenes Foto bleibt als Zweitfoto
-  else await stPut(LOC_STORE,[rec]); }
+  if(rec.kind==='rund'||curBy===rec.by){ if(rec.kind!=='rund') await keepAlt([cur],y); await phPut(rec,y); return; } // 3.12: neueres Foto desselben Geräts – das alte wird Vorversion
+  if(lo) await keepAlt([lo],y);
+  if(rec.by===lead&&curBy!==lead){ await stPut(LOC_STORE,[cur],y); await phPut(rec,y); } // eigenes Foto bleibt als Zweitfoto
+  else await stPut(LOC_STORE,[rec],y); }
 function fsSync(){ if(!HAS_PDF||!ghToken()){ FS.err=null; fsRender(); return Promise.resolve(); }
   if(FS.busy){ FS.again=true; return FS.p; }
   if(navigator.onLine===false){ FS.err='offline'; fsRender(); return Promise.resolve(); }
   FS.busy=true; FS.p=(async()=>{ const me=myDev().id;
-    try{ const g=await fsGetIdx(); FS.idx=g.fotos; FS.sha=g.sha; FS.err=null; let all=await phAll(); const lead=leadId(); FS.localN=all.length;
+    try{ let neu=false; const lead=leadId(); for(const y of allYears()){ const g=await fsGetIdx(y); FS.idx=g.fotos; FS.sha=g.sha; FS.err=null; let all=await phAll(y); FS.localN=all.length;
       // 1) Hochladen: nur das führende Gerät, erst nach dem Erst-Upload per Knopf
       if(lead===me&&fsInit()){
         const todo=all.filter(r=>{ const x=FS.idx[r.key]; return !x||Math.abs((x.ts||0)-r.ts)>SAME_MS||x.size!==r.blob.size; }).sort((a,b)=>a.day-b.day||fsKOrd(a.kind)-fsKOrd(b.kind)||(a.nr||0)-(b.nr||0));
-        const gone=Object.keys(FS.idx).filter(k=>FS.idx[k].up===me&&!all.some(r=>r.key===k)); // verschoben oder entfernt: aus dem Inhaltsverzeichnis nehmen
+        const gone=!all.length?[]:Object.keys(FS.idx).filter(k=>FS.idx[k].up===me&&!all.some(r=>r.key===k)); // verschoben oder entfernt: aus dem Inhaltsverzeichnis nehmen
         gone.forEach(k=>delete FS.idx[k]);
         if(todo.length){ FS.phase='up'; FS.total=todo.length; FS.done=0; let n=0;
           for(const r of todo){ FS.cur=`Tag ${r.day} ${r.kind==='rund'?'rundherum '+(r.nr||1):r.kind}`; fsRender();
-            const p=fsPath(r), sha=await fsPutFile(p,r.blob,FS.idx[r.key]&&FS.idx[r.key].sha,`Foto: Tag ${r.day} ${r.kind}${r.kind==='rund'?' '+pad(r.nr||1):''}`);
+            const p=fsPath(r,y), sha=await fsPutFile(p,r.blob,FS.idx[r.key]&&FS.idx[r.key].sha,`Foto: Tag ${r.day} ${r.kind}${r.kind==='rund'?' '+pad(r.nr||1):''}`);
             FS.idx[r.key]={p,ts:r.ts,by:r.by||me,up:me,size:r.blob.size,sha,day:r.day,kind:r.kind,nr:r.nr||0};
-            FS.done++; if(++n%5===0) await fsPutIdx(); fsRender(); }
-          await fsPutIdx(); }
-        else if(gone.length) await fsPutIdx(); }
+            FS.done++; if(++n%5===0) await fsPutIdx(y); fsRender(); }
+          await fsPutIdx(y); }
+        else if(gone.length) await fsPutIdx(y); }
       // 2) Holen: was hier fehlt oder neuer ist
-      all=await phAll(); const loc=await locAll(), same=(x,e)=>x&&Math.abs((x.ts||0)-(e.ts||0))<=SAME_MS;
+      all=await phAll(y); const loc=await locAll(y), same=(x,e)=>x&&Math.abs((x.ts||0)-(e.ts||0))<=SAME_MS;
       const want=Object.entries(FS.idx).map(([k,e])=>({k,...e})).filter(e=>{ if(!e.p||!e.day) return false;
           const cur=all.find(x=>x.key===e.k), lo=loc.find(x=>x.key===e.k);
           if(same(cur,e)||same(lo,e)) return false;
@@ -2776,10 +3101,12 @@ function fsSync(){ if(!HAS_PDF||!ghToken()){ FS.err=null; fsRender(); return Pro
           return true; }).sort((a,b)=>a.day-b.day||fsKOrd(a.kind)-fsKOrd(b.kind)||(a.nr||0)-(b.nr||0));
       if(want.length){ FS.phase='down'; FS.total=want.length; FS.done=0; fsRender();
         for(const e of want){ const r=fsAuth(await fetch(`${FS_API}${e.p}?ref=main&_=${e.sha||e.ts}`,{headers:fsH(true),cache:'no-store'}));
-          if(!r.ok){ FS.done++; continue; } const b=await r.blob(); await fsStore(e,new Blob([b],{type:'image/jpeg'}),me,lead); FS.done++; fsRender(); }
-        await notePhotos(await phAll());
-        if($('gallery').style.display==='flex'){ try{ gal.all=await phAll(); renderSeq(); renderDay(); }catch(e){} }
-        try{ renderToday(); }catch(e){} }
+          if(!r.ok){ FS.done++; continue; } const b=await r.blob(); await fsStore(e,new Blob([b],{type:'image/jpeg'}),me,lead,y); FS.done++; fsRender(); }
+        neu=true; await notePhotos(await phAll(y),y); }
+      // 3.19: Die neue Rundherum-Aufnahme hat weniger Bilder als die alte: überzählige Bilder auf den anderen Geräten weg
+      const rk=Object.keys(FS.idx).filter(k=>FS.idx[k].kind==='rund'); if(lead!==me&&rk.length){ const zu=(await phAll(y)).filter(r=>r.kind==='rund'&&r.by===FS.idx[rk[0]].by&&!FS.idx[r.key]).map(r=>r.key); if(zu.length){ await phDel(zu,y); neu=true; } } }
+      if(await hausSync()) neu=true;
+      if(neu){ galRefresh(); try{ renderToday(); }catch(e){} }
       FS.localN=(await phAll()).length; FS.last=new Date().toISOString(); lsJ.set('ak-fs-last',FS.last); }
     catch(e){ FS.err=e.message==='auth'||e.message==='noaccess'?'noaccess':(navigator.onLine===false?'offline':'net'); }
     try{ const all=await phAll(); FS.pend=leadId()===me&&FS.idx?all.filter(r=>{ const x=FS.idx[r.key]; return !x||Math.abs((x.ts||0)-r.ts)>SAME_MS||x.size!==r.blob.size; }).length:0; }catch(e){}
@@ -2859,7 +3186,7 @@ const RM={capLvl:0,capDiag:'',capBlocked:false,busy:false,wait:null,oldest:0,err
 function rqView(){ if($('viewer')&&!$('viewer').hidden&&getComputedStyle($('viewer')).display!=='none') return 'Anleitung';
   if(document.body.classList.contains('photo')) return 'Foto vom Tag'; if(mode==='cam'||$('hud').style.display==='block') return 'Kiste scannen';
   if($('gBig')&&$('gBig').style.display!=='none') return 'Galerie (Großansicht)';
-  const N={start:'Startseite',settings:'Einstellungen',gallery:'Galerie',bagv:'Beutelansicht',bags:'Beutelzuordnung',devs:'Geräte und Fotos',requests:'Requests',ghsync:'Sync mit GitHub',changelog:'Versionen',intro:'Einführung',music:'Musik',refillS:'Neuer Tag und volle Kiste',allpdf:'Alle Anleitungen',phm:'Fotos verwalten',labelView:'QR-Aufkleber',qrAdd:'Gerät hinzufügen',qrJoin:'QR-Code scannen'};
+  const N={start:'Startseite',settings:'Einstellungen',ghome:'Galerie',gallery:'Galerie: Tag für Tag',grund:'Galerie: Rundherum',ghaus:'Galerie: Im Haus',hedit:'Im Haus: Aufnahme',bagv:'Beutelansicht',bags:'Beutelzuordnung',devs:'Geräte und Fotos',requests:'Requests',ghsync:'Sync mit GitHub',changelog:'Versionen',intro:'Einführung',music:'Musik',refillS:'Neuer Tag und volle Kiste',allpdf:'Alle Anleitungen',phm:'Fotos verwalten',labelView:'QR-Aufkleber',qrAdd:'Gerät hinzufügen',qrJoin:'QR-Code scannen'};
   const s=Object.keys(N).find(k=>$(k)&&getComputedStyle($(k)).display!=='none'); return s?N[s]:'Startseite'; }
 function rqNoPicture(){ return document.body.classList.contains('photo')||mode==='cam'||($('ar3d')&&$('ar3d').style.display!=='none'&&$('ar3d').offsetParent!==null); }
 // --- Auslöser ---
@@ -3081,7 +3408,7 @@ async function rqSendItem(it){ const m=it.meta;
   if(it.files){ for(let i=0;i<it.files.length;i++) await rqPut(it.files[i].path,it.files[i].b64,`Meldung ${m.id}: Bild ${i+1}`,true); }
   else { if(it.img) await rqPut(m.bild,it.img,`Meldung ${m.id}: Bild`); for(let i=0;i<(it.att||[]).length;i++) await rqPut(m.anhang[i],it.att[i],`Meldung ${m.id}: Foto ${i+1}`); } /* Warteschlange aus 3.13 */
   await rqPut(`meldungen/${m.id}.json`,JSON.stringify(m,null,1)+'\n',`Meldung ${m.id}: ${m.art}`); } /* zuletzt: die Meldung ist vollständig */
-async function rqQueue(){ try{ return (await stAll('misc')).filter(r=>String(r.key).startsWith('rq-')); }catch(e){ return []; } }
+async function rqQueue(){ try{ return (await stAll('misc',Y0)).filter(r=>String(r.key).startsWith('rq-')); }catch(e){ return []; } }
 let rqFlushing=null;
 function rqFlush(){ if(rqFlushing) return rqFlushing; rqFlushing=(async()=>{ let q=await rqQueue(); RM.qn=q.length; if(!q.length) return true; if(!ghToken()||navigator.onLine===false) return false;
     try{ for(const it of q){ await rqSendItem(it); await miscPut(it.key,null); }
@@ -3284,7 +3611,7 @@ eveShow();
 function arOn(){ try{ return localStorage.getItem('ak-ar')==='1'; }catch(e){ return false; } }
 function arSupported(){ try{ return document.createElement('a').relList.supports('ar'); }catch(e){ return false; } }
 function arAutoOn(){ try{ if(localStorage.getItem('ak-ar-auto')!=='1'){ localStorage.setItem('ak-ar','1'); localStorage.setItem('ak-ar-auto','1'); } }catch(e){} }
-function updateArCard(){ const show=arOn()&&arSupported(); $('arCard').hidden=!show; $('gallery').classList.toggle('withAr',show); }
+function updateArCard(){ $('arTile').hidden=!(arOn()&&arSupported()); }
 $('arChk').onchange=()=>{ try{ localStorage.setItem('ak-ar',$('arChk').checked?'1':'0'); }catch(e){} };
 $('arRow').addEventListener('click',e=>{ if(e.target.id!=='arChk'&&!$('arChk').disabled){ e.preventDefault(); $('arChk').click(); } });
 $('printedChk').checked=printed();
@@ -3381,8 +3708,8 @@ $('bagsBack').onclick=()=>openSettings();
 $('prepBtn').onclick=()=>openBag(nextDay(),'prep');
 // Musik im Baufortschritt: Carol of the Bells oder eigene Datei
 let ownMusicUrl=null;
-async function miscGet(k){ const db=await phOpen(); return new Promise((res,rej)=>{ const q=db.transaction('misc').objectStore('misc').get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); }); }
-async function miscPut(k,v){ const db=await phOpen(); return new Promise((res,rej)=>{ const t=db.transaction('misc','readwrite'); if(v==null) t.objectStore('misc').delete(k); else t.objectStore('misc').put({key:k,...v}); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
+async function miscGet(k){ const db=await phOpen(Y0); return new Promise((res,rej)=>{ const q=db.transaction('misc').objectStore('misc').get(k); q.onsuccess=()=>res(q.result||null); q.onerror=()=>rej(q.error); }); }
+async function miscPut(k,v){ const db=await phOpen(Y0); return new Promise((res,rej)=>{ const t=db.transaction('misc','readwrite'); if(v==null) t.objectStore('misc').delete(k); else t.objectStore('misc').put({key:k,...v}); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); }
 async function loadOwnMusic(){ try{ const r=await miscGet('music'); if(ownMusicUrl){ URL.revokeObjectURL(ownMusicUrl); ownMusicUrl=null; } if(r&&r.blob){ ownMusicUrl=URL.createObjectURL(r.blob); $('musStatus').textContent=`Baufortschritt-Musik: ${r.name||'eigene Datei'}`; } else $('musStatus').textContent='Baufortschritt-Musik: Carol of the Bells'; }catch(e){ $('musStatus').textContent='Baufortschritt-Musik: Carol of the Bells'; } }
 function showTrack(){ return ownMusicUrl||tunes.carol; }
 $('musBtn').onclick=()=>$('musFile').click();
@@ -3394,10 +3721,11 @@ loadOwnMusic();
 document.addEventListener('visibilitychange',()=>{ if(document.hidden&&mode!=='cam'&&mode!=='photo'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } });
 // 3.0: Wischen vom linken Rand nach rechts wirkt wie „Zurück“ oben links
 function swipeBack(){ if(!$('reqSheet').hidden||!$('rqFull').hidden) return; if(!$('pinDlg').hidden){ $('pinNo').click(); return; } if(!$('ask').hidden){ $('askNo').click(); return; } if($('viewer').classList.contains('open')){ closeViewer(); return; }
+  if(!$('haddDlg').hidden){ haddZu(); return; } if(gxShown('story')){ stZu(); return; } if(gxShown('hview')){ hvZu(); return; } /* 3.19 */
   const scr=[...document.querySelectorAll('.screen')].find(x=>x.style.display==='flex');
   if(scr){ const b=[...scr.querySelectorAll('.navBack')].find(x=>x.offsetParent!==null); if(b){ b.click(); return; } }
   if($('hud').style.display==='block'){ const x=$('scanX'); if(x&&x.offsetParent!==null) x.click(); } }
-{ let sx=null,sy=0,st=0; addEventListener('touchstart',e=>{ const t=e.touches[0]; if(e.touches.length===1&&t.clientX<=24){ sx=t.clientX; sy=t.clientY; st=Date.now(); } else sx=null; },{passive:true});
+{ let sx=null,sy=0,st=0; addEventListener('touchstart',e=>{ const t=e.touches[0]; if(e.touches.length===1&&t.clientX<=24&&!(e.target.closest&&e.target.closest('#grBox,#heStrip'))){ sx=t.clientX; sy=t.clientY; st=Date.now(); } else sx=null; },{passive:true});
   addEventListener('touchend',e=>{ if(sx==null) return; const t=e.changedTouches[0], dx=t.clientX-sx, dy=Math.abs(t.clientY-sy); sx=null; if(dx>=70&&dy<=60&&Date.now()-st<=800) swipeBack(); },{passive:true}); }
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(location.hash==='#adventskiste') $('camNote').textContent='Tippe auf „Kiste scannen“ – dann leuchtet eure Kiste.';
