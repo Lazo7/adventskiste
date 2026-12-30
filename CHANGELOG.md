@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| [3.19](https://github.com/Lazo7/adventskiste/tree/@C@) | Jahrgänge und neue Galerie: Übersicht, Rundherum, Im Haus mit GIFs, Story | [`@K@`](https://github.com/Lazo7/adventskiste/commit/@C@) |
+| [3.19](https://github.com/Lazo7/adventskiste/tree/8db1e6c0bea837d105f9a99548d910ceaaf322be) | Jahrgänge und neue Galerie: Übersicht, Rundherum, Im Haus mit GIFs, Story | [`8db1e6c`](https://github.com/Lazo7/adventskiste/commit/8db1e6c0bea837d105f9a99548d910ceaaf322be) |
 | [3.18](https://github.com/Lazo7/adventskiste/tree/c59ddfecd80a4596b81df708b569b7b4042eb4d5) | PIN über eine Karte mit Zahlenfeld, keine zweite Abfrage in der Werkstatt | [`c59ddfe`](https://github.com/Lazo7/adventskiste/commit/c59ddfecd80a4596b81df708b569b7b4042eb4d5) |
 | [3.17](https://github.com/Lazo7/adventskiste/tree/903ec07b5e5840f6d7afd117c6de3617b7d474f5) | Theme-Schnittstelle: Motive statt Schnee, Szene hinter der Startseite | [`903ec07`](https://github.com/Lazo7/adventskiste/commit/903ec07b5e5840f6d7afd117c6de3617b7d474f5) |
 | [3.16](https://github.com/Lazo7/adventskiste/tree/eed18f8a92717037ab0b7bf685eb01e306b460c4) | Themes und 3D-Modelle mit eigener Nummer, ohne App-Update lieferbar; Reiter unter „Versionen“ | [`eed18f8`](https://github.com/Lazo7/adventskiste/commit/eed18f8a92717037ab0b7bf685eb01e306b460c4) |
@@ -72,7 +72,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-28
 
 ### Version 3.19 – Jahrgänge und neue Galerie
-<sub>30.12.2026 · Commit [`@K@`](https://github.com/Lazo7/adventskiste/commit/@C@)</sub>
+<sub>30.12.2026 · Commit [`8db1e6c`](https://github.com/Lazo7/adventskiste/commit/8db1e6c0bea837d105f9a99548d910ceaaf322be)</sub>
 
 Anlass: Request `my7hxogcbhra` (28.12.2026). Fotos waren nur nach Tag abgelegt, im Dezember 2027 hätte jedes neue Foto das von 2026 ersetzt. Die Rundherum-Aufnahme ließ sich nach dem 24. nur über die Werkstatt nachholen.
 
