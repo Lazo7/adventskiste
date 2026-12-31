@@ -4,7 +4,9 @@ Voraussetzung: pip install usd-core numpy scipy; Teile kommen aus github.com/gkj
 werden im Temp-Ordner gemerkt. Regeln, die Haus 1.0 gefehlt haben:
 - Außenseite je Fläche nach BFC auswerten: Apple AR zeigt nur Vorderseiten, auch wenn die Datei „beidseitig“ sagt.
 - Keine Vereinfachung der Netze. Klein wird die Datei, weil nie sichtbare Flächen wegbleiben (sichtbar()).
-- Teile in STUDIO haben in Studio einen anderen Nullpunkt als in der LDraw-Bibliothek; ihre Form kommt aus model2.ldr."""
+- Teile in STUDIO haben in Studio einen anderen Nullpunkt als in der LDraw-Bibliothek; ihre Form kommt aus model2.ldr.
+- Fuer 2436c liefert Studio gar keine Form mit. Es steht hier als 2436b, um VERSATZ verschoben (Haus 2.1.1).
+Danach pruefen: python3 tools/haus/lage.py <Ordner> zeigt Teile, die in anderen stecken."""
 import sys,re,os,math,json,tempfile,collections,urllib.request,numpy as np
 from scipy import ndimage as nd
 IO=sys.argv[1]; ZIEL=sys.argv[2] if len(sys.argv)>2 else 'modelle/haus/haus.usdz'; TMP=os.path.join(tempfile.gettempdir(),'ldraw-teile'); os.makedirs(TMP,exist_ok=True); NETZ='https://raw.githubusercontent.com/gkjohnson/ldraw-parts-library/master/complete/ldraw/'
@@ -33,6 +35,7 @@ def files(p):
 A=files(os.path.join(IO,'model.ldr')); BB=files(os.path.join(IO,'model2.ldr'))
 top=[x.split() for x in A['21330.io'] if x.startswith('1 ')]
 ERS={'2436c.dat':'2436b.dat','bl_6585.dat':'6585.dat'}
+VERSATZ={'2436c.dat':(0,-20,4)} # Halter am Dachrand: Platte buendig mit den Nachbarn, Wand buendig an den Schraegen
 # bedruckte Teile und Teile, deren Nullpunkt in Studio anders liegt als in der LDraw-Bibliothek (geprueft mit abgl.py)
 STUDIO={'41835pb01.dat','98138pb175.dat','14769pb160.dat','28192.dat','3044c.dat','35157.dat','37695.dat','37762.dat','6014b.dat','68013.dat','90981.dat'}
 def text(n):
@@ -71,7 +74,7 @@ def geo(n,skip=True):
             c=farbe(a[1]); m=int(a[0]); p=np.array(list(map(float,a[2:2+3*m]))).reshape(m,3); q=p[None] if m==3 else np.stack([p[[0,1,2]],p[[0,2,3]]]); G[c].append(q if ccw else q[:,::-1]); inv=False
         elif a[0] in '25': inv=False
     if n.lower()=='98138pb175.dat': G={{11:0,5:4,1:15,156:322}.get(c,c):L for c,L in G.items()} # Druckfarben stehen dort in BrickLink-Nummern
-    r={c:np.concatenate(L) for c,L in G.items()}; memo[k]=r; return r
+    r={c:np.concatenate(L)+VERSATZ.get(n.lower(),0) for c,L in G.items()}; memo[k]=r; return r
 FARB={}
 for z in hol('LDConfig.ldr').splitlines():
     m=re.search(r'CODE\s+(\d+)\s+VALUE\s+#([0-9A-Fa-f]{6})',z)

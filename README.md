@@ -137,6 +137,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 | `modell/` | Bauplan des 3D-Schneemanns als LDraw-Datei, Stückliste, Drehpunkte, Prüfskript |
 | `tools/haus/haus_bauen.py` | Baut das Hausmodell für Apple AR aus der Studio-Datei (LDraw-Teile, USDZ) |
 | `tools/haus/haus_app.py` | Baut aus derselben Datei `haus3d.bin` (3D-Ansicht, Steine nach Stockwerk) und `haus.glb` (Android) |
+| `tools/haus/lage.py` | Prüft die Lage aller Teile im Haus: findet Teile, die in anderen stecken |
 | `tools/schneemann/ar.py` | Baut den bewegten Schneemann für AR (`schneemann.usdz`, `schneemann.glb`) aus dem Bauplan |
 | `tools/glb.py` | Schreibt GLB-Dateien nach den Vorgaben von Scene Viewer |
 | `tools/test/drei_d.py` | Browser-Test der 3D-Ansicht: Schloss, Drehen, Zoomen, Stockwerke, Aufbau, AR-Verweise, Fehlerfälle, Themes und Formate (`--kurz` nur drei Formate) |

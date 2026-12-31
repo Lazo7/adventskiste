@@ -74,6 +74,15 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 ## 2026-12-31
 
+### Haus 2.1.1 – Halter am Dachrand an der richtigen Stelle (Modell-Lieferung, ohne App-Nummer)
+
+Gemeldet von Lazo am 31.12.2026, [`@@K`](https://github.com/Lazo7/adventskiste/commit/@@L).
+
+- Die zwölf grauen Halter am Dachrand (Teil 2436c) saßen 20 Einheiten zu tief und 4 zu weit außen. Dadurch schauten sie unter dem Dach hervor und blieben auf dem Obergeschoss stehen, wenn der Dachboden abgenommen war. Jetzt sitzen sie bündig hinter den weißen Schrägen und gehen mit dem Dachboden weg.
+- Ursache: Studio liefert für dieses Teil keine Form mit, das Ersatzteil aus der LDraw-Bibliothek hat einen anderen Nullpunkt.
+- Neu: `tools/haus/lage.py` prüft alle 3.882 Teile darauf, ob sie in anderen stecken.
+- Gilt für die 3D-Ansicht, Apple AR, Android und das Kachelbild.
+
 ### Version 3.22 – AR und 3D
 
 Requests `mxkdsxjkar3d` und `mxars718vk07`, Freigabe Lazo 31.12.2026. Dazu Haus 2.1 und Schneemann 2.1 (gleiches Aussehen, neue Fassungen für 3D-Ansicht und AR).
