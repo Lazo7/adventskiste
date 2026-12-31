@@ -535,7 +535,25 @@
    "id": "mybfd62x1yea",
    "t": "Bildstabilisierung beim aufnehmen sowohl von Tag zu Tag ist es schwierig, das Haus mit dem Geister Bild perfekt abzustimmen. Aber auch bei der rundherum Aufnahme ist es schwierig, Wackler zu reduzieren. Welche Möglichkeiten haben wir hier in der Bildstabilisierung einzuführen? Können wir einen größeren Bereich aufnehmen außerhalb des Rahmens, damit wir den nutzen um das Bild zu schieben wenn das notwendig ist prüfe das bitte",
    "c": "2026-12-31T10:32:26.121Z",
-   "s": "neu"
+   "s": "neu",
+   "n": "Befund mit den echten Fotos: Die 24 Tagesfotos enthalten ober- und unterhalb des Rahmens noch Bild und lassen sich nachträglich am Hintergrund ausrichten (Drehung bis 4°, Versatz bis 5 %, Zuschnitt rund 7 % je Seite). Rundherum speichert nur den Rahmen; beruhigen geht, kostet aber viel Rand. Künftig größeren Bereich aufnehmen.",
+   "sm": "2026-12-31T10:59:20.000Z"
+  },
+  {
+   "id": "mybfa278quer",
+   "t": "Querformat auf dem iPhone funktioniert wohl nicht ganz richtig auf dem iPad wahrscheinlich gut aber hier brauchen wir. Eine Überarbeitung ist das generell so wenn man auf dem iPhone quer fotografiert das sollten wir prüfen",
+   "c": "2026-12-31T10:28:24.000Z",
+   "s": "neu",
+   "n": "Aus dem Request-Modus (Fehler) vom 31.12.2026, iPhone „XV“, Galerie, Battleplan dunkel, Version 3.19. Bild: Rundherum im Querformat, Auslöser und Knöpfe liegen über dem Haus. Befund: Auf dem iPhone quer ist der Rahmen nur 223 px groß und die Knopfreihe steht darüber, bei Rundherum 90 px tief im Bild. Beim Foto vom Tag und bei „Übernehmen“ überdeckt sie den unteren Rand ebenfalls. iPad quer ist in Ordnung.",
+   "sm": "2026-12-31T10:59:20.000Z"
+  },
+  {
+   "id": "mybfb45ylang",
+   "t": "Der Melon Screen braucht auffällig lange zum Laden. Warum ist das so was passiert im Hintergrund, dass das Menü scheinbar einfriert und nach einigen Sekunden startet diese Ansicht, in der ich gerade den Fehler melde?",
+   "c": "2026-12-31T10:30:04.000Z",
+   "s": "neu",
+   "n": "Aus dem Request-Modus (Fehler) vom 31.12.2026, iPhone „XV“, Galerie, Battleplan dunkel, Version 3.19. Ohne Bild. Befund: Vor dem Melde-Blatt wird die Ansicht als Bild nachgebaut. Dabei werden alle rund 1.370 Elemente der App kopiert, sichtbar sind etwa 25. Bis das fertig ist, zeigt die App nichts an.",
+   "sm": "2026-12-31T10:59:20.000Z"
   }
  ]
 }
