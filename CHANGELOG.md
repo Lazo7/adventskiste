@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| [3.21](https://github.com/Lazo7/adventskiste/tree/@@L) | Schnittfunktion für „Im Haus“: bis zu sechs Szenen, zurück in den Editor | [`@@K`](https://github.com/Lazo7/adventskiste/commit/@@L) |
 | [3.20](https://github.com/Lazo7/adventskiste/tree/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81) | Ruhige Aufnahmen mit Zielhilfe und Ausgleich, Handy quer, Melde-Blatt öffnet sofort | [`b2a5e89`](https://github.com/Lazo7/adventskiste/commit/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81) |
 | [3.19](https://github.com/Lazo7/adventskiste/tree/8db1e6c0bea837d105f9a99548d910ceaaf322be) | Jahrgänge und neue Galerie: Übersicht, Rundherum, Im Haus mit GIFs, Story | [`8db1e6c`](https://github.com/Lazo7/adventskiste/commit/8db1e6c0bea837d105f9a99548d910ceaaf322be) |
 | [3.18](https://github.com/Lazo7/adventskiste/tree/c59ddfecd80a4596b81df708b569b7b4042eb4d5) | PIN über eine Karte mit Zahlenfeld, keine zweite Abfrage in der Werkstatt | [`c59ddfe`](https://github.com/Lazo7/adventskiste/commit/c59ddfecd80a4596b81df708b569b7b4042eb4d5) |
@@ -70,7 +71,22 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.1](https://github.com/Lazo7/adventskiste/tree/e652e4874c6f856fc1a9a67dc3c35611b3454165) | PWA, PIN | [`e652e48`](https://github.com/Lazo7/adventskiste/commit/e652e4874c6f856fc1a9a67dc3c35611b3454165) |
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
-## 2026-12-28
+## 2026-12-31
+
+### Version 3.21 – Schnittfunktion für „Im Haus“
+<sub>31.12.2026 · Commit [`@@K`](https://github.com/Lazo7/adventskiste/commit/@@L)</sub>
+
+Anlass: Request `mybjschnitt6` (31.12.2026). Nach einer Bewegung möchte man das Ergebnis als Standbild zeigen oder zwei Bewegungen aus verschiedenen Perspektiven aneinanderhängen.
+
+- **Szenen:** Bis zu sechs, je Bewegung oder Bild. Das Plus unter dem Bild öffnet die Kamera für die nächste Szene, „Nochmal“ nimmt die gewählte neu auf; Abbrechen in der Kamera führt zurück in den Editor. Gewählte Szene nochmal antippen: Nach links, Nach rechts, Entfernen.
+- **Einstellungen je Szene:** Ausschnitt, Hin und zurück, Tempo; Bild 1, 2 oder 3 Sekunden. Die Vorschau spielt die ganze Folge ab der gewählten Szene, beim Ziehen am Ausschnitt zeigt sie das Bild an der Kante.
+- **Ergebnis:** Ein GIF mit harten Schnitten und einer Farbtafel je Szene. Mehrere Szenen dürfen zusammen 20 Sekunden Bewegung haben. Ein einzelnes Bild bleibt ein Foto.
+- **Zurück in den Editor:** „Bearbeiten“ ersetzt „Umbenennen“ in der Großansicht. „Speichern“ ersetzt das GIF, „Abbrechen“ lässt es. Nur der Name geändert: Das GIF bleibt unberührt. Aufnahmen von vor 3.21 öffnen als eine Szene.
+- **Speicher:** Szenen liegen ungeschnitten als JPEG-Einzelbilder in `ak-szenen` (rund 0,55 MB je Sekunde), gehen über `haus/szenen/` in der Foto-Ablage auf alle Geräte und sind in der Sicherung. Im Arbeitsspeicher liegen nur noch komprimierte Bilder. Nicht mehr gebrauchte Szenen werden gelöscht, auch in der Ablage.
+- **Vom Gerät:** neben „Video wählen“ auch „Bild wählen“; GIFs werden als Bewegung übernommen.
+- **Layout:** Bild auf dem iPhone in voller Breite (Name im Feld, Gesamtdauer oben rechts, Dauer der Szene auf dem Filmstreifen, zwei Einstellungen in einer Zeile); Handy quer Bild und Einstellungen gleich hoch; iPad quer Szenen als 3 × 2 neben dem großen Bild. Vorschläge für den Namen in einer Zeile zum Wischen.
+- **Farben:** Eigene Farbtafel und feinere Zuordnung statt der von gifenc (merkte Farben nur mit 5 Bit, große dunkle Flächen wurden oliv). Gilt auch für das Rundherum-GIF.
+- **Technik:** `lib/giflese.js` (eigener GIF-Leser), Offline-Cache v52, neuer Test `tools/test/schnitt.py`.
 
 ### Version 3.20 – Ruhige Aufnahmen, Handy quer, Melden ohne Warten
 <sub>31.12.2026 · Commit [`b2a5e89`](https://github.com/Lazo7/adventskiste/commit/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81)</sub>
@@ -86,6 +102,8 @@ Anlass: Requests `mybfd62x1yea`, `mybfa278quer`, `mybfb45ylang` (31.12.2026). Vo
 - **Melden:** Das Blatt öffnet sofort, das Bild entsteht dahinter. Ausgeblendete Bereiche werden nicht mehr mitkopiert (rund 60 % schneller, in langen Listen weniger). Senden wartet, falls das Bild noch fehlt.
 - **Technik:** Offline-Cache v51, neuer Test `tools/test/ruhig.py`.
 
+## 2026-12-30
+
 ### Version 3.19 – Jahrgänge und neue Galerie
 <sub>30.12.2026 · Commit [`8db1e6c`](https://github.com/Lazo7/adventskiste/commit/8db1e6c0bea837d105f9a99548d910ceaaf322be)</sub>
 
@@ -97,6 +115,8 @@ Anlass: Request `my7hxogcbhra` (28.12.2026). Fotos waren nur nach Tag abgelegt, 
 - **Im Haus:** Plus-Kachel, frei aufnehmen oder Vorschlag wählen, Foto oder Bewegung (bis 6 Sekunden, oder Video vom Gerät), Name, Ausschnitt, Tempo, hin und zurück; umbenennen, teilen, neu aufnehmen, löschen. Speicher `ak-haus`, Abgleich über `haus/index.json` von jedem Gerät mit Schlüssel.
 - **Story:** je Tag Foto, Beutel und Satz, läuft von selbst; rechts weiter, links zurück, Halten pausiert.
 - **Technik:** `lib/gifenc.esm.js` (MIT), Offline-Cache v50, neuer Test `tools/test/galerie.py`.
+
+## 2026-12-28
 
 ### Version 3.18 – PIN über eine Karte mit Zahlenfeld
 

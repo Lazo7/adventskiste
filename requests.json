@@ -16,9 +16,9 @@
    "t": "3d Visaualisierung des Baufortschritt. Brickbuilder Modell kann auf der Kiste dargestellt werden in AR. Lidar Zugriff auf iPhone?",
    "c": "2026-12-02T23:06:11.745Z",
    "s": "geplant",
-   "v": "3.22",
-   "n": "28.12. mit Lazo entschieden: nach 3.21 als nächste große Lieferung, auf Grundlage der 3D-Ansicht. Voraussetzung: Lazo erstellt das Hausmodell je Beutel (Studio-Dateien „Beutel NN.io“). LiDAR ist für Web-Apps nicht erreichbar, Safari hat kein WebXR. Rückt am 28.12. auf 3.21 (3.19 = Jahreswechsel).",
-   "sm": "2026-12-31T12:50:00.000Z"
+   "v": "3.23",
+   "n": "28.12. mit Lazo entschieden: nach 3.21 als nächste große Lieferung, auf Grundlage der 3D-Ansicht. Voraussetzung: Lazo erstellt das Hausmodell je Beutel (Studio-Dateien „Beutel NN.io“). LiDAR ist für Web-Apps nicht erreichbar, Safari hat kein WebXR. Rückt am 28.12. auf 3.21 (3.19 = Jahreswechsel). Am 31.12. auf 3.23.",
+   "sm": "2026-12-31T14:00:00.000Z"
   },
   {
    "id": "mx6qkqyw5rti",
@@ -116,9 +116,9 @@
    "t": "Ganzes Haus in AR auch auf Android und Windows: auf Geräten ohne Apple Quick Look eine passende 3D- oder AR-Ansicht anbieten (z. B. Scene Viewer auf Android mit GLB-Datei, auf Windows/Mac eine drehbare 3D-Ansicht in der App).",
    "c": "2026-12-05T18:45:00.000Z",
    "s": "geplant",
-   "v": "3.21",
-   "n": "28.12. mit Lazo entschieden: drehbare 3D-Ansicht für Haus und Schneemann auf allen Geräten, dazu Android-AR über Scene Viewer (GLB). Eine Lieferung mit mxkdsxjkar3d. Android-AR ist nur an einem echten Gerät prüfbar. Rückt am 28.12. auf 3.20 (3.19 = Jahreswechsel).",
-   "sm": "2026-12-31T12:50:00.000Z"
+   "v": "3.22",
+   "n": "28.12. mit Lazo entschieden: drehbare 3D-Ansicht für Haus und Schneemann auf allen Geräten, dazu Android-AR über Scene Viewer (GLB). Eine Lieferung mit mxkdsxjkar3d. Android-AR ist nur an einem echten Gerät prüfbar. Rückt am 28.12. auf 3.20 (3.19 = Jahreswechsel). Am 31.12. auf 3.22 (3.20 ruhige Aufnahmen, 3.21 Schnittfunktion).",
+   "sm": "2026-12-31T14:00:00.000Z"
   },
   {
    "id": "mxb2eg5afbk2",
@@ -159,9 +159,9 @@
    "t": "AR-Ansicht für alle 3D-Modelle: In der Galerie bei „Das ganze Haus – In AR auf den Tisch stellen“ (Apple AR Quick Look) auswählen können, dass man auch den 3D-Schneemann einzeln auf dem Tisch ansieht. Grundsatz für die Zukunft: Jedes 3D-Modell, das in die App kommt, lässt sich über Apple AR einfach auf den Tisch stellen.",
    "c": "2026-12-12T12:18:00.000Z",
    "s": "geplant",
-   "v": "3.21",
-   "n": "28.12. mit Lazo entschieden: Haus und Schneemann in der Galerie wählbar, auf iPhone und iPad per Apple AR. Eine Lieferung mit mxars718vk07. Rückt am 28.12. auf 3.20 (3.19 = Jahreswechsel).",
-   "sm": "2026-12-31T12:50:00.000Z"
+   "v": "3.22",
+   "n": "28.12. mit Lazo entschieden: Haus und Schneemann in der Galerie wählbar, auf iPhone und iPad per Apple AR. Eine Lieferung mit mxars718vk07. Rückt am 28.12. auf 3.20 (3.19 = Jahreswechsel). Am 31.12. auf 3.22 (3.20 ruhige Aufnahmen, 3.21 Schnittfunktion).",
+   "sm": "2026-12-31T14:00:00.000Z"
   },
   {
    "id": "mxm1k6wnab8v",
@@ -562,9 +562,10 @@
    "id": "mybjschnitt6",
    "t": "Schnittfunktion für „Im Haus“: Bis zu sechs Szenen aneinanderhängen, zum Beispiel ein Standbild als Ergebnis am Schluss oder zwei Bewegungen aus verschiedenen Perspektiven. Eine Szene ist ein GIF oder ein Bild. Beim Abschluss wird daraus ein GIF, abgelegt wird nur das Ergebnis.",
    "c": "2026-12-31T12:06:00.000Z",
-   "s": "neu",
-   "n": "Wunsch von Lazo im Chat, 31.12.2026, 13:06; soll nach 3.20 nachgeliefert werden. Als Nächstes: Mockup.",
-   "sm": "2026-12-31T12:50:00.000Z"
+   "s": "umgesetzt",
+   "n": "Umgesetzt mit 3.21 (Freigabe Lazo 31.12., 14:22). Änderung vom 31.12., 14:13: Abgelegt werden auch die Szenen, aus der Galerie geht es zurück in den Editor. Bild auf dem iPhone in voller Breite, iPad mit großem Bild links.",
+   "sm": "2026-12-31T14:00:00.000Z",
+   "v": "3.21"
   }
  ]
 }

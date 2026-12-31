@@ -79,6 +79,7 @@ In der Galerie die Kachel „Das ganze Haus – In AR auf den Tisch“: öffnet 
 - **Rundherum (ab 3.19):** Haus in die Mitte nehmen, auslösen, einmal langsam herumgehen. Alle 10° entsteht ein Bild (36, quadratisch, bis 1080 px), der Ring zeigt den Stand; „Fertig“ geht ab 12 Bildern, von Hand ab 6. In der Galerie mit dem Finger drehen oder als GIF teilen. Möglich ab Tag 24 und danach ohne Frist.
 - **Ruhige Aufnahmen (ab 3.20):** Der Rahmen zeigt 80 % der Kamerabreite, der Rest ist Reserve. Foto vom Tag: `zielTick()` vergleicht das Kamerabild mit dem Vortag (Pfeil, Text, grüner Rahmen), `grabFrame()` rückt den Ausschnitt beim Auslösen zurecht. Rundherum: `rkRuhig()` rechnet vor dem Speichern ein Raummodell und schneidet ruhig aus. Die Rechnung steht in `lib/ruhig.js` (eigener Code). Vorhandene Fotos bleiben unverändert.
 - **Im Haus (ab 3.19):** Plus-Kachel → „Frei aufnehmen“ oder Vorschlag → Foto oder Bewegung → Name. Bewegung wird ein GIF (480 px, bis 6 Sekunden; Ausschnitt, Tempo, hin und zurück); auch aus einem Video vom Gerät. Gespeichert in `ak-haus`, abgeglichen über `haus/` in der Foto-Ablage: Jedes Gerät mit Schlüssel lädt hoch und holt, je Aufnahme gilt die jüngste Änderung.
+- **Schnittfunktion (ab 3.21):** Bis zu sechs Szenen (Bewegung oder Bild) werden ein GIF mit einer Farbtafel je Szene; ein einzelnes Bild bleibt ein Foto. Mehrere Szenen haben zusammen höchstens 20 Sekunden Bewegung. Die Szenen liegen ungeschnitten in `ak-szenen` (Bewegung als ZIP mit JPEG-Einzelbildern, Bild als JPEG), Reihenfolge und Schnitt stehen als `sz` in der Aufnahme. In der Foto-Ablage liegen sie unter `haus/szenen/`, in der Sicherung unter `Im Haus/<Jahr>/Szenen/`. „Bearbeiten“ in der Großansicht öffnet sie wieder; Aufnahmen von vor 3.21 zerlegt `lib/giflese.js` in eine Szene.
 - **Story (ab 3.19):** je Tag Foto, Beutel und Satz der Tageskarte; läuft von selbst, rechts tippen weiter, links zurück, Halten pausiert. Zum Schluss dreht sich das Haus, wenn es eine Rundherum-Aufnahme gibt.
 - **Tag für Tag:** Oben neben dem Titel der Umschalter „Vorne / Hinten“, darunter die Sequenz als breites Bild mit weißem Play-Dreieck (Tipp = Vollbild), dann das quadratische Tagesfoto mit dem Tag als Schild, ‹ › oder Wischen. Tipp aufs Tagesbild zeigt es groß mit „Drehen“ und „Neu fotografieren“; dort mit ‹ › oder Wischen zum nächsten Foto (ab 3.5). Vollbild und Großansicht zoomen weich aus dem angetippten Bild auf, schließen mit dem X oben rechts und zoomen wieder zurück. Alle Elemente der Galerie sind gleich breit (ab 3.5).
 - **Format:** Angezeigt und ins Video übernommen wird die quadratische Bildmitte; das Original bleibt gespeichert. Quer fotografierte Bilder werden über den Lagesensor automatisch aufrecht gespeichert.
@@ -127,11 +128,12 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 | `sw.js`, `manifest.webmanifest`, `icons/` | PWA (Offline-Cache, Installation, App-Icon) |
 | `assets/` | Texturen für die Schneemann-Animation |
 | `modelle/` | 3D-Modelle mit Liste `modelle.json` und `LIESMICH.md`: `schneemann/` (Bauplan, Darstellung, `ton/`), `haus/` (AR-Modell) |
-| `lib/` | jsQR, qrcode-generator, PDF.js, three.js r170 (`three.module.min.js`, MIT), gifenc (`gifenc.esm.js`, MIT); eigener Code: `ruhig.js` (Bildvergleich für ruhige Aufnahmen) |
+| `lib/` | jsQR, qrcode-generator, PDF.js, three.js r170 (`three.module.min.js`, MIT), gifenc (`gifenc.esm.js`, MIT); eigener Code: `ruhig.js` (Bildvergleich für ruhige Aufnahmen), `giflese.js` (GIF in Einzelbilder zerlegen) |
 | `modell/` | Bauplan des 3D-Schneemanns als LDraw-Datei, Stückliste, Drehpunkte, Prüfskript |
 | `tools/test/pruefen.py` | Browser-Test (Playwright): Bedienwege, alle Themes, Geräteformate, Skriptfehler |
 | `tools/test/galerie.py` | Browser-Test der Galerie: Rundherum, Im Haus, Story, Jahreswechsel, Foto-Ablage mit drei Geräten, Sicherung, Themes (`--kurz` ohne Themes) |
 | `tools/test/ruhig.py` | Browser-Test der ruhigen Aufnahmen: Zielhilfe und Ausgleich mit gestelltem Kamerabild, Melde-Blatt, Lage der Knöpfe quer und hoch in allen Themes (`--kurz` nur zwei Themes) |
+| `tools/test/schnitt.py` | Browser-Test der Schnittfunktion: Szenen, GIF-Ausgabe, zurück in den Editor, Foto-Ablage und Sicherung mit Szenen, Themes und Formate (`--kurz` nur zwei Themes; braucht Pillow) |
 | `anleitungen/` | 24 Bauanleitungen als PDF (`Tag_XX_Beutel_Y.pdf`), jeweils mit Titelseite |
 
 ### Hinweise
@@ -144,7 +146,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.20**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.21**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 
