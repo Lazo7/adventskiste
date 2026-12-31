@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| [3.21](https://github.com/Lazo7/adventskiste/tree/@@L) | Schnittfunktion für „Im Haus“: bis zu sechs Szenen, zurück in den Editor | [`@@K`](https://github.com/Lazo7/adventskiste/commit/@@L) |
+| [3.21](https://github.com/Lazo7/adventskiste/tree/27bb3efd6eeb3398cbc262e82df4b5da4f4fc4d6) | Schnittfunktion für „Im Haus“: bis zu sechs Szenen, zurück in den Editor | [`27bb3ef`](https://github.com/Lazo7/adventskiste/commit/27bb3efd6eeb3398cbc262e82df4b5da4f4fc4d6) |
 | [3.20](https://github.com/Lazo7/adventskiste/tree/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81) | Ruhige Aufnahmen mit Zielhilfe und Ausgleich, Handy quer, Melde-Blatt öffnet sofort | [`b2a5e89`](https://github.com/Lazo7/adventskiste/commit/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81) |
 | [3.19](https://github.com/Lazo7/adventskiste/tree/8db1e6c0bea837d105f9a99548d910ceaaf322be) | Jahrgänge und neue Galerie: Übersicht, Rundherum, Im Haus mit GIFs, Story | [`8db1e6c`](https://github.com/Lazo7/adventskiste/commit/8db1e6c0bea837d105f9a99548d910ceaaf322be) |
 | [3.18](https://github.com/Lazo7/adventskiste/tree/c59ddfecd80a4596b81df708b569b7b4042eb4d5) | PIN über eine Karte mit Zahlenfeld, keine zweite Abfrage in der Werkstatt | [`c59ddfe`](https://github.com/Lazo7/adventskiste/commit/c59ddfecd80a4596b81df708b569b7b4042eb4d5) |
@@ -74,7 +74,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-31
 
 ### Version 3.21 – Schnittfunktion für „Im Haus“
-<sub>31.12.2026 · Commit [`@@K`](https://github.com/Lazo7/adventskiste/commit/@@L)</sub>
+<sub>31.12.2026 · Commit [`27bb3ef`](https://github.com/Lazo7/adventskiste/commit/27bb3efd6eeb3398cbc262e82df4b5da4f4fc4d6)</sub>
 
 Anlass: Request `mybjschnitt6` (31.12.2026). Nach einer Bewegung möchte man das Ergebnis als Standbild zeigen oder zwei Bewegungen aus verschiedenen Perspektiven aneinanderhängen.
 
