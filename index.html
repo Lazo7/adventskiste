@@ -288,6 +288,15 @@ button.linkish{background:none;color:var(--c-ink);opacity:.7;text-decoration:und
 #pvMsg{font-weight:700;font-size:15px;min-height:1.2em}
 .pvPanel button{min-height:44px;font-size:15px;padding:0 16px}
 body.photo #fx{display:none}
+/* 3.20: Zielhilfe im Rahmen, Knopfreihe beim Foto vom Tag wie bei Rundherum */
+#shotFrame.ok{border-color:#2E9E5B!important;border-width:4px!important;box-sizing:border-box}
+#shotDir{position:absolute;width:56px;height:56px;border-radius:50%;box-sizing:border-box;background:rgba(9,20,40,.78);border:2px solid #F6C343;color:#F6C343;display:flex;align-items:center;justify-content:center;left:calc(50% - 28px);top:12px}#shotDir[hidden]{display:none}
+#shotDir svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#shotDir.re{left:auto;right:12px;top:calc(50% - 28px)}#shotDir.li{left:12px;top:calc(50% - 28px)}#shotDir.un{top:auto;bottom:12px}#shotDir.ob.tief{top:52px}#shotDir.ok{left:auto;right:12px;background:#2E9E5B;border-color:#fff;color:#fff}
+#shotLive{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;width:min(100%,460px);margin:0}#shotLive .ghost{grid-row:1;min-height:52px;width:100%;margin:0;font-size:15px;padding:0 10px;line-height:1.15;box-shadow:none}#ghostBtn{grid-column:1}#shutBtn{grid-column:2;grid-row:1}#shotCancel{grid-column:3}
+#capUI.warte .shotBottom{visibility:hidden}
+@media (orientation:portrait) and (max-height:700px){#shotUI .shotTop,#capUI .shotTop{margin-top:max(6px,env(safe-area-inset-top));padding:8px 12px}#shotTitle,#capTitle{font-size:15px}#shotHint,#capHint{font-size:12.5px;line-height:1.3;margin-top:2px}}
+@media (max-width:360px){#shotLive,#capUI .capRow{gap:12px}#shotLive .ghost,#capUI .capRow .ghost{font-size:13px;padding:0 4px}}
 #prep{z-index:9;background:var(--c-bg)}
 #gallery{justify-content:flex-start;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));gap:12px;--g:min(calc(100vw - 32px),460px,calc((100dvh - 236px - env(safe-area-inset-top) - env(safe-area-inset-bottom))/1.475));--w:var(--g);--sq:var(--g);--sqh:calc(var(--g)*.475)}
 #gallery h2{font:400 30px/1.1 "Archivo Black",sans-serif;margin:0}
@@ -514,7 +523,7 @@ button.wide{width:100%}
 .rqSlots{grid-area:slots;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .rqSlot{position:relative;height:56px;min-height:56px;padding:0;margin:0;border:1px solid color-mix(in srgb, var(--c-line) 33.3%, transparent);border-radius:12px;overflow:hidden;background:#000;color:var(--c-ink);box-sizing:border-box;display:flex;align-items:center;justify-content:center}
 .rqSlot.on{border:3px solid var(--gold)}.rqSlot canvas{position:absolute;inset:0;width:100%;height:100%}.rqSlot span{position:absolute;left:3px;top:3px;min-width:16px;height:16px;border-radius:8px;background:color-mix(in srgb, var(--c-bg) max(90.2%, var(--c-bg-amin)), transparent);font:700 11px/16px Montserrat,sans-serif;text-align:center}
-.rqSlot.add{background:none;border:1px dashed color-mix(in srgb, var(--c-line) 40%, transparent)}.rqSlot.add svg{width:20px;height:20px}
+.rqSlot.add{background:none;border:1px dashed color-mix(in srgb, var(--c-line) 40%, transparent)}.rqSlot.add svg{width:20px;height:20px}.rqSlot.add:disabled{opacity:.35}.rqSlot.wart{background:none}.rqSlot.wart i{width:22px;height:22px;border-radius:50%;border:3px solid color-mix(in srgb, var(--c-line) 35%, transparent);border-top-color:var(--c-gold);animation:rqDreh .9s linear infinite}@keyframes rqDreh{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.rqSlot.wart i{animation:none}}
 .rqPrevBox{grid-area:prev;position:relative;align-self:center;border-radius:14px;overflow:hidden;border:2px solid color-mix(in srgb, var(--c-line) 33.3%, transparent);box-sizing:border-box;background:var(--c-sheet2)}
 #rqPrev,#rqBig{position:static;inset:auto;display:block;touch-action:none;width:100%;height:100%}
 .rqBigBtn{position:absolute;right:6px;bottom:6px;background:color-mix(in srgb, var(--c-bg) max(80%, var(--c-bg-amin)), transparent)!important}
@@ -697,6 +706,20 @@ button.rb:disabled{opacity:.35}
 #hvName{font-weight:800;font-size:18px;color:var(--c-ink);margin-bottom:4px}.hvBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hvBtns button{min-height:52px;padding:0 8px}.dzTx{color:var(--c-warn)!important}
 .stBars{position:absolute;left:12px;right:12px;top:max(12px,calc(env(safe-area-inset-top) + 6px));display:flex;gap:3px;z-index:2}.stBars i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.35);overflow:hidden}.stBars i::before{content:"";display:block;height:100%;width:var(--p,0%);background:#fff}
 #story .fsX{top:max(30px,calc(env(safe-area-inset-top) + 24px))}
+/* 3.20: Aufnahme auf dem Handy quer – Bild fast so hoch wie der Bildschirm, links die Textbox in derselben Höhe, rechts alle Knöpfe (Maße passend zu shotBox) */
+@media (orientation:landscape) and (max-height:520px){
+#shotUI,#capUI{--T:min(calc(100dvh - 28px),calc(100vw - 336px));--S:calc((100vw - var(--T))/2 - 24px)}
+#shotUI .shotTop,#capUI .shotTop{position:absolute!important;left:12px;top:8px;width:var(--S);height:var(--T);box-sizing:border-box;margin:0;padding:14px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.shotTop>*{text-wrap:balance;line-height:1.25}#shotUI #shotHint,#capUI #capHint{font-size:14px;line-height:1.4;margin-top:8px}
+#shotUI .shotBottom,#capUI .shotBottom{position:absolute;right:12px;top:8px;width:var(--S);height:var(--T);margin:0;display:block}
+#shotUI #shotLive,#capUI .capRow{display:block;position:absolute;inset:0;margin:0;width:auto}#shotUI #shotLive>button,#capUI .capRow>button{position:absolute!important;margin:0}
+#shotUI #shutBtn,#capUI #capShut{top:calc(50% - 39px);left:calc(50% - 39px)}
+#shotUI #shotLive .ghost,#capUI .capRow .ghost{left:50%;transform:translateX(-50%);width:min(100%,176px);min-height:52px;height:52px;font-size:15px;padding:0 10px;line-height:1.15;box-shadow:none}
+#shotUI #ghostBtn,#capUI #capL{bottom:calc(50% + 67px)}#shotUI #shotCancel,#capUI #capX{top:calc(50% + 67px)}
+#shotUI #shotReview{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);flex-direction:column;flex-wrap:nowrap;width:100%;gap:18px;margin:0}#shotUI #shotReview button{width:100%;padding:0 6px;font-size:18px}
+#capUI #capDone{position:absolute!important;left:0;right:0;bottom:0;width:100%;margin:0}
+#capUI #capModes{position:absolute!important;left:0;right:0;top:0;width:100%;box-sizing:border-box;margin:0}#capUI #capModes button{flex:1 1 auto;padding:0 6px;font-size:14px}}
+@media (orientation:landscape) and (max-height:400px){#shotUI #shotLive .ghost,#capUI .capRow .ghost{height:44px;min-height:44px;font-size:14px}#shotUI #ghostBtn,#capUI #capL{bottom:calc(50% + 59px)}#shotUI #shotCancel,#capUI #capX{top:calc(50% + 59px)}#capUI #capDone{min-height:52px}#shotUI #shotTitle,#capUI #capTitle{font-size:15px}#shotUI #shotHint,#capUI #capHint{font-size:12.5px}#shotUI #shotReview button{font-size:16px}#capUI #capModes button{font-size:12.5px;padding:0 4px}}
 #stMid img,#stMid canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#stMid img{transition:opacity .45s}
 .stTx{position:absolute;left:0;right:0;bottom:0;padding:110px 24px max(34px,calc(env(safe-area-inset-bottom) + 20px));background:linear-gradient(transparent,rgba(5,7,12,.92) 45%);text-align:left;pointer-events:none}.stTx em{font-style:normal;display:inline-block;background:#F6C343;color:#0B1C36;font-weight:800;font-size:14px;border-radius:99px;padding:6px 13px;margin-bottom:12px}.stTx b{display:block;font:400 32px/1.1 "Archivo Black",sans-serif}.stTx p{font-size:18px;line-height:1.4;margin:10px 0 0;text-wrap:balance;max-width:560px}
 .stTap{position:absolute;inset:0;touch-action:none;-webkit-touch-callout:none;user-select:none}
@@ -721,7 +744,7 @@ button.rb:disabled{opacity:.35}
 @media (orientation:landscape) and (max-height:520px){#start{justify-content:flex-start;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}#start .startFoot{position:static;margin-top:4px;width:min(100%,460px);flex:none}#szene{--sz-boden:max(18px,env(safe-area-inset-bottom))}}
 .bpOnly{display:none!important} /* 3.11: nur im Battleplan-Theme sichtbar (themes/battleplan/theme.css) */
 </style>
-<script>window.AKV='3.19'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
+<script>window.AKV='3.20'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
 <script>/* 3.15 Theme und Modus früh setzen (ohne Aufblitzen). Liste: zuletzt geladene themes/themes.json, sonst die eingebaute. Feinabgleich in themeApply() */
 window.AK_THEMES_DEF=[{"key":"std","name":"Standard","v":"1.0","modes":["dunkel","hell"],"schnee":"punkte"},{"key":"bp","id":"battleplan","name":"Battleplan","v":"2.0","css":"themes/battleplan/theme.css","scripts":["lib/rough.js","themes/battleplan/bp-theme.js"],"global":"BP","auto":["12-19"],"modes":["hell","dunkel"],"schnee":"kritzel","labels":{"anleitung":"Battleplan","zurAnleitung":"Battleplan"},"kopf":"<span class=\"bpUline bpOnly\" aria-hidden=\"true\"></span><div class=\"bpWink bpOnly\"><span>mit</span>BATTLEPLAN</div><span class=\"bpDeco bpOnly d1\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d2\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d3\" aria-hidden=\"true\"></span>"}];
 window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":"modelle/schneemann/","scripts":["modelle/schneemann/schneemann_modell.js","modelle/schneemann/snowman3d.js"],"ton":"modelle/schneemann/ton/"},{"key":"haus","name":"Das ganze Haus","v":"1.0","base":"modelle/haus/","ar":"modelle/haus/haus.usdz"}];
@@ -1146,7 +1169,7 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
 
   <img id="ghost" alt="" hidden>
   <img id="shotPrev" alt="" hidden>
-  <div id="shotFrame"><div id="shotRot">↻ Wird aufrecht gespeichert</div></div>
+  <div id="shotFrame"><div id="shotRot">↻ Wird aufrecht gespeichert</div><div id="shotDir" aria-hidden="true" hidden></div></div>
   <div id="shotUI" style="display:none">
     <div class="shotTop"><div id="shotTitle"></div><div id="shotHint"></div></div>
     <div class="shotBottom">
@@ -1563,6 +1586,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.20','31.12.2026',['Foto vom Tag: Ein Pfeil zeigt, wohin das Handy muss, damit das Bild zum Vortag passt; grüner Rahmen heißt „Passt“. Den Rest rückt die App beim Speichern zurecht','Rundherum wird ruhiger: Die Kamera nimmt mehr auf, als der Rahmen zeigt, und die App gleicht damit Wackler aus. Dafür steht ihr etwas weiter weg; wird das Haus zu klein oder zu groß, sagt sie es','Vorhandene Fotos bleiben, wie sie sind','Handy quer: großes Bild in der Mitte, links der Text, rechts alle Knöpfe','Foto vom Tag: Auslöser in der Mitte, Knöpfe links und rechts daneben','Melden: Das Blatt öffnet sofort, das Bild der Ansicht erscheint kurz danach']],
  ['3.19','30.12.2026',['Galerie mit Übersicht: oben eure Geschichte, darunter „Tag für Tag“, „Rundherum“, „Im Haus“ und das ganze Haus in AR','Rundherum: einmal ums Haus gehen, die App löst von selbst aus; danach dreht ihr das Haus mit dem Finger. Nachholen geht jederzeit in der Galerie, ohne Werkstatt','Im Haus: Räume als Foto und Bewegliches als GIF aufnehmen, frei benennen oder einen Vorschlag wählen; auch ein Video vom Gerät geht','Story: alle Tage zum Durchtippen, mit Beutel und Satz der Tageskarte; am Ende dreht sich das Haus','Jahrgänge: 2026 bleibt vollständig erhalten, ab November 2027 beginnt ein neues, leeres Album. Umschalten oben in der Galerie','Tag 24 gilt mit dem Foto von vorne und hinten als geschafft','Aufnahmen aus „Im Haus“ gehen über die Foto-Ablage auf alle Geräte und sind in der Sicherung']],
  ['3.18','28.12.2026',['PIN mit eigenem Zahlenfeld: Karte von unten mit großen Tasten, im Aussehen des Themes; nach der vierten Ziffer geht es von selbst weiter','Gleich beim Öffnen der Werkstatt, bei „PIN ändern“ und in der Einführung; am Computer geht auch die Tastatur','Neue PINs haben 4 Ziffern, eine längere bisherige PIN gilt weiter','Vorbereiten, Verschieben und Zurücknehmen fragen nicht noch einmal nach der PIN','Schließt sich die Werkstatt nach 10 Minuten, schließt sich auch „Nächsten Tag vorbereiten“']],
  ['3.17','24.12.2026',['Themes können jetzt mehr: eigene fallende oder steigende Motive statt Schnee und eine Szene hinter der Startseite, die sich iPhone und iPad anpasst','Bei „Bewegung reduzieren“ stehen die Motive still, über dem Kamerabild fällt nichts','Neue Motive und Szenen kommen künftig mit dem Theme, ohne App-Update']],
@@ -2143,6 +2167,7 @@ async function scanStep(){
 let tokNow=0;
 async function scanLoop(tok){ while(tok===scanTok){ const t0=performance.now(); tokNow=tok; try{ await scanStep(); }catch(e){} await new Promise(r=>setTimeout(r,Math.max(25,100-(performance.now()-t0)))); } }
 async function startCam(purpose){
+  if(stream&&stream._hi){ stream.getTracks().forEach(t=>t.stop()); stream=null; } /* 3.20: zum Scannen wieder die kleinere Auflösung */
   const live=stream&&stream.getVideoTracks().some(t=>t.readyState==='live');
   if(!live){ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false}); }
   stream.getVideoTracks().forEach(t=>{ if(t._ak) return; t._ak=1; t.addEventListener('ended',()=>{ if(mode==='cam'&&!celebrating&&$('hud').style.display==='block') camLost(); }); });
@@ -2326,36 +2351,58 @@ async function rotBlob(blob,ccw){ ccw=((ccw%360)+360)%360; if(!ccw) return blob;
   c.width=q?bm.height:bm.width; c.height=q?bm.width:bm.height; const x=c.getContext('2d'); x.translate(c.width/2,c.height/2); x.rotate(-ccw*Math.PI/180); x.drawImage(bm,-bm.width/2,-bm.height/2);
   return await new Promise(r=>c.toBlob(r,'image/jpeg',.9)); }
 // Quadratischer Bildausschnitt beim Fotografieren: die Mitte des Kamerabilds füllt den Rahmen
-function shotBox(){ const W0=innerWidth, H0=innerHeight, T=Math.min(W0-16,H0*.52), cx=W0/2, cy=Math.max(T/2+120,H0*.42); return {T,x:cx-T/2,y:cy-T/2,cx,cy}; }
+function shotBox(){ const W0=innerWidth, H0=innerHeight; if(W0>H0&&H0<=520){ const T=Math.min(H0-28,W0-336); return {T,x:(W0-T)/2,y:8,cx:W0/2,cy:8+T/2}; } /* 3.20: Handy quer */ if(H0<600&&W0<H0){ const T=Math.min(W0-16,H0-326); return {T,x:(W0-T)/2,y:120,cx:W0/2,cy:120+T/2}; } /* sehr kleine Handys */ const T=Math.min(W0-16,H0*.52), cx=W0/2, cy=Math.max(T/2+120,H0*.42); return {T,x:cx-T/2,y:cy-T/2,cx,cy}; }
+// 3.20: Der Rahmen zeigt nur einen Teil des Kamerabilds, der Rest ist Reserve zum Ausgleichen. „Im Haus“ braucht keine.
+const RAHMEN=.8, rahmenF=()=>gxShown('capUI')&&cap.kind==='haus'?1:RAHMEN;
 function layoutShot(){ const v=$('cam'), b=shotBox(), f=$('shotFrame'); f.style.cssText=`display:block;left:${b.x}px;top:${b.y}px;width:${b.T}px;height:${b.T}px`;
   ['ghost','shotPrev'].forEach(id=>{ const e=$(id); e.style.inset='auto'; e.style.left=b.x+'px'; e.style.top=b.y+'px'; e.style.width=e.style.height=b.T+'px'; }); // inset zuerst, sonst setzt es left/top wieder zurück
-  if(v.videoWidth){ const k=b.T/Math.min(v.videoWidth,v.videoHeight), w=v.videoWidth*k, h=v.videoHeight*k; const L=b.cx-w/2, T0=b.cy-h/2; Object.assign(v.style,{inset:'auto',left:L+'px',top:T0+'px',width:w+'px',height:h+'px',objectFit:'fill',clipPath:`inset(${b.y-T0}px ${L+w-b.x-b.T}px ${T0+h-b.y-b.T}px ${b.x-L}px round 6px)`}); } else v.style.clipPath='inset(50%)'; /* 3.11.3: nur im Rahmen sichtbar */
+  if(v.videoWidth){ const k=b.T/Math.min(v.videoWidth,v.videoHeight)/rahmenF(), w=v.videoWidth*k, h=v.videoHeight*k; const L=b.cx-w/2, T0=b.cy-h/2; Object.assign(v.style,{inset:'auto',left:L+'px',top:T0+'px',width:w+'px',height:h+'px',objectFit:'fill',clipPath:`inset(${b.y-T0}px ${L+w-b.x-b.T}px ${T0+h-b.y-b.T}px ${b.x-L}px round 6px)`}); } else v.style.clipPath='inset(50%)'; /* 3.11.3: nur im Rahmen sichtbar */
   const r=devRot(); $('shotRot').style.display=r?'block':'none'; $('ghost').style.transform=`rotate(${r}deg)`; }
 let shotTick=0;
 let shot={day:0,steps:[],i:0,nr:0,blob:null,ghostOn:true,y:0};
 const KIND_TXT={vorne:'schräg von vorne',hinten:'schräg von hinten'};
 async function camOn(){ const live=stream&&stream.getVideoTracks().some(t=>t.readyState==='live');
-  if(!live){ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}},audio:false}); }
+  if(!live){ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:2560},height:{ideal:1440}},audio:false}); stream._hi=true; } /* 3.20: feiner als beim Scannen, weil der Rahmen nur 80 % zeigt */
   const v=$('cam'); if(v.srcObject!==stream) v.srcObject=stream; v.classList.add('on'); if(v.paused) await v.play(); }
 async function setGhost(kind){ const g=$('ghost'); if(g.dataset.url){ URL.revokeObjectURL(g.dataset.url); g.dataset.url=''; } g.hidden=true;
   const all=await phAll(shot.y).catch(()=>[]), prev=all.filter(r=>r.kind===kind&&r.day<shot.day).sort((a,b)=>b.day-a.day)[0];
-  $('ghostBtn').style.display=prev?'':'none'; if(!prev||!shot.ghostOn) return; const u=URL.createObjectURL(prev.blob); g.dataset.url=u; g.src=u; g.hidden=false; }
+  $('ghostBtn').style.display=prev?'':'none'; zielRef(prev); if(!prev||!shot.ghostOn) return; const u=URL.createObjectURL(prev.blob); g.dataset.url=u; g.src=u; g.hidden=false; }
 function shotScreen(){ const kind=shot.steps[shot.i], d=shot.day;
-  $('shotReview').style.display='none'; $('shotLive').style.display='flex'; $('shotPrev').hidden=true;
+  zielAus(); ziel.ref=null; ziel.ab=performance.now()+2500; $('shotReview').style.display='none'; $('shotLive').style.display=''; $('shotPrev').hidden=true;
   $('shotTitle').textContent=`Tag ${d} · Foto ${shot.i+1} von ${shot.steps.length}: ${KIND_TXT[kind]}`;
   $('shotHint').textContent='Schön wird das Video, wenn ihr jeden Tag von derselben Stelle fotografiert – richtet das Bild am Geisterbild vom Vortag aus.';
   setGhost(kind); $('ghostBtn').textContent=shot.ghostOn?'Geisterbild aus':'Geisterbild an'; }
 async function startShots(d,steps,opt={}){ motionOn(); if(!myDev().named) await askName(true); // 3.7: Gerät beim ersten eigenen Foto benennen
   document.body.classList.add('photo'); showScreen(''); $('hud').style.display='none';
   shot={day:d,steps,i:0,nr:0,blob:null,ghostOn:shot.ghostOn!==false,ret:opt.ret||'',y:opt.y||seasonY()};
-  $('shotUI').style.display='flex'; try{ await camOn(); mode='photo'; shotScreen(); layoutShot(); clearInterval(shotTick); shotTick=setInterval(layoutShot,200); }
+  $('shotUI').style.display='flex'; try{ await camOn(); mode='photo'; shotScreen(); layoutShot(); clearInterval(shotTick); shotTick=setInterval(()=>{ layoutShot(); zielTick(); },200); }
   catch(e){ endShots(); mode='idle'; if(shot.ret==='start'){ showScreen('start'); renderToday(); } else openGallery({day:d,y:shot.y}); // 3.6: nicht im Schnee stecken bleiben
     const r=camReason(e,true); askInfo(r.t,r.p+' Fotos gehen nur mit Kamera.'); } }
-function endShots(){ clearInterval(shotTick); $('shotFrame').style.display='none'; $('cam').removeAttribute('style'); ['ghost','shotPrev'].forEach(id=>$(id).removeAttribute('style'));
+function endShots(){ clearInterval(shotTick); zielAus(); ziel.ref=null; $('shotFrame').style.display='none'; $('cam').removeAttribute('style'); ['ghost','shotPrev'].forEach(id=>$(id).removeAttribute('style'));
   $('shotUI').style.display='none'; $('ghost').hidden=true; $('shotPrev').hidden=true; document.body.classList.remove('photo');
   $('cam').classList.remove('on'); if(mode==='photo') mode='idle'; }
-async function grabFrame(){ const v=$('cam'), k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight)), c=document.createElement('canvas'); c.width=Math.round(v.videoWidth*k); c.height=Math.round(v.videoHeight*k);
-  c.getContext('2d').drawImage(v,0,0,c.width,c.height); const rot=devRot(); return {blob:await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),rot}; }
+// --- 3.20: Ruhige Aufnahmen. lib/ruhig.js vergleicht das Kamerabild mit dem Foto vom Vortag. ziel.ref = Vortag, so eingepasst, wie der Rahmen im ganzen Kamerabild liegt
+const RW=320, ruLib=()=>window.AKRuhig?Promise.resolve(window.AKRuhig):loadScript([LIB_DIR+'ruhig.js']).then(()=>window.AKRuhig).catch(()=>null);
+const ziel={ref:null,pts:null,ab:0,naechst:0,code:'',neu:'',n:0,weg:0,T:'',H:''};
+const ruKlein=c=>{ const k=document.createElement('canvas'); k.width=k.height=RW; const x=k.getContext('2d',{willReadFrequently:true}), a=Math.min(c.width,c.height); x.drawImage(c,(c.width-a)/2,(c.height-a)/2,a,a,0,0,RW,RW); return x.getImageData(0,0,RW,RW); };
+async function zielRef(rec){ ziel.ref=null; const tok=ziel.tok={}; if(!rec) return; try{ const R=await ruLib(), bm=R&&await createImageBitmap(rec.blob); if(!bm||ziel.tok!==tok) return; const k=document.createElement('canvas'), a=Math.min(bm.width,bm.height), t=RW*RAHMEN; k.width=k.height=RW; const x=k.getContext('2d',{willReadFrequently:true});
+    x.fillRect(0,0,RW,RW); x.drawImage(bm,(bm.width-a)/2,(bm.height-a)/2,a,a,(RW-t)/2,(RW-t)/2,t,t); bm.close&&bm.close(); const b=R.bild(x.getImageData(0,0,RW,RW),RW), p=R.punkte(b,[.2,.44,.8,.86],110); /* Feld: dort steht das Haus */ if(p.length>=20){ ziel.ref=b; ziel.pts=p; } }catch(e){} }
+function zielMess(d){ if(!ziel.ref||!window.AKRuhig) return null; const m=AKRuhig.vergleich(ziel.ref,ziel.pts,AKRuhig.bild(d,RW),{weit:.17}); return m&&m.n>=18&&m.q>=.33?m:null; } // sonst ist es nicht sicher dasselbe Haus
+const ZT={rechts:['Etwas nach rechts','M5 12h14M13 6l6 6-6 6'],links:['Etwas nach links','M19 12H5M11 6l-6 6 6 6'],hoch:['Etwas nach oben','M12 19V5M6 11l6-6 6 6'],runter:['Etwas nach unten','M12 5v14M6 13l6 6 6-6'],nah:['Etwas näher heran','M9 3v6H3M15 21v-6h6M9 9 3 3M15 15l6 6'],weit:['Etwas weiter weg','M4 10V4h6M20 14v6h-6M4 4l6 6M20 20l-6-6'],
+  uhr:['Handy etwas nach rechts drehen','M19 12a7 7 0 1 1-2.5-5.4M17 3v4h-4'],gegen:['Handy etwas nach links drehen','M5 12a7 7 0 1 0 2.5-5.4M7 3v4h4'],ok:['Passt','M5 12.5l5 5 9-11']};
+function zielCode(m){ const f=ziel.code==='ok'?1.5:1, L=[[Math.abs(m.x)/RAHMEN/.03,m.x>0?'rechts':'links'],[Math.abs(m.y)/RAHMEN/.03,m.y>0?'runter':'hoch'],[Math.abs(Math.log(m.s))/.035,m.s<1?'nah':'weit'],[Math.abs(m.r)/.052,m.r>0?'uhr':'gegen']].sort((a,b)=>b[0]-a[0])[0]; return L[0]<=f?'ok':L[1]; }
+function zielZeig(c){ if(c===ziel.code) return; const f=$('shotFrame'), d=$('shotDir'); if(!ziel.code){ ziel.T=$('shotTitle').textContent; ziel.H=$('shotHint').textContent; } ziel.code=c; f.classList.toggle('ok',c==='ok'); d.hidden=!c; if(!c){ $('shotTitle').textContent=ziel.T; $('shotHint').textContent=ziel.H; return; }
+  const O=['ob','re','un','li'], g={hoch:0,rechts:1,runter:2,links:3}[c], q=devRot()/90; d.className=c==='ok'?'ok':g==null?'ob':O[(g+q)%4]; if(q) d.classList.add('tief'); // Handy quer bei gesperrter Drehung: der Pfeil dreht sich mit dem Geisterbild
+  d.innerHTML=`<svg viewBox="0 0 24 24"${q?` style="transform:rotate(${q*90}deg)"`:''}><path d="${ZT[c][1]}"/></svg>`; $('shotTitle').textContent=ZT[c][0]; $('shotHint').textContent=c==='ok'?'Jetzt auslösen.':'Bewegt das Handy, bis der Rahmen grün wird.'; }
+function zielAus(){ zielZeig(''); ziel.neu=''; ziel.n=0; ziel.weg=0; }
+function zielTick(){ const t0=performance.now(); if(!ziel.ref||!shot.ghostOn||$('shotLive').style.display==='none'||!$('cam').videoWidth){ if(ziel.code) zielAus(); return; } if(t0<ziel.ab||t0<ziel.naechst||document.hidden) return;
+  let m=null; try{ m=zielMess(sqGrab(RW,devRot()).x.getImageData(0,0,RW,RW)); }catch(e){} const t1=performance.now(); ziel.naechst=t1+Math.max(150,(t1-t0)*3); // langsame Geräte prüfen seltener
+  if(!m){ if(++ziel.weg>=5) zielAus(); return; } ziel.weg=0; const c=zielCode(m); if(c===ziel.neu) ziel.n++; else { ziel.neu=c; ziel.n=1; } if(ziel.n>=2) zielZeig(c); }
+async function grabFrame(){ const v=$('cam'), rot=devRot(), q=rot%180!==0, k=Math.min(1,2560/Math.max(v.videoWidth,v.videoHeight)), vw=v.videoWidth*k, vh=v.videoHeight*k, U=document.createElement('canvas'); U.width=Math.round(q?vh:vw); U.height=Math.round(q?vw:vh);
+  let x=U.getContext('2d'); x.translate(U.width/2,U.height/2); x.rotate(-rot*Math.PI/180); x.drawImage(v,-vw/2,-vh/2,vw,vh); // ganzes Kamerabild, aufrecht
+  let m=null; try{ m=zielMess(ruKlein(U)); }catch(e){} const W0=U.width, H0=U.height, a=Math.min(W0,H0), w=W0*RAHMEN, h=H0*RAHMEN, z=Math.min(1,1920/Math.max(w,h)), c=document.createElement('canvas'); c.width=Math.round(w*z); c.height=Math.round(h*z); x=c.getContext('2d');
+  let t={x:0,y:0,s:1,r:0}; if(m) for(let g=1;g>0;g-=.05){ const n={x:m.x*g*a,y:m.y*g*a,s:Math.pow(m.s,g),r:m.r*g}, co=Math.cos(n.r)*n.s, si=Math.sin(n.r)*n.s; if([[-1,-1],[1,-1],[1,1],[-1,1]].every(([i,j])=>Math.abs(n.x+(co*i*w-si*j*h)/2)<=W0/2&&Math.abs(n.y+(si*i*w+co*j*h)/2)<=H0/2)){ t=n; break; } } // so weit nachrücken, wie die Reserve reicht
+  x.translate(c.width/2,c.height/2); x.scale(c.width/w/t.s,c.width/w/t.s); x.rotate(-t.r); x.translate(-W0/2-t.x,-H0/2-t.y); x.drawImage(U,0,0); return {blob:await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),rot,t}; }
 async function saveShot(blob,kind,nr,y,day){ y=y||shot.y||seasonY(); const me=myDev().id, d=day||shot.day, rec={key:phKey(d,kind,nr),day:d,kind,nr:nr||0,ts:Date.now(),by:me};
   const u8=new Uint8Array(await blob.arrayBuffer()); rec.blob=new Blob([withExif(u8,phDesc(rec,y),exifDate(rec.ts))],{type:'image/jpeg'});
   if(kind!=='rund'){ const old=(await phAll(y)).find(r=>r.key===rec.key);
@@ -2367,10 +2414,10 @@ function afterSave(y){ phAll(y).then(a=>notePhotos(a,y)).catch(()=>{}); try{ fsS
   try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){} }
 async function nextStep(){ shot.i++; shot.nr=0; if(shot.i>=shot.steps.length){ endShots(); const st=shot.steps; if(shot.ret==='start'){ showScreen('start'); renderToday(); return; } openGallery({day:shot.day,y:shot.y,side:st.includes('vorne')?'vorne':st[0],msg:`Gespeichert! Tag ${shot.day} ist in der Galerie.`}); return; } shotScreen(); }
 $('shutBtn').onclick=async()=>{ const g=await grabFrame(), blob=g.blob; if(!blob) return;
-  shot.blob=blob; shot.rot=g.rot; const p=$('shotPrev'); if(p.dataset.url) URL.revokeObjectURL(p.dataset.url); p.dataset.url=URL.createObjectURL(blob); p.src=p.dataset.url; p.hidden=false; $('ghost').hidden=true;
+  shot.blob=blob; const p=$('shotPrev'); if(p.dataset.url) URL.revokeObjectURL(p.dataset.url); p.dataset.url=URL.createObjectURL(blob); p.src=p.dataset.url; p.style.transform=`rotate(${g.rot}deg)`; p.hidden=false; $('ghost').hidden=true; zielAus(); /* 3.20: Bild ist schon aufrecht und zurechtgerückt */
   $('shotLive').style.display='none'; $('shotReview').style.display='flex'; $('shotHint').textContent='Gefällt euch das Foto? Sonst einfach wiederholen.'; };
 function flash(){ const f=document.createElement('div'); f.style.cssText='position:absolute;inset:0;background:#fff;opacity:.7;z-index:8;transition:opacity .25s;pointer-events:none'; $('stage').appendChild(f); requestAnimationFrame(()=>{ f.style.opacity='0'; }); setTimeout(()=>f.remove(),300); }
-$('shotKeep').onclick=async()=>{ await saveShot(await rotBlob(shot.blob,shot.rot||0),shot.steps[shot.i]); shot.blob=null; nextStep(); };
+$('shotKeep').onclick=async()=>{ await saveShot(shot.blob,shot.steps[shot.i]); shot.blob=null; nextStep(); };
 $('shotRetake').onclick=()=>{ shot.blob=null; shotScreen(); };
 $('ghostBtn').onclick=()=>{ shot.ghostOn=!shot.ghostOn; setGhost(shot.steps[shot.i]); $('ghostBtn').textContent=shot.ghostOn?'Geisterbild aus':'Geisterbild an'; };
 $('shotCancel').onclick=()=>{ endShots(); if(shot.ret==='start'){ showScreen('start'); renderToday(); } else openGallery({day:shot.day,y:shot.y}); };
@@ -2726,7 +2773,7 @@ async function capOpen(kind,back){ motionOn(); if(!myDev().named) await askName(
   try{ await camOn(); if(cap.kind!==kind||!gxShown('capUI')) return false; mode='photo'; layoutShot(); capLay(); clearInterval(shotTick); shotTick=setInterval(()=>{ layoutShot(); capLay(); },200); return true; }
   catch(e){ capClose(); back(); const r=camReason(e,true); askInfo(r.t,r.p+' Aufnahmen gehen nur mit Kamera.'); return false; } }
 function capLay(){ const b=shotBox(), r=$('capRing').style; r.left=b.x+'px'; r.top=b.y+'px'; r.width=r.height=b.T+'px'; }
-function capClose(){ cap.on=false; oriOff(); clearInterval(HK.t); endShots(); $('capUI').style.display='none'; clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&mode!=='photo'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },15000); }
+function capClose(){ cap.on=false; oriOff(); clearInterval(HK.t); endShots(); $('capUI').style.display='none'; $('capUI').classList.remove('warte'); clearTimeout(window._camOff); window._camOff=setTimeout(()=>{ if(mode!=='cam'&&mode!=='calib'&&mode!=='photo'&&stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; $('cam').srcObject=null; } },15000); }
 $('capX').onclick=async()=>{ if(cap.kind==='rund'&&rk.n>5&&!(await askConfirm('Aufnahme verwerfen?',`${rk.n} Bilder sind schon gemacht. Eine frühere Rundherum-Aufnahme bleibt erhalten.`,'Verwerfen'))) return; const b=cap.back; capClose(); b(); };
 $('capShut').onclick=()=>cap.kind==='rund'?rkShut():hkShut(); $('capL').onclick=()=>cap.kind==='rund'?rkManual():$('capFile').click(); $('capDone').onclick=()=>rkSave();
 // --- Rundherum: einmal ums Haus gehen, alle 10° löst die App aus (Blickrichtung der Kamera aus dem Lagesensor)
@@ -2735,22 +2782,30 @@ const camHead=e=>{ if(e.alpha==null||e.beta==null) return null; const r=Math.PI/
 let oriL=null; function oriOff(){ if(oriL){ removeEventListener('deviceorientation',oriL); oriL=null; } }
 function oriOn(){ oriOff(); oriL=e=>{ const h=camHead(e); if(h==null) return; rk.seen=true; rk.h=h; rkTick(h); }; addEventListener('deviceorientation',oriL); }
 function rkAsk(){ try{ if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function') return DeviceOrientationEvent.requestPermission().catch(()=>'denied'); }catch(e){} return Promise.resolve('granted'); }
-function rkRing(){ let o=''; for(let i=0;i<ROUND_N;i++){ const a=(i*10-90)*Math.PI/180, on=!!rk.fr[i], now=i===rk.cur&&rk.go; o+=`<circle cx="${(100+90*Math.cos(a)).toFixed(1)}" cy="${(100+90*Math.sin(a)).toFixed(1)}" r="${now?6.2:4.4}" fill="${on?'#F6C343':now?'#fff':'rgba(255,255,255,.55)'}" stroke="rgba(5,7,12,.45)" stroke-width="1"/>`; } $('capRing').innerHTML=o; }
-function rkText(x){ $('capTitle').textContent=!rk.go&&rk.auto?'Rundherum':`Rundherum · ${rk.n} ${rk.auto?`von ${ROUND_N}`:rk.n===1?'Foto':'Fotos'}`;
-  $('capHint').textContent=x||(!rk.auto?'Nach jedem Foto ein Stück weiter ums Haus gehen, immer mit gleichem Abstand.':!rk.go?'Nehmt das Haus in die Mitte. Dann auslösen und langsam einmal herumgehen.':'Langsam ums Haus gehen, das Haus bleibt in der Mitte. Die App löst von selbst aus.');
+function rkRing(){ let o=''; for(let i=0;i<ROUND_N;i++){ const a=(i*10-90)*Math.PI/180, on=rk.fort!=null?i<rk.fort*ROUND_N:!!rk.fr[i], now=i===rk.cur&&rk.go; o+=`<circle cx="${(100+90*Math.cos(a)).toFixed(1)}" cy="${(100+90*Math.sin(a)).toFixed(1)}" r="${now?6.2:4.4}" fill="${on?'#F6C343':now?'#fff':'rgba(255,255,255,.55)'}" stroke="rgba(5,7,12,.45)" stroke-width="1"/>`; } $('capRing').innerHTML=o; }
+function rkText(x){ const tip=!x&&rk.go&&rk.tip; $('capTitle').textContent=tip?tip[0]:!rk.go&&rk.auto?'Rundherum':`Rundherum\u00a0· ${rk.n} ${rk.auto?`von ${ROUND_N}`:rk.n===1?'Foto':'Fotos'}`;
+  $('capHint').textContent=x||(tip?tip[1]:!rk.auto?'Nach jedem Foto ein Stück weiter ums Haus gehen, immer mit gleichem Abstand.':!rk.go?'Nehmt das Haus in die Mitte. Dann auslösen und langsam einmal herumgehen.':'Langsam ums Haus gehen, das Haus bleibt in der Mitte. Die App löst von selbst aus.');
   $('capShut').style.visibility=rk.auto&&rk.go?'hidden':''; $('capL').hidden=!rk.auto; $('capL').textContent='Von Hand auslösen'; $('capDone').style.visibility=rk.n<(rk.auto?12:6)?'hidden':''; $('capDone').textContent='Fertig'; $('capDone').disabled=false; rkRing(); }
 async function startRund(){ const y=gal.y||seasonY(), p=rkAsk(); let old=0; try{ old=(await phAll(y)).filter(r=>r.kind==='rund').length; }catch(e){}
-  const ok=await p; rk={y,n:0,fr:[],auto:ok==='granted',go:false,h0:0,busy:false,seen:false,cur:0,old}; if(!(await capOpen('rund',()=>openRund()))) return; oriOn(); rkText(rk.auto?'':'Ohne Freigabe für den Bewegungssensor löst ihr nach jedem Schritt von Hand aus.'); }
-function rkManual(){ rk.auto=false; rk.go=false; rk.fr=rk.fr.filter(Boolean); rk.n=rk.fr.length; rk.cur=-1; rkText(); }
-async function rkTake(i){ if(rk.busy||!$('cam').videoWidth) return; rk.busy=true; const me=rk; try{ const b=await jpg(sqGrab(1080,devRot()).c,.86); if(b&&me===rk&&cap.kind==='rund'&&gxShown('capUI')){ if(!rk.fr[i]) rk.n++; rk.fr[i]=b; try{ navigator.vibrate&&navigator.vibrate(12); }catch(e){} } }catch(e){} me.busy=false; if(me!==rk||!gxShown('capUI')) return; rkText(); if(rk.n>=ROUND_N) rkSave(); }
+  const ok=await p; rk={y,n:0,fr:[],auto:ok==='granted',go:false,h0:0,busy:false,seen:false,cur:0,old,gr:[]}; ruLib(); if(!(await capOpen('rund',()=>openRund()))) return; oriOn(); rkText(rk.auto?'':'Ohne Freigabe für den Bewegungssensor löst ihr nach jedem Schritt von Hand aus.'); }
+function rkManual(){ rk.auto=false; rk.go=false; rk.fr=rk.fr.filter(Boolean); rk.fr.forEach(f=>{ f.a=null; }); rk.tip=null; rk.n=rk.fr.length; rk.cur=-1; rkText(); }
+async function rkTake(i){ if(rk.busy||!$('cam').videoWidth) return; rk.busy=true; const me=rk; try{ const v=$('cam'), a=rk.auto?((rk.h-rk.h0)%360+360)%360:null, c=sqGrab(Math.min(1440,v.videoWidth,v.videoHeight),devRot()).c, g=window.AKRuhig?AKRuhig.bild(ruKlein(c),RW):null, b=await jpg(c,.9); if(b&&me===rk&&cap.kind==='rund'&&gxShown('capUI')){ if(!rk.fr[i]) rk.n++; rk.fr[i]={b,g,a}; rkGross(i,g); try{ navigator.vibrate&&navigator.vibrate(12); }catch(e){} } }catch(e){} me.busy=false; if(me!==rk||!gxShown('capUI')) return; rkText(); if(rk.n>=ROUND_N) rkSave(); }
 function rkShut(){ if(rk.auto){ if(!rk.seen){ rkManual(); rkText('Dieses Gerät meldet keine Drehung. Löst nach jedem Schritt von Hand aus.'); return; } rk.h0=rk.h; rk.go=true; rk.lt=0; rk.cur=0; rkTake(0); return; } flash(); rkTake(rk.n); }
 function rkTick(h){ if(!rk.go||!rk.auto||cap.kind!=='rund') return; const t=performance.now(), a=((h-rk.h0)%360+360)%360, i=Math.round(a/10)%ROUND_N, off=Math.abs(a-Math.round(a/10)*10);
   if(rk.lt){ const dt=t-rk.lt; if(dt>=120){ let d=Math.abs(h-rk.lh); if(d>180) d=360-d; rk.sp=d/dt*1000; rk.lt=t; rk.lh=h; const fast=rk.sp>55; if(fast!==rk.fast){ rk.fast=fast; rkText(fast?'Etwas langsamer, dann werden die Bilder scharf.':''); } } } else { rk.lt=t; rk.lh=h; }
   if(i!==rk.cur){ rk.cur=i; rkRing(); } if(!rk.fr[i]&&off<=4&&!rk.busy&&!(rk.sp>90)) rkTake(i); }
-async function rkSave(){ if(rk.saving) return; const L=rk.fr.filter(Boolean), y=rk.y; if(!L.length) return; rk.saving=true; rk.go=false; oriOff(); $('capDone').disabled=true; $('capDone').style.visibility=''; $('capDone').textContent='Wird gespeichert …'; $('capTitle').textContent=`Rundherum · ${L.length} Bilder`; $('capHint').textContent='Einen Moment, die Bilder werden gespeichert.'; $('capShut').style.visibility='hidden'; $('capL').hidden=true;
-  try{ const old=(await phAll(y)).filter(r=>r.kind==='rund'); if(old.length){ await keepAlt(old,y); await phDel(old.map(r=>r.key),y); }
-    for(let i=0;i<L.length;i++) await saveShot(L[i],'rund',i+1,y,24); afterSave(y); capClose(); openRund(); }
-  catch(e){ rk.saving=false; rkText('Speichern hat nicht geklappt. Tippt nochmal auf „Fertig“.'); } }
+// 3.20: Wird das Haus innerhalb der letzten Bilder deutlich kleiner oder größer, sagt es die App
+function rkGross(i,g){ const G=rk.gr, p=G[G.length-1]; if(!g||!rk.auto) return; let l=0; if(p){ const d=(i-p.i+ROUND_N)%ROUND_N, m=d<=2||d>=ROUND_N-2?AKRuhig.vergleich(p.g,AKRuhig.punkte(p.g,[.12,.15,.88,.9],80),g,{weit:.16,tol:.016,sMax:1.3,rMax:.42,dreht:true}):null; if(m&&m.n>=14) l=p.l+Math.log(m.s); else G.length=0; }
+  G.push({i,g,l}); if(G.length>7) G.shift(); const L=G.map(o=>o.l); rk.tip=Math.max(...L)-l>.2?['Etwas näher heran','Das Haus soll den Ring gut füllen.']:l-Math.min(...L)>.2?['Etwas weiter weg','Das Haus soll ganz in den Ring passen.']:null; }
+async function rkRuhig(L){ const R=await ruLib(), gleich=L.map(()=>null); if(!R||L.length<8||L.some(f=>!f.g)) return gleich; try{ const w=L.map((f,i)=>f.a==null?i*360/L.length:f.a), o=await R.runde(L.map(f=>f.g),w,{pause:wait0,stand:p=>{ rk.fort=p; rkRing(); }}); // von Hand: gleichmäßige Schritte einmal ums Haus angenommen
+    return o&&o.mitte<.004?R.ausschnitt(o.lage,w,RAHMEN).t:gleich; }catch(e){ return gleich; } } // passt das Raummodell nicht, bleibt der Ausschnitt in der Mitte
+async function rkSchnitt(b,t){ const bm=await createImageBitmap(b), S=bm.width, O=Math.min(1080,Math.round(S*RAHMEN)), c=document.createElement('canvas'), x=c.getContext('2d'); c.width=c.height=O; t=t||{a:1,b:0,x:0,y:0}; const s=Math.hypot(t.a,t.b), z=O/(S*RAHMEN*s);
+  x.translate(O/2,O/2); x.scale(z,z); x.rotate(-Math.atan2(t.b,t.a)); x.translate(-S*(.5+t.x),-S*(.5+t.y)); x.imageSmoothingQuality='high'; x.drawImage(bm,0,0); bm.close&&bm.close(); return jpg(c,.88); }
+async function rkSave(){ if(rk.saving) return; const L=rk.fr.filter(Boolean), y=rk.y; if(!L.length) return; rk.saving=true; rk.go=false; oriOff(); $('capUI').classList.add('warte'); $('capTitle').textContent='Einen Moment'; $('capHint').textContent=`Die App beruhigt die ${L.length} Bilder.`; rk.fort=0; rkRing();
+  try{ await wait0(); const T=await rkRuhig(L); rk.fort=1; rkRing(); $('capHint').textContent='Die Bilder werden gespeichert.'; const B=[]; for(let i=0;i<L.length;i++) B.push(await rkSchnitt(L[i].b,T[i])); // erst alles fertig rechnen, dann die alte Aufnahme ablösen
+    const old=(await phAll(y)).filter(r=>r.kind==='rund'); if(old.length){ await keepAlt(old,y); await phDel(old.map(r=>r.key),y); }
+    for(let i=0;i<B.length;i++) await saveShot(B[i],'rund',i+1,y,24); afterSave(y); capClose(); openRund(); }
+  catch(e){ rk.saving=false; rk.fort=null; $('capUI').classList.remove('warte'); rkText('Speichern hat nicht geklappt. Tippt nochmal auf „Fertig“.'); } }
 const GR={c:[],i:0,x:null,raf:0,gif:null}; // fertige Aufnahme: Bilder klein im Speicher, Ziehen dreht
 async function rundLoad(y,S){ const L=(await phAll(y)).filter(r=>r.kind==='rund').sort((a,b)=>a.nr-b.nr), out=[]; for(const r of L){ try{ const bm=await createImageBitmap(r.blob), c=document.createElement('canvas'), a=Math.min(bm.width,bm.height); c.width=c.height=S; c.getContext('2d').drawImage(bm,(bm.width-a)/2,(bm.height-a)/2,a,a,0,0,S,S); bm.close&&bm.close(); out.push(c); }catch(e){} } return out; }
 function grDraw(){ const n=GR.c.length; if(!n) return; const i=((Math.round(GR.i)%n)+n)%n; $('grCv').getContext('2d').drawImage(GR.c[i],0,0); $('grCv').setAttribute('aria-valuenow',i+1); $('grCv').setAttribute('aria-valuemax',n); $('grCv').setAttribute('aria-valuetext',`Bild ${i+1} von ${n}`); }
@@ -3224,11 +3279,12 @@ const RQ_SIMPLE=['','*,*::before,*::after{background-image:none!important;-webki
 function rqReadable(c){ try{ c.getContext('2d').getImageData(0,0,1,1); return true; }catch(e){ return false; } }
 async function rqCapture(){ RM.capErr=''; RM.capLvl=0;
   try{ await loadScript([LIB_DIR+'html2canvas.min.js','https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js']); }catch(e){ RM.capErr='html2canvas: '+(e&&e.message||e); return null; }
-  const k=Math.min(2,window.devicePixelRatio||1), diag=[];
+  const k=Math.min(2,window.devicePixelRatio||1), diag=[], aus=new Set(), NIE=['reqFab','reqSheet','rqToast','rqFull'];
+  (function geh(e){ for(const c of e.children){ if(c instanceof SVGElement||NIE.includes(c.id)||/^(SCRIPT|STYLE|LINK)$/.test(c.tagName)) continue; if(getComputedStyle(c).display==='none') for(const x of c.children) aus.add(x); else geh(c); } })(document.body); /* 3.20: Ausgeblendetes bleibt als leere Hülle stehen (sonst verrutscht das Raster), sein Inhalt wird nicht kopiert – das spart gut die Hälfte der Zeit */
   for(let lvl=0;lvl<RQ_SIMPLE.length;lvl++){
     try{ const css=RQ_SIMPLE.slice(1,lvl+1).join('');
       const c=await html2canvas(document.body,{backgroundColor:getComputedStyle(document.body).backgroundColor||'#0B1C36',scale:k,useCORS:true,logging:false,width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,x:0,y:0,
-        ignoreElements:el=>el.id==='reqFab'||el.id==='reqSheet'||el.id==='rqToast'||el.id==='rqFull',
+        ignoreElements:el=>aus.has(el)||NIE.includes(el.id),
         onclone:css?(d=>{ const st=d.createElement('style'); st.textContent=css; d.head.appendChild(st); }):undefined});
       if(rqReadable(c)){ diag.push(`Stufe ${lvl} ok`); RM.capLvl=lvl; RM.capDiag=diag.join(' · '); return c; }
       diag.push(`Stufe ${lvl} gesperrt`); }
@@ -3237,21 +3293,21 @@ async function rqCapture(){ RM.capErr=''; RM.capLvl=0;
 const RQ_PASTE_HELP='Screenshot machen, Vorschau antippen, „Fertig“ → „Kopieren und löschen“, dann hier „+“ → „Einfügen“.';
 function rqCapNote(lvl){ return lvl===1?'Vereinfacht festgehalten: Safari sperrt die gezeichneten Formen, sie fehlen im Bild. Für ein vollständiges Bild: '+RQ_PASTE_HELP:lvl===2?'Stark vereinfacht festgehalten: Safari sperrt Bilder und Symbole, sie fehlen. Für ein vollständiges Bild: '+RQ_PASTE_HELP:''; }
 function rqCtxNow(){ return {v:VERSIONS[0][0],dev:myDev().name,devId:myDev().id,view:rqView(),day:chosenDay(),theme:(()=>{ try{ return themeCur().name+' · '+document.documentElement.getAttribute('data-mode'); }catch(e){ return ''; } })(),ts:Date.now(),w:innerWidth,h:innerHeight,ua:navigator.userAgent}; }
-function rqCtxLine(){ const c=RM.ctx, d=new Date(c.ts); return `${c.v} · ${c.dev} · ${c.view} · Tag ${c.day} · ${c.theme} · ${pad(d.getDate())}.${pad(d.getMonth()+1)}. ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
-async function rqStart(){
-  if(RM.follow){ RM.follow=false; rqToastHide(); const noPic=rqNoPicture(), view=rqView(), s=await rqCapture();
-    if(s){ RM.imgs.push({src:s,w:s.width,h:s.height,kind:'ansicht',view,noPic,marks:[],lvl:RM.capLvl,diag:RM.capDiag}); RM.ci=RM.imgs.length-1; rqNote(rqCapNote(RM.capLvl)); } else rqNote('Safari lässt diese Ansicht nicht festhalten. '+RQ_PASTE_HELP);
-    rqShow(); return; }
-  if(RM.open) return; RM.open=true; $('reqFab').hidden=true; RM.capErr='';
-  RM.ctx=rqCtxNow(); const noPic=rqNoPicture(), s=await rqCapture();
-  RM.imgs=s?[{src:s,w:s.width,h:s.height,kind:'ansicht',view:RM.ctx.view,noPic,marks:[],lvl:RM.capLvl,diag:RM.capDiag}]:[]; RM.ci=0; RM.hist=[]; RM.lines=new Map(); RM.kind='fehler'; RM.cur=null;
+function rqCtxLine(){ const c=RM.ctx, d=new Date(c.ts); return `${c.v} · ${c.dev} · ${c.view}${c.day?` · Tag ${c.day}`:''} · ${c.theme} · ${pad(d.getDate())}.${pad(d.getMonth()+1)}. ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+async function rqStart(){ // 3.20: Das Blatt öffnet sofort, das Bild entsteht dahinter und erscheint auf seinem Platz
+  if(RM.follow){ RM.follow=false; rqToastHide(); rqHalten(); rqShow(); return; }
+  if(RM.open) return; RM.open=true; $('reqFab').hidden=true; RM.capErr=''; RM.capDiag='';
+  RM.ctx=rqCtxNow(); RM.imgs=[]; RM.ci=0; RM.hist=[]; RM.lines=new Map(); RM.kind='fehler'; RM.cur=null;
   $('rqText').value=''; rqKind('fehler'); rqNote(''); $('rqMsg').textContent=''; $('rqSend').disabled=false; $('rqCtx').textContent=rqCtxLine();
-  if(!s) rqNote('Safari lässt diese Ansicht nicht festhalten. '+RQ_PASTE_HELP); else rqNote(rqCapNote(RM.capLvl));
-  rqShow(); setTimeout(()=>{ try{ if(innerWidth>=700) $('rqText').focus({preventScroll:true}); }catch(e){} },350); }
+  rqHalten(); rqShow(); setTimeout(()=>{ try{ if(innerWidth>=700&&RM.open) $('rqText').focus({preventScroll:true}); }catch(e){} },350); }
+function rqHalten(){ const tok=RM.tok={}, view=rqView(), noPic=rqNoPicture(); RM.note=''; RM.wait=(async()=>{ await new Promise(r=>{ requestAnimationFrame(()=>setTimeout(r,40)); setTimeout(r,300); }); /* erst das Blatt zeigen */
+    const s=await rqCapture(); if(RM.tok!==tok||!RM.open) return; RM.wait=null;
+    if(s){ RM.imgs.push({src:s,w:s.width,h:s.height,kind:'ansicht',view,noPic,marks:[],lvl:RM.capLvl,diag:RM.capDiag}); RM.ci=RM.imgs.length-1; RM.note=rqCapNote(RM.capLvl); } else RM.note='Safari lässt diese Ansicht nicht festhalten. '+RQ_PASTE_HELP;
+    if(!$('reqSheet').hidden){ rqMenu(null); rqAfterAdd(); } })(); }
 function rqShow(){ $('reqSheet').hidden=false; $('reqFab').hidden=true; $('reqFab').classList.remove('follow'); rqMenu(null); rqLayout(); rqTools(); rqSlots(); rqDraw(); rqCamNote(); }
 function rqNote(t){ RM.note=t; rqCamNote(); }
 function rqCamNote(){ const im=RM.imgs[RM.ci]; let t=RM.note||(im&&im.lvl?rqCapNote(im.lvl):''); if(!t&&im&&im.noPic&&im.kind==='ansicht') t='Kamerabild und 3D-Schneemann fehlen im festgehaltenen Bild. Bei Bedarf über „+“ → „Bild“ einen Screenshot hinzufügen.'; $('rqCamNote').textContent=t; $('rqCamNote').hidden=!t; }
-function rqClose(){ $('reqSheet').hidden=true; $('rqFull').hidden=true; RM.open=false; RM.follow=false; RM.imgs=[]; RM.hist=[]; rqToastHide(); $('reqFab').classList.remove('follow'); rqApply(); }
+function rqClose(){ $('reqSheet').hidden=true; $('rqFull').hidden=true; RM.open=false; RM.follow=false; RM.tok=null; RM.wait=null; RM.imgs=[]; RM.hist=[]; rqToastHide(); $('reqFab').classList.remove('follow'); rqApply(); }
 function rqKind(k){ RM.kind=k; $('rqKindF').setAttribute('aria-pressed',k==='fehler'?'true':'false'); $('rqKindI').setAttribute('aria-pressed',k==='idee'?'true':'false'); }
 $('rqKindF').onclick=()=>rqKind('fehler'); $('rqKindI').onclick=()=>rqKind('idee');
 // Aufteilung: iPhone hoch · Tablet hoch · quer (Tablet und Handy quer)
@@ -3278,7 +3334,7 @@ function rqPaint(x,W,H,marks){ x.lineCap='round'; x.lineJoin='round';
       x.fillStyle='#0B1C36'; x.font=`800 ${Math.round(r*1.15)}px Montserrat, sans-serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(String(m.n),q[0],q[1]+r*.06); } } }
 function rqRender2(cv,W,H){ const x=cv.getContext('2d'), d=window.devicePixelRatio||1, im=RM.imgs[RM.ci]; cv.style.width=W+'px'; cv.style.height=H+'px'; cv.width=Math.round(W*d); cv.height=Math.round(H*d); x.setTransform(d,0,0,d,0,0);
   x.fillStyle='#1d2a3d'; x.fillRect(0,0,W,H);
-  if(!im){ x.fillStyle='#ffffffaa'; x.font='600 14px Montserrat, sans-serif'; x.textAlign='center'; x.fillText('Kein Bild',W/2,H/2); return; }
+  if(!im){ x.fillStyle='#ffffffaa'; x.font='600 14px Montserrat, sans-serif'; x.textAlign='center'; (RM.wait?['Bild wird','festgehalten …']:['Kein Bild']).forEach((t,i,L)=>x.fillText(t,W/2,H/2+(i-(L.length-1)/2)*20)); return; }
   try{ x.drawImage(im.src,0,0,W,H); }catch(e){} rqPaint(x,W,H,im.marks.concat(RM.cur&&RM.cur.cv===cv?[RM.cur]:[])); }
 function rqDraw(){ if(!RM.pw) return; rqRender2($('rqPrev'),RM.pw,RM.ph); rqThumb(RM.ci); }
 // Werkzeuge: alle Knöpfe mit data-rqt (Werkzeug), data-rqc (Farbe), data-rqw (Stärke) – im Blatt und im Vollbild
@@ -3330,7 +3386,8 @@ function rqThumb(i){ const b=document.querySelector(`#rqSlots [data-slot="${i}"]
 function rqSlots(){ const box=$('rqSlots'); let h='';
   for(let i=0;i<RQ_MAX;i++){ const im=RM.imgs[i];
     h+=im?`<button type="button" class="rqSlot${i===RM.ci?' on':''}" data-slot="${i}" aria-label="Bild ${i+1}${i===RM.ci?', ausgewählt – antippen zum Entfernen':''}"><canvas aria-hidden="true"></canvas><span>${i+1}</span></button>`
-      :`<button type="button" class="rqSlot add" data-slot="${i}" aria-label="Bild hinzufügen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`; }
+      :RM.wait&&i===RM.imgs.length?`<div class="rqSlot wart" role="img" aria-label="Bild wird festgehalten"><i></i></div>`
+      :`<button type="button" class="rqSlot add" data-slot="${i}"${RM.wait?' disabled':''} aria-label="Bild hinzufügen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`; }
   box.innerHTML=h; RM.imgs.forEach((_,i)=>rqThumb(i)); }
 $('rqSlots').addEventListener('click',e=>{ const b=e.target.closest('[data-slot]'); if(!b) return; const i=+b.dataset.slot;
   if(!RM.imgs[i]){ rqMenu(b,[['Einfügen','paste'],['Folgeansicht','follow'],['Bild','file']]); return; }
@@ -3382,8 +3439,8 @@ async function rqCompose(im){ const k=Math.min(1,1800/Math.max(im.w,im.h)), c=do
 $('rqCancel').onclick=$('rqX').onclick=()=>rqClose();
 $('rqSend').onclick=async()=>{ const text=$('rqText').value.trim(), marks=RM.imgs.reduce((s,im)=>s+im.marks.length,0);
   if(!text&&!marks){ $('rqMsg').textContent='Bitte kurz schreiben, was los ist.'; return; }
-  $('rqSend').disabled=true; $('rqMsg').textContent='Wird vorbereitet …';
-  try{ const id=Date.now().toString(36)+'-'+myDev().id, files=[], bilder=[], fehler=[];
+  $('rqSend').disabled=true; $('rqMsg').textContent=RM.wait?'Das Bild wird noch festgehalten …':'Wird vorbereitet …';
+  try{ if(RM.wait){ const tok=RM.tok; await RM.wait; if(RM.tok!==tok) return; } const id=Date.now().toString(36)+'-'+myDev().id, files=[], bilder=[], fehler=[];
     for(let i=0;i<RM.imgs.length;i++){ const im=RM.imgs[i]; $('rqMsg').textContent=`Bild ${i+1} von ${RM.imgs.length} wird vorbereitet …`;
       try{ const b64=await rqCompose(im), p=`meldungen/${id}-${i+1}.jpg`; files.push({path:p,b64}); bilder.push({datei:p,nr:i+1,art:im.kind,ansicht:im.view,markierungen:im.marks.length,...(im.kind==='ansicht'?{vereinfacht:im.lvl||0,festhalten:im.diag||''}:{})}); }
       catch(e){ fehler.push(`Bild ${i+1}: ${e.message||e}`); bilder.push({datei:null,nr:i+1,art:im.kind,ansicht:im.view,markierungen:im.marks.length,fehler:String(e.message||e)}); } }

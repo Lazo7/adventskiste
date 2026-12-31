@@ -76,7 +76,8 @@ In der Galerie die Kachel „Das ganze Haus – In AR auf den Tisch“: öffnet 
 
 - **Übersicht (ab 3.19):** Story groß oben, darunter vier Kacheln. Was fehlt, ist gestrichelt und lässt sich direkt aufnehmen. Ab zwei Jahrgängen steht oben der Umschalter.
 - **Jahrgänge (ab 3.19):** Eine Saison beginnt am 1. November (`seasonY()`). 2026 liegt wie bisher in `ak-fotos`, `ak-plist`, `ak-prepared`, `ak-late` und in der Foto-Ablage ohne Ordner. Jedes spätere Jahr hat eigene Speicher mit Jahreszahl (`yk()`), in der Foto-Ablage und in der Sicherung den Ordner `2027/`.
-- **Rundherum (ab 3.19):** Haus in die Mitte nehmen, auslösen, einmal langsam herumgehen. Alle 10° entsteht ein Bild (36, quadratisch 1080 px), der Ring zeigt den Stand; „Fertig“ geht ab 12 Bildern, von Hand ab 6. In der Galerie mit dem Finger drehen oder als GIF teilen. Möglich ab Tag 24 und danach ohne Frist.
+- **Rundherum (ab 3.19):** Haus in die Mitte nehmen, auslösen, einmal langsam herumgehen. Alle 10° entsteht ein Bild (36, quadratisch, bis 1080 px), der Ring zeigt den Stand; „Fertig“ geht ab 12 Bildern, von Hand ab 6. In der Galerie mit dem Finger drehen oder als GIF teilen. Möglich ab Tag 24 und danach ohne Frist.
+- **Ruhige Aufnahmen (ab 3.20):** Der Rahmen zeigt 80 % der Kamerabreite, der Rest ist Reserve. Foto vom Tag: `zielTick()` vergleicht das Kamerabild mit dem Vortag (Pfeil, Text, grüner Rahmen), `grabFrame()` rückt den Ausschnitt beim Auslösen zurecht. Rundherum: `rkRuhig()` rechnet vor dem Speichern ein Raummodell und schneidet ruhig aus. Die Rechnung steht in `lib/ruhig.js` (eigener Code). Vorhandene Fotos bleiben unverändert.
 - **Im Haus (ab 3.19):** Plus-Kachel → „Frei aufnehmen“ oder Vorschlag → Foto oder Bewegung → Name. Bewegung wird ein GIF (480 px, bis 6 Sekunden; Ausschnitt, Tempo, hin und zurück); auch aus einem Video vom Gerät. Gespeichert in `ak-haus`, abgeglichen über `haus/` in der Foto-Ablage: Jedes Gerät mit Schlüssel lädt hoch und holt, je Aufnahme gilt die jüngste Änderung.
 - **Story (ab 3.19):** je Tag Foto, Beutel und Satz der Tageskarte; läuft von selbst, rechts tippen weiter, links zurück, Halten pausiert. Zum Schluss dreht sich das Haus, wenn es eine Rundherum-Aufnahme gibt.
 - **Tag für Tag:** Oben neben dem Titel der Umschalter „Vorne / Hinten“, darunter die Sequenz als breites Bild mit weißem Play-Dreieck (Tipp = Vollbild), dann das quadratische Tagesfoto mit dem Tag als Schild, ‹ › oder Wischen. Tipp aufs Tagesbild zeigt es groß mit „Drehen“ und „Neu fotografieren“; dort mit ‹ › oder Wischen zum nächsten Foto (ab 3.5). Vollbild und Großansicht zoomen weich aus dem angetippten Bild auf, schließen mit dem X oben rechts und zoomen wieder zurück. Alle Elemente der Galerie sind gleich breit (ab 3.5).
@@ -126,10 +127,11 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 | `sw.js`, `manifest.webmanifest`, `icons/` | PWA (Offline-Cache, Installation, App-Icon) |
 | `assets/` | Texturen für die Schneemann-Animation |
 | `modelle/` | 3D-Modelle mit Liste `modelle.json` und `LIESMICH.md`: `schneemann/` (Bauplan, Darstellung, `ton/`), `haus/` (AR-Modell) |
-| `lib/` | jsQR, qrcode-generator, PDF.js, three.js r170 (`three.module.min.js`, MIT), gifenc (`gifenc.esm.js`, MIT) |
+| `lib/` | jsQR, qrcode-generator, PDF.js, three.js r170 (`three.module.min.js`, MIT), gifenc (`gifenc.esm.js`, MIT); eigener Code: `ruhig.js` (Bildvergleich für ruhige Aufnahmen) |
 | `modell/` | Bauplan des 3D-Schneemanns als LDraw-Datei, Stückliste, Drehpunkte, Prüfskript |
 | `tools/test/pruefen.py` | Browser-Test (Playwright): Bedienwege, alle Themes, Geräteformate, Skriptfehler |
 | `tools/test/galerie.py` | Browser-Test der Galerie: Rundherum, Im Haus, Story, Jahreswechsel, Foto-Ablage mit drei Geräten, Sicherung, Themes (`--kurz` ohne Themes) |
+| `tools/test/ruhig.py` | Browser-Test der ruhigen Aufnahmen: Zielhilfe und Ausgleich mit gestelltem Kamerabild, Melde-Blatt, Lage der Knöpfe quer und hoch in allen Themes (`--kurz` nur zwei Themes) |
 | `anleitungen/` | 24 Bauanleitungen als PDF (`Tag_XX_Beutel_Y.pdf`), jeweils mit Titelseite |
 
 ### Hinweise
@@ -142,7 +144,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.19**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.20**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 

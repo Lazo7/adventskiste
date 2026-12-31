@@ -71,6 +71,20 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 ## 2026-12-28
 
+### Version 3.20 – Ruhige Aufnahmen, Handy quer, Melden ohne Warten
+<sub>31.12.2026</sub>
+
+Anlass: Requests `mybfd62x1yea`, `mybfa278quer`, `mybfb45ylang` (31.12.2026). Von Tag zu Tag ist das Haus schwer deckungsgleich zu treffen, bei Rundherum wackelt es; auf dem iPhone quer lagen die Knöpfe über dem Bild; das Melde-Blatt kam erst nach Sekunden.
+
+- **Reserve:** Der Rahmen zeigt bei Foto vom Tag und Rundherum 80 % der Kamerabreite (`RAHMEN`), „Im Haus“ wie bisher alles. Die Kamera wird dafür mit 2560 × 1440 angefragt, zum Scannen weiter mit 1920 × 1080.
+- **Zielhilfe:** `lib/ruhig.js` sucht markante Stellen des Hauses aus dem Foto vom Vortag im Kamerabild. Pfeil und Text nennen Richtung, Abstand oder Drehung, bei weniger als 3 % Abweichung wird der Rahmen grün. Erkennt die App das Haus nicht sicher, bleibt es beim Geisterbild. Ausgelöst wird immer von Hand.
+- **Ausgleich beim Foto vom Tag:** Beim Auslösen wird das volle Kamerabild noch einmal verglichen und der Ausschnitt verschoben, gedreht und skaliert, so weit die Reserve reicht.
+- **Rundherum:** Aus gemeinsamen Punkten benachbarter Bilder entsteht ein einfaches Raummodell mit der Lage jeder Aufnahme. Der Ausschnitt hält das Haus an seiner Stelle, gerade und gleich groß; reicht die Reserve nicht, folgt er den langsamen Bewegungen und gleicht nur das Wackeln aus. Passt das Modell nicht, wird mittig ausgeschnitten.
+- **Handy quer:** Bild fast über die ganze Höhe, links die Textbox in derselben Höhe, rechts Umschalter, Auslöser und Knöpfe; gilt für Foto vom Tag, Rundherum und Im Haus (`max-height:520px`).
+- **Foto vom Tag:** Knopfreihe wie bei Rundherum, Auslöser mittig.
+- **Melden:** Das Blatt öffnet sofort, das Bild entsteht dahinter. Ausgeblendete Bereiche werden nicht mehr mitkopiert (rund 60 % schneller, in langen Listen weniger). Senden wartet, falls das Bild noch fehlt.
+- **Technik:** Offline-Cache v51, neuer Test `tools/test/ruhig.py`.
+
 ### Version 3.19 – Jahrgänge und neue Galerie
 <sub>30.12.2026 · Commit [`8db1e6c`](https://github.com/Lazo7/adventskiste/commit/8db1e6c0bea837d105f9a99548d910ceaaf322be)</sub>
 
