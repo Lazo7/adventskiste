@@ -24,7 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
-| [3.22](https://github.com/Lazo7/adventskiste/tree/@@L) | AR und 3D: Haus mit Stockwerken und Schneemann mit Aufbau zum Drehen, beide in AR | [`@@K`](https://github.com/Lazo7/adventskiste/commit/@@L) |
+| [3.22](https://github.com/Lazo7/adventskiste/tree/f942a04e702acce73dbd36bc098ca2afb6dcdbae) | AR und 3D: Haus mit Stockwerken und Schneemann mit Aufbau zum Drehen, beide in AR | [`f942a04`](https://github.com/Lazo7/adventskiste/commit/f942a04e702acce73dbd36bc098ca2afb6dcdbae) |
 | [3.21](https://github.com/Lazo7/adventskiste/tree/27bb3efd6eeb3398cbc262e82df4b5da4f4fc4d6) | Schnittfunktion für „Im Haus“: bis zu sechs Szenen, zurück in den Editor | [`27bb3ef`](https://github.com/Lazo7/adventskiste/commit/27bb3efd6eeb3398cbc262e82df4b5da4f4fc4d6) |
 | [3.20](https://github.com/Lazo7/adventskiste/tree/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81) | Ruhige Aufnahmen mit Zielhilfe und Ausgleich, Handy quer, Melde-Blatt öffnet sofort | [`b2a5e89`](https://github.com/Lazo7/adventskiste/commit/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81) |
 | [3.19](https://github.com/Lazo7/adventskiste/tree/8db1e6c0bea837d105f9a99548d910ceaaf322be) | Jahrgänge und neue Galerie: Übersicht, Rundherum, Im Haus mit GIFs, Story | [`8db1e6c`](https://github.com/Lazo7/adventskiste/commit/8db1e6c0bea837d105f9a99548d910ceaaf322be) |
