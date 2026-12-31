@@ -579,9 +579,10 @@
    "id": "mybphausfix1",
    "t": "3D-Modell vom ganzen Haus hat Fehler: Steine scheinen durch, Flächen fehlen, die Oberfläche ist aufgerissen (gesehen in Apple AR auf dem iPhone).",
    "c": "2026-12-31T14:35:00.000Z",
-   "s": "neu",
-   "n": "Lazo im Chat mit vier Bildern, 31.12.2026, 15:35. Befund: 1. Ein Teil der Flächen steht verkehrt herum; Apple AR zeigt nur die Vorderseite, dadurch die Löcher. 2. Beim Verkleinern für App 3.3 wurden Dreiecke zusammengelegt, das verzieht Mauersteine, Noppen und Kanten. Lösung: Modell aus der Studio-Datei neu rechnen, Modell-Lieferung ohne App-Nummer.",
-   "sm": "2026-12-31T15:00:00.000Z"
+   "s": "umgesetzt",
+   "n": "Lazo im Chat mit vier Bildern, 31.12.2026, 15:35. Befund: 1. Ein Teil der Flächen steht verkehrt herum; Apple AR zeigt nur die Vorderseite, dadurch die Löcher. 2. Beim Verkleinern für App 3.3 wurden Dreiecke zusammengelegt, das verzieht Mauersteine, Noppen und Kanten. Lösung: Modell aus der Studio-Datei neu rechnen, Modell-Lieferung ohne App-Nummer. Umgesetzt mit Haus 2.0 (App bleibt 3.21), dazu vier Dachsteine aus Bauschritt 468 an die richtige Stelle gesetzt. Prüfung in Apple AR am Gerät durch Lazo.",
+   "sm": "2026-12-31T15:05:00.000Z",
+   "v": "Haus 2.0"
   }
  ]
 }

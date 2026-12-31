@@ -73,6 +73,17 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 ## 2026-12-31
 
+### Haus 2.0 – 3D-Modell neu gerechnet (Modell-Lieferung, ohne App-Nummer)
+<sub>31.12.2026 · Commit [`@@K`](https://github.com/Lazo7/adventskiste/commit/@@L)</sub>
+
+Anlass: Request `mybphausfix1`. In Apple AR schienen Steine durch, Flächen fehlten, die Oberfläche war aufgerissen; neben den vorderen Gauben fehlten Dachsteine.
+
+- **Löcher:** Viele Flächen standen verkehrt herum, Apple AR zeigt nur Vorderseiten. Jetzt zeigt jede Fläche nach außen.
+- **Risse:** Die alte Vereinfachung der Netze ist weg, Noppen und Mauersteine sind wieder ganz und runder als vorher. Klein bleibt die Datei, weil nie Sichtbares fehlt (650.000 Dreiecke, 20 MB; vorher 450.000, 18,5 MB).
+- **Dachsteine:** Die vier weißen Schrägen aus Bauschritt 468 (Beutel 20) stehen in der Studio-Datei, saßen aber 24 Einheiten zu tief und um 90° verdreht, weil Studio und LDraw für das Teil 28192 verschiedene Nullpunkte haben. Alle 331 Teilesorten abgeglichen: acht betroffen, auch die Gaubenseiten, die Räder am Transporter und eine bisher weggelassene Scheibe.
+- **Figuren:** gleiche Plätze, Kleidung nach der Anleitung, Marv mit Mütze, Marley mit Bart und richtig gehaltener Schaufel. Schwarz ohne Blaustich.
+- **Werkzeug:** `tools/haus/haus_bauen.py`.
+
 ### Battleplan 2.0.1 – lesbare Schrift auf Gelb (Inhalts-Lieferung, ohne App-Nummer)
 <sub>31.12.2026 · Commit [`0c668c5`](https://github.com/Lazo7/adventskiste/commit/0c668c56dab74f2fcd2b7b5f3e8e27597fc75c0e)</sub>
 

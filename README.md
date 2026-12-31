@@ -130,6 +130,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 | `modelle/` | 3D-Modelle mit Liste `modelle.json` und `LIESMICH.md`: `schneemann/` (Bauplan, Darstellung, `ton/`), `haus/` (AR-Modell) |
 | `lib/` | jsQR, qrcode-generator, PDF.js, three.js r170 (`three.module.min.js`, MIT), gifenc (`gifenc.esm.js`, MIT); eigener Code: `ruhig.js` (Bildvergleich für ruhige Aufnahmen), `giflese.js` (GIF in Einzelbilder zerlegen) |
 | `modell/` | Bauplan des 3D-Schneemanns als LDraw-Datei, Stückliste, Drehpunkte, Prüfskript |
+| `tools/haus/haus_bauen.py` | Baut das Hausmodell für Apple AR aus der Studio-Datei (LDraw-Teile, USDZ) |
 | `tools/test/pruefen.py` | Browser-Test (Playwright): Bedienwege, alle Themes, Geräteformate, Skriptfehler |
 | `tools/test/galerie.py` | Browser-Test der Galerie: Rundherum, Im Haus, Story, Jahreswechsel, Foto-Ablage mit drei Geräten, Sicherung, Themes (`--kurz` ohne Themes) |
 | `tools/test/ruhig.py` | Browser-Test der ruhigen Aufnahmen: Zielhilfe und Ausgleich mit gestelltem Kamerabild, Melde-Blatt, Lage der Knöpfe quer und hoch in allen Themes (`--kurz` nur zwei Themes) |
