@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| [3.20](https://github.com/Lazo7/adventskiste/tree/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81) | Ruhige Aufnahmen mit Zielhilfe und Ausgleich, Handy quer, Melde-Blatt öffnet sofort | [`b2a5e89`](https://github.com/Lazo7/adventskiste/commit/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81) |
 | [3.19](https://github.com/Lazo7/adventskiste/tree/8db1e6c0bea837d105f9a99548d910ceaaf322be) | Jahrgänge und neue Galerie: Übersicht, Rundherum, Im Haus mit GIFs, Story | [`8db1e6c`](https://github.com/Lazo7/adventskiste/commit/8db1e6c0bea837d105f9a99548d910ceaaf322be) |
 | [3.18](https://github.com/Lazo7/adventskiste/tree/c59ddfecd80a4596b81df708b569b7b4042eb4d5) | PIN über eine Karte mit Zahlenfeld, keine zweite Abfrage in der Werkstatt | [`c59ddfe`](https://github.com/Lazo7/adventskiste/commit/c59ddfecd80a4596b81df708b569b7b4042eb4d5) |
 | [3.17](https://github.com/Lazo7/adventskiste/tree/903ec07b5e5840f6d7afd117c6de3617b7d474f5) | Theme-Schnittstelle: Motive statt Schnee, Szene hinter der Startseite | [`903ec07`](https://github.com/Lazo7/adventskiste/commit/903ec07b5e5840f6d7afd117c6de3617b7d474f5) |
@@ -72,7 +73,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-28
 
 ### Version 3.20 – Ruhige Aufnahmen, Handy quer, Melden ohne Warten
-<sub>31.12.2026</sub>
+<sub>31.12.2026 · Commit [`b2a5e89`](https://github.com/Lazo7/adventskiste/commit/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81)</sub>
 
 Anlass: Requests `mybfd62x1yea`, `mybfa278quer`, `mybfb45ylang` (31.12.2026). Von Tag zu Tag ist das Haus schwer deckungsgleich zu treffen, bei Rundherum wackelt es; auf dem iPhone quer lagen die Knöpfe über dem Bild; das Melde-Blatt kam erst nach Sekunden.
 
