@@ -569,11 +569,11 @@
   },
   {
    "id": "mybozettel31",
-   "t": "Drei Punkte von Lazos Zettel: 1. Szenen („Im Haus“) bekommen Sound und Effekte. 2. Die Anzeigen für die Bildausrichtung werden überarbeitet: Neigung, Entfernung, alle Anzeigen; Neigungskontrolle auch für Rundherum. 3. Themes unter „Automatisch“ zuweisen.",
+   "t": "Drei Punkte von Lazos Zettel: 1. Szenen („Im Haus“) bekommen Sound und Effekte. 2. Die Anzeigen für die Bildausrichtung werden überarbeitet: Neigung, Entfernung, allgemeine Anzeigen; Neigungskontrolle auch für Rundherum. 3. Themes unter „Automatisch“ zuweisen.",
    "c": "2026-12-31T14:24:00.000Z",
    "s": "neu",
-   "n": "Handschriftlicher Zettel, Lazo im Chat, 31.12.2026, 15:24. Lesart zu 2 unsicher: „alle“ oder „allg.“ Anzeigen. Erster Befund: Zu 1: Ein GIF kann keinen Ton, mit Sound wird das Ergebnis ein Video. Zu 2: Beim Foto vom Tag zeigt die App immer nur die größte Abweichung; bei Rundherum gibt es nur einen Hinweis auf den Abstand, keinen auf die Neigung. Zu 3: Tage für „Automatisch“ stehen fest in themes.json, nur Battleplan hat einen (19.12.).",
-   "sm": "2026-12-31T14:40:00.000Z"
+   "n": "Handschriftlicher Zettel, Lazo im Chat, 31.12.2026, 15:24. Lesart von Lazo bestätigt (15:29): „allg.“ Anzeigen. Wird vor 3.22 besprochen, dazu Foto vom Haus auf dem Tisch. Erster Befund: Zu 1: Ein GIF kann keinen Ton, mit Sound wird das Ergebnis ein Video. Zu 2: Beim Foto vom Tag zeigt die App immer nur die größte Abweichung; bei Rundherum gibt es nur einen Hinweis auf den Abstand, keinen auf die Neigung. Zu 3: Tage für „Automatisch“ stehen fest in themes.json, nur Battleplan hat einen (19.12.).",
+   "sm": "2026-12-31T14:45:00.000Z"
   }
  ]
 }
