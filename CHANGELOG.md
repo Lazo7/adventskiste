@@ -74,7 +74,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-31
 
 ### Haus 2.0 – 3D-Modell neu gerechnet (Modell-Lieferung, ohne App-Nummer)
-<sub>31.12.2026 · Commit [`@@K`](https://github.com/Lazo7/adventskiste/commit/@@L)</sub>
+<sub>31.12.2026 · Commit [`df30ff0`](https://github.com/Lazo7/adventskiste/commit/df30ff03fafb4c8a0374690287411a854a46f853)</sub>
 
 Anlass: Request `mybphausfix1`. In Apple AR schienen Steine durch, Flächen fehlten, die Oberfläche war aufgerissen; neben den vorderen Gauben fehlten Dachsteine.
 
