@@ -532,44 +532,44 @@
    "sm": "2026-12-30T22:46:31.000Z"
   },
   {
-   "id": "mybfd62x1yea",
-   "t": "Bildstabilisierung beim aufnehmen sowohl von Tag zu Tag ist es schwierig, das Haus mit dem Geister Bild perfekt abzustimmen. Aber auch bei der rundherum Aufnahme ist es schwierig, Wackler zu reduzieren. Welche Möglichkeiten haben wir hier in der Bildstabilisierung einzuführen? Können wir einen größeren Bereich aufnehmen außerhalb des Rahmens, damit wir den nutzen um das Bild zu schieben wenn das notwendig ist prüfe das bitte",
-   "c": "2026-12-31T10:32:26.121Z",
-   "s": "umgesetzt",
-   "n": "Befund mit den echten Fotos: Die 24 Tagesfotos enthalten ober- und unterhalb des Rahmens noch Bild und lassen sich nachträglich am Hintergrund ausrichten (Drehung bis 4°, Versatz bis 5 %, Zuschnitt rund 7 % je Seite). Rundherum speichert nur den Rahmen; beruhigen geht, kostet aber viel Rand. Künftig größeren Bereich aufnehmen. Entschieden 31.12.: Vorhandene Bilder bleiben unverändert, stabilisiert wird nur während der Aufnahme in der App. Umgesetzt mit 3.20: Zielhilfe und Ausgleich beim Foto vom Tag, Reserve und Beruhigen bei Rundherum. Wie gut es am iPhone läuft, zeigt der Test dort. Am iPhone geprüft (Lazo 31.12., 15:23): Rundherum läuft gut, Stabilisierung sehr gut.",
-   "sm": "2026-12-31T14:40:00.000Z",
-   "v": "3.20"
-  },
-  {
    "id": "mybfa278quer",
    "t": "Querformat auf dem iPhone funktioniert wohl nicht ganz richtig auf dem iPad wahrscheinlich gut aber hier brauchen wir. Eine Überarbeitung ist das generell so wenn man auf dem iPhone quer fotografiert das sollten wir prüfen",
    "c": "2026-12-31T10:28:24.000Z",
    "s": "umgesetzt",
+   "v": "3.20",
    "n": "Aus dem Request-Modus (Fehler) vom 31.12.2026, iPhone „XV“, Galerie, Battleplan dunkel, Version 3.19. Bild: Rundherum im Querformat, Auslöser und Knöpfe liegen über dem Haus. Befund: Auf dem iPhone quer ist der Rahmen nur 223 px groß und die Knopfreihe steht darüber, bei Rundherum 90 px tief im Bild. Beim Foto vom Tag und bei „Übernehmen“ überdeckt sie den unteren Rand ebenfalls. iPad quer ist in Ordnung. Gewählt: A, Bild in der Mitte, Textbox so hoch wie das Bild, alle Knöpfe und der Umschalter rechts. Umgesetzt mit 3.20.",
-   "sm": "2026-12-31T12:50:00.000Z",
-   "v": "3.20"
+   "sm": "2026-12-31T12:50:00.000Z"
   },
   {
    "id": "mybfb45ylang",
    "t": "Der Melon Screen braucht auffällig lange zum Laden. Warum ist das so was passiert im Hintergrund, dass das Menü scheinbar einfriert und nach einigen Sekunden startet diese Ansicht, in der ich gerade den Fehler melde?",
    "c": "2026-12-31T10:30:04.000Z",
    "s": "umgesetzt",
+   "v": "3.20",
    "n": "Aus dem Request-Modus (Fehler) vom 31.12.2026, iPhone „XV“, Galerie, Battleplan dunkel, Version 3.19. Ohne Bild. Befund: Vor dem Melde-Blatt wird die Ansicht als Bild nachgebaut. Dabei werden alle rund 1.370 Elemente der App kopiert, sichtbar sind etwa 25. Bis das fertig ist, zeigt die App nichts an. Gewählt: Blatt öffnet sofort, Bild kommt nach. Umgesetzt mit 3.20.",
-   "sm": "2026-12-31T12:50:00.000Z",
-   "v": "3.20"
+   "sm": "2026-12-31T12:50:00.000Z"
+  },
+  {
+   "id": "mybfd62x1yea",
+   "t": "Bildstabilisierung beim aufnehmen sowohl von Tag zu Tag ist es schwierig, das Haus mit dem Geister Bild perfekt abzustimmen. Aber auch bei der rundherum Aufnahme ist es schwierig, Wackler zu reduzieren. Welche Möglichkeiten haben wir hier in der Bildstabilisierung einzuführen? Können wir einen größeren Bereich aufnehmen außerhalb des Rahmens, damit wir den nutzen um das Bild zu schieben wenn das notwendig ist prüfe das bitte",
+   "c": "2026-12-31T10:32:26.121Z",
+   "s": "umgesetzt",
+   "v": "3.20",
+   "n": "Befund mit den echten Fotos: Die 24 Tagesfotos enthalten ober- und unterhalb des Rahmens noch Bild und lassen sich nachträglich am Hintergrund ausrichten (Drehung bis 4°, Versatz bis 5 %, Zuschnitt rund 7 % je Seite). Rundherum speichert nur den Rahmen; beruhigen geht, kostet aber viel Rand. Künftig größeren Bereich aufnehmen. Entschieden 31.12.: Vorhandene Bilder bleiben unverändert, stabilisiert wird nur während der Aufnahme in der App. Umgesetzt mit 3.20: Zielhilfe und Ausgleich beim Foto vom Tag, Reserve und Beruhigen bei Rundherum. Wie gut es am iPhone läuft, zeigt der Test dort. Am iPhone geprüft (Lazo 31.12., 15:23): Rundherum läuft gut, Stabilisierung sehr gut.",
+   "sm": "2026-12-31T14:40:00.000Z"
   },
   {
    "id": "mybjschnitt6",
    "t": "Schnittfunktion für „Im Haus“: Bis zu sechs Szenen aneinanderhängen, zum Beispiel ein Standbild als Ergebnis am Schluss oder zwei Bewegungen aus verschiedenen Perspektiven. Eine Szene ist ein GIF oder ein Bild. Beim Abschluss wird daraus ein GIF, abgelegt wird nur das Ergebnis.",
    "c": "2026-12-31T12:06:00.000Z",
    "s": "umgesetzt",
+   "v": "3.21",
    "n": "Umgesetzt mit 3.21 (Freigabe Lazo 31.12., 14:22). Änderung vom 31.12., 14:13: Abgelegt werden auch die Szenen, aus der Galerie geht es zurück in den Editor. Bild auf dem iPhone in voller Breite, iPad mit großem Bild links.",
-   "sm": "2026-12-31T14:00:00.000Z",
-   "v": "3.21"
+   "sm": "2026-12-31T14:00:00.000Z"
   },
   {
    "id": "mybozettel31",
-   "t": "Drei Punkte von Lazos Zettel: 1. Szenen („Im Haus“) bekommen Sound und Effekte. 2. Die Anzeigen für die Bildausrichtung werden überarbeitet: Neigung, Entfernung, allgemeine Anzeigen; Neigungskontrolle auch für Rundherum. 3. Themes unter „Automatisch“ zuweisen.",
+   "t": "Drei Punkte von Lazos Zettel: 1. Szenen („Im Haus“) bekommen Sound und Effekte. 2. Die Anzeigen für die Bildausrichtung werden überarbeitet: Neigung, Entfernung, alle Anzeigen; Neigungskontrolle auch für Rundherum. 3. Themes unter „Automatisch“ zuweisen.",
    "c": "2026-12-31T14:24:00.000Z",
    "s": "neu",
    "n": "Handschriftlicher Zettel, Lazo im Chat, 31.12.2026, 15:24. Lesart von Lazo bestätigt (15:29): „allg.“ Anzeigen. Kommt nach 3.22 (AR und 3D) dran. Erster Befund: Zu 1: Ein GIF kann keinen Ton, mit Sound wird das Ergebnis ein Video. Zu 2: Beim Foto vom Tag zeigt die App immer nur die größte Abweichung; bei Rundherum gibt es nur einen Hinweis auf den Abstand, keinen auf die Neigung. Zu 3: Tage für „Automatisch“ stehen fest in themes.json, nur Battleplan hat einen (19.12.).",
