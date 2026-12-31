@@ -74,7 +74,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 ## 2026-12-31
 
 ### Battleplan 2.0.1 – lesbare Schrift auf Gelb (Inhalts-Lieferung, ohne App-Nummer)
-<sub>31.12.2026 · Commit [`@@K`](https://github.com/Lazo7/adventskiste/commit/@@L)</sub>
+<sub>31.12.2026 · Commit [`0c668c5`](https://github.com/Lazo7/adventskiste/commit/0c668c56dab74f2fcd2b7b5f3e8e27597fc75c0e)</sub>
 
 Anlass: Lazo, 31.12.2026, 15:23. Im dunklen Battleplan stand helle Schrift auf Wachsmal-Gelb.
 
