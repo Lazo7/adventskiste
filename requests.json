@@ -536,8 +536,8 @@
    "t": "Bildstabilisierung beim aufnehmen sowohl von Tag zu Tag ist es schwierig, das Haus mit dem Geister Bild perfekt abzustimmen. Aber auch bei der rundherum Aufnahme ist es schwierig, Wackler zu reduzieren. Welche Möglichkeiten haben wir hier in der Bildstabilisierung einzuführen? Können wir einen größeren Bereich aufnehmen außerhalb des Rahmens, damit wir den nutzen um das Bild zu schieben wenn das notwendig ist prüfe das bitte",
    "c": "2026-12-31T10:32:26.121Z",
    "s": "umgesetzt",
-   "n": "Befund mit den echten Fotos: Die 24 Tagesfotos enthalten ober- und unterhalb des Rahmens noch Bild und lassen sich nachträglich am Hintergrund ausrichten (Drehung bis 4°, Versatz bis 5 %, Zuschnitt rund 7 % je Seite). Rundherum speichert nur den Rahmen; beruhigen geht, kostet aber viel Rand. Künftig größeren Bereich aufnehmen. Entschieden 31.12.: Vorhandene Bilder bleiben unverändert, stabilisiert wird nur während der Aufnahme in der App. Umgesetzt mit 3.20: Zielhilfe und Ausgleich beim Foto vom Tag, Reserve und Beruhigen bei Rundherum. Wie gut es am iPhone läuft, zeigt der Test dort.",
-   "sm": "2026-12-31T12:50:00.000Z",
+   "n": "Befund mit den echten Fotos: Die 24 Tagesfotos enthalten ober- und unterhalb des Rahmens noch Bild und lassen sich nachträglich am Hintergrund ausrichten (Drehung bis 4°, Versatz bis 5 %, Zuschnitt rund 7 % je Seite). Rundherum speichert nur den Rahmen; beruhigen geht, kostet aber viel Rand. Künftig größeren Bereich aufnehmen. Entschieden 31.12.: Vorhandene Bilder bleiben unverändert, stabilisiert wird nur während der Aufnahme in der App. Umgesetzt mit 3.20: Zielhilfe und Ausgleich beim Foto vom Tag, Reserve und Beruhigen bei Rundherum. Wie gut es am iPhone läuft, zeigt der Test dort. Am iPhone geprüft (Lazo 31.12., 15:23): Rundherum läuft gut, Stabilisierung sehr gut.",
+   "sm": "2026-12-31T14:40:00.000Z",
    "v": "3.20"
   },
   {
@@ -566,6 +566,14 @@
    "n": "Umgesetzt mit 3.21 (Freigabe Lazo 31.12., 14:22). Änderung vom 31.12., 14:13: Abgelegt werden auch die Szenen, aus der Galerie geht es zurück in den Editor. Bild auf dem iPhone in voller Breite, iPad mit großem Bild links.",
    "sm": "2026-12-31T14:00:00.000Z",
    "v": "3.21"
+  },
+  {
+   "id": "mybozettel31",
+   "t": "Drei Punkte von Lazos Zettel: 1. Szenen („Im Haus“) bekommen Sound und Effekte. 2. Die Anzeigen für die Bildausrichtung werden überarbeitet: Neigung, Entfernung, alle Anzeigen; Neigungskontrolle auch für Rundherum. 3. Themes unter „Automatisch“ zuweisen.",
+   "c": "2026-12-31T14:24:00.000Z",
+   "s": "neu",
+   "n": "Handschriftlicher Zettel, Lazo im Chat, 31.12.2026, 15:24. Lesart zu 2 unsicher: „alle“ oder „allg.“ Anzeigen. Erster Befund: Zu 1: Ein GIF kann keinen Ton, mit Sound wird das Ergebnis ein Video. Zu 2: Beim Foto vom Tag zeigt die App immer nur die größte Abweichung; bei Rundherum gibt es nur einen Hinweis auf den Abstand, keinen auf die Neigung. Zu 3: Tage für „Automatisch“ stehen fest in themes.json, nur Battleplan hat einen (19.12.).",
+   "sm": "2026-12-31T14:40:00.000Z"
   }
  ]
 }

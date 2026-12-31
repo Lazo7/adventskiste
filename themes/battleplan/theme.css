@@ -97,3 +97,6 @@ html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqMenu{background:var(--
 html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqNote{background:#F7D77433!important;border-color:color-mix(in srgb, var(--bp-orange) 40%, transparent)!important;color:var(--bp-g)!important}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) #reqSheet .rqPrevBox{border-color:color-mix(in srgb, var(--bp-g) 60%, transparent)!important}
 html[data-theme="battleplan"]:is(#bpx#bpx,*) .rqToast{background:var(--bp-paper)!important;color:var(--bp-g)!important}
+/* 2.0.1: alles, was auf Wachsmal-Gelb steht, bleibt im dunklen Modus dunkel (Schilder, Melde-Knopf, Melde-Blatt, Griffe am Filmstreifen) */
+html[data-theme="battleplan"][data-mode="dunkel"]:is(#bpx#bpx,*) :is(.gxGif,#shotRot,.bNow,.vchip.cur,.chip.st-geplant,#reqFab,.gSeg button[aria-pressed="true"],.dvSeg button[aria-pressed="true"],.seg button.on,#reqSheet .rqSegV button[aria-pressed="true"],:is(#reqSheet,#rqFull) .rqTb[aria-pressed="true"]){color:var(--bp-onY)!important}
+html[data-theme="battleplan"][data-mode="dunkel"]:is(#bpx#bpx,*) .heTrim button::after{background:var(--bp-onY)!important}

@@ -87,7 +87,7 @@ Fehlt eine Datei beim Holen, bleibt auf dem Gerät die bisherige Fassung (ein ne
 | Theme | Ordner | Version | Modi |
 |---|---|---|---|
 | Standard | (in `index.html`) | 1.0 | dunkel, hell |
-| Battleplan | `themes/battleplan/` | 2.0 (3.15: Farb-Rollen, dunkel „Taschenlampe“) | hell, dunkel |
+| Battleplan | `themes/battleplan/` | 2.0.1 (3.15: Farb-Rollen, dunkel „Taschenlampe“; 2.0.1: dunkle Schrift auf Gelb) | hell, dunkel |
 | Little Nero’s Pizza | `themes/nero/` | 2.0 (Wink „In 24 Tagen gebaut oder Papa zahlt die Pizza!“, Lieferauto, „Speisekarte“) | dunkel, hell |
 | Paris | `themes/paris/` | 2.0 (Wink „Bonjour aus Paris“, Luftpost, „Reiseführer“) | dunkel, hell |
 | Polka | `themes/polka/` | 2.0 (Wink „und eins, zwei, POLKA!“, Akkordeon, „Notenbuch“) | dunkel, hell |
