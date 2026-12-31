@@ -24,6 +24,7 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 
 | Version | Inhalt | Commit |
 |---|---|---|
+| [3.22](https://github.com/Lazo7/adventskiste/tree/@@L) | AR und 3D: Haus mit Stockwerken und Schneemann mit Aufbau zum Drehen, beide in AR | [`@@K`](https://github.com/Lazo7/adventskiste/commit/@@L) |
 | [3.21](https://github.com/Lazo7/adventskiste/tree/27bb3efd6eeb3398cbc262e82df4b5da4f4fc4d6) | Schnittfunktion für „Im Haus“: bis zu sechs Szenen, zurück in den Editor | [`27bb3ef`](https://github.com/Lazo7/adventskiste/commit/27bb3efd6eeb3398cbc262e82df4b5da4f4fc4d6) |
 | [3.20](https://github.com/Lazo7/adventskiste/tree/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81) | Ruhige Aufnahmen mit Zielhilfe und Ausgleich, Handy quer, Melde-Blatt öffnet sofort | [`b2a5e89`](https://github.com/Lazo7/adventskiste/commit/b2a5e89f8f15337c7cad3a2d46a323b0c97aca81) |
 | [3.19](https://github.com/Lazo7/adventskiste/tree/8db1e6c0bea837d105f9a99548d910ceaaf322be) | Jahrgänge und neue Galerie: Übersicht, Rundherum, Im Haus mit GIFs, Story | [`8db1e6c`](https://github.com/Lazo7/adventskiste/commit/8db1e6c0bea837d105f9a99548d910ceaaf322be) |
@@ -72,6 +73,19 @@ Jede Version verweist auf den Commit, mit dem sie fertig war.
 | [1.0](https://github.com/Lazo7/adventskiste/tree/08d88452b49fd738f1885c943b55b545981db91f) | Erste Version | [`08d8845`](https://github.com/Lazo7/adventskiste/commit/08d88452b49fd738f1885c943b55b545981db91f) |
 
 ## 2026-12-31
+
+### Version 3.22 – AR und 3D
+
+Requests `mxkdsxjkar3d` und `mxars718vk07`, Freigabe Lazo 31.12.2026. Dazu Haus 2.1 und Schneemann 2.1 (gleiches Aussehen, neue Fassungen für 3D-Ansicht und AR).
+
+- Galerie: Kachel „In 3D“ auf allen Geräten, ersetzt „Das ganze Haus – In AR auf den Tisch“. „Im Haus“ ist dadurch immer eine normale Kachel.
+- 3D-Ansicht mit Umschalter „Haus / Schneemann“: ein Finger dreht, zwei Finger zoomen, Doppeltippen rein und raus, Pfeiltasten und Mausrad am Computer.
+- Haus: Regler am Rand mit fünf Rasten (Ganzes Haus, Dachboden, Obergeschoss, Erdgeschoss, Keller), die Steine schweben einzeln weg.
+- Schneemann: „Aufbau“ zeichnet das obere Drittel der Kiste und baut ihn darauf auf wie nach dem Scan, mit Stimme; Antippen überspringt.
+- „In AR auf den Tisch“ für beide: Apple AR auf iPhone und iPad, neu Scene Viewer auf Android. Der Schneemann schaut sich um, winkt und lüpft den Hut (Schleife von 10 Sekunden).
+- Das Haus öffnet nach Tag 24, bis dahin Schatten mit Schloss. Der Schalter in der Wichtelwerkstatt heißt jetzt „Haus vor Tag 24 zeigen“ und gilt je Saison.
+- Request-Modus hält auch die 3D-Ansicht fest.
+- Fehler werden gezeigt (kein Netz, kein WebGL 2), mit „Nochmal versuchen“.
 
 ### Haus 2.0 – 3D-Modell neu gerechnet (Modell-Lieferung, ohne App-Nummer)
 <sub>31.12.2026 · Commit [`df30ff0`](https://github.com/Lazo7/adventskiste/commit/df30ff03fafb4c8a0374690287411a854a46f853)</sub>

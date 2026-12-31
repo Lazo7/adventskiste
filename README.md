@@ -17,7 +17,7 @@ Eine kleine Web-App (PWA) für unseren LEGO-Adventskalender 2026: Die 24 Beutel 
 | Bauanleitung | Öffnet die PDF des Tages im eigenen Betrachter (PDF.js) mit Seitenzahl, Zoom (+/−) und Schließen-Kreuz. Bereits geöffnete Anleitungen sind offline verfügbar. |
 | Ohne Kamera | Zeigt den Schneemann-Deckel als Bild; Antippen startet Animation und Melodie. |
 | Melodie | „Jingle Bells“ an allen Tagen, „Stille Nacht“ an Heiligabend (gemeinfrei, im Browser erzeugt). |
-| Galerie | Übersicht (ab 3.19) mit Story, „Tag für Tag“, „Rundherum“, „Im Haus“ und dem ganzen Haus in AR, je Jahrgang. „Tag für Tag“: oben die Sequenz, darunter der Schalter vorne/hinten und die einzelnen Tage zum Durchblättern. Fotos: zwei pro Tag (schräg vorne/hinten) mit Geisterbild vom Vortag. Diashow aller Tage mit „Carol of the Bells“ (Glocken-Motiv aus „Schtschedryk“, gemeinfrei) oder eigener Musik, als Video speicherbar. |
+| Galerie | Übersicht (ab 3.19) mit Story, „Tag für Tag“, „Rundherum“, „Im Haus“ und „In 3D“ (ab 3.22), je Jahrgang. „Tag für Tag“: oben die Sequenz, darunter der Schalter vorne/hinten und die einzelnen Tage zum Durchblättern. Fotos: zwei pro Tag (schräg vorne/hinten) mit Geisterbild vom Vortag. Diashow aller Tage mit „Carol of the Bells“ (Glocken-Motiv aus „Schtschedryk“, gemeinfrei) oder eigener Musik, als Video speicherbar. |
 | Nächsten Tag vorbereiten | Tag und Beutelnummer von morgen, Anzahl der Tüten mit dieser Nummer und die benötigten Sticker bzw. bedruckten Steine mit Bild. Bei „Nach Bestätigung“: Knopf „Vorbereitung abgeschlossen“; ab 3.4 wird das Zurücksetzen per Schieberegler (nach links, Grün → Grau → Rot) mit Rückfrage gemacht. Ab 3.9: Ist der heutige Tag noch nicht fertig, steht oben „Noch nicht gebaut“ mit **„Auf morgen verschieben“** (siehe Tag nicht geschafft). |
 | Heute-Karte (ab 3.9.1) | Die Überschrift zeigt den Stand des Tages: „Beutel 17“ (scannen), „Beutel 17 bauen“, „Beutel 17 ist gebaut! Weiter mit dem Foto“, „Geschafft!“; am Doppeltag „Beutel 16 und 17“ und „Tag 16 ist fertig! Weiter mit Beutel 17“. |
 | Tag nicht geschafft (ab 3.9) | „Auf morgen verschieben“ in „Nächsten Tag vorbereiten“: Der Beutel bleibt in der Kiste, die Vorbereitung zeigt beide Beutel („liegt schon drin“ / „dazulegen“), zurücknehmen per Regler mit Rückfrage. Am nächsten Tag ein Scan für beide; die Heute-Karte zeigt „Tag 16 + 17“ mit Tagespillen und führt der Reihe nach durch Bauen 16 → Foto 16 → Bauen 17 → Foto 17. Bleibt wieder ein Tag liegen, reihen sich die Tage weiter auf (ältester zuerst). Ein verschobener Tag gilt als fertig, wenn seine Fotos da sind. |
@@ -68,9 +68,14 @@ Hochformat untereinander. Querformat (ab 3.4): Überschriften in einer Zeile, Be
 
 Sticker-Tage: 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 19, 21, 23, 24 (Tabelle `STK` in `index.html`). Bogen 1 = Sticker 1–25, Bogen 2 (Spiegelfolie) = 26–34. Die 3D-Bilder entstehen aus der LDraw™-Teilebibliothek (ldraw.org, CC BY 4.0) und den eingescannten Bögen.
 
-### Ganzes Haus in AR (ab 3.3)
+### In 3D und AR (ab 3.22, AR ab 3.3)
 
-In der Galerie die Kachel „Das ganze Haus – In AR auf den Tisch“: öffnet `modelle/haus/haus.usdz` in Apple AR Quick Look, in Originalgröße, mit fünf einfachen Figuren (Kevin, Harry, Marv, Kate, Marley). Sichtbar nur, wenn in der Wichtelwerkstatt unter Fotos „Ganzes Haus in AR“ eingeschaltet ist und das Gerät Apple AR kann (iPhone, iPad). Nach Tag 24 schaltet sich der Schalter einmalig von selbst ein, sobald alle Fotos gemacht sind. Sticker am Modell folgen mit den Beutelabschnitten aus Studio.
+In der Galerie die Kachel „In 3D“, auf allen Geräten. Oben „Haus / Schneemann“, unten „In AR auf den Tisch“ (iPhone und iPad: Apple AR Quick Look mit USDZ; Android: Scene Viewer mit GLB; sonst fehlt der Knopf). Gesten wie in der Großansicht: ein Finger dreht, zwei Finger zoomen, Doppeltippen rein und raus.
+
+- **Haus** (`lib/ansicht3d.js`, `modelle/haus/haus3d.bin`): Der Regler am Rand hat fünf Rasten (Ganzes Haus, Dachboden, Obergeschoss, Erdgeschoss, Keller), die Steine schweben nach oben weg. Gezeichnet wird nur bei Bewegung; wird es zu langsam, sinkt die Auflösung, solange sich etwas bewegt. In AR bleibt das Haus ganz, in Originalgröße, mit fünf einfachen Figuren.
+- **Frei ab:** frühere Jahrgänge immer, sonst am 24.12. nach dem Bauen und an allen Tagen danach (außer ein verschobener Tag fehlt noch). Vorher zeigt die Kachel den Schneemann, das Haus ist ein Schatten mit Schloss. Der Schalter „Haus vor Tag 24 zeigen“ (Wichtelwerkstatt → Fotos, `ak-ar`: 2026 „1“, danach das Jahr) gilt nur für die laufende Saison.
+- **Schneemann:** ohne Aufbau bewegt er sich still. „Aufbau“ zeichnet das obere Drittel der Kiste und baut ihn auf dem Deckel auf wie nach dem Scan, mit Stimme. In AR steht er auf einer runden Schneeplatte (12 cm) und bewegt sich in einer Schleife von 10 Sekunden, ohne Ton.
+- Beim Verlassen wird der Grafikspeicher des Hauses freigegeben. Sticker am Modell folgen mit den Beutelabschnitten aus Studio.
 
 ### Galerie (vorher Fotoalbum, davor Baufortschritt)
 
@@ -127,10 +132,14 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 | `index.html` | App |
 | `sw.js`, `manifest.webmanifest`, `icons/` | PWA (Offline-Cache, Installation, App-Icon) |
 | `assets/` | Texturen für die Schneemann-Animation |
-| `modelle/` | 3D-Modelle mit Liste `modelle.json` und `LIESMICH.md`: `schneemann/` (Bauplan, Darstellung, `ton/`), `haus/` (AR-Modell) |
-| `lib/` | jsQR, qrcode-generator, PDF.js, three.js r170 (`three.module.min.js`, MIT), gifenc (`gifenc.esm.js`, MIT); eigener Code: `ruhig.js` (Bildvergleich für ruhige Aufnahmen), `giflese.js` (GIF in Einzelbilder zerlegen) |
+| `modelle/` | 3D-Modelle mit Liste `modelle.json` und `LIESMICH.md`: `schneemann/` (Bauplan, Darstellung, `ton/`), `haus/` (AR-Modell, Fassung für die 3D-Ansicht) |
+| `lib/` | jsQR, qrcode-generator, PDF.js, three.js r170 (`three.module.min.js`, MIT), gifenc (`gifenc.esm.js`, MIT); eigener Code: `ruhig.js` (Bildvergleich für ruhige Aufnahmen), `giflese.js` (GIF in Einzelbilder zerlegen), `ansicht3d.js` (3D-Ansicht: Gesten, Haus mit Stockwerken) |
 | `modell/` | Bauplan des 3D-Schneemanns als LDraw-Datei, Stückliste, Drehpunkte, Prüfskript |
 | `tools/haus/haus_bauen.py` | Baut das Hausmodell für Apple AR aus der Studio-Datei (LDraw-Teile, USDZ) |
+| `tools/haus/haus_app.py` | Baut aus derselben Datei `haus3d.bin` (3D-Ansicht, Steine nach Stockwerk) und `haus.glb` (Android) |
+| `tools/schneemann/ar.py` | Baut den bewegten Schneemann für AR (`schneemann.usdz`, `schneemann.glb`) aus dem Bauplan |
+| `tools/glb.py` | Schreibt GLB-Dateien nach den Vorgaben von Scene Viewer |
+| `tools/test/drei_d.py` | Browser-Test der 3D-Ansicht: Schloss, Drehen, Zoomen, Stockwerke, Aufbau, AR-Verweise, Fehlerfälle, Themes und Formate (`--kurz` nur drei Formate) |
 | `tools/test/pruefen.py` | Browser-Test (Playwright): Bedienwege, alle Themes, Geräteformate, Skriptfehler |
 | `tools/test/galerie.py` | Browser-Test der Galerie: Rundherum, Im Haus, Story, Jahreswechsel, Foto-Ablage mit drei Geräten, Sicherung, Themes (`--kurz` ohne Themes) |
 | `tools/test/ruhig.py` | Browser-Test der ruhigen Aufnahmen: Zielhilfe und Ausgleich mit gestelltem Kamerabild, Melde-Blatt, Lage der Knöpfe quer und hoch in allen Themes (`--kurz` nur zwei Themes) |
@@ -147,7 +156,7 @@ Beim Speichern misst die App zusätzlich die Position der beiden Wangen, damit d
 
 ## Versionen
 
-Aktuell: **3.21**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
+Aktuell: **3.22**. Eine Hauptversion gibt es, wenn sich der tägliche Ablauf der Kinder ändert. Neue Funktionen, Bildschirme und eine neue Optik erhöhen die Nebenversion. Optionen, Anpassungen, korrigierte Daten und Fehlerbehebungen erhöhen die dritte Stelle. Die Richtlinie und alle Versionen mit Link zum Commit stehen im [Änderungsverlauf](CHANGELOG.md#versionierung).
 
 ## Requests und Review
 

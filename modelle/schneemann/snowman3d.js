@@ -190,6 +190,9 @@
     orbitYaw: 0,
     orbitPitch: 0.58, /* ~33 Grad schraeg von vorn */
     orbitDist: 0.42,
+    blick: null,      /* 2.1: freier Blick der 3D-Ansicht {yaw,pitch,dist,ty,rahmen} */
+    stumm: false,
+    kisteSoll: 0, kisteIst: 0,
     /* Licht */
     lightRGB: [1, 1, 1],
     /* Leistung & Qualitaetsstufen */
@@ -325,6 +328,7 @@
 
   function startSpeechForCurrent() {
     stopSpeech();
+    if (state.stumm) { state.speechText = ''; return; }
     const item = pickLine(state.mood, state.day, state.eveLine);
     state.speechText = item ? item.text : '';
     state.speechStartT = state.animT;
@@ -740,6 +744,55 @@
   }
 
   /* --------------------------------------------------------------------------
+   * 2.1: Gezeichnete Kiste (echte Deckelmasse), Striche leicht verwackelt, Punkte wie Schnee
+   * -------------------------------------------------------------------------- */
+  let kiste = null, kisteFarbe = '';
+  const KISTE_H = 112;
+  function strich(g, r, x0, y0, x1, y1, w, a) {
+    for (let k = 0; k < 2; k++) {
+      g.globalAlpha = (a || 1) * (k ? 0.45 : 0.95); g.lineWidth = w * (k ? 0.7 : 1); g.beginPath();
+      for (let i = 0; i <= 9; i++) { const t = i / 9, j = k ? 1.7 : 0.7; g.lineTo(x0 + (x1 - x0) * t + (r() - 0.5) * j, y0 + (y1 - y0) * t + (r() - 0.5) * j); }
+      g.stroke();
+    }
+    g.globalAlpha = 1;
+  }
+  function kistenBild(b, h, farbe, saat, deckel) {
+    const c = document.createElement('canvas'), k = 4, g = c.getContext('2d'); let s = saat; const r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    c.width = b * k; c.height = h * k; g.scale(k, k); g.strokeStyle = farbe; g.lineCap = g.lineJoin = 'round';
+    g.globalAlpha = 0.07; g.fillStyle = farbe; g.fillRect(0, 0, b, h); g.globalAlpha = 1;
+    strich(g, r, 1.4, 1.4, b - 1.4, 1.4, 1.7); strich(g, r, 1.4, 1.4, 1.4, h, 1.6); strich(g, r, b - 1.4, 1.4, b - 1.4, h, 1.6);
+    if (deckel) strich(g, r, 1.4, h - 1.4, b - 1.4, h - 1.4, 1.9); else { strich(g, r, 1.4, 42, b - 1.4, 42, 1.5); strich(g, r, 3, 45, b - 3, 45, 0.6, 0.6); }
+    g.lineWidth = 0.8; const dy = deckel ? 19 : 13, dx = deckel ? 26 : 22;
+    for (let y = deckel ? 14 : 10, z = 0; y < h - (deckel ? 8 : 0); y += dy, z++) for (let x = 12 + (z % 2) * dx / 2; x < b - 7; x += dx) {
+      if (!deckel && Math.abs(y - 43) < 5) continue;
+      g.globalAlpha = 0.52; g.beginPath(); g.arc(x + (r() - 0.5) * 6, y + (r() - 0.5) * 5, 1.75, 0, 7); g.stroke();
+    }
+    g.globalAlpha = 1;
+    if (!deckel) { g.globalCompositeOperation = 'destination-in'; const v = g.createLinearGradient(0, 0, 0, h); [[0, 1], [0.34, 0.95], [0.7, 0.4], [1, 0]].forEach(function (q) { v.addColorStop(q[0], 'rgba(0,0,0,' + q[1] + ')'); }); g.fillStyle = v; g.fillRect(0, 0, b, h); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
+  function baueKiste(farbe) {
+    if (!scene || (kiste && kisteFarbe === farbe)) return;
+    if (kiste) { kiste.children.forEach(function (m) { m.material.map.dispose(); m.material.dispose(); m.geometry.dispose(); }); scene.remove(kiste); }
+    kisteFarbe = farbe; kiste = new THREE.Group();
+    const f = function (b, h, saat, deckel) { const m = new THREE.Mesh(new THREE.PlaneGeometry(b / 1000, h / 1000), new THREE.MeshBasicMaterial({ map: kistenBild(b, h, farbe, saat, deckel), transparent: true, depthWrite: false, toneMapped: false, opacity: 0 })); kiste.add(m); return m; };
+    const W = LID_W_MM, L = LID_H_MM, H = KISTE_H, u = -H / 2000;
+    f(W, H, 11).position.set(0, u, L / 2000);
+    const li = f(L, H, 23); li.rotation.y = -Math.PI / 2; li.position.set(-W / 2000, u, 0);
+    const re = f(L, H, 31); re.rotation.y = Math.PI / 2; re.position.set(W / 2000, u, 0);
+    const hi = f(W, H, 47); hi.rotation.y = Math.PI; hi.position.set(0, u, -L / 2000);
+    const o = f(W, L, 77, true); o.rotation.x = -Math.PI / 2; o.position.y = -0.0006;
+    kiste.visible = false; scene.add(kiste);
+  }
+  function updateKiste(dt) {
+    if (!kiste || (state.kisteIst === state.kisteSoll && !state.kisteIst)) { if (kiste) kiste.visible = false; return; }
+    const v = state.reduce ? 1 : dt / 0.6;
+    state.kisteIst = clamp(state.kisteIst + (state.kisteSoll > state.kisteIst ? v : -v), Math.min(state.kisteIst, state.kisteSoll), Math.max(state.kisteIst, state.kisteSoll));
+    kiste.visible = state.kisteIst > 0;
+    for (let i = 0; i < kiste.children.length; i++) kiste.children[i].material.opacity = easeInOut(state.kisteIst);
+  }
+
+  /* --------------------------------------------------------------------------
    * Kinematik & Elastische Oberkoerper-Biegung (<= 10 Grad, keine Luecken!)
    * -------------------------------------------------------------------------- */
   let _mTorso, _mYaw, _mHead, _mMouth, _mHat, _mArmL, _mArmR, _mWork, _mFall, _mTmp, _vTmp;
@@ -1048,7 +1101,7 @@
   }
 
   function spawnSparks() {
-    if (!hudCanvas) return;
+    if (!hudCanvas || state.stumm) return;
     const p3 = lduToThreePt(0, -400, 0);
     const s = project3DToScreen(p3[0], p3[1], p3[2]);
     const cols = ['#F6C343', '#D7263D', '#FFFFFF', '#A5CA18'];
@@ -1269,7 +1322,18 @@
     return { pos: pos, quat: quat, fov: fovDeg };
   }
 
+  /* 2.1: 3D-Ansicht der App – Blick kommt von aussen, das Modell sitzt mittig im freien Raum (rahmen in CSS-px) */
+  function blickKamera(b) {
+    const w = glCanvas.clientWidth || global.innerWidth, h = glCanvas.clientHeight || global.innerHeight, r = b.rahmen || { x: 0, y: 0, w: w, h: h };
+    const tv = Math.tan(12 * Math.PI / 180), d = Math.max(0.235 / (tv * r.w / h), 0.222 / (tv * r.h / h)) / (b.zoom || 1), cp = Math.cos(b.pitch), ty = b.ty;
+    camera.position.set(Math.sin(b.yaw) * cp * d, ty + Math.sin(b.pitch) * d, Math.cos(b.yaw) * cp * d);
+    camera.lookAt(0, ty, 0);
+    camera.fov = 24; camera.aspect = w / h;
+    camera.setViewOffset(w, h, w / 2 - (r.x + r.w / 2), h / 2 - (r.y + r.h / 2), w, h);
+  }
+
   function updateCamera(dt) {
+    if (state.blick) { blickKamera(state.blick); return; }
     if (state.hasArPose && state.targetPos && state.targetQuat) {
       const alpha = 1 - Math.exp(-dt * 14.0); /* sanfte Glaettung wie heutige Ausrichtung */
       if (!state.smoothPos) {
@@ -1353,12 +1417,14 @@
         state.phase = 'anim';
         state.animT = 0;
         startSpeechForCurrent();
+        if (state.onDone) state.onDone();
       }
     } else if (state.phase === 'anim') {
       state.animT += dt;
     }
 
     updateCamera(dt);
+    updateKiste(dt);
     const rig = updateSnowmanPose();
     updateDust(dt);
     renderer.render(scene, camera);
@@ -1451,7 +1517,7 @@
   let readyPromise = null;
 
   const SM3D = {
-    version: '1.0.0',
+    version: '2.1',
     get available() { return state.available; },
     get ready() {
       if (!readyPromise) readyPromise = initInternal();
@@ -1482,6 +1548,7 @@
         state.day = Number(opts.day) || 1;
         state.eveLine = Number(opts.eveLine) || 1;
         state.reduce = !!opts.reduce;
+        state.stumm = !!opts.stumm;
         state.fast = !!opts.fast;
         state.onDuck = typeof opts.onDuck === 'function' ? opts.onDuck : null;
         state.onDone = typeof opts.onDone === 'function' ? opts.onDone : null;
@@ -1496,6 +1563,10 @@
         state.dustPuffs = [];
         state.speechText = '';
         for (let i = 0; i < brickRecords.length; i++) brickRecords[i].landed = false;
+        if (opts.fertig) { /* 2.1: ohne Aufbau, gleich in Bewegung */
+          for (let i = 0; i < brickRecords.length; i++) brickRecords[i].landed = true;
+          state.buildT = state.buildDur; state.phase = 'anim'; ruhe = false; startSpeechForCurrent();
+        }
 
         if (glCanvas) glCanvas.style.display = 'block';
         if (hudCanvas) hudCanvas.style.display = 'block';
@@ -1510,6 +1581,8 @@
 
     stop: function () {
       state.running = false;
+      state.kisteSoll = state.kisteIst = 0;
+      if (kiste) kiste.visible = false;
       state.phase = 'idle';
       cancelAnimationFrame(state.rafId);
       stopSpeech();
@@ -1526,8 +1599,30 @@
       state.phase = 'anim';
       state.animT = 0;
       startSpeechForCurrent();
+      if (state.onDone) state.onDone();
       return true;
     },
+
+    /* 2.1: Blick der 3D-Ansicht {yaw,pitch,zoom,ty,rahmen:{x,y,w,h}}; null = zurueck zur Kiste (Scan) */
+    setBlick: function (b) {
+      state.blick = b || null;
+      if (!b && camera) { camera.clearViewOffset(); camera.fov = 42; camera.updateProjectionMatrix(); state.smoothPos = null; }
+    },
+
+    /* 2.1: gezeichnete Kiste unter dem Deckel ein- und ausblenden (nur das obere Drittel, nach unten auslaufend) */
+    setKiste: function (an, farbe, sofort) {
+      if (an) baueKiste(farbe || '#FFFFFF');
+      state.kisteSoll = an ? 1 : 0;
+      if (sofort) state.kisteIst = state.kisteSoll;
+    },
+
+    /* 2.1: Stimme und Sprechblase aus, die Bewegung laeuft weiter */
+    stille: function () { stopSpeech(); state.stumm = true; state.speechText = ''; },
+    /* 2.1: Standbild (Zeichenflaeche direkt nach dem Zeichnen) */
+    foto: function () { if (!renderer || !state.running) return null; renderer.render(scene, camera); return glCanvas; },
+
+    get aufbau() { return state.phase === 'build' ? clamp(state.buildT / state.buildDur, 0, 1) : 1; },
+    get laeuft() { return state.running; },
 
     setPose: function (H, viewW, viewH) {
       if (!state.initialized) return;

@@ -664,7 +664,7 @@ button.rb:disabled{opacity:.35}
 .gxCap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(transparent,rgba(5,7,12,.84));display:flex;flex-direction:column;gap:2px;pointer-events:none}
 .gxCap b{font-weight:800;font-size:15px;line-height:1.2}.gxCap small{font-size:13px;font-weight:600;opacity:.92}
 .gxHero .gxCap{padding:42px 16px 14px}.gxHero .gxCap b{font-size:18px}.gxHero .gxCap small{font-size:14px}
-.gx2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gx2:has(#arTile[hidden]) #ghHaus{grid-column:1/-1;aspect-ratio:2.1}
+.gx2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gx3{width:var(--w);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .gx3 .gxT{border-radius:14px}.gx3 .gxCap{padding:24px 9px 8px}.gx3 .gxCap b{font-size:12.5px;overflow-wrap:break-word;hyphens:auto}
 .gxLeer{background:color-mix(in srgb,var(--c-veil) calc(9% * var(--c-veil-k)),transparent);border:2px dashed color-mix(in srgb,var(--c-line) 45%,transparent);color:var(--c-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;font:700 15px/1.2 Montserrat,sans-serif;padding:8px;box-sizing:border-box}
@@ -672,7 +672,28 @@ button.rb:disabled{opacity:.35}
 .gx3 .gxLeer{font-size:12.5px}.gx3 .gxLeer svg{width:30px;height:30px}.gxLeer:disabled{opacity:.6}
 .gxHero.gxLeer{box-shadow:none}
 .gxGif{position:absolute;right:7px;top:7px;font:800 11px/1 Montserrat,sans-serif;background:var(--c-gold);color:var(--c-on);border-radius:99px;padding:5px 8px;pointer-events:none}
-.gxAr a{position:absolute;inset:0}.gxAr img{background:var(--c-surf3)}
+.gxD3 img{background:radial-gradient(circle at 50% 42%,#2F5F86,#12263F)}
+/* 3.22: 3D-Ansicht */
+#d3{justify-content:space-between;overflow:hidden;gap:0;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,calc(env(safe-area-inset-bottom) + 12px)) max(16px,env(safe-area-inset-left))}
+#d3Cv{position:absolute;inset:0;touch-action:none;cursor:grab;outline-offset:-4px;z-index:0}#d3Cv:active{cursor:grabbing}#d3Cv canvas{position:absolute!important;inset:0;width:100%;height:100%;z-index:auto!important}
+#d3Schatten{position:absolute;left:-14%;top:4%;height:84%;width:128%;object-fit:contain;filter:brightness(0) blur(2px);opacity:.4}
+.d3Kopf{position:relative;z-index:2;width:min(100%,1100px);display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}.d3Kopf>*{pointer-events:auto}
+.d3Kopf .gSeg button{display:inline-flex;align-items:center;gap:7px;padding:0 16px}.d3Kopf .gSeg svg{width:16px;height:16px;flex:none}
+.d3Fuss{position:relative;z-index:2;width:min(100%,460px);display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}.d3Fuss button{pointer-events:auto}
+.d3Wort{min-height:40px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;width:100%;text-align:center}.d3Wort b{font:400 22px/1.2 "Archivo Black",sans-serif}.d3Wort b:empty,.d3Wort span:empty{display:none}.d3Wort span{font-weight:700;font-size:14px;line-height:1.3;max-width:80%;text-wrap:balance;opacity:.9}
+.d3Reihe{display:flex;gap:12px;width:100%;justify-content:center}.d3Reihe button{flex:1;min-height:64px;padding:0 14px;line-height:1.15;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px}.d3Reihe button.go{font-size:18px}.d3Reihe svg{width:26px;height:26px;flex:none}
+.d3Reihe #d3Bau{box-shadow:0 0 0 3px var(--c-line)}.d3Reihe #d3Bau:has(+.go:not([hidden])){flex:.78}.d3Reihe #d3Bau:not([hidden])+.go span{width:min-content;min-width:6em;text-wrap:balance}html[data-theme="noir"] .d3Reihe .go span{min-width:7.4em!important}
+.d3Et{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);height:300px;width:48px;touch-action:none;cursor:grab;outline-offset:4px;border-radius:24px}
+.d3Bahn{position:absolute;left:20px;top:22px;bottom:22px;width:8px;border-radius:8px;background:color-mix(in srgb,var(--c-ink) 26%,transparent)}.d3Bahn i{position:absolute;left:0;top:0;width:8px;border-radius:8px;background:var(--c-gold)}
+.d3Rast{position:absolute;left:21px;width:6px;height:6px;margin-top:-3px;border-radius:6px;background:var(--c-ink);opacity:.75}
+.d3Et .rb{position:absolute;left:2px;margin-top:-22px;pointer-events:none;background:linear-gradient(#fff,#fff) content-box,var(--c-gold)}
+.d3Name{position:absolute;right:58px;transform:translateY(-50%);font-weight:700;font-size:16px;white-space:nowrap;opacity:.72;display:none}.d3Name.an{opacity:1;color:var(--c-head)}
+.d3Karte{position:absolute;z-index:2;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:color-mix(in srgb,var(--c-bg) max(90%,var(--c-bg-amin)),transparent);border:1.5px solid var(--c-goldline);border-radius:28px;padding:22px 20px;width:min(82vw,340px);box-sizing:border-box}
+.d3Karte svg{width:38px;height:38px;color:var(--c-head)}.d3Karte b{font:400 23px/1.15 "Archivo Black",sans-serif}.d3Karte span{font-size:15px;line-height:1.4;max-width:88%;text-wrap:balance}.d3Karte button{margin-top:8px}
+@media (orientation:landscape) and (min-width:600px){#d3{padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right))}.d3Et{right:max(48px,env(safe-area-inset-right));height:min(420px,52vh)}}
+@media (min-width:700px) and (min-height:521px){.d3Name{display:block}#d3 .d3Wort b.st{display:none}.d3Et{height:min(420px,52vh)}}
+@media (orientation:landscape) and (max-height:520px){.d3Fuss{position:absolute;right:max(40px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:230px}.d3Reihe{flex-direction:column}.d3Reihe button,.d3Reihe #d3Bau{flex:none;width:100%}.d3Reihe .go span{width:min-content;min-width:6em}.d3Et{right:calc(max(40px,env(safe-area-inset-right)) + 256px);height:min(250px,62vh);top:54%}}
+@media (max-width:350px){.d3Kopf .gSeg button{padding:0 11px;font-size:14px}.d3Reihe button.go{font-size:16px}.d3Reihe button{padding:0 8px;gap:7px}}
 .gxBox{position:relative;width:min(var(--w),max(240px,calc(100dvh - 330px)));aspect-ratio:1;border-radius:22px;overflow:hidden;background:#0B1526;color:#fff}
 .gxBox img,.gxBox canvas{width:100%;height:100%;object-fit:cover;display:block}
 #grCv{touch-action:pan-y;cursor:grab;outline-offset:-4px}
@@ -739,7 +760,7 @@ button.rb:disabled{opacity:.35}
 #story .fsX,#hview .fsX{z-index:4}
 @media (orientation:landscape) and (min-width:600px){
   .gx{--w:min(calc(100vw - 80px),1040px);padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right))}
-  .gxCols{display:grid;grid-template-columns:1.18fr 1fr;height:min(640px,max(280px,calc(100dvh - 176px)))}.gxHero{height:100%;aspect-ratio:auto}.gx2{height:100%;grid-template-rows:1fr 1fr;min-height:0}.gx2 .gxT,.gx2:has(#arTile[hidden]) #ghHaus{aspect-ratio:auto;height:100%;min-height:0}
+  .gxCols{display:grid;grid-template-columns:1.18fr 1fr;height:min(640px,max(280px,calc(100dvh - 176px)))}.gxHero{height:100%;aspect-ratio:auto}.gx2{height:100%;grid-template-rows:1fr 1fr;min-height:0}.gx2 .gxT{aspect-ratio:auto;height:100%;min-height:0}
   .gx3{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
   .gxBtns{width:min(100%,460px)}
   .heCols{flex-direction:row;align-items:flex-start;justify-content:center;gap:24px}#grund .gxBox{width:min(42vw,max(200px,calc(100dvh - 150px)))}#hedit{--w:min(calc(100vw - 80px),884px)}.heBox,.heBox.sug{width:min(42vw,max(200px,calc(100dvh - 88px)))}#grund .heForm{align-self:center}.gx>.navBack{margin-left:calc((100% - var(--w))/2)}.heForm{width:min(44vw,460px)}
@@ -763,10 +784,10 @@ button.rb:disabled{opacity:.35}
 @media (orientation:landscape) and (max-height:520px){#start{justify-content:flex-start;overflow-y:auto;padding-bottom:max(12px,env(safe-area-inset-bottom))}#start .startFoot{position:static;margin-top:4px;width:min(100%,460px);flex:none}#szene{--sz-boden:max(18px,env(safe-area-inset-bottom))}}
 .bpOnly{display:none!important} /* 3.11: nur im Battleplan-Theme sichtbar (themes/battleplan/theme.css) */
 </style>
-<script>window.AKV='3.21'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
+<script>window.AKV='3.22'; /* 3.14.1: Version für Theme-Adressen (passt immer zur Seite, siehe sw.js) */</script>
 <script>/* 3.15 Theme und Modus früh setzen (ohne Aufblitzen). Liste: zuletzt geladene themes/themes.json, sonst die eingebaute. Feinabgleich in themeApply() */
 window.AK_THEMES_DEF=[{"key":"std","name":"Standard","v":"1.0","modes":["dunkel","hell"],"schnee":"punkte"},{"key":"bp","id":"battleplan","name":"Battleplan","v":"2.0","css":"themes/battleplan/theme.css","scripts":["lib/rough.js","themes/battleplan/bp-theme.js"],"global":"BP","auto":["12-19"],"modes":["hell","dunkel"],"schnee":"kritzel","labels":{"anleitung":"Battleplan","zurAnleitung":"Battleplan"},"kopf":"<span class=\"bpUline bpOnly\" aria-hidden=\"true\"></span><div class=\"bpWink bpOnly\"><span>mit</span>BATTLEPLAN</div><span class=\"bpDeco bpOnly d1\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d2\" aria-hidden=\"true\"></span><span class=\"bpDeco bpOnly d3\" aria-hidden=\"true\"></span>"}];
-window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":"modelle/schneemann/","scripts":["modelle/schneemann/schneemann_modell.js","modelle/schneemann/snowman3d.js"],"ton":"modelle/schneemann/ton/"},{"key":"haus","name":"Das ganze Haus","v":"1.0","base":"modelle/haus/","ar":"modelle/haus/haus.usdz"}];
+window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"2.1","base":"modelle/schneemann/","ar":"modelle/schneemann/schneemann.usdz","glb":"modelle/schneemann/schneemann.glb","scripts":["modelle/schneemann/schneemann_modell.js","modelle/schneemann/snowman3d.js"],"ton":"modelle/schneemann/ton/"},{"key":"haus","name":"Das ganze Haus","v":"2.1","base":"modelle/haus/","ar":"modelle/haus/haus.usdz","glb":"modelle/haus/haus.glb","bin":"modelle/haus/haus3d.bin"}];
 (function(){ try{ var L=window.AK_THEMES_DEF; try{ var c=JSON.parse(localStorage.getItem('ak-themes2')||'null'); if(c&&c.length) L=c; }catch(e){}
   var s=localStorage.getItem('ak-theme')||'', r={}; try{ r=JSON.parse(localStorage.getItem('ak-refill')||'{}')||{}; }catch(e){}
   var t=/^\d\d:\d\d$/.test(r.time||'')?r.time.split(':'):['0','0'], n=new Date(), cut=new Date(n); cut.setHours(+t[0],+t[1],0,0); if(n<cut) n.setDate(n.getDate()-1);
@@ -833,6 +854,17 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
     </div>
   </div>
   <!-- 3.19: Galerie-Übersicht, Rundherum, Im Haus -->
+  <!-- 3.22: Haus und Schneemann in 3D, von hier auch in AR -->
+  <div class="screen gx" id="d3" style="display:none">
+    <div id="d3Cv" tabindex="0" role="application" aria-label="Modell drehen: ziehen oder Pfeiltasten, Plus und Minus zoomen"><img id="d3Schatten" alt="" hidden></div>
+    <div class="d3Kopf"><button class="navBack" id="d3Back" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button>
+      <div class="gSeg" role="group" aria-label="Modell"><button type="button" id="d3H"><svg id="d3HZu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Haus</button><button type="button" id="d3S">Schneemann</button></div></div>
+    <div class="d3Karte" id="d3Zu" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Fertig nach Tag 24</b><span>Dann könnt ihr das ganze Haus drehen und in jedes Stockwerk schauen.</span></div>
+    <div class="d3Karte" id="d3Msg" role="status" hidden><span id="d3MsgT"></span><button type="button" class="gold" id="d3Neu" hidden>Nochmal versuchen</button></div>
+    <div class="d3Et" id="d3Et" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Stockwerk" aria-valuemin="0" aria-valuemax="4" hidden><div class="d3Bahn"><i id="d3Lauf"></i></div><button class="rb" id="d3Knopf" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l8.5 4.5L12 12.5 3.5 8z"/><path d="M3.5 12L12 16.5 20.5 12M3.5 16L12 20.5 20.5 16"/></svg></button></div>
+    <div class="d3Fuss" id="d3Fuss"><div class="d3Wort"><b id="d3Wo"></b><span id="d3Tip"></span></div>
+      <div class="d3Reihe"><button type="button" class="ghost" id="d3Bau" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6h7v6zM13 20v-6h7v6zM8.5 14V8h7v6z"/><path d="M12 5V2.5"/></svg><span>Aufbau</span></button><button type="button" class="go" id="d3Ar" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7l5 2.8v5.4L12 18l-5-2.8V9.8z"/><path d="M7 9.8l5 2.8 5-2.8M12 12.6V18"/><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg><span>In AR auf den Tisch</span></button></div></div>
+  </div>
   <div class="screen gx" id="ghome" style="display:none">
     <button class="navBack" id="ghmBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button>
     <div class="gHead"><h2 id="ghTitle">Galerie</h2><div class="gSeg" id="ghYears" role="group" aria-label="Jahrgang" hidden></div></div>
@@ -842,7 +874,7 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
         <button class="gxT" id="ghDays" type="button"></button>
         <button class="gxT" id="ghRund" type="button"></button>
         <button class="gxT" id="ghHaus" type="button"></button>
-        <div class="gxT gxAr" id="arTile" hidden><a rel="ar" id="arLink" href="modelle/haus/haus.usdz" aria-label="Das ganze Haus in AR auf den Tisch stellen"><img src="modelle/haus/haus.webp" alt=""></a><span class="gxCap" aria-hidden="true"><b>Das ganze Haus</b><small>In AR auf den Tisch</small></span></div>
+        <button class="gxT gxD3" id="ghD3" type="button"></button>
       </div>
     </div>
   </div>
@@ -1005,7 +1037,7 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
       <div class="gnote" id="clogNote">Antippen zeigt alle Änderungen einer Version.</div>
     </div>
     <div class="grp"><div class="gh">QUELLEN</div>
-      <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). 3D-Schneemann (seit 3.8): Modell und Animation mit Gemini erstellt, Darstellung mit three.js (threejs.org, MIT-Lizenz), Maße der Steine nach LDraw, Stimme mit der Gemini-Sprachausgabe (Google AI Studio). Battleplan-Theme (seit 3.11): Formen gezeichnet mit Rough.js (roughjs.com, MIT-Lizenz), html2canvas (html2canvas.hertzen.com, MIT-Lizenz) für den Request-Modus, GIFs (seit 3.19) mit gifenc (Matt DesLauriers, MIT-Lizenz), Schrift Patrick Hand (SIL Open Font License). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
+      <div class="gnote">3D-Teile der Beutelansicht und Gesamtmodell: Teilegeometrie aus der LDraw™-Teilebibliothek (ldraw.org, Lizenz CC BY 4.0), Sticker von euren eigenen Bögen gescannt. Modelldatei des Hauses (Set 21330) von Rebrickable (rebrickable.com). 3D-Schneemann (seit 3.8): Modell und Animation mit Gemini erstellt, Darstellung mit three.js (threejs.org, MIT-Lizenz), Maße der Steine nach LDraw, Stimme mit der Gemini-Sprachausgabe (Google AI Studio). Battleplan-Theme (seit 3.11): Formen gezeichnet mit Rough.js (roughjs.com, MIT-Lizenz), html2canvas (html2canvas.hertzen.com, MIT-Lizenz) für den Request-Modus, 3D-Ansicht (seit 3.22) mit three.js, GIFs (seit 3.19) mit gifenc (Matt DesLauriers, MIT-Lizenz), Schrift Patrick Hand (SIL Open Font License). LEGO® ist eine Marke der LEGO Gruppe, die diese App weder unterstützt noch kennt.</div>
     </div>
   </div></div>
   <!-- Requests: Ideen und Wünsche für die App sammeln -->
@@ -1096,7 +1128,7 @@ window.AK_MODELLE_DEF=[{"key":"schneemann","name":"Schneemann","v":"1.0","base":
         <input type="file" id="imFile" accept=".zip,application/zip,image/jpeg,.jpg,.jpeg" multiple hidden>
         <div class="gnote" id="phStatus"></div>
         <div class="lcard">
-          <label class="lrow" id="arRow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v10l-8 4.5-8-4.5V7z"/><path d="M4 7l8 4.5L20 7M12 11.5v10"/></svg><span class="lb">Ganzes Haus in AR<small>In der Galerie zeigen</small></span><input type="checkbox" class="sw" id="arChk" role="switch" aria-label="Ganzes Haus in AR in der Galerie zeigen"><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
+          <label class="lrow" id="arRow"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 4.5v10l-8 4.5-8-4.5V7z"/><path d="M4 7l8 4.5L20 7M12 11.5v10"/></svg><span class="lb">Haus vor Tag 24 zeigen<small>In der Galerie unter „In 3D“</small></span><input type="checkbox" class="sw" id="arChk" role="switch" aria-label="Haus schon vor Tag 24 in 3D und AR zeigen"><svg class="lock" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></label>
         </div>
         <div class="gnote">Schaltet sich nach Tag 24 von selbst ein, sobald alle Fotos gemacht sind. Nur auf iPhone und iPad; beim ersten Öffnen lädt die App das Modell (etwa 18 MB).</div>
       </div>
@@ -1397,7 +1429,6 @@ async function renderToday(){ computeDay(); themeApply(); const T=chosenDay(); l
     if(scanned) st=built?2:1;
     if(scanned||built||localDone||syncDone){ if(localDone||syncDone){ st=3; if(!localDone) other=plWho(d); } } }
   if(T!==chosenDay()) return;
-  if(T===24&&st===3) arAutoOn();
   const multi=q.length>1, idx=multi?Math.max(0,q.indexOf(d)):0;
   $('tcKick').textContent=!T?'ADVENTSKISTE':(multi&&idx>0&&st!==3?`TAG ${d} · HEUTE · ${idx+1} VON ${q.length}`:`TAG ${multi?q.join(' + '):T} · HEUTE`);
   const B=bagFor(d||T); // 3.9.1: Überschrift zeigt den Live-Stand des Tages
@@ -1546,8 +1577,8 @@ let setScroll=0;
 function showScreen(id){ const se=$('settings'); if(se.style.display==='flex') setScroll=se.scrollTop;
   if(id==='start'&&(mode!=='idle'&&mode!=='photo'||$('hud').style.display==='block')){ scanGen++; clearTimeout(window._camWait); stopAll(); $('hud').style.display='none'; $('camFail').hidden=true; $('missBar').hidden=true; } // 3.6
   if(id==='start'){ try{ pollArm(); }catch(e){} } /* 3.9.1 */
-  try{ if(id!=='qrJoin') qjStop(); if(id!=='qrAdd') qaStop(); }catch(e){} /* 3.12 */
-  ['start','settings','labelView','changelog','bags','bagv','ghome','grund','ghaus','hedit','gallery','requests','intro','music','refillS','allpdf','ghsync','phm','devs','qrAdd','qrJoin'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
+  try{ if(id!=='qrJoin') qjStop(); if(id!=='qrAdd') qaStop(); if(id!=='d3') d3Ende(); }catch(e){} /* 3.12, 3.22 */
+  ['start','settings','labelView','changelog','bags','bagv','ghome','d3','grund','ghaus','hedit','gallery','requests','intro','music','refillS','allpdf','ghsync','phm','devs','qrAdd','qrJoin'].forEach(k=>$(k).style.display=(k===id)?'flex':'none');
   if(id==='settings') se.scrollTop=setScroll; else if(id&&$(id)&&$(id).classList.contains('list')) $(id).scrollTop=0; }
 function calStatusText(){ $('calVal').textContent=lidQ?'Eingemessen':'Noch nicht'; $('calStatus').textContent=lidQ?'':'Noch nicht eingemessen – es leuchtet nur ein Rahmen um den Aufkleber.'; $('resetBtn').hidden=!(HAS_PDF&&lidQ); }
 function dayValText(){ const o=sel.options[sel.selectedIndex]; $('dayVal').textContent=o?o.textContent:''; }
@@ -1606,6 +1637,7 @@ function askName(first){ return new Promise(res=>{ const me=myDev(), lead=leadId
   $('nameYes').onclick=()=>done(true); $('nameNo').onclick=()=>done(false); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); done(true); } }; }); }
 // ---------- Version & Änderungsverlauf ----------
 const VERSIONS=[
+ ['3.22','31.12.2026',['Galerie: Die neue Kachel „In 3D“ zeigt Haus und Schneemann zum Drehen und Zoomen, auf allen Geräten','Haus: Der Regler am Rand hebt Dach, Dachboden und Stockwerke ab, so schaut ihr bis in den Keller','Schneemann: „Aufbau“ zeichnet die Kiste und baut ihn darauf auf wie nach dem Scannen, mit Stimme. Antippen überspringt','„In AR auf den Tisch“ gibt es jetzt für beide: Der Schneemann schaut sich um, winkt und lüpft den Hut. Neu auch auf Android','Das Haus öffnet nach Tag 24. In der Wichtelwerkstatt lässt es sich mit „Haus vor Tag 24 zeigen“ früher freigeben']],
  ['3.21','31.12.2026',['Im Haus: Bis zu sechs Szenen werden zusammen ein GIF, zum Beispiel zwei Bewegungen und am Schluss ein Standbild. Das Plus unter dem Bild hängt die nächste Szene an','Jede Szene hat eigenen Ausschnitt, Tempo und „Hin und zurück“, ein Bild steht 1, 2 oder 3 Sekunden. Gewählte Szene nochmal antippen: verschieben oder entfernen','Die Szenen bleiben gespeichert: In der Galerie Aufnahme antippen, „Bearbeiten“, weiterschneiden. Das geht auf allen Geräten und auch mit älteren Aufnahmen','In der Kamera gibt es jetzt auch „Bild wählen“, GIFs vom Gerät gehen ebenso','Der Editor zeigt das Bild viel größer, auf dem iPad mit allen Einstellungen daneben','GIFs haben treuere Farben']],
  ['3.20','31.12.2026',['Foto vom Tag: Ein Pfeil zeigt, wohin das Handy muss, damit das Bild zum Vortag passt; grüner Rahmen heißt „Passt“. Den Rest rückt die App beim Speichern zurecht','Rundherum wird ruhiger: Die Kamera nimmt mehr auf, als der Rahmen zeigt, und die App gleicht damit Wackler aus. Dafür steht ihr etwas weiter weg; wird das Haus zu klein oder zu groß, sagt sie es','Vorhandene Fotos bleiben, wie sie sind','Handy quer: großes Bild in der Mitte, links der Text, rechts alle Knöpfe','Foto vom Tag: Auslöser in der Mitte, Knöpfe links und rechts daneben','Melden: Das Blatt öffnet sofort, das Bild der Ansicht erscheint kurz danach']],
  ['3.19','30.12.2026',['Galerie mit Übersicht: oben eure Geschichte, darunter „Tag für Tag“, „Rundherum“, „Im Haus“ und das ganze Haus in AR','Rundherum: einmal ums Haus gehen, die App löst von selbst aus; danach dreht ihr das Haus mit dem Finger. Nachholen geht jederzeit in der Galerie, ohne Werkstatt','Im Haus: Räume als Foto und Bewegliches als GIF aufnehmen, frei benennen oder einen Vorschlag wählen; auch ein Video vom Gerät geht','Story: alle Tage zum Durchtippen, mit Beutel und Satz der Tageskarte; am Ende dreht sich das Haus','Jahrgänge: 2026 bleibt vollständig erhalten, ab November 2027 beginnt ein neues, leeres Album. Umschalten oben in der Galerie','Tag 24 gilt mit dem Foto von vorne und hinten als geschafft','Aufnahmen aus „Im Haus“ gehen über die Foto-Ablage auf alle Geräte und sind in der Sicherung']],
@@ -2758,7 +2790,7 @@ function galYear(){ const y=seasonY(); if(logicalDate().getMonth()===11||galFull
 async function openHome(){ $('player').style.display='none'; document.body.classList.remove('photo');
   const A={}; for(const y of allYears()){ try{ A[y]=await phAll(y); }catch(e){ A[y]=[]; } galFull[y]=A[y].length>0; }
   if(!gal.y||!A[gal.y]) gal.y=galYear(); const y=gal.y, all=A[y]||[]; let haus=[]; try{ haus=await hausList(y); }catch(e){}
-  gxFree(); showScreen('ghome'); updateArCard();
+  gxFree(); showScreen('ghome'); d3Kachel();
   const ys=allYears().filter(k=>galFull[k]||k===y||(k===seasonY()&&logicalDate().getMonth()===11)), sg=$('ghYears'); sg.hidden=ys.length<2; $('ghTitle').textContent=ys.length<2?`Galerie ${y}`:'Galerie';
   sg.replaceChildren(...ys.slice(-3).map(k=>{ const b=document.createElement('button'); b.type='button'; b.textContent=k; b.setAttribute('aria-pressed',k===y?'true':'false'); b.onclick=()=>{ gal.y=k; openHome(); }; return b; }));
   const by=k=>all.filter(r=>r.kind===k).sort((a,b)=>a.day-b.day||a.nr-b.nr), v=by('vorne'), h=by('hinten'), rd=by('rund'), tag=v.concat(h), days=new Set(tag.map(r=>r.day)).size, st=$('ghStory'), last=v[v.length-1]||h[h.length-1];
@@ -3129,7 +3161,7 @@ function setAfterApply(list){
   if(list.includes('opened')&&mode!=='cam') sessionMood=null;
   renderToday();
   if($('settings').style.display==='flex'){ $('printedChk').checked=printed(); $('arChk').checked=arOn(); calStatusText(); refillInfo(); }
-  if($('ghome').style.display==='flex') updateArCard();
+  if($('ghome').style.display==='flex') d3Kachel();
   if($('bags').style.display==='flex') renderBags();
   if($('bagv').style.display==='flex') renderBagView();
   if($('gallery').style.display==='flex'&&list.some(n=>n==='devs'||n.startsWith('plist'))) renderDay();
@@ -3319,7 +3351,7 @@ const RM={capLvl:0,capDiag:'',capBlocked:false,busy:false,wait:null,oldest:0,err
 function rqView(){ if($('viewer')&&!$('viewer').hidden&&getComputedStyle($('viewer')).display!=='none') return 'Anleitung';
   if(document.body.classList.contains('photo')) return 'Foto vom Tag'; if(mode==='cam'||$('hud').style.display==='block') return 'Kiste scannen';
   if($('gBig')&&$('gBig').style.display!=='none') return 'Galerie (Großansicht)';
-  const N={start:'Startseite',settings:'Einstellungen',ghome:'Galerie',gallery:'Galerie: Tag für Tag',grund:'Galerie: Rundherum',ghaus:'Galerie: Im Haus',hedit:'Im Haus: Aufnahme',bagv:'Beutelansicht',bags:'Beutelzuordnung',devs:'Geräte und Fotos',requests:'Requests',ghsync:'Sync mit GitHub',changelog:'Versionen',intro:'Einführung',music:'Musik',refillS:'Neuer Tag und volle Kiste',allpdf:'Alle Anleitungen',phm:'Fotos verwalten',labelView:'QR-Aufkleber',qrAdd:'Gerät hinzufügen',qrJoin:'QR-Code scannen'};
+  const N={start:'Startseite',settings:'Einstellungen',ghome:'Galerie',d3:'Galerie: In 3D',gallery:'Galerie: Tag für Tag',grund:'Galerie: Rundherum',ghaus:'Galerie: Im Haus',hedit:'Im Haus: Aufnahme',bagv:'Beutelansicht',bags:'Beutelzuordnung',devs:'Geräte und Fotos',requests:'Requests',ghsync:'Sync mit GitHub',changelog:'Versionen',intro:'Einführung',music:'Musik',refillS:'Neuer Tag und volle Kiste',allpdf:'Alle Anleitungen',phm:'Fotos verwalten',labelView:'QR-Aufkleber',qrAdd:'Gerät hinzufügen',qrJoin:'QR-Code scannen'};
   const s=Object.keys(N).find(k=>$(k)&&getComputedStyle($(k)).display!=='none'); return s?N[s]:'Startseite'; }
 function rqNoPicture(){ return document.body.classList.contains('photo')||mode==='cam'||($('ar3d')&&$('ar3d').style.display!=='none'&&$('ar3d').offsetParent!==null); }
 // --- Auslöser ---
@@ -3343,7 +3375,7 @@ async function rqMotionPerm(){ try{ if(window.DeviceMotionEvent&&typeof DeviceMo
 document.addEventListener('pointerup',()=>{ const c=rqCfg(); if(c.on&&c.shake&&!sessionStorage.getItem('ak-rq-perm')){ sessionStorage.setItem('ak-rq-perm','1'); rqMotionPerm(); } },{capture:true});
 (()=>{ let t=0, p0=null; const no=()=>{ clearTimeout(t); t=0; p0=null; };
   document.addEventListener('touchstart',e=>{ const c=rqCfg(); if(!(c.on&&c.press)||(RM.open&&!RM.follow)||e.touches.length!==2){ no(); return; }
-    const el=e.target; if(el.closest&&el.closest('#viewer,#gBig,#qrJoin,#reqSheet,#rqFull')||document.body.classList.contains('photo')||mode==='cam') return no();
+    const el=e.target; if(el.closest&&el.closest('#viewer,#gBig,#qrJoin,#reqSheet,#rqFull,#d3Cv')||document.body.classList.contains('photo')||mode==='cam') return no();
     p0=[...e.touches].map(x=>[x.clientX,x.clientY]); clearTimeout(t); t=setTimeout(()=>{ t=0; p0=null; rqStart(); },900); },{passive:true});
   document.addEventListener('touchmove',e=>{ if(!t||!p0) return; if(e.touches.length!==2) return no(); const q=[...e.touches]; if(q.some((x,i)=>Math.hypot(x.clientX-p0[i][0],x.clientY-p0[i][1])>24)) no(); },{passive:true});
   document.addEventListener('touchend',no,{passive:true}); document.addEventListener('touchcancel',no,{passive:true}); })();
@@ -3361,9 +3393,9 @@ async function rqCapture(){ RM.capErr=''; RM.capLvl=0;
   (function geh(e){ for(const c of e.children){ if(c instanceof SVGElement||NIE.includes(c.id)||/^(SCRIPT|STYLE|LINK)$/.test(c.tagName)) continue; if(getComputedStyle(c).display==='none') for(const x of c.children) aus.add(x); else geh(c); } })(document.body); /* 3.20: Ausgeblendetes bleibt als leere Hülle stehen (sonst verrutscht das Raster), sein Inhalt wird nicht kopiert – das spart gut die Hälfte der Zeit */
   for(let lvl=0;lvl<RQ_SIMPLE.length;lvl++){
     try{ const css=RQ_SIMPLE.slice(1,lvl+1).join('');
-      const c=await html2canvas(document.body,{backgroundColor:getComputedStyle(document.body).backgroundColor||'#0B1C36',scale:k,useCORS:true,logging:false,width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,x:0,y:0,
+      const c0=d3Fest(), c=await html2canvas(document.body,{backgroundColor:getComputedStyle(document.body).backgroundColor||'#0B1C36',scale:k,useCORS:true,logging:false,width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,x:0,y:0,
         ignoreElements:el=>aus.has(el)||NIE.includes(el.id),
-        onclone:css?(d=>{ const st=d.createElement('style'); st.textContent=css; d.head.appendChild(st); }):undefined});
+        onclone:css?(d=>{ const st=d.createElement('style'); st.textContent=css; d.head.appendChild(st); }):undefined}).finally(()=>{ if(c0) c0(); });
       if(rqReadable(c)){ diag.push(`Stufe ${lvl} ok`); RM.capLvl=lvl; RM.capDiag=diag.join(' · '); return c; }
       diag.push(`Stufe ${lvl} gesperrt`); }
     catch(e){ diag.push(`Stufe ${lvl}: ${e&&e.message||e}`); } }
@@ -3735,19 +3767,68 @@ inhaltListe('themes/themes.json?v='+window.AKV,'themes','ak-themes2',window.AK_T
   if(JSON.stringify(L)!==was){ thPrev=null; themeApply(); try{ themeShow(); }catch(e){} } }).catch(()=>{});
 let MODELLE=lsList('ak-modelle')||window.AK_MODELLE_DEF;
 function modell(k){ return MODELLE.find(m=>m.key===k)||window.AK_MODELLE_DEF.find(m=>m.key===k); }
-function hausLink(){ const h=modell('haus'); $('arLink').setAttribute('href',h.ar+'?v='+encodeURIComponent(h.v||'')); }
 /* Schneemann laden (Bauplan, dann Darstellung); eine neue Fassung wirkt beim nächsten Öffnen */
 (function(){ const sm=modell('schneemann'); sm.scripts.reduce((p,src)=>p.then(()=>loadScript([src+'?v='+encodeURIComponent(sm.v||'')])),Promise.resolve())
   .then(()=>{ if(window.SM3D&&sm.ton) SM3D.configure({tonBase:sm.ton}); }).catch(()=>{}); })();
-hausLink();
-inhaltListe('modelle/modelle.json?v='+window.AKV,'modelle','ak-modelle',window.AK_MODELLE_DEF).then(L=>{ if(L&&L.length){ MODELLE=L; hausLink(); } }).catch(()=>{});
+inhaltListe('modelle/modelle.json?v='+window.AKV,'modelle','ak-modelle',window.AK_MODELLE_DEF).then(L=>{ if(L&&L.length)MODELLE=L; }).catch(()=>{});
 eveShow();
-// 3.3 Ganzes Haus in AR (Apple Quick Look): Schalter in der Werkstatt, Karte in der Galerie
-function arOn(){ try{ return localStorage.getItem('ak-ar')==='1'; }catch(e){ return false; } }
+// 3.22 In 3D: Haus (Stockwerke abnehmbar) und Schneemann (mit Aufbau auf der gezeichneten Kiste) zum Drehen, von dort in AR (Apple Quick Look, Android Scene Viewer)
+/* Schalter „Haus vor Tag 24 zeigen“: gilt nur für die laufende Saison. 2026 steht „1“, danach das Jahr */
+function arOn(){ try{ const y=seasonY(); return localStorage.getItem('ak-ar')===(y===Y0?'1':String(y)); }catch(e){ return false; } }
 function arSupported(){ try{ return document.createElement('a').relList.supports('ar'); }catch(e){ return false; } }
-function arAutoOn(){ try{ if(localStorage.getItem('ak-ar-auto')!=='1'){ localStorage.setItem('ak-ar','1'); localStorage.setItem('ak-ar-auto','1'); } }catch(e){} }
-function updateArCard(){ $('arTile').hidden=!(arOn()&&arSupported()); }
-$('arChk').onchange=()=>{ try{ localStorage.setItem('ak-ar',$('arChk').checked?'1':'0'); }catch(e){} };
+const arAndroid=()=>/Android/i.test(navigator.userAgent);
+$('arChk').onchange=()=>{ try{ const y=seasonY(); localStorage.setItem('ak-ar',$('arChk').checked?(y===Y0?'1':String(y)):'0'); }catch(e){} };
+/* Das Haus ist frei: frühere Jahrgänge, Schalter, nach dem 24. (außer ein verschobener Tag fehlt noch), am 24. sobald gebaut */
+function hausFrei(y){ if((y||seasonY())<seasonY()||arOn()) return true; const n=logicalDate(), m=n.getMonth(), t=n.getDate(); if(m<10) return true; if(m!==11||t<24) return false; return t===24?builtDay(24)||plComplete(24):!lateOpenToday().length; }
+function d3Kachel(){ const f=hausFrei(gal.y); gxTile($('ghD3'),{img:(f?'modelle/haus/haus.webp':'modelle/schneemann/kachel.webp'),t:'In 3D',s:f?'Haus und Schneemann':'Schneemann'}); $('ghD3').classList.add('gxD3'); }
+const D3={w:'',n:0,st:0,bau:false,tip:true,blick:null,haus:null,platz:null,B:{haus:{yaw:.49,pitch:.72},schnee:{yaw:.35,pitch:.5}}}, D3N=['Ganzes Haus','Dachboden','Obergeschoss','Erdgeschoss','Keller'];
+D3N.forEach((n,i)=>{ const t=`calc(22px + (100% - 44px)*${i/4})`, a=document.createElement('div'), b=document.createElement('div'); a.className='d3Rast'; b.className='d3Name'; b.textContent=n; a.style.top=b.style.top=t; $('d3Knopf').before(a,b); });
+const d3Lib=()=>window.Haus3D?Promise.resolve():loadScript([LIB_DIR+'ansicht3d.js']);
+function d3Rahmen(){ const r=$('d3').getBoundingClientRect(), k=document.querySelector('.d3Kopf').getBoundingClientRect(), f=$('d3Fuss').getBoundingClientRect(), quer=innerWidth>innerHeight&&innerHeight<=520, e=$('d3Et').hidden?null:$('d3Et').getBoundingClientRect(), br=innerWidth>=700&&innerHeight>520?150:0;
+  const x1=(quer?Math.min(f.left,e?e.left:1e9)-12:e?e.left-br+(br?0:14):r.width-6), y0=quer?(D3.w==='haus'?24:34):k.bottom+14, y1=quer?r.height-14:f.top-4; return {x:6,y:y0,w:Math.max(80,x1-6),h:Math.max(80,y1-y0)}; }
+function d3Blick(b){ if(b) D3.jetzt={yaw:b.yaw,pitch:b.pitch,zoom:b.zoom}; if(!D3.jetzt) return; if(D3.w==='haus'){ if(D3.haus&&D3.haus.blick) D3.haus.blick(D3.jetzt); } else if(D3.w==='schnee'&&window.SM3D&&SM3D.setBlick) SM3D.setBlick({...D3.jetzt,ty:.03,rahmen:D3.R}); }
+function d3Mass(){ if(!gxShown('d3')) return; D3.R=d3Rahmen(); if(D3.haus&&D3.haus.rahmen) D3.haus.rahmen(D3.R); d3Blick(); }
+function d3Text(){ const w=D3.w, lauf=D3.bau&&window.SM3D&&SM3D.aufbau<1; $('d3Wo').className=w==='haus'?'st':''; $('d3Wo').textContent=w==='haus'&&D3.zeigWo?D3N[Math.ceil(D3.st-.02)]:''; $('d3Tip').textContent=lauf?'Antippen überspringt den Aufbau':D3.tip?'Mit einem Finger drehen, mit zwei Fingern zoomen':''; }
+function d3Stufe(s,sofort){ D3.st=Math.max(0,Math.min(4,s)); const p=D3.st/4, i=Math.round(D3.st); $('d3Lauf').style.height=p*100+'%'; $('d3Knopf').style.top=`calc(22px + (100% - 44px)*${p})`; $('d3Et').setAttribute('aria-valuenow',i); $('d3Et').setAttribute('aria-valuetext',D3N[i]); document.querySelectorAll('.d3Name').forEach((e,k)=>e.classList.toggle('an',k===i)); if(D3.haus&&D3.haus.stufe) D3.haus.stufe(D3.st,sofort); d3Text(); }
+function d3Sagt(t,neu){ if(neu!==undefined){ $('d3Et').hidden=true; D3.tip=false; d3Text(); } $('d3Msg').hidden=!t; $('d3MsgT').textContent=t||''; $('d3Neu').hidden=!neu; }
+async function openD3(){ D3.tip=true; D3.zeigWo=false; D3.st=0; showScreen('d3'); const f=hausFrei(gal.y); $('d3HZu').style.display=f?'none':''; $('d3Ar').hidden=!(arSupported()||arAndroid());
+  try{ await d3Lib(); }catch(e){ d3Sagt('Die 3D-Ansicht konnte nicht geladen werden. Prüft die Internetverbindung.',true); return; } if(!gxShown('d3')) return;
+  if(!D3.blick) D3.blick=Blick3D($('d3Cv'),{yaw:.49,pitch:.72,ruhig:!!reduce,onBlick:b=>{ d3Blick(b); if(D3.tip&&D3.bereit){ D3.tip=false; d3Text(); } },sofort:()=>D3.bau&&SM3D.aufbau<1,onTipp:()=>{ if(D3.bau&&SM3D.skipBuild()) d3Text(); }});
+  d3Zeig(D3.nur||(f?'haus':'schnee')); }
+/* Modell wechseln: das andere wird angehalten, nicht nur verdeckt */
+async function d3Zeig(w){ const n=++D3.n, frei=hausFrei(gal.y), zu=w==='haus'&&!frei; if(D3.w==='schnee') d3SchneeAus(); if(D3.haus&&D3.haus.halt) D3.haus.halt(true); if(D3.cv) D3.cv.style.display='none';
+  D3.w=w; D3.bereit=false; D3.bau=false; $('d3H').setAttribute('aria-pressed',w==='haus'); $('d3S').setAttribute('aria-pressed',w==='schnee'); $('d3Zu').hidden=!zu; $('d3Schatten').hidden=!zu; if(zu&&!$('d3Schatten').getAttribute('src')) $('d3Schatten').src='modelle/haus/haus.webp'; $('d3Et').hidden=w!=='haus'||zu; $('d3Fuss').style.visibility=zu?'hidden':''; $('d3Bau').hidden=w!=='schnee'; d3BauKnopf(); d3Sagt(''); d3Text(); if(zu) return;
+  D3.R=d3Rahmen(); D3.blick.setz(D3.B[w]); d3Stufe(D3.st,true);
+  const warte=setTimeout(()=>{ if(n===D3.n) d3Sagt(w==='haus'?'Das Haus wird geladen …':'Der Schneemann wird geladen …'); },350);
+  try{
+    if(w==='haus'){ if(!D3.haus){ const c=document.createElement('canvas'); $('d3Cv').appendChild(c); D3.cv=c; const m=modell('haus'), h=await Haus3D.oeffnen(c,(m.bin||'modelle/haus/haus3d.bin')+'?v='+encodeURIComponent(m.v||''),{three:new URL('lib/three.module.min.js',location.href).href,ruhig:!!reduce}); if(!h) return; D3.haus=h; h.rahmen(D3.R); h.blick(D3.jetzt); h.stufe(D3.st,true); if(D3.w!=='haus'){ h.halt(true); c.style.display='none'; } } else { D3.cv.style.display=''; D3.haus.rahmen(D3.R); D3.haus.halt(false); d3Blick(); } }
+    else { if(!window.SM3D||!SM3D.setBlick) await smFrisch(); await SM3D.ready; if(n!==D3.n) return; d3SchneeAn(); await SM3D.start('full',{day:24,reduce:!!reduce,fertig:true,stumm:true}); if(n!==D3.n){ if(D3.w!=='schnee') d3SchneeAus(); return; } }
+    if(n===D3.n){ D3.bereit=true; d3Sagt(''); }
+  }catch(e){ console.warn('3D',e); if(n===D3.n){ if(w==='haus'){ Haus3D.zu(); D3.haus=null; if(D3.cv){ D3.cv.remove(); D3.cv=null; } } const kann=(()=>{ try{ return !!document.createElement('canvas').getContext('webgl2'); }catch(x){ return false; } })(); d3Sagt(!kann?'Dieses Gerät kann die 3D-Ansicht nicht zeigen.':`${w==='haus'?'Das Haus':'Der Schneemann'} konnte nicht geladen werden. Prüft die Internetverbindung.`,kann); } }
+  finally{ clearTimeout(warte); } }
+/* Nach dem Update kann noch die vorige Fassung des Schneemanns laufen (ohne freien Blick): neu laden */
+async function smFrisch(){ const m=window.AK_MODELLE_DEF.find(x=>x.key==='schneemann'); if(window.SM3D) SM3D.stop(); ['ar3d','ar3dHud'].forEach(i=>{ const e=document.getElementById(i); if(e) e.remove(); }); for(const u of m.scripts) await loadScript([u+'?neu='+m.v]); if(!window.SM3D||!SM3D.setBlick) throw new Error('alte Fassung'); SM3D.configure({tonBase:m.ton}); }
+function d3SchneeAn(){ const a=$('ar3d'), b=$('ar3dHud'); if(!D3.platz&&a.parentNode!==$('d3Cv')){ D3.platz=document.createComment('ar3d'); a.before(D3.platz); $('d3Cv').append(a,b); } a.style.opacity=b.style.opacity='1'; SM3D.setPose(null); SM3D.setLight(1); d3Blick(); }
+function d3SchneeAus(){ if(!window.SM3D) return; try{ SM3D.stop(); if(SM3D.setBlick) SM3D.setBlick(null); }catch(e){} musicDuck(1); if(D3.platz){ const a=document.getElementById('ar3d'), b=document.getElementById('ar3dHud'); if(a&&b) D3.platz.replaceWith(a,b); else D3.platz.remove(); D3.platz=null; } }
+function d3Ende(){ if(!D3.w) return; D3.n++; if(D3.w==='schnee') d3SchneeAus(); D3.w=''; D3.bau=false; if(window.Haus3D) Haus3D.zu(); D3.haus=null; if(D3.cv){ D3.cv.remove(); D3.cv=null; } if(D3.blick){ D3.blick.ende(); D3.blick=null; } D3.jetzt=null; }
+function d3BauKnopf(){ const b=$('d3Bau'); b.className=D3.bau?'gold':'ghost'; b.setAttribute('aria-pressed',D3.bau); }
+/* Aufbau: Kiste zeichnen und bauen wie nach dem Scan, Stimme inklusive. Nochmal: Kiste weg, er bleibt stehen */
+$('d3Bau').onclick=()=>{ if(D3.w!=='schnee'||!D3.bereit) return; unlockAudio(); D3.bau=!D3.bau; D3.tip=false; d3BauKnopf(); if(!D3.bau){ SM3D.skipBuild(); SM3D.stille(); SM3D.setKiste(false); d3Text(); return; }
+  SM3D.unlockAudio(); const n=logicalDate(), t=n.getMonth()===11&&n.getDate()<24?n.getDate():24; SM3D.start('full',{day:t,reduce:!!reduce,eveLine:eveLine(),onDuck:musicDuck,onDone:d3Text}).then(()=>{ if(D3.bau) SM3D.setKiste(true,getComputedStyle(document.documentElement).getPropertyValue('--c-ink').trim()||'#FFFFFF'); d3Text(); }); };
+$('d3H').onclick=()=>{ if(D3.w!=='haus') d3Zeig('haus'); }; $('d3S').onclick=()=>{ if(D3.w!=='schnee') d3Zeig('schnee'); }; $('d3Neu').onclick=()=>{ if(D3.blick) d3Zeig(D3.w); else openD3(); };
+$('ghD3').onclick=()=>{ unlockAudio(); openD3(); }; $('d3Back').onclick=()=>{ openHome(); };
+{ const E=$('d3Et'); let zieht=false; const nach=e=>{ const r=E.getBoundingClientRect(); return (e.clientY-r.top-22)/(r.height-44)*4; }, los=()=>{ D3.zeigWo=true; D3.tip=false; };
+  E.addEventListener('pointerdown',e=>{ if(e.button) return; e.preventDefault(); E.setPointerCapture(e.pointerId); zieht=true; los(); D3.von=D3.st; D3.ab=nach(e); D3.weg=0; });
+  E.addEventListener('pointermove',e=>{ if(!zieht) return; const n=nach(e); D3.weg=Math.max(D3.weg,Math.abs(n-D3.ab)); if(D3.weg>.12) d3Stufe(D3.von+n-D3.ab,true); });
+  const ab=e=>{ if(!zieht) return; zieht=false; d3Stufe(Math.round(D3.weg>.12?D3.st:Math.max(0,Math.min(4,D3.ab)))); }; E.addEventListener('pointerup',ab); E.addEventListener('pointercancel',ab);
+  E.addEventListener('keydown',e=>{ const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key]; if(d){ e.preventDefault(); los(); d3Stufe(Math.round(D3.st)+d); } }); }
+/* AR: Apple braucht einen Link rel="ar" mit einem Bild darin, Android bekommt die GLB über Scene Viewer */
+$('d3Ar').onclick=()=>{ const h=D3.w==='haus', m=modell(h?'haus':'schneemann'), d=window.AK_MODELLE_DEF.find(x=>x.key===m.key), v='?v='+encodeURIComponent(m.v||''); if(!h&&window.SM3D&&SM3D.stille){ SM3D.skipBuild(); SM3D.stille(); d3Text(); }
+  if(arSupported()){ const a=document.createElement('a'); a.rel='ar'; a.href=(m.ar||d.ar)+v; a.appendChild(document.createElement('img')); a.click(); return; }
+  const u=new URL((m.glb||d.glb)+v,location.href).href; location.href=`intent://arvr.google.com/scene-viewer/1.0?file=${encodeURIComponent(u)}&mode=ar_preferred&title=${encodeURIComponent(h?'Das ganze Haus':'Schneemann')}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href)};end;`; };
+addEventListener('resize',()=>requestAnimationFrame(d3Mass));
+/* Melden: Zeichenflächen mit 3D sind für html2canvas leer, deshalb kurz ein Standbild davor */
+function d3Fest(){ if(!gxShown('d3')) return null; const c=document.createElement('canvas'), q=D3.w==='haus'?D3.haus&&D3.haus.foto&&D3.haus.foto():window.SM3D&&SM3D.foto&&SM3D.foto(); if(!q) return null; c.width=q.width; c.height=q.height; c.getContext('2d').drawImage(q,0,0); $('d3Cv').appendChild(c); return ()=>c.remove(); }
 $('arRow').addEventListener('click',e=>{ if(e.target.id!=='arChk'&&!$('arChk').disabled){ e.preventDefault(); $('arChk').click(); } });
 $('printedChk').checked=printed();
 $('printedChk').onchange=()=>{ try{ localStorage.setItem('ak-printed',$('printedChk').checked?'1':'0'); }catch(e){} };
@@ -3860,7 +3941,7 @@ function swipeBack(){ if(!$('reqSheet').hidden||!$('rqFull').hidden) return; if(
   const scr=[...document.querySelectorAll('.screen')].find(x=>x.style.display==='flex');
   if(scr){ const b=[...scr.querySelectorAll('.navBack')].find(x=>x.offsetParent!==null); if(b){ b.click(); return; } }
   if($('hud').style.display==='block'){ const x=$('scanX'); if(x&&x.offsetParent!==null) x.click(); } }
-{ let sx=null,sy=0,st=0; addEventListener('touchstart',e=>{ const t=e.touches[0]; if(e.touches.length===1&&t.clientX<=24&&!(e.target.closest&&e.target.closest('#grBox,#heStrip'))){ sx=t.clientX; sy=t.clientY; st=Date.now(); } else sx=null; },{passive:true});
+{ let sx=null,sy=0,st=0; addEventListener('touchstart',e=>{ const t=e.touches[0]; if(e.touches.length===1&&t.clientX<=24&&!(e.target.closest&&e.target.closest('#grBox,#heStrip,#d3Cv,#d3Et'))){ sx=t.clientX; sy=t.clientY; st=Date.now(); } else sx=null; },{passive:true});
   addEventListener('touchend',e=>{ if(sx==null) return; const t=e.changedTouches[0], dx=t.clientX-sx, dy=Math.abs(t.clientY-sy); sx=null; if(dx>=70&&dy<=60&&Date.now()-st<=800) swipeBack(); },{passive:true}); }
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(location.hash==='#adventskiste') $('camNote').textContent='Tippe auf „Kiste scannen“ – dann leuchtet eure Kiste.';
